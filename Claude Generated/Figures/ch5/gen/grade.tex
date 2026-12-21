@@ -1,6 +1,5 @@
 % made by _tools/c5.py from _tools/c/grade.c: do not edit
-\begin{programbox}[\cprogT]{\cprogQ}
-\progpair{
+\progbox{pair}{
     \item Start.
     \item Input m.
     \item If m $\ge$ 80, go to Step 4; otherwise go to Step 5.
@@ -16,7 +15,9 @@
     \item If m $\ge$ 33, go to Step 14; otherwise go to Step 15.
     \item Print \textquotedbl{}D\textquotedbl{}. Go to Step 16.
     \item Print \textquotedbl{}F\textquotedbl{}.
-    \item Stop.}{\includegraphics[scale=0.75]{Figures/ch5/gen/charts/grade.pdf}}
-\par\medskip\Needspace{6\baselineskip}\codebox[breakable]{C code}{Figures/ch5/gen/src/grade.c}{vscodeC}{\detokenize{grade.c}}
-\outputbox{Figures/ch5/gen/src/grade.txt}
-\end{programbox}
+    \item Stop.}{\includegraphics[scale=0.75]{Figures/ch5/gen/charts/grade.pdf}}{%
+\progcode{0.629\linewidth}{%
+\codebox[\linewidth]{C code}{Figures/ch5/gen/src/grade.c}{vscodeC}{\detokenize{grade.c}}}{%
+\outputbox[\linewidth]{Figures/ch5/gen/src/grade.txt}}}{%
+\codebox[0.629\linewidth]{C code}{Figures/ch5/gen/src/grade.c}{vscodeC}{\detokenize{grade.c}}
+\outputbox[0.629\linewidth]{Figures/ch5/gen/src/grade.txt}}

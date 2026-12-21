@@ -70,7 +70,7 @@
    ([xshift=8.5pt,yshift=-2pt]t.south east)--([xshift=11pt,yshift=-2pt]t.south east)
    --([xshift=15pt,yshift=1.5pt]t.north east)--([xshift=12.5pt,yshift=1.5pt]t.north east)--cycle;
   \node[inner sep=0pt,outer sep=0pt,text=programcolornumbertext] at (t.center) {\small\bfseries\strut #1};}%
- \par\smallskip}
+ \par\nopagebreak\smallskip}
 \newsavebox{\progchart}
 \newlength{\progchartw}
 % row 1: the question, then [ algorithm (only as wide as its steps) | flowchart ], centred together.
@@ -85,17 +85,86 @@
  \begin{minipage}[t]{\progchartw}\vspace{0pt}
   \ppart{Flowchart}{\centering\usebox{\progchart}\par}
  \end{minipage}\par
- \end{minipage}\par\renewcommand{\progq}{}}
+ \end{minipage}\par}
 % row 1 for a wide chart: the question and the algorithm, then the flowchart centred under them
 \newcommand{\progstack}[2]{%
  \par\noindent\begin{minipage}{\linewidth}\progq\par\medskip
   \ppart{Algorithm}{\raggedright\begin{steps}#1\end{steps}\par}\medskip
   \ppart{Flowchart}{\centering #2\par}
- \end{minipage}\par\renewcommand{\progq}{}}
+ \end{minipage}\par}
 % row 2: [ code (#1 wide) | output (the rest) ]
 \newcommand{\progcode}[3]{\par\medskip\noindent
  \begin{minipage}[t]{#1}\vspace{0pt}#2\end{minipage}\hfill
  \begin{minipage}[t]{\dimexpr\linewidth-#1-5mm\relax}\vspace{0pt}#3\end{minipage}\par}
+
+% ---- choosing the layout from the room left on the page --------------------------------------------
+% A block that cannot break (side by side parts are one line) and does not fit moves to the next page and
+% leaves the rest of this page empty. So before a program or example box starts, the room left on the
+% page and the heights of its blocks are measured; when a block would not fit and the empty space would be
+% big (\ictgap or more), the box uses a layout that can run on to the next page instead.
+\newlength{\ictR}\newlength{\ictW}\newlength{\ictNeed}\newlength{\ictgap}\setlength{\ictgap}{3.5cm}
+\newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}
+% The page builder runs after a penalty: without it the box just before is not yet on the page and the
+% room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
+\makeatletter
+\newcommand{\ictroom}{\par\if@nobreak\else\penalty\z@\fi
+ \ifdim\pagegoal=\maxdimen\ictR=\textheight\else\ictR=\dimexpr\pagegoal-\pagetotal\relax\fi}
+\makeatother
+\newcommand{\icth}[1]{\dimexpr\ht#1+\dp#1\relax}
+% #1 width, #2 material: typeset to measure it
+\newcommand{\ictmeasure}[3]{\setbox#1\vbox{\hsize=#2\relax\linewidth=#2\relax\columnwidth=#2\relax #3}}
+\newif\ifictsplit\newif\ifictstack
+% row 1 that can break: the question, the algorithm (its steps can run on), then the flowchart
+\newcommand{\progsplitrow}[2]{%
+ \progq\par\medskip
+ \ppart{Algorithm}{\raggedright\begin{steps}#1\end{steps}\par}\medskip
+ \ppart{Flowchart}{\centering #2\par}}
+% \progbox{pair|stack}{steps}{picture}{code row side by side}{code row stacked}: a whole program box.
+% Title and question come from \cprogT and \cprogQ. Each block is typeset once to measure it. A layout
+% that can run on to the next page is chosen only when the empty space it saves is bigger than the
+% height it adds (the flowchart under the algorithm, the output under the code).
+\newsavebox{\ictD}
+\newcommand{\progbox}[5]{%
+ \ictroom
+ \ictW=\dimexpr\linewidth-22pt\relax           % inside the program box (left 12pt, right 10pt)
+ \renewcommand{\progq}{\cprogQ}%
+ \ictmeasure{\ictA}{\ictW}{\csname prog#1\endcsname{#2}{#3}}% row 1 as one block
+ \ictmeasure{\ictC}{\ictW}{\progsplitrow{#2}{#3}}%           row 1 that can run on
+ \ictmeasure{\ictB}{\ictW}{#4}%                               code row side by side
+ \ictmeasure{\ictD}{\ictW}{#5}%                               code row stacked
+ \ictNeed=\dimexpr\icth{\ictA}+50pt\relax       % + space before the box, the header and the top padding
+ \dimen2=\dimexpr\icth{\ictD}-\icth{\ictB}+.5cm\relax   % height added by stacking the code row
+ \dimen4=\dimexpr\icth{\ictC}-\icth{\ictA}+\dimen2\relax % height added by splitting row 1 (and stacking)
+ \ictsplitfalse\ictstackfalse
+ \ifdim\ictNeed>\ictR
+   \ifdim\ictR>\dimen4 \ictsplittrue\ictstacktrue\else\ictR=\textheight\fi
+ \fi
+ \ifictsplit\else
+   \dimen0=\dimexpr\ictR-\ictNeed-\medskipamount\relax   % room left for the code row
+   \ifdim\icth{\ictB}>\dimen0 \ifdim\dimen0>\dimen2 \ictstacktrue\fi\fi
+ \fi
+ \ifdim\icth{\ictB}>\dimexpr\textheight-4cm\relax\ictstacktrue\fi
+ \begin{programbox}[\cprogT]{\cprogQ}%
+ \ifictsplit\progsplitrow{#2}{#3}\else\csname prog#1\endcsname{#2}{#3}\fi
+ \par
+ \ifictstack #5\else #4\fi
+ \end{programbox}}
+
+% \progflowbox{pair|stack}{steps}{picture}: algorithm and flowchart only (before C is taught), in an
+% Example box. When the block does not fit, the flowchart goes under the steps and the box may run on,
+% if the empty space saved is bigger than the height added.
+\newcommand{\progflowbox}[3]{%
+ \ictroom
+ \ictW=\dimexpr\linewidth-26pt\relax           % inside the Example box (left 14pt, right 12pt)
+ \renewcommand{\progq}{\cprogQ}%
+ \ictmeasure{\ictA}{\ictW}{\csname prog#1\endcsname{#2}{#3}}%
+ \ictmeasure{\ictC}{\ictW}{\progsplitrow{#2}{#3}}%
+ \ictNeed=\dimexpr\icth{\ictA}+50pt\relax
+ \ictsplitfalse
+ \ifdim\ictNeed>\ictR \ifdim\ictR>\dimexpr\icth{\ictC}-\icth{\ictA}+2cm\relax\ictsplittrue\fi\fi
+ \begin{examplebox}[\cprogT]\renewcommand{\progq}{\cprogQ}%
+ \ifictsplit\progsplitrow{#2}{#3}\else\csname prog#1\endcsname{#2}{#3}\fi
+ \end{examplebox}}
 
 % =====================================================================================
 % Code, output and browser: Miad's framed boxes, one slim header shape for all three.
@@ -119,16 +188,25 @@
 \tcbset{icthead/.style={enhanced, sharp corners, boxrule=0.6pt, boxsep=0pt,
   title={\footnotesize\strut}, toptitle=2.5pt, bottomtitle=2.5pt, titlerule=0pt, opacitybacktitle=0,
   before skip=6pt, after skip=6pt, width=\linewidth}}
-% [#1 extra box options, e.g. breakable (never inside a minipage)], #2 label (C code, HTML code),
-% #3 source file, #4 listing style (vscodeC or htmlide), #5 file name shown
-\newcommand{\codebox}[5][]{%
+% The code box is a framed listing (it can run on to the next page, also inside a program or example box;
+% a box nested in a breakable box cannot break) under a slim header strip of the same width.
+% \codestrip{width}{label}{file name shown}: the header strip alone
+\newcommand{\codestrip}[3]{%
  \sbox{\codelab}{\color{white}\footnotesize\bfseries #2}\codelabw=\dimexpr\wd\codelab+12pt\relax
- \begin{tcolorbox}[icthead, colback=htmlcodebackgroundcolor, colframe=htmlcodeframecolor,
-  left=0pt, right=4pt, top=4pt, bottom=4pt, pad at break*=4pt, #1,
-  overlay unbroken and first={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#5}}]
- \lstinputlisting[style=#4, frame=none, backgroundcolor={}, aboveskip=0pt, belowskip=0pt,
-  xleftmargin=6mm, xrightmargin=0pt, framexleftmargin=0pt]{#3}%
- \end{tcolorbox}}
+ \begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (#1,15pt);
+  \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
+  \codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}
+  \draw[htmlcodeframecolor, line width=.6pt] (0,0)--(0,15pt)--(#1,15pt)--(#1,0);
+ \end{tikzpicture}}
+% [#1 width, default the line], #2 label (C code, HTML code), #3 source file, #4 listing style (vscodeC or htmlide),
+% #5 file name shown
+\newcommand{\codebox}[5][\linewidth]{%
+ \par\smallskip\noindent\codestrip{#1}{#2}{#5}\par\nopagebreak\vspace{-\baselineskip}\vspace{-.3pt}%
+ \lstinputlisting[style=#4, frame=single, framerule=0.6pt, framesep=0pt, rulecolor=\color{htmlcodeframecolor},
+  backgroundcolor=\color{htmlcodebackgroundcolor}, xleftmargin=6mm, framexleftmargin=6mm,
+  xrightmargin=\dimexpr\linewidth-#1+3pt\relax, framexrightmargin=3pt, framextopmargin=3pt, framexbottommargin=3pt,
+  aboveskip=\baselineskip, belowskip=6pt]{#3}}
 % The same box around code typed in the chapter: \begin{codeframe}{label}{file name shown}
 % \begin{lstlisting}[style=htmlide, frame=none, backgroundcolor={}, xleftmargin=6mm, xrightmargin=0pt,
 % framexleftmargin=0pt, aboveskip=0pt, belowskip=0pt] ... \end{lstlisting} \end{codeframe}
@@ -138,12 +216,12 @@
   left=0pt, right=4pt, top=4pt, bottom=4pt, pad at break*=4pt, #1,
   overlay unbroken and first={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}}]}
  {\end{tcolorbox}}
-% #1 output file (typed input marked @[...]@ shows in yellow)
-\newcommand{\outputbox}[1]{%
+% [#1 width, default the line], #2 output file (typed input marked @[...]@ shows in yellow)
+\newcommand{\outputbox}[2][\linewidth]{%
  \sbox{\codelab}{\color{white}\footnotesize\bfseries Output}\codelabw=\dimexpr\wd\codelab+12pt\relax
- \begin{tcolorbox}[icthead, colback=c5termbg, colframe=black!80, left=7pt, right=7pt, top=6pt, bottom=6pt,
+ \begin{tcolorbox}[icthead, width=#1, colback=c5termbg, colframe=black!80, left=7pt, right=7pt, top=6pt, bottom=6pt,
   overlay unbroken and first={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{black!62}{black!80}{white}{}}]
- \lstinputlisting[style=c5out]{#1}%
+ \lstinputlisting[style=c5out]{#2}%
  \end{tcolorbox}}
 % #1 page name in the address field, #2 screenshot
 \newcommand{\browserbox}[2]{%

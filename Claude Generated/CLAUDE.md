@@ -60,9 +60,11 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Flow words: `in`, `out`, `set`, `next` (loop update), `proc`, `if`/`elif`/`else`, `while`, `do`...`while`, `forever`,
   `break`, `continue`; `//` splits a long condition into two lines. Styles: `style/c5chart.tex`.
 - Syntax boxes: `\begin{csyntax}{title}{chart}` (general flowchart from `SYNTAX` in c5.py) or `csyntaxonly`.
-- c5.py writes a program box: row 1 = question + [algorithm | flowchart] (one block, chart at most 8.5 cm tall beside
-  the steps; a wide chart goes under them), row 2 = [code | output]; two short codes side by side, a long code full
-  width (it may break). `\cprogflowx` (algorithm + flowchart only, before C) is an Example box.
+- c5.py writes `\progbox` (program box): row 1 = question + [algorithm | flowchart] (chart at most 8.5 cm tall beside
+  the steps; a wide chart goes under them), row 2 = [code | output]. `\progbox` measures the room left on the page and
+  chooses: if a block does not fit, the chart goes under the steps and/or the output under the code (both can break),
+  but only when the empty space saved is bigger than the height added. `\cprogflowx` (algorithm + flowchart only,
+  before C) writes `\progflowbox`, an Example box with the same choice.
 - A program goes after the topic it applies, and only when every idea in it has been taught.
 - Keep code lines short (comments above the line, `_tools/c5_fixcomments.py`): narrow code lets two programs share a page.
 
@@ -71,8 +73,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
   renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
   (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
-- Examples use `\htmlpair{stem}{tab}` (code up to 18 lines and 46 characters: code and page side by side, the same
-  width) or `\htmlstack{stem}{tab}` (longer code full width, may break; the page under it, the same width).
+- Every example is one Example box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
+  pair: code up to 18 lines and 46 characters, code and page side by side, the same width; when that does not fit
+  the room left on the page it stacks instead (if the space saved is bigger than the height added). stack: code full
+  width (the code box can break), the page under it, the same width.
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
@@ -92,5 +96,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   (thousands of empty pages): c5.py caps chart height and estimates block height.
 - 2026-12-21: A tcolorbox `title code` is not drawn on the first part of a broken box: draw headers with
   `overlay unbroken and first`.
+- 2026-12-21: Measuring room on the page needs `\ictroom` (runs the page builder first); an Example box adds 82pt
+  (space above, header tab, title line, padding) to its content.
 - 2026-12-21: longtable put a caption alone on a new page when the rows fit but the caption did not: patched in
   `style/ict.tex` (split the page; `\tablastrule` forbids the break before the caption).

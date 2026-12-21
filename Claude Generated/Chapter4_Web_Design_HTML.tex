@@ -404,7 +404,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlpair{01_skeleton}{My First Page}
+\htmlex[pair]{01_skeleton}{My First Page}{}
 
 \FigMid[fig:c4-tree]{.86}{Figures/ch4/11_html_tree.pdf}{An HTML page is a tree: \texttt{head} and \texttt{body} inside \texttt{html}.}
 
@@ -442,7 +442,7 @@
 \WMCshade \texttt{alink} & colour of a link while it is clicked (active; default red) \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{14_body_colors}{Body Colours}
+\htmlex[stack]{14_body_colors}{Body Colours}{}
 
 \begin{itemize}
     \item \textbf{Block and inline elements} (\figref{fig:c4-block}):
@@ -458,7 +458,7 @@
     \item \textbf{Comment:} \texttt{<!-- ... -->}. The browser does not show it. Use it for notes in the code, or to switch code off.
 \end{itemize}
 
-\htmlstack{02_comments}{02\_comments.html}
+\htmlex[stack]{02_comments}{Comments}{}
 
 % =====================================================================
 \section{Text}\label{c4-text}
@@ -467,26 +467,26 @@
     \item \textbf{Headings:} \tg{h1} (biggest, most important) to \tg{h6} (smallest). 6 heading tags. Use \tg{h1} once for the main title; search engines read headings to learn what the page is about.
 \end{itemize}
 
-\htmlpair{03_headings}{03\_headings.html}
+\htmlex[pair]{03_headings}{Headings \tg{h1} to \tg{h6}}{}
 
 \begin{itemize}
     \item \textbf{Paragraph} \tg{p}: a block of text with a blank line before and after.
     \item The browser \textbf{ignores extra spaces and line breaks} in the code: many spaces or Enters become one space.
 \end{itemize}
 
-\htmlstack{04_paragraph}{04\_paragraph.html}
+\htmlex[stack]{04_paragraph}{Paragraphs}{}
 
 \begin{itemize}
     \item \tg{br} (empty tag): breaks the line, without a blank line.
 \end{itemize}
 
-\htmlstack{05_br}{05\_br.html}
+\htmlex[stack]{05_br}{A line break}{}
 
 \begin{itemize}
     \item \texttt{\&nbsp;} (non-breaking space): a space that the browser keeps. Five \texttt{\&nbsp;} give five spaces.
 \end{itemize}
 
-\htmlstack{06_nbsp}{06\_nbsp.html}
+\htmlex[stack]{06_nbsp}{Extra spaces with \texttt{\&nbsp;}}{}
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-entities]
@@ -503,13 +503,13 @@
     \item \tg{hr} (empty tag): a horizontal line across the page. Attributes (old): \texttt{size} (thickness in pixels), \texttt{color}, \texttt{align} (left, center, right; default center), \texttt{width} (pixels or \% of the page; default 100\%).
 \end{itemize}
 
-\htmlstack{07_hr}{07\_hr.html}
+\htmlex[stack]{07_hr}{Horizontal lines}{}
 
 \begin{itemize}
     \item \textbf{\texttt{align}} of \tg{p}, \tg{h1}--\tg{h6}, \tg{div}: \texttt{left} (default), \texttt{center}, \texttt{right}, \texttt{justify} (both edges straight).
 \end{itemize}
 
-\htmlstack{08_align}{08\_align.html}
+\htmlex[stack]{08_align}{Aligning text}{}
 
 \subsection{Formatting tags}\label{c4-format}
 
@@ -530,9 +530,9 @@
 \WMCshade \tg{pre} & {\ttfamily fixed-width text} & preformatted: keeps every space and line break \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{09_formatting}{09\_formatting.html}
+\htmlex[stack]{09_formatting}{Formatting tags}{}
 
-\htmlpair{10_pre}{10\_pre.html}
+\htmlex[pair]{10_pre}{Preformatted text}{}
 
 % =====================================================================
 \section{Font, Colour, Style and Bangla}\label{c4-font}
@@ -546,7 +546,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlstack{11_font}{11\_font.html}
+\htmlex[stack]{11_font}{The \tg{font} tag}{}
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-fontsize]
@@ -592,7 +592,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlstack{12_style}{12\_style.html}
+\htmlex[stack]{12_style}{The \texttt{style} attribute}{}
 
 \subsection{Bangla in a web page}\label{c4-bangla}
 
@@ -606,7 +606,8 @@
     \item For Unicode, two things are needed: \texttt{<meta charset="UTF-8">} in the head, and the file saved with \textbf{Encoding: UTF-8}.
 \end{itemize}
 
-\par\medskip\noindent
+\begin{examplebox}[Bangla text in a web page]
+\noindent
 \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
 \begin{codeframe}{HTML code}{13\_bangla.html}
 \begin{lstlisting}[style=htmlide,escapechar=|,frame=none,backgroundcolor={},xleftmargin=6mm,xrightmargin=0pt,framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt]
@@ -625,7 +626,8 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
 \browserbox{13\_bangla.html}{Figures/ch4/html/13_bangla.png}
-\end{minipage}\par\medskip
+\end{minipage}\par
+\end{examplebox}
 
 % =====================================================================
 \section{Marquee}\label{c4-marquee}
@@ -649,7 +651,7 @@
 \WMCshade \texttt{hspace}, \texttt{vspace} & pixels & empty space outside it \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{15_marquee}{15\_marquee.html}
+\htmlex[stack]{15_marquee}{Moving text}{}
 
 \begin{itemize}
     \item The screenshot is taken 3 seconds after opening; the texts keep moving.
@@ -676,19 +678,19 @@
     \item Old list tags \tg{dir} and \tg{menu} worked like \tg{ul}; they are not used now.
 \end{itemize}
 
-\htmlpair{16_ol}{16\_ol.html}
+\htmlex[pair]{16_ol}{Ordered lists}{}
 
 \bookwrong{Practice-17 writes \texttt{<ol type="a" start="5">} and shows the list as a, b, c.}{\texttt{start="5"} starts at the 5th letter: e, f, g. (Above, \texttt{start="4"} starts at iv.)}
 
-\htmlpair{17_ul}{17\_ul.html}
+\htmlex[pair]{17_ul}{Unordered lists}{}
 
 \begin{itemize}
     \item \textbf{Nested list:} a list inside an \tg{li} of another list. Each inner level gets a new bullet shape.
 \end{itemize}
 
-\htmlpair{18_nested}{18\_nested.html}
+\htmlex[pair]{18_nested}{A nested list}{}
 
-\htmlpair{19_dl}{19\_dl.html}
+\htmlex[pair]{19_dl}{A description list}{}
 
 % =====================================================================
 \section{Hyperlinks}\label{c4-links}
@@ -720,14 +722,14 @@
 \WMCshade \texttt{name} & gives a place a name, so a link can jump to it (old; \texttt{id} today) \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{20_links}{20\_links.html}
+\htmlex[stack]{20_links}{Links}{}
 
 \begin{itemize}
     \item \textbf{Email link:} \texttt{href="mailto:info@college.edu.bd"} opens the email program with this address filled in.
     \item \textbf{Bookmark (link inside a page):} name a place with \texttt{<a name="c4">} (or \texttt{id="c4"} on any tag), then link to it with \texttt{href="\#c4"}. On another page: \texttt{href="page.html\#c4"}.
 \end{itemize}
 
-\htmlpair{21_bookmark}{21\_bookmark.html}
+\htmlex[pair]{21_bookmark}{Bookmarks inside a page}{}
 
 \bookwrong{the email link example \texttt{<a href="http:/mailto:...">}.}{\texttt{mailto:} is a protocol of its own: write \texttt{href="mailto:name@site.com"} with \textbf{no} \texttt{http} in front. \texttt{http:/mailto:} does not open an email.}
 
@@ -765,9 +767,9 @@
 \WMCshade \texttt{usemap} & joins an \miadlink{c4-imagemap}{image map} \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{22_image}{22\_image.html}
+\htmlex[stack]{22_image}{A picture}{}
 
-\htmlstack{23_img_align}{23\_img\_align.html}
+\htmlex[stack]{23_img_align}{Text beside a picture}{}
 
 \begin{itemize}
     \item \textbf{Inline image:} shown \textbf{inside} the page with \tg{img}; it loads with the page.
@@ -775,13 +777,13 @@
     \item \textbf{Image link:} put an \tg{img} inside \tg{a}: the picture becomes clickable.
 \end{itemize}
 
-\htmlstack{24_img_link}{24\_img\_link.html}
+\htmlex[stack]{24_img_link}{A picture as a link}{}
 
 \begin{itemize}
     \item \textbf{Background picture:}\label{c4-bgimage} \texttt{<body background="bg.jpg">}. A small picture repeats to fill the page.
 \end{itemize}
 
-\htmlstack{25_bg_image}{Background Image}
+\htmlex[stack]{25_bg_image}{Background Image}{}
 
 \subsection{Image map}\label{c4-imagemap}
 
@@ -799,7 +801,7 @@
     \item Below: clicking the Library square opens \texttt{library.html}; clicking the ICT Lab circle opens \texttt{lab.html}.
 \end{itemize}
 
-\htmlstack{26_imagemap}{26\_imagemap.html}
+\htmlex[stack]{26_imagemap}{An image map}{}
 
 % =====================================================================
 \section{Sound, Video and Frames}\label{c4-media}
@@ -823,7 +825,7 @@
     \item \textbf{Attributes:} \texttt{controls} (play button, time bar, volume), \texttt{autoplay}, \texttt{loop}, \texttt{muted}; for video also \texttt{width}, \texttt{height} and \texttt{poster} (a picture shown before playing).
 \end{itemize}
 
-\htmlstack{27_audio_video}{27\_audio\_video.html}
+\htmlex[stack]{27_audio_video}{Sound and video}{}
 
 \begin{itemize}
     \item In this example the file \texttt{video.mp4} is not in the folder, so the video box shows only its poster.
@@ -835,7 +837,7 @@
     \item \tg{iframe} (inline frame): shows another page \textbf{inside} this page. Attributes: \texttt{src}, \texttt{width}, \texttt{height}, \texttt{name} (for a link's \texttt{target}). Used for YouTube videos and Google Maps.
 \end{itemize}
 
-\htmlstack{28_iframe}{28\_iframe.html}
+\htmlex[stack]{28_iframe}{An inline frame}{}
 
 \begin{itemize}
     \item \tg{frameset} (old, not in HTML5, exam only): splits the whole window into frames, each showing one page.
@@ -845,7 +847,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlpair{29_frameset}{Frames}
+\htmlex[pair]{29_frameset}{Frames}{}
 
 % =====================================================================
 \section{Tables}\label{c4-tables}
@@ -868,7 +870,7 @@
     \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
 \end{itemize}
 
-\htmlpair{30_table_basic}{30\_table\_basic.html}
+\htmlex[pair]{30_table_basic}{A basic table}{}
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-tableattr]
@@ -887,27 +889,27 @@
 \WMCshade \texttt{rowspan} & \tg{td}, \tg{th} & merges cells downwards \\ \tablastrule
 \end{wmctable}
 
-\htmlpair{31_table_size}{31\_table\_size.html}
+\htmlex[pair]{31_table_size}{Table width and height}{}
 
 \begin{itemize}
     \item \textbf{Row headers}\label{c4-rowheader}, and an \textbf{empty cell}: write \texttt{\&nbsp;} inside it. A cell with nothing in it (\tg{td}\tg{/td}) may lose its border in old browsers.
 \end{itemize}
 
-\htmlpair{32_row_header}{32\_row\_header.html}
+\htmlex[pair]{32_row_header}{Headers in the first column}{}
 
 \FigMid[fig:c4-merge]{.86}{Figures/ch4/14_table_merge.pdf}{colspan and rowspan.}
 
-\htmlpair{33_colspan}{33\_colspan.html}
+\htmlex[pair]{33_colspan}{\texttt{colspan}}{}
 
-\htmlpair{34_rowspan}{34\_rowspan.html}
+\htmlex[pair]{34_rowspan}{\texttt{rowspan}}{}
 
 \FigMid[fig:c4-spacing]{.86}{Figures/ch4/15_spacing.pdf}{cellspacing is between cells; cellpadding is inside a cell.}
 
-\htmlpair{35_spacing}{35\_spacing.html}
+\htmlex[pair]{35_spacing}{\texttt{cellspacing} and \texttt{cellpadding}}{}
 
-\htmlstack{36_align}{36\_align.html}
+\htmlex[stack]{36_align}{Aligning cells}{}
 
-\htmlpair{37_table_bgcolor}{37\_table\_bgcolor.html}
+\htmlex[pair]{37_table_bgcolor}{Table colours}{}
 
 \subsection{Writing a table from its picture}\label{c4-grid}
 
@@ -920,37 +922,21 @@
 
 \FigMid[fig:c4-grid]{.86}{Figures/ch4/17_grid_method.pdf}{Practice 1 drawn on its grid.}
 
-\begin{examplebox}[Practice 1 (textbook Practice-3)]
-\textbf{Question:} Write the HTML for the table in \figref{fig:c4-grid}.
+\htmlex[stack]{38_practice_subjects}{Practice 1 (textbook Practice-3)}{\textbf{Question:} Write the HTML for the table in \figref{fig:c4-grid}.
 
-\textbf{Thinking:} 4 columns, 5 rows. ``Harry Porter'' covers 3 columns: \texttt{colspan="3"}. ``Compulsory'' covers rows 2--4: \texttt{rowspan="3"}, so rows 3 and 4 write only one cell each. ``Bangla'', ``English'', ``ICT'' each cover 3 columns.
-\end{examplebox}
+\textbf{Thinking:} 4 columns, 5 rows. ``Harry Porter'' covers 3 columns: \texttt{colspan="3"}. ``Compulsory'' covers rows 2--4: \texttt{rowspan="3"}, so rows 3 and 4 write only one cell each. ``Bangla'', ``English'', ``ICT'' each cover 3 columns.}
 
-\htmlstack{38_practice_subjects}{38\_practice\_subjects.html}
+\htmlex[stack]{39_practice_section}{Practice 2 (textbook Practice-7)}{\textbf{Question:} Write the HTML for the table below: 4 columns, 4 rows; Section ``A'' is shared by the first two students.
 
-\begin{examplebox}[Practice 2 (textbook Practice-7)]
-\textbf{Question:} Write the HTML for the table below: 4 columns, 4 rows; Section ``A'' is shared by the first two students.
+\textbf{Thinking:} ``A'' covers rows 2--3: \texttt{rowspan="2"} in row 2, so row 3 writes 3 cells, not 4.}
 
-\textbf{Thinking:} ``A'' covers rows 2--3: \texttt{rowspan="2"} in row 2, so row 3 writes 3 cells, not 4.
-\end{examplebox}
+\htmlex[stack]{40_practice_sports}{Practice 3 (textbook Practice-8)}{\textbf{Question:} Write the HTML for the SPORTS table below.
 
-\htmlstack{39_practice_section}{39\_practice\_section.html}
+\textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: \texttt{align="center"} on each \tg{tr}.}
 
-\begin{examplebox}[Practice 3 (textbook Practice-8)]
-\textbf{Question:} Write the HTML for the SPORTS table below.
+\htmlex[stack]{41_practice_number}{Practice 4 (textbook Practice-20)}{\textbf{Question:} Write the HTML for the Number Table below.
 
-\textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: \texttt{align="center"} on each \tg{tr}.
-\end{examplebox}
-
-\htmlstack{40_practice_sports}{40\_practice\_sports.html}
-
-\begin{examplebox}[Practice 4 (textbook Practice-20)]
-\textbf{Question:} Write the HTML for the Number Table below.
-
-\textbf{Thinking:} grid of 4 columns and 4 rows. N: \texttt{rowspan="3"}. B: \texttt{colspan="2"}. E: \texttt{rowspan="4"} (the full height). R: \texttt{colspan="3"} in row 4. Cells written per row: 3, 2, 2, 1.
-\end{examplebox}
-
-\htmlstack{41_practice_number}{41\_practice\_number.html}
+\textbf{Thinking:} grid of 4 columns and 4 rows. N: \texttt{rowspan="3"}. B: \texttt{colspan="2"}. E: \texttt{rowspan="4"} (the full height). R: \texttt{colspan="3"} in row 4. Cells written per row: 3, 2, 2, 1.}
 
 \subsection{More practice: one new idea each}\label{c4-more-tables}
 
@@ -964,79 +950,43 @@
     \end{itemize}
 \end{itemize}
 
-\begin{examplebox}[Practice 5 (textbook Class Work 1): anything can go inside a cell]
-\textbf{Question:} ``Bangladesh'' is red; ``Google'' links to \texttt{www.google.com}. Write the HTML.
+\htmlex[stack]{51_cell_content}{Practice 5 (textbook Class Work 1): anything can go inside a cell}{\textbf{Question:} ``Bangladesh'' is red; ``Google'' links to \texttt{www.google.com}. Write the HTML.
 
-\textbf{Thinking:} a cell (\tg{td}) can hold any tag: \tg{font}, \tg{strike}, \tg{i}, \tg{u}, \tg{sub}, a whole \tg{ul}, an \tg{a}, an \tg{img}. The picture covers all 4 rows: \texttt{rowspan="4"}.
-\end{examplebox}
+\textbf{Thinking:} a cell (\tg{td}) can hold any tag: \tg{font}, \tg{strike}, \tg{i}, \tg{u}, \tg{sub}, a whole \tg{ul}, an \tg{a}, an \tg{img}. The picture covers all 4 rows: \texttt{rowspan="4"}.}
 
-\htmlstack{51_cell_content}{51\_cell\_content.html}
+\htmlex[stack]{52_cell_lists}{Practice 6 (textbook Practice-9): lists inside cells}{\textbf{Question:} Write the HTML for the table of subjects of the 3 groups.
 
-\begin{examplebox}[Practice 6 (textbook Practice-9): lists inside cells]
-\textbf{Question:} Write the HTML for the table of subjects of the 3 groups.
+\textbf{Thinking:} one row of headers, then one row with 3 cells; each cell holds a whole list: \tg{ol} (1, 2, 3), \tg{ul} (bullets), \tg{ol type="a"} (a, b, c).}
 
-\textbf{Thinking:} one row of headers, then one row with 3 cells; each cell holds a whole list: \tg{ol} (1, 2, 3), \tg{ul} (bullets), \tg{ol type="a"} (a, b, c).
-\end{examplebox}
+\htmlex[stack]{53_cell_image}{Practice 7 (textbook Practice-2): a picture in a tall cell}{\textbf{Question:} Write the HTML for the Test Result table with a picture on its right.
 
-\htmlstack{52_cell_lists}{52\_cell\_lists.html}
+\textbf{Thinking:} the picture's cell is as tall as all 6 rows: write it \textbf{once}, in row 1, with \texttt{rowspan="6"}. Rows 2--6 then write only their 4 cells.}
 
-\begin{examplebox}[Practice 7 (textbook Practice-2): a picture in a tall cell]
-\textbf{Question:} Write the HTML for the Test Result table with a picture on its right.
+\htmlex[stack]{54_valign}{Practice 8 (textbook Practice-12): rowspan with valign}{\textbf{Question:} Write the HTML; ``101'' sits at the top of its cell and ``Accessories'' at the bottom.
 
-\textbf{Thinking:} the picture's cell is as tall as all 6 rows: write it \textbf{once}, in row 1, with \texttt{rowspan="6"}. Rows 2--6 then write only their 4 cells.
-\end{examplebox}
+\textbf{Thinking:} a tall (rowspan) cell has free space, so \texttt{valign} shows: \texttt{valign="top"} on 101 (2 rows), \texttt{valign="bottom"} on Accessories (3 rows). The picture covers 4 rows. Cells per row: 4, 3, 1, 2.}
 
-\htmlstack{53_cell_image}{53\_cell\_image.html}
+\htmlex[stack]{55_empty_cells}{Practice 9 (textbook Practice-22): empty cells, sup and sub}{\textbf{Question:} Write the HTML; the table is 25\% of the page wide.
 
-\begin{examplebox}[Practice 8 (textbook Practice-12): rowspan with valign]
-\textbf{Question:} Write the HTML; ``101'' sits at the top of its cell and ``Accessories'' at the bottom.
+\textbf{Thinking:} the 2 empty cells get \texttt{\&nbsp;}. $(A+B)^2$ and R each cover 2 rows. \texttt{width="25\%"} is a quarter of the window, so the headings wrap onto two lines.}
 
-\textbf{Thinking:} a tall (rowspan) cell has free space, so \texttt{valign} shows: \texttt{valign="top"} on 101 (2 rows), \texttt{valign="bottom"} on Accessories (3 rows). The picture covers 4 rows. Cells per row: 4, 3, 1, 2.
-\end{examplebox}
+\htmlex[stack]{56_rowspan_list}{Practice 10 (textbook Practice-16): a list in a tall cell, and align}{\textbf{Question:} Write the HTML for the BANGLADESH table.
 
-\htmlstack{54_valign}{54\_valign.html}
+\textbf{Thinking:} the Rivers cell (with its list) covers 3 rows. ``Mymensingh Division'' covers 2 columns, centred. \texttt{align="left"} and \texttt{"right"} place each district inside its cell.}
 
-\begin{examplebox}[Practice 9 (textbook Practice-22): empty cells, sup and sub]
-\textbf{Question:} Write the HTML; the table is 25\% of the page wide.
+\htmlex[pair]{57_letter_grid}{Practice 11 (textbook Practice-21, Fig. 2): a pure grid puzzle}{\textbf{Question:} Write the HTML for the letter table: b is 2 cells wide, f is 3 cells tall, g is 2 cells tall.
 
-\textbf{Thinking:} the 2 empty cells get \texttt{\&nbsp;}. $(A+B)^2$ and R each cover 2 rows. \texttt{width="25\%"} is a quarter of the window, so the headings wrap onto two lines.
-\end{examplebox}
-
-\htmlstack{55_empty_cells}{55\_empty\_cells.html}
-
-\begin{examplebox}[Practice 10 (textbook Practice-16): a list in a tall cell, and align]
-\textbf{Question:} Write the HTML for the BANGLADESH table.
-
-\textbf{Thinking:} the Rivers cell (with its list) covers 3 rows. ``Mymensingh Division'' covers 2 columns, centred. \texttt{align="left"} and \texttt{"right"} place each district inside its cell.
-\end{examplebox}
-
-\htmlstack{56_rowspan_list}{56\_rowspan\_list.html}
-
-\begin{examplebox}[Practice 11 (textbook Practice-21, Fig. 2): a pure grid puzzle]
-\textbf{Question:} Write the HTML for the letter table: b is 2 cells wide, f is 3 cells tall, g is 2 cells tall.
-
-\textbf{Thinking:} grid of 3 columns and 4 rows. Row 1: a, b (\texttt{colspan="2"}). Row 2: c, d, f (\texttt{rowspan="3"}). Row 3: g (\texttt{rowspan="2"}), e. Row 4: only h, because g and f are already there. Cells per row: 2, 3, 2, 1.
-\end{examplebox}
-
-\htmlpair{57_letter_grid}{57\_letter\_grid.html}
+\textbf{Thinking:} grid of 3 columns and 4 rows. Row 1: a, b (\texttt{colspan="2"}). Row 2: c, d, f (\texttt{rowspan="3"}). Row 3: g (\texttt{rowspan="2"}), e. Row 4: only h, because g and f are already there. Cells per row: 2, 3, 2, 1.}
 
 \bookwrong{in the code of Practice-21, \texttt{<td rowppan="2"> g </td>}.}{\texttt{rowspan}. A misspelt attribute is simply ignored by the browser (no error), so the table comes out wrong.}
 
-\begin{examplebox}[Practice 12 (textbook Class Work 2): rows become columns]
-\textbf{Question:} If all rows became columns and all columns became rows, how would the table look? Write both.
+\htmlex[stack]{59_swap}{Practice 12 (textbook Class Work 2): rows become columns}{\textbf{Question:} If all rows became columns and all columns became rows, how would the table look? Write both.
 
-\textbf{Thinking:} draw both grids. The first row becomes the first column. So every \texttt{colspan} becomes a \texttt{rowspan}, and every \texttt{rowspan} becomes a \texttt{colspan}: ``Student'' (3 columns wide) becomes 3 rows tall; ``Jamuna'' (2 rows tall) becomes 2 columns wide.
-\end{examplebox}
+\textbf{Thinking:} draw both grids. The first row becomes the first column. So every \texttt{colspan} becomes a \texttt{rowspan}, and every \texttt{rowspan} becomes a \texttt{colspan}: ``Student'' (3 columns wide) becomes 3 rows tall; ``Jamuna'' (2 rows tall) becomes 2 columns wide.}
 
-\htmlstack{59_swap}{59\_swap.html}
+\htmlex[stack]{58_challenge}{Practice 13 (textbook Practice-19): the hardest one}{\textbf{Question:} Write the HTML for the ``My Website'' table.
 
-\begin{examplebox}[Practice 13 (textbook Practice-19): the hardest one]
-\textbf{Question:} Write the HTML for the ``My Website'' table.
-
-\textbf{Thinking:} grid of 5 columns and 6 rows. Row 1: ``My Website'', \texttt{colspan="5"}. Row 2: Bd. College, the list and the picture each cover rows 2--6 (\texttt{rowspan="5"}); between them, Chemistry and Teachers. Rows 3--6: only the 2 middle cells each.
-\end{examplebox}
-
-\htmlstack{58_challenge}{58\_challenge.html}
+\textbf{Thinking:} grid of 5 columns and 6 rows. Row 1: ``My Website'', \texttt{colspan="5"}. Row 2: Bd. College, the list and the picture each cover rows 2--6 (\texttt{rowspan="5"}); between them, Chemistry and Teachers. Rows 3--6: only the 2 middle cells each.}
 
 \bookwrong{the code of Practice-19 puts the picture in row 1 with \texttt{rowspan="6"}, gives ``My Website'' only \texttt{colspan="4"}, and leaves out the Chemistry--Teachers row.}{that code does not draw the textbook's own picture. The code above does: it was checked in Chrome.}
 
@@ -1056,7 +1006,7 @@
 
 \FigMid[fig:c4-layout]{.63}{Figures/ch4/16_layout.pdf}{The parts of a page layout.}
 
-\htmlstack{42_div_layout}{42\_div\_layout.html}
+\htmlex[stack]{42_div_layout}{A page layout with \tg{div}}{}
 
 \begin{itemize}
     \item \texttt{float:left} puts the two middle boxes side by side; \texttt{clear:left} starts the footer below them.
@@ -1066,7 +1016,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlstack{43_semantic}{43\_semantic.html}
+\htmlex[stack]{43_semantic}{Layout with semantic tags}{}
 
 \subsection{CSS}\label{c4-css}
 
@@ -1089,7 +1039,7 @@
     \item \textbf{Selectors:} a tag name (\texttt{h1}); a \textbf{class} with a dot (\texttt{.notice}, for many tags: \texttt{class="notice"}); an \textbf{id} with \# (\texttt{\#main}, for one tag: \texttt{id="main"}).
 \end{itemize}
 
-\htmlstack{44_css}{Internal CSS}
+\htmlex[stack]{44_css}{Internal CSS}{}
 
 % =====================================================================
 \section{Forms}\label{c4-forms}
@@ -1134,13 +1084,13 @@
     \item \textbf{More attributes:} \texttt{value} (starting value, or the text on a button), \texttt{checked} (radio, checkbox), \texttt{required}, \texttt{readonly}, \texttt{disabled}.
 \end{itemize}
 
-\htmlstack{45_form_text}{45\_form\_text.html}
+\htmlex[stack]{45_form_text}{A form with text boxes}{}
 
-\htmlstack{46_radio_checkbox}{46\_radio\_checkbox.html}
+\htmlex[stack]{46_radio_checkbox}{Radio buttons and checkboxes}{}
 
-\htmlstack{47_select}{47\_select.html}
+\htmlex[stack]{47_select}{A drop-down list}{}
 
-\htmlstack{48_textarea}{48\_textarea.html}
+\htmlex[stack]{48_textarea}{A text area}{}
 
 \bookwrong{``According to the default value, \texttt{<textarea>} has a height of 4 rows and a width of 40 characters.''}{without \texttt{rows} and \texttt{cols}, a textarea is \textbf{2 rows} high and \textbf{20 characters} wide (the HTML standard; checked in Chrome).}
 
@@ -1164,7 +1114,7 @@
 \WMCplain \tg{object} & puts another file (PDF, video) into the page (old) \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{49_other_tags}{49\_other\_tags.html}
+\htmlex[stack]{49_other_tags}{Other form tags}{}
 
 % =====================================================================
 \clearpage
@@ -1188,12 +1138,12 @@
 \WMCshade \texttt{contact.html} & leaders and a message form & a \tg{table} with \texttt{bgcolor} and \texttt{cellpadding}, \texttt{mailto:} links, a \tg{form} with text, email, \tg{textarea} and submit \\ \tablastrule
 \end{wmctable}
 
-\htmlstack{project/index}{Student Forum: Home}
+\htmlex[stack]{project/index}{Student Forum: Home}{}
 
-\htmlstack{project/service}{Student Forum: Service}
+\htmlex[stack]{project/service}{Student Forum: Service}{}
 
-\htmlstack{project/link}{Student Forum: Link}
+\htmlex[stack]{project/link}{Student Forum: Link}{}
 
-\htmlstack{project/contact}{Student Forum: Contact}
+\htmlex[stack]{project/contact}{Student Forum: Contact}{}
 
 \end{document}

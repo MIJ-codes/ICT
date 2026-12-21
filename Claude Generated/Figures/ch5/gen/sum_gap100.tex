@@ -1,6 +1,5 @@
 % made by _tools/c5.py from _tools/c/sum_gap100.c: do not edit
-\begin{programbox}[\cprogT]{\cprogQ}
-\progpair{
+\progbox{pair}{
     \item Start.
     \item Set sum = 0, t = 1, i = 1.
     \item If t $\le$ 100, go to Step 4; otherwise go to Step 7.
@@ -8,8 +7,9 @@
     \item Set t = t + i.
     \item Set i = i + 1. Go to Step 3.
     \item Print sum.
-    \item Stop.}{\includegraphics[scale=0.89]{Figures/ch5/gen/charts/sum_gap100.pdf}}
+    \item Stop.}{\includegraphics[scale=0.89]{Figures/ch5/gen/charts/sum_gap100.pdf}}{%
 \progcode{0.457\linewidth}{%
-\codebox{C code}{Figures/ch5/gen/src/sum_gap100.c}{vscodeC}{\detokenize{sum_gap100.c}}}{%
-\outputbox{Figures/ch5/gen/src/sum_gap100.txt}}
-\end{programbox}
+\codebox[\linewidth]{C code}{Figures/ch5/gen/src/sum_gap100.c}{vscodeC}{\detokenize{sum_gap100.c}}}{%
+\outputbox[\linewidth]{Figures/ch5/gen/src/sum_gap100.txt}}}{%
+\codebox[0.457\linewidth]{C code}{Figures/ch5/gen/src/sum_gap100.c}{vscodeC}{\detokenize{sum_gap100.c}}
+\outputbox[0.457\linewidth]{Figures/ch5/gen/src/sum_gap100.txt}}

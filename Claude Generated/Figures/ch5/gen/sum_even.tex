@@ -1,6 +1,5 @@
 % made by _tools/c5.py from _tools/c/sum_even.c: do not edit
-\begin{programbox}[\cprogT]{\cprogQ}
-\progpair{
+\progbox{pair}{
     \item Start.
     \item Set sum = 0, a = 1.
     \item If a $\le$ 100, go to Step 4; otherwise go to Step 7.
@@ -8,8 +7,9 @@
     \item Set sum = sum + a.
     \item Set a = a + 1. Go to Step 3.
     \item Print sum.
-    \item Stop.}{\includegraphics[scale=0.82]{Figures/ch5/gen/charts/sum_even.pdf}}
+    \item Stop.}{\includegraphics[scale=0.82]{Figures/ch5/gen/charts/sum_even.pdf}}{%
 \progcode{0.500\linewidth}{%
-\codebox{C code}{Figures/ch5/gen/src/sum_even.c}{vscodeC}{\detokenize{sum_even.c}}}{%
-\outputbox{Figures/ch5/gen/src/sum_even.txt}}
-\end{programbox}
+\codebox[\linewidth]{C code}{Figures/ch5/gen/src/sum_even.c}{vscodeC}{\detokenize{sum_even.c}}}{%
+\outputbox[\linewidth]{Figures/ch5/gen/src/sum_even.txt}}}{%
+\codebox[0.500\linewidth]{C code}{Figures/ch5/gen/src/sum_even.c}{vscodeC}{\detokenize{sum_even.c}}
+\outputbox[0.500\linewidth]{Figures/ch5/gen/src/sum_even.txt}}

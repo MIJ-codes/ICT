@@ -635,14 +635,17 @@ def write(meta, variants):
     side = (BOXW - MINALG - 1.0) / W
     if side >= 0.7 and meta.get('side') != 'no':
         sc = min(sc, side, max(0.75, 8.5 / H))   # a shorter first block leaves less blank space at a page end
-        row1 = '\\progpair{\n%s}{\\includegraphics[scale=%.2f]{%s}}' % (steps, sc - 0.004, pdf)
+        kind = 'pair'
     else:
         sc = min(sc, (BOXW - 0.4) / W, max(0.55, (21.0 - 3.5 - 0.62 * len(alg)) / H))
-        row1 = '\\progstack{\n%s}{\\includegraphics[scale=%.2f]{%s}}' % (steps, sc - 0.004, pdf)
+        kind = 'stack'
+    pic = '\\includegraphics[scale=%.2f]{%s}' % (sc - 0.004, pdf)
+    row1 = '\\prog%s{\n%s}{%s}' % (kind, steps, pic)
     head = [f'% made by _tools/c5.py from _tools/c/{name}.c: do not edit']
     # algorithm + flowchart only (used before C is taught), in an Example box
+    # (\progflowbox measures the room: a block that does not fit may run on, the chart under the steps)
     open(os.path.join(GEN, name + '_flow.tex'), 'w', encoding='utf-8').write('\n'.join(head + [
-        '\\begin{examplebox}[\\cprogT]\\renewcommand{\\progq}{\\cprogQ}', row1, '\\end{examplebox}']) + '\n')
+        '\\progflowbox{%s}{\n%s}{%s}' % (kind, steps, pic)]) + '\n')
     allv = [meta] + variants
     for v in allv:
         out, _ = v['_run']
@@ -653,26 +656,34 @@ def write(meta, variants):
         ml = max(len(l.expandtabs(4)) for l in v['code'].split('\n'))
         ot = v['_run'][0].replace('@[', '').replace(']@', '')
         return ml * CH + 1.2, max(len(l) for l in ot.split('\n')) * CH + 0.9, v['code'].count('\n') + 1
-    def code(v, opt=''):
+    def code(v, w='\\linewidth'):
         lab = 'C code' + (' (' + tex(v['variant']) + ')' if v.get('variant') else '')
-        return '\\codebox%s{%s}{Figures/ch5/gen/src/%s.c}{vscodeC}{\\detokenize{%s.c}}' % (opt, lab, v['name'], v['name'])
-    def output(v):
-        return '\\outputbox{Figures/ch5/gen/src/%s.txt}' % v['name']
-    o = head + ['\\begin{programbox}[\\cprogT]{\\cprogQ}', row1]
+        return '\\codebox[%s]{%s}{Figures/ch5/gen/src/%s.c}{vscodeC}{\\detokenize{%s.c}}' % (w, lab, v['name'], v['name'])
+    def output(v, w='\\linewidth'):
+        return '\\outputbox[%s]{Figures/ch5/gen/src/%s.txt}' % (w, v['name'])
+    # the code row side by side (used when it fits on the page) ...
+    side_rows = []
     half = (BOXW - 0.5) / 2
-    if len(allv) >= 2 and all(dims(v)[0] <= half and dims(v)[1] <= half and dims(v)[2] <= 30 for v in allv):
+    if len(allv) >= 2 and all(dims(v)[0] <= half and dims(v)[1] <= half for v in allv):
         for i in range(0, len(allv), 2):
             pair = allv[i:i + 2]
             cols = [code(v) + '\n' + output(v) for v in pair] + ([''] if len(pair) == 1 else [])
-            o.append('\\progcode{0.485\\linewidth}{%%\n%s}{%%\n%s}' % (cols[0], cols[1]))
-    else:
-        for v in allv:
-            cw, ow, n = dims(v)
-            if n <= 30 and cw + ow + 0.5 <= BOXW:
-                o.append('\\progcode{%.3f\\linewidth}{%%\n%s}{%%\n%s}' % (cw / BOXW, code(v), output(v)))
-            else:
-                o.append('\\par\\medskip\\Needspace{6\\baselineskip}' + code(v, '[breakable]') + '\n' + output(v))
-    o.append('\\end{programbox}')
+            side_rows.append('\\progcode{0.485\\linewidth}{%%\n%s}{%%\n%s}' % (cols[0], cols[1]))
+    # ... and one under the other, each code at its own width, able to run on to the next page
+    stack_rows = []
+    for v in allv:
+        cw, ow, n = dims(v)
+        w = '%.3f\\linewidth' % (min(max(cw, ow, 7.0), BOXW) / BOXW)
+        stack_rows.append(code(v, w) + '\n' + output(v, w))
+        if not side_rows or len(allv) == 1:
+            pass
+    if not side_rows:
+        if len(allv) == 1 and dims(meta)[0] + dims(meta)[1] + 0.5 <= BOXW:
+            cw = dims(meta)[0]
+            side_rows.append('\\progcode{%.3f\\linewidth}{%%\n%s}{%%\n%s}' % (cw / BOXW, code(meta), output(meta)))
+        else:
+            side_rows = stack_rows
+    o = head + ['\\progbox{%s}{\n%s}{%s}{%%\n%s}{%%\n%s}' % (kind, steps, pic, '\n'.join(side_rows), '\n\\medskip\n'.join(stack_rows))]
     open(os.path.join(GEN, name + '.tex'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
     return alg, W, H
 
