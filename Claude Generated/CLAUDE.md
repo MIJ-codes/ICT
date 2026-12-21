@@ -34,6 +34,13 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   - Every algorithm step and every flowchart arrow is traced against the code.
 - **Comments:** the first program of a topic is commented line by line in plain teacher language;
   later variants comment only what is new or different. No comments on bare braces or `return 0;`.
+- **Coding standard: a uniform pattern beats shorter code** (students memorise by pattern):
+  - Calculate into a variable first, then `printf` that variable; no expressions inside `printf`.
+  - Braces always, even around one statement, exactly as the topic's syntax box shows.
+  - `int main()` and `return 0;`. Strings are read with `gets(name);` (textbook); no `fgets`/`strcspn`/scansets.
+  - Short variable names, the same ones in every program (`n`, `i`, `sum`, `fact`, `max`, `r` ...). Simplest correct logic.
+  - Textbook types only: `int`, `float`, `double`, `char`, `long` (`%ld`). No `long long`, `size_t`/`%zu`, `f` suffixes.
+  - Every statement topic has a syntax box before its programs, and the programs follow it exactly.
 - Flowcharts use the shared TikZ styles in `style/ict.tex` (`fcterm`, `fcproc`, `fcio`, `fcdec`, `fcarrow`) and are
   printed large enough to read; big ones go full width.
 
