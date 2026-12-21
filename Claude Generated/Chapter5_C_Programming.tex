@@ -26,7 +26,7 @@
 \end{itemize}
 \end{definitionbox}
 
-\FigMid[fig:c5-computer]{.82}{Figures/ch5/01_computer.pdf}{A computer: input, the CPU, memory and output. A program tells the CPU what to do.}
+\FigMid[fig:c5-computer]{.86}{Figures/ch5/01_computer.pdf}{A computer: input, the CPU, memory and output. A program tells the CPU what to do.}
 
 \begin{itemize}
     \item \textbf{CPU} (Central Processing Unit, the \emph{processor} or \emph{microprocessor}): runs the program.
@@ -35,12 +35,14 @@
         \item \textbf{Control Unit}: reads the instructions one by one and controls every part.
         \item \textbf{Registers}: tiny memory inside the CPU; the fastest memory.
     \end{itemize}
+\end{itemize}
+
+\FigRight[fig:c5-memory]{.50}{Figures/ch5/02_memory.pdf}{Memory from the fastest (top) to the biggest (bottom).}{%
+\begin{itemize}
     \item \textbf{Volatile (temporary) memory} loses its data when the power goes: RAM, cache, registers.
     \item \textbf{Non-volatile (permanent) memory} keeps it: ROM, hard disk, DVD, pen drive.
     \item \textbf{Virtual memory}: when RAM is full, a part of the hard disk is used as memory (slow).
-\end{itemize}
-
-\FigMid[fig:c5-memory]{.70}{Figures/ch5/02_memory.pdf}{Memory from the fastest (top) to the biggest (bottom).}
+\end{itemize}}
 
 % =====================================================================
 \section{Generations of Programming Languages}\label{c5-generations}
@@ -55,7 +57,7 @@
 \WMCshade 2GL & Assembly language, 1950 & short words (\textbf{mnemonics}) for the 0/1 codes; needs an \textbf{assembler} & \texttt{ADD}, \texttt{SUB}, \texttt{MUL}, \texttt{DIV}, \texttt{LDA} \\ \hline
 \WMCplain 3GL & High-level language, 1960 & English-like words; needs a \textbf{compiler} or \textbf{interpreter} & C, C++, Java, Python, BASIC, FORTRAN, COBOL, Pascal \\ \hline
 \WMCshade 4GL & Very high-level language, 1970 & say \emph{what} you want, not \emph{how} (non-procedural); mostly for databases and reports & SQL, NOMAD, RPG III, FOCUS, Intellect \\ \hline
-\WMCplain 5GL & Natural language, 1980 & close to human language; used in artificial intelligence (AI); its translator is called an intelligent compiler & Prolog, OPS5, Mercury \\ \hline
+\WMCplain 5GL & Natural language, 1980 & close to human language; used in artificial intelligence (AI); its translator is called an intelligent compiler & Prolog, OPS5, Mercury \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -106,13 +108,13 @@ An assembly instruction has four parts:
 \begin{wmctable}[tab:c5-low-high]
 {Low-level and high-level languages.}
 {|L{4.6cm}|L{5.4cm}|L{5.6cm}|}
-{\tblcolhdcell{} & \tblcolhdcell{Low-level (machine, assembly)} & \tblcolhdcell{High-level}}
+{\tblcolhdcell{Point} & \tblcolhdcell{Low-level (machine, assembly)} & \tblcolhdcell{High-level}}
 \WMCplain Written with & 0 and 1, or short symbols & English-like words \\ \hline
 \WMCshade Depends on the machine & yes; one program for one kind of CPU & no; runs on any computer \\ \hline
 \WMCplain Translator & none (machine) or assembler & compiler or interpreter \\ \hline
 \WMCshade Writing and correcting & hard, slow; errors hard to find & easy, fast; errors easy to find \\ \hline
 \WMCplain Knowledge of hardware & needed & not needed \\ \hline
-\WMCshade Speed, memory & runs faster, needs less memory & runs slower, needs more memory \\ \hline
+\WMCshade Speed, memory & runs faster, needs less memory & runs slower, needs more memory \\ \tablastrule
 \end{wmctable}
 
 \subsection{Some high-level languages}\label{c5-hll}
@@ -132,7 +134,7 @@ An assembly instruction has four parts:
 \WMCshade C++ & Bjarne Stroustrup, AT\&T Bell Laboratories, 1983 & C with classes: object-oriented; next version of C \\ \hline
 \WMCplain Visual Basic & Microsoft, 1991 & Windows programs with a graphical user interface (GUI) \\ \hline
 \WMCshade Java & James Gosling, Sun Microsystems, 1995 (first name: OAK) & object-oriented; runs on every system \\ \hline
-\WMCplain Python & Guido van Rossum, 1991 & easy; machine learning, AI; named after the comedy show ``Monty Python'' \\ \hline
+\WMCplain Python & Guido van Rossum, 1991 & easy; machine learning, AI; named after the comedy show ``Monty Python'' \\ \tablastrule
 \end{wmctable}
 
 \bookwrong{``Programming language was invented in 1972.''}{the \textbf{C} language was made in 1972. Programming languages are older: machine language (1945), assembly (1950), FORTRAN (1957).}
@@ -166,7 +168,7 @@ An assembly instruction has four parts:
 \WMCshade takes more time to correct errors & takes less time to correct errors \\ \hline
 \WMCplain needs more memory; used in big computers & needs less memory; used in small computers \\ \hline
 \WMCshade makes an object program & makes no object program (only intermediate code) \\ \hline
-\WMCplain once compiled, it need not be translated again & must be translated every time \\ \hline
+\WMCplain once compiled, it need not be translated again & must be translated every time \\ \tablastrule
 \end{wmctable}
 
 % =====================================================================
@@ -176,7 +178,7 @@ An assembly instruction has four parts:
     \item \textbf{Program organisation}: every program has three parts: \textbf{input}, \textbf{processing}, \textbf{output}.
 \end{itemize}
 
-\FigMid[fig:c5-ipo]{.75}{Figures/ch5/06_ipo.pdf}{Input, processing, output.}
+\FigMid[fig:c5-ipo]{.86}{Figures/ch5/06_ipo.pdf}{Input, processing, output.}
 
 \begin{itemize}
     \item \textbf{An ideal program} has five phases: introduction, declaration, input, process, output. It is easy to understand (clear algorithm and flowchart, meaningful names, comments), short, correct and easy to change.
@@ -184,8 +186,7 @@ An assembly instruction has four parts:
 
 \subsection{Steps of developing a program}\label{c5-dev-steps}
 
-\FigMid[fig:c5-dev-steps]{.80}{Figures/ch5/05_dev_steps.pdf}{The seven steps of developing a program.}
-
+\FigRight[fig:c5-dev-steps]{.36}{Figures/ch5/05_dev_steps.pdf}{The seven steps of developing a program.}{%
 \begin{enumerate}
     \item \textbf{Problem specification}: find out exactly what the problem is, what is given (input) and what is wanted (output).
     \item \textbf{Problem analysis}: break the problem into small parts; decide the method (data flow diagram, decision table, decision tree).
@@ -194,7 +195,7 @@ An assembly instruction has four parts:
     \item \textbf{Program implementation}: \textbf{testing} (run it with test data, compare with the correct result) and \textbf{debugging} (find and remove errors).
     \item \textbf{Documentation}: write down the description, flowchart, program, steps and test results, for the future.
     \item \textbf{Program maintenance}: change and update the program later as needs change.
-\end{enumerate}
+\end{enumerate}}
 
 \begin{definitionbox}[Errors in a program]
 \begin{itemize}
@@ -235,7 +236,7 @@ An assembly instruction has four parts:
 \WMCshade \tikz[baseline=-.6ex]\node[c5d, aspect=2.2, minimum width=2.2cm, minimum height=1cm]{a $>$ b}; & Decision & a question with two answers: Yes / No \\ \hline
 \WMCplain \tikz[baseline=-.6ex]\node[c5c, minimum width=2cm]{max(a, b)}; & Predefined process & a function written somewhere else \\ \hline
 \WMCshade \tikz[baseline=-.6ex]\draw[c5line, fill=white] (0,0) circle (2.5mm) node{\scriptsize A}; & Connector & joins two parts of the chart (on the same page or another page) \\ \hline
-\WMCplain \tikz[baseline=-.6ex]\draw[c5ar] (0,0) -- (1.6,0); & Flow line & the direction: top to bottom, left to right \\ \hline
+\WMCplain \tikz[baseline=-.6ex]\draw[c5ar] (0,0) -- (1.6,0); & Flow line & the direction: top to bottom, left to right \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -252,7 +253,7 @@ An assembly instruction has four parts:
 \WMCplain Sequence & the steps run one after another, each once \\ \hline
 \WMCshade Selection (decision) & a condition is tested; one of two paths is taken \\ \hline
 \WMCplain Repetition (loop) & some steps run again and again while a condition is true \\ \hline
-\WMCshade Jump & control moves to another place in the program \\ \hline
+\WMCshade Jump & control moves to another place in the program \\ \tablastrule
 \end{wmctable}
 
 The three algorithms below show sequence, selection and repetition. Their C programs come in \miadlink{c5-io-programs}{Section~\ref*{c5-io-programs}} and later.
@@ -271,7 +272,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCshade a description (text) & a picture \\ \hline
 \WMCplain harder to follow & easier to follow \\ \hline
 \WMCshade does not show the flow (direction) clearly & shows the direction clearly with arrows \\ \hline
-\WMCplain made first & made from the algorithm; helps to find mistakes \\ \hline
+\WMCplain made first & made from the algorithm; helps to find mistakes \\ \tablastrule
 \end{wmctable}
 
 \begin{definitionbox}[Pseudocode]
@@ -285,7 +286,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 % =====================================================================
 \section{Program Design Models}\label{c5-models}
 
-\FigMid[fig:c5-waterfall]{.80}{Figures/ch5/07_waterfall.pdf}{The waterfall model.}
+\FigMid[fig:c5-waterfall]{.86}{Figures/ch5/07_waterfall.pdf}{The waterfall model.}
 
 \begin{itemize}
     \item \textbf{Waterfall model}: the oldest model of the Software Development Life Cycle (SDLC). Six phases run one after another like a waterfall: requirement analysis, system design, coding, testing, deployment, maintenance. Easy to plan and document; changing a requirement later is hard.
@@ -316,7 +317,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCshade Advantages & easy to learn; English-like statements; few keywords (32); talks to the hardware; small and fast programs; easy to find errors; comments anywhere \\ \hline
 \WMCplain Disadvantages & case-sensitive; not object-oriented; no checking at run time; variable names cannot have spaces; header files must be included correctly \\ \hline
 \WMCshade Made with C & Windows, UNIX, Linux, compilers, assemblers, text editors, databases, network drivers, interpreters \\ \hline
-\WMCplain IDEs to write C & Code::Blocks, Turbo C/C++, Dev C++, Visual Studio, Borland C/C++ \\ \hline
+\WMCplain IDEs to write C & Code::Blocks, Turbo C/C++, Dev C++, Visual Studio, Borland C/C++ \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -354,7 +355,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCplain & \texttt{gets()}, \texttt{puts()} & read a line of text (a string); show a string \\ \hline
 \WMCshade \texttt{conio.h} & \texttt{getch()}, \texttt{clrscr()} & read one character without showing it; clear the screen (Turbo C only) \\ \hline
 \WMCplain \texttt{math.h} & \texttt{sqrt()}, \texttt{pow()} & square root; power ($x^y$) \\ \hline
-\WMCshade \texttt{string.h} & \texttt{strlen()}, \texttt{strcpy()}, \texttt{strcmp()} & length of a string; copy a string; compare two strings \\ \hline
+\WMCshade \texttt{string.h} & \texttt{strlen()}, \texttt{strcpy()}, \texttt{strcmp()} & length of a string; copy a string; compare two strings \\ \tablastrule
 \end{wmctable}
 
 \cprogx{hello}{The first C program}{Print \texttt{Hello World!} on the screen. Every line of this program is explained in its comments.}
@@ -390,7 +391,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCplain \texttt{long int} & 4 bytes & same as \texttt{int} & \texttt{\%ld}; \texttt{long fact = 1;} \\ \hline
 \WMCshade \texttt{float} & 4 bytes & $3.4\times10^{-38}$ to $3.4\times10^{38}$ & number with a point, about 6 digits after the point; \texttt{\%f}; \texttt{float gpa = 4.75;} \\ \hline
 \WMCplain \texttt{double} & 8 bytes & $1.7\times10^{-308}$ to $1.7\times10^{308}$ & about 14 digits after the point; \texttt{\%lf} \\ \hline
-\WMCshade \texttt{long double} & 10 bytes (80 bits) & $3.4\times10^{-4932}$ to $1.1\times10^{4932}$ & \texttt{\%Lf} \\ \hline
+\WMCshade \texttt{long double} & 10 bytes (80 bits) & $3.4\times10^{-4932}$ to $1.1\times10^{4932}$ & \texttt{\%Lf} \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -400,9 +401,10 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 
 \cprogx{sizes}{The size of each data type}{Print the size of \texttt{char}, \texttt{int}, \texttt{float} and \texttt{double} with \texttt{sizeof}.}
 
-\bookwrong{the output of this program is ``Integer size: 2 bytes''.}{2 bytes is the size on old 16-bit compilers (Turbo C). On today's computers (gcc, Code::Blocks) the real output is \textbf{4 bytes}, as shown above. The textbook's own Remember box also says ``the integer data type is 32-bit'' (= 4 bytes).}
-
-\bookwrong{``In C program, 32.41 is float type data.''}{a number with a point written in a program, such as \texttt{32.41}, is a \texttt{double} constant in C. It becomes \texttt{float} only when written \texttt{32.41f} or stored in a \texttt{float} variable. (In exams, ``a number with a fraction is real (float) data'' is what is meant.)}
+\begin{bookmistakes}
+    \mistake{the output of this program is ``Integer size: 2 bytes''.}{2 bytes is the size on old 16-bit compilers (Turbo C). On today's computers (gcc, Code::Blocks) the real output is \textbf{4 bytes}, as shown above. The textbook's own Remember box also says ``the integer data type is 32-bit'' (= 4 bytes).}
+    \mistake{``In C program, 32.41 is float type data.''}{a number with a point written in a program, such as \texttt{32.41}, is a \texttt{double} constant in C. It becomes \texttt{float} only when written \texttt{32.41f} or stored in a \texttt{float} variable. (In exams, ``a number with a fraction is real (float) data'' is what is meant.)}
+\end{bookmistakes}
 
 % =====================================================================
 \section{Identifiers, Variables, Constants and Keywords}\label{c5-variables}
@@ -414,7 +416,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \end{itemize}
 \end{definitionbox}
 
-\FigMid[fig:c5-variable]{.82}{Figures/ch5/10_variable.pdf}{A variable is a named box in RAM.}
+\FigMid[fig:c5-variable]{.86}{Figures/ch5/10_variable.pdf}{A variable is a named box in RAM.}
 
 \begin{itemize}
     \item \textbf{Declare} (before use): \texttt{type name;}\quad e.g.\ \texttt{int roll;}\quad several: \texttt{int a, b, sum;}
@@ -443,7 +445,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 {\tblcolhdcell{Based on} & \tblcolhdcell{Kinds}}
 \WMCplain Where it is declared & \textbf{Local}: declared inside a function; used only in that function; lost when the function ends. \textbf{Global}: declared outside every function (before \texttt{main()}); every function can use it, for the whole run. \\ \hline
 \WMCshade Data type & numeric (\texttt{int}, \texttt{float}), character, string (\texttt{char name[20]}), array, pointer (holds an address), user-defined (\texttt{struct}) \\ \hline
-\WMCplain How long it lives & \textbf{automatic} (\texttt{auto}, the normal local variable), \textbf{static} (keeps its value between calls), \textbf{external} (\texttt{extern}, a global variable of another file), \textbf{register} (kept in a CPU register, faster) \\ \hline
+\WMCplain How long it lives & \textbf{automatic} (\texttt{auto}, the normal local variable), \textbf{static} (keeps its value between calls), \textbf{external} (\texttt{extern}, a global variable of another file), \textbf{register} (kept in a CPU register, faster) \\ \tablastrule
 \end{wmctable}
 
 \subsection{Constants}\label{c5-constants}
@@ -468,7 +470,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCplain \hspace{1em}hexadecimal (starts with 0x) & \texttt{0x12}, \texttt{0xA2B} \\ \hline
 \WMCshade \textbf{String}: single character & \texttt{'A'}, \texttt{'5'} (single quotes) \\ \hline
 \WMCplain \hspace{1em}string & \texttt{"Khoka"}, \texttt{"58.58"} (double quotes) \\ \hline
-\WMCshade \hspace{1em}backslash (escape) character & \texttt{'\textbackslash n'}, \texttt{'\textbackslash t'} (table below) \\ \hline
+\WMCshade \hspace{1em}backslash (escape) character & \texttt{'\textbackslash n'}, \texttt{'\textbackslash t'} (table below) \\ \tablastrule
 \end{wmctable}
 
 \begin{wmctable}[tab:c5-escape]
@@ -484,7 +486,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \WMCplain \texttt{\textbackslash '} & a single quote & \texttt{\textbackslash 'Dhaka\textbackslash '} & 'Dhaka' \\ \hline
 \WMCshade \texttt{\textbackslash\textbackslash} & a backslash & \texttt{C:\textbackslash\textbackslash TC} & C:\textbackslash TC \\ \hline
 \WMCplain \texttt{\textbackslash ?} & a question mark & \texttt{Dhaka\textbackslash ?} & Dhaka? \\ \hline
-\WMCshade \texttt{\textbackslash 0} & null: the end mark of a string & & \\ \hline
+\WMCshade \texttt{\textbackslash 0} & null: the end mark of a string & & \\ \tablastrule
 \end{wmctable}
 
 \begin{wmctable}[tab:c5-const-var]
@@ -493,7 +495,7 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 {\tblcolhdcell{Constant} & \tblcolhdcell{Variable}}
 \WMCplain its value never changes & its value can change while the program runs \\ \hline
 \WMCshade a fixed value & a named place in memory \\ \hline
-\WMCplain declared with \texttt{const} or \texttt{\#define} & declared with a data type: \texttt{int a;} \\ \hline
+\WMCplain declared with \texttt{const} or \texttt{\#define} & declared with a data type: \texttt{int a;} \\ \tablastrule
 \end{wmctable}
 
 \subsection{Keywords}\label{c5-keywords}
@@ -539,7 +541,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain Increment, decrement & \texttt{++ --} & \texttt{a++} or \texttt{++a} adds 1;\enspace \texttt{a--} or \texttt{--a} takes away 1 \\ \hline
 \WMCshade Bitwise & \texttt{\& | \^{} \~{} << >>} & work on the bits of whole numbers (table below) \\ \hline
 \WMCplain Conditional (ternary) & \texttt{? :} & \texttt{max = (a > b) ? a : b;} $\to$ 11 \\ \hline
-\WMCshade Special & \texttt{sizeof , \& . ->} & \texttt{sizeof(int)} $\to$ 4;\enspace \texttt{\&a} is the address of \texttt{a};\enspace comma: \texttt{int a = 4, b = 9;} \\ \hline
+\WMCshade Special & \texttt{sizeof , \& . ->} & \texttt{sizeof(int)} $\to$ 4;\enspace \texttt{\&a} is the address of \texttt{a};\enspace comma: \texttt{int a = 4, b = 9;} \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -552,9 +554,9 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \begin{wmctable}[tab:c5-prepost]
 {Prefix and postfix (checked with gcc).}
 {|L{3.4cm}|L{6cm}|L{6.2cm}|}
-{\tblcolhdcell{} & \tblcolhdcell{Prefix: \texttt{y = 10; x = ++y;}} & \tblcolhdcell{Postfix: \texttt{y = 10; x = y++;}}}
+{\tblcolhdcell{Point} & \tblcolhdcell{Prefix: \texttt{y = 10; x = ++y;}} & \tblcolhdcell{Postfix: \texttt{y = 10; x = y++;}}}
 \WMCplain What happens & first \texttt{y} becomes 11, then \texttt{x} gets 11 & first \texttt{x} gets 10, then \texttt{y} becomes 11 \\ \hline
-\WMCshade Result & \texttt{x = 11}, \texttt{y = 11} & \texttt{x = 10}, \texttt{y = 11} \\ \hline
+\WMCshade Result & \texttt{x = 11}, \texttt{y = 11} & \texttt{x = 10}, \texttt{y = 11} \\ \tablastrule
 \end{wmctable}
 
 \subsection{Bitwise operators}\label{c5-bitwise}
@@ -568,7 +570,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain \texttt{\^{}} (XOR) & 1 where the bits differ & \texttt{A \^{} B} = \texttt{00000001} = 1 \\ \hline
 \WMCshade \texttt{<<} (shift left) & bits move left; each step doubles the value & \texttt{A << 2} = \texttt{00010000} = 16 \\ \hline
 \WMCplain \texttt{>>} (shift right) & bits move right; each step halves it & \texttt{A >> 2} = \texttt{00000001} = 1 \\ \hline
-\WMCshade \texttt{\~{}} (complement) & every bit flips: 0 to 1, 1 to 0 & \texttt{\~{}A} = $-5$, because \texttt{\~{}A} $= -(A+1)$ \\ \hline
+\WMCshade \texttt{\~{}} (complement) & every bit flips: 0 to 1, 1 to 0 & \texttt{\~{}A} = $-5$, because \texttt{\~{}A} $= -(A+1)$ \\ \tablastrule
 \end{wmctable}
 
 \subsection{Writing mathematics in C}\label{c5-expressions}
@@ -585,7 +587,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCshade $y = \sqrt{9x^2 + 4ac}$ & \texttt{y = sqrt(9*x*x + 4*a*c)} \\ \hline
 \WMCplain $y = a + \dfrac{1}{1 + \frac{1}{a+b}}$ & \texttt{y = a + 1 / (1 + 1 / (a + b))} \\ \hline
 \WMCshade $y = \dfrac{|a-b|}{|c-d|} + \dfrac{x}{|m-n|}$ & \texttt{y = abs(a - b) / abs(c - d) + x / abs(m - n)} \\ \hline
-\WMCplain $ax^2 + bx + c = 0$ & \texttt{a*x*x + b*x + c == 0} \\ \hline
+\WMCplain $ax^2 + bx + c = 0$ & \texttt{a*x*x + b*x + c == 0} \\ \tablastrule
 \end{wmctable}
 
 \begin{formulabox}[Precedence: which operator works first]
@@ -620,7 +622,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain \texttt{A=10, B=12}:\ \texttt{A|B}, \texttt{A\&B}, \texttt{A\^{}B}, \texttt{A<<2}, \texttt{B>>2}, \texttt{\~{}A}, \texttt{\~{}A+1}, \texttt{\~{}B}, \texttt{\~{}B+1} & 14, 8, 6, 40, 3, $-11$, $-10$, $-13$, $-12$ \\ \hline
 \WMCshade Task 1: \texttt{a=35; b=8; s=a+b; d=a-b; m=a*b; mod=a\%b; di=a/b; a++; ++a; b--; --b;} & \texttt{a=37, b=6, s=43, d=27, m=280, mod=3, di=4} \\ \hline
 \WMCplain Task 2: \texttt{a=5; b=10+a; b++; ++b; c=b-a;} & \texttt{c = 12} (\texttt{a = 5}, \texttt{b = 17}) \\ \hline
-\WMCshade Task 3: \texttt{a=21, b=8; if(a>b) b++; if(b==9) --a; if(a<21\&\&b>=9) a=10; if(a!=10) b=10;} & \texttt{a = 10}, \texttt{b = 9} \\ \hline
+\WMCshade Task 3: \texttt{a=21, b=8; if(a>b) b++; if(b==9) --a; if(a<21\&\&b>=9) a=10; if(a!=10) b=10;} & \texttt{a = 10}, \texttt{b = 9} \\ \tablastrule
 \end{wmctable}
 
 % =====================================================================
@@ -635,7 +637,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain \texttt{getchar()} & \texttt{ch = getchar();} & reads one character \\ \hline
 \WMCshade \texttt{putchar()} & \texttt{putchar(ch);} & prints one character \\ \hline
 \WMCplain \texttt{gets()} & \texttt{gets(name);} & reads a whole line of text, spaces included \\ \hline
-\WMCshade \texttt{puts()} & \texttt{puts(name);} & prints a string, then a new line \\ \hline
+\WMCshade \texttt{puts()} & \texttt{puts(name);} & prints a string, then a new line \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -658,7 +660,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain \texttt{\%g}, \texttt{\%G} & \texttt{float}, the shorter of \texttt{\%f} and \texttt{\%e} & \\ \hline
 \WMCshade \texttt{\%o} & \texttt{int} in octal & 10 prints as \texttt{12} \\ \hline
 \WMCplain \texttt{\%x}, \texttt{\%X} & \texttt{int} in hexadecimal & 255 prints as \texttt{ff} / \texttt{FF} \\ \hline
-\WMCshade \texttt{\%s} & string & \texttt{printf("\%s", name);} (no \texttt{\&} in \texttt{scanf} for a string) \\ \hline
+\WMCshade \texttt{\%s} & string & \texttt{printf("\%s", name);} (no \texttt{\&} in \texttt{scanf} for a string) \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -668,6 +670,10 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \subsection{Programs with input and output}\label{c5-io-programs}
 
 \cprogx{char_io}{One character in, one character out}{Read one character with \texttt{getchar()} and print it with \texttt{putchar()}.}
+
+\begin{itemize}
+    \item \textbf{A string is kept in a row of \texttt{char} boxes}: \texttt{char name[20];} makes 20 boxes in a row, enough for 19 characters and the end mark \texttt{'\textbackslash 0'} that C adds after the last one. (Such a row of boxes is an \textbf{array}; arrays come later.)
+\end{itemize}
 
 \cprogx{string_io}{A line of text in and out}{Read a line with spaces using \texttt{gets()} and print it with \texttt{puts()}.}
 
@@ -686,7 +692,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \WMCplain \texttt{strlwr(s)} & all letters of \texttt{s} to small letters \\ \hline
 \WMCshade \texttt{strupr(s)} & all letters of \texttt{s} to capital letters \\ \hline
 \WMCplain \texttt{strcpy(a, b)} & copies \texttt{b} into \texttt{a} \\ \hline
-\WMCshade \texttt{strcmp(a, b)} & compares: 0 when equal \\ \hline
+\WMCshade \texttt{strcmp(a, b)} & compares: 0 when equal \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -896,12 +902,14 @@ switch (expression)
 }
 \end{csyntax}
 
-\begin{wmctable}[tab:c5-switch]{The four keywords of a switch statement}{L{2.6cm}L{14cm}}
+\begin{wmctable}[tab:c5-switch]
+{The four keywords of a switch statement.}
+{|L{2.6cm}|L{13.2cm}|}
 {\tblcolhdcell{Keyword} & \tblcolhdcell{Work}}
 \WMCplain \texttt{switch} & starts the statement; its expression is worked out once \\ \hline
 \WMCshade \texttt{case} & a fixed value (\texttt{1}, \texttt{'r'}); if the expression equals it, running starts here \\ \hline
 \WMCplain \texttt{break} & leaves the switch. Without it, running \textbf{falls through} into the next case \\ \hline
-\WMCshade \texttt{default} & runs when no case matches (optional) \\ \hline
+\WMCshade \texttt{default} & runs when no case matches (optional) \\ \tablastrule
 \end{wmctable}
 
 \begin{itemize}
@@ -924,11 +932,13 @@ switch (expression)
     \item By how long it runs: \textbf{finite} loop (ends after some rounds), \textbf{infinite} loop (never ends), \textbf{nested} loop (a loop inside a loop).
 \end{itemize}
 
-\begin{wmctable}[tab:c5-loop-kinds]{Entry-controlled and exit-controlled loops}{L{3.2cm}L{6.6cm}L{6.6cm}}
-{\tblcolhdcell{} & \tblcolhdcell{Entry-controlled} & \tblcolhdcell{Exit-controlled}}
+\begin{wmctable}[tab:c5-loop-kinds]
+{Entry-controlled and exit-controlled loops.}
+{|L{3.4cm}|L{6.1cm}|L{6.1cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Entry-controlled} & \tblcolhdcell{Exit-controlled}}
 \WMCplain Test & \textbf{before} the body & \textbf{after} the body \\ \hline
 \WMCshade False at the start & the body runs \textbf{0} times & the body runs \textbf{once} \\ \hline
-\WMCplain C statements & \texttt{for}, \texttt{while} & \texttt{do...while} \\ \hline
+\WMCplain C statements & \texttt{for}, \texttt{while} & \texttt{do...while} \\ \tablastrule
 \end{wmctable}
 
 % ---------------------------------------------------------------------
@@ -1046,13 +1056,15 @@ do
 
 \cprogx{count0_3_do}{Print 0 to 3 (do...while)}{The same output as the while program; compare the two flowcharts: here the test is at the bottom.}
 
-\begin{wmctable}[tab:c5-loop-compare]{for, while and do...while}{L{3.4cm}L{4.4cm}L{4.4cm}L{4.4cm}}
-{\tblcolhdcell{} & \tblcolhdcell{\texttt{for}} & \tblcolhdcell{\texttt{while}} & \tblcolhdcell{\texttt{do...while}}}
+\begin{wmctable}[tab:c5-loop-compare]
+{\texttt{for}, \texttt{while} and \texttt{do...while} compared.}
+{|L{3.4cm}|L{3.9cm}|L{3.9cm}|L{4.2cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{\texttt{for}} & \tblcolhdcell{\texttt{while}} & \tblcolhdcell{\texttt{do...while}}}
 \WMCplain Test & before the body & before the body & after the body \\ \hline
 \WMCshade Runs at least & 0 times & 0 times & 1 time \\ \hline
 \WMCplain Parts written & all three in one line & start before, update inside & start before, update inside \\ \hline
 \WMCshade Semicolon after \texttt{( )} & no & no & yes: \texttt{while (c);} \\ \hline
-\WMCplain Best when & rounds are known & rounds are not known & the body must run once (a menu, an input check) \\ \hline
+\WMCplain Best when & rounds are known & rounds are not known & the body must run once (a menu, an input check) \\ \tablastrule
 \end{wmctable}
 
 % ---------------------------------------------------------------------

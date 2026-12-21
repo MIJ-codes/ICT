@@ -1,0 +1,88 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Sample page for Miad: the proposed new look of HTML examples, C programs, syntax boxes and textbook mistakes.
+\setcounter{chapter}{5}
+
+\section*{Sample: the new look (for approval)}
+
+\subsection*{1. An HTML example: code and browser, side by side, the same size}
+
+\begin{itemize}
+    \item \textbf{Headings:} \tg{h1} (biggest, most important) to \tg{h6} (smallest). Use \tg{h1} once, for the main title.
+\end{itemize}
+
+\noindent\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\codebox{HTML code}{html/03_headings.html}{htmlide}{03\_headings.html}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\browserbox{03\_headings.html}{Figures/ch4/html/03_headings.png}
+\end{minipage}
+
+\begin{itemize}
+    \item A long code (more than about 15 lines) is shown full width, with the browser full width under it.
+\end{itemize}
+
+\subsection*{2. A syntax box: the syntax and its general flowchart}
+
+\begin{syntaxbox}{if...else}{ifelse}
+if (condition)
+{
+    statement 1;
+}
+else
+{
+    statement 2;
+}
+\end{syntaxbox}
+
+\begin{itemize}
+    \item True: statement 1 runs. False: statement 2 runs. Exactly one of the two always runs.
+\end{itemize}
+
+\subsection*{3. Textbook mistakes: one alert box, with room around it}
+
+The text before the box. The box keeps a clear gap from the text above and below it.
+
+\begin{bookmistakes}
+    \mistake{the odd test is \texttt{if (a \% 2 == 1)}.}{for a negative odd number the remainder is $-1$ (gcc: \texttt{-7 \% 2} = \texttt{-1}), so $-7$ is called neither even nor odd. Test \texttt{n \% 2 == 0} and use \texttt{else}.}
+    \mistake{\texttt{if (a >= 0)} prints ``\dots\ is a positive number''.}{0 is neither positive nor negative. Use \texttt{n > 0}, \texttt{n < 0} and \texttt{n == 0}.}
+\end{bookmistakes}
+
+The text after the box.
+
+\subsection*{4. A program: four parts in fixed places}
+
+\begin{programbox}[Even or odd]{Read a number and print whether it is even or odd. A number is even when \texttt{n \% 2} is 0.}
+\progpair{
+        \item Start.
+        \item Input n.
+        \item If n \% 2 == 0, go to Step 4; otherwise go to Step 5.
+        \item Print "Even". Go to Step 6.
+        \item Print "Odd".
+        \item Stop.}{Figures/ch5/gen/charts/even_odd.pdf}
+\progcode{8.4cm}{%
+    \codebox{C code}{Figures/ch5/gen/src/even_odd.c}{vscodeC}{even\_odd.c}}{%
+    \outputbox{Figures/ch5/gen/src/even_odd.txt}}
+\end{programbox}
+
+\newpage
+\subsection*{5. A loop program with two codes (for and while)}
+
+\begin{programbox}[Sum of the series $1 + 2 + 3 + \dots + n$]{Read \texttt{n} and add 1 to \texttt{n}. The \texttt{for} and the \texttt{while} code have the same algorithm and flowchart.}
+\progpair{
+        \item Start.
+        \item Input n.
+        \item Set sum = 0, i = 1.
+        \item If i $\le$ n, go to Step 5; otherwise go to Step 7.
+        \item Set sum = sum + i.
+        \item Set i = i + 1. Go to Step 4.
+        \item Print sum.
+        \item Stop.}{Figures/ch5/gen/charts/sum_n_for.pdf}
+\progcode{0.485\linewidth}{%
+    \codebox{C code (for)}{Figures/ch5/gen/src/sum_n_for.c}{vscodeC}{sum\_for.c}
+    \outputbox{Figures/ch5/gen/src/sum_n_for.txt}}{%
+    \codebox{C code (while)}{Figures/ch5/gen/src/sum_n_while.c}{vscodeC}{sum\_while.c}
+    \outputbox{Figures/ch5/gen/src/sum_n_while.txt}}
+\end{programbox}
+
+\end{document}

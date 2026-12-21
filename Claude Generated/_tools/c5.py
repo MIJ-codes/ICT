@@ -615,120 +615,64 @@ def run(meta):
 
 # ---------------------------------------------------------------- LaTeX
 def write(meta, variants):
+    # One program box (\begin{programbox} of style/ictboxes.tex):
+    #   row 1: question + [ algorithm | flowchart ] (or the chart under the algorithm when it is wide), one block
+    #   row 2: [ code | output ]; two short codes (for/while ...) side by side, each with its output under it;
+    #          a long code full width, allowed to run on to the next page.
+    # \cprogT and \cprogQ (title, question) are set by \cprogx{name}{title}{question} in the chapter.
     os.makedirs(GEN, exist_ok=True)
     name = meta['name']
     tree = parse_flow(meta['flow'])
     alg = [tex(a) for a in meta['alg']] if meta['alg'] else [tex(a) for a in algorithm(tree)]
     tz, W, H, L = flowchart(tree)
-    sc = float(meta.get('scale', 1.15))
-    sc = min(sc, 15.0 / H)           # never taller than 15 cm: a block taller than the page makes LaTeX loop
-    side = meta.get('side', 'auto')
-    side = (W * sc <= 8.4) if side == 'auto' else side == 'yes'
-    pic = '\\includegraphics[scale=%s, keepaspectratio]{%s}' % (sc, chart(name, tz))
+    pdf = chart(name, tz)
     steps = '\n'.join(r'    \item ' + a for a in alg)
-    alg_block = '\\cblocktitle{Algorithm}\n{\\raggedright\\begin{steps}\n' + steps + '\n\\end{steps}\\par}'
-    flow_block = '\\cblocktitle{Flowchart}\\par\\smallskip\n{\\centering\\adjustbox{max width=\\linewidth}{' + pic + '}\\par}'
+    BOXW = 17.2                     # text width inside the program box, cm
+    CH = 0.185                      # width of one \small typewriter character at 11pt, cm
+    MINALG = 6.0                    # the algorithm needs at least this much beside the chart
+    sc = float(meta['scale']) if 'scale' in meta else 1.0
+    sc = min(sc, 15.0 / H)          # a block taller than the page makes LaTeX loop: never more than 15 cm
+    side = (BOXW - MINALG - 1.0) / W
+    if side >= 0.7 and meta.get('side') != 'no':
+        sc = min(sc, side, max(0.75, 8.5 / H))   # a shorter first block leaves less blank space at a page end
+        row1 = '\\progpair{\n%s}{\\includegraphics[scale=%.2f]{%s}}' % (steps, sc - 0.004, pdf)
+    else:
+        sc = min(sc, (BOXW - 0.4) / W, max(0.55, (21.0 - 3.5 - 0.62 * len(alg)) / H))
+        row1 = '\\progstack{\n%s}{\\includegraphics[scale=%.2f]{%s}}' % (steps, sc - 0.004, pdf)
     head = [f'% made by _tools/c5.py from _tools/c/{name}.c: do not edit']
-    # the stand-alone algorithm + flowchart (used before C is taught)
-    if side:
-        af = ('\\par\\noindent\\begin{minipage}[t]{0.46\\linewidth}\\vspace{0pt}\n' + alg_block +
-              '\n\\end{minipage}\\hfill\\begin{minipage}[t]{0.52\\linewidth}\\vspace{0pt}\n' + flow_block +
-              '\n\\end{minipage}\\par\\medskip')
-    else:
-        af = ('\\par\\noindent\\begin{minipage}{\\linewidth}\n' + alg_block + '\n\\end{minipage}\\par\\medskip\n' +
-              '\\noindent\\begin{minipage}{\\linewidth}\n' + flow_block + '\n\\end{minipage}\\par\\medskip')
-    af_h = af.replace('\\par\\noindent\\begin{minipage}', '\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\\par\\noindent\\begin{minipage}', 1).replace('\\end{minipage}\\par\\medskip', '\\end{minipage}\\end{minipage}\\par\\medskip', 1)
-    open(os.path.join(GEN, name + '_flow.tex'), 'w', encoding='utf-8').write('\n'.join(head + [af_h]) + '\n')
-    # the full program. Compact layout when it fits:
-    #   [ algorithm + flowchart | code + output ]      read left column, then right column
-    # Each column is a minipage, so the block never splits; two blocks fit on one page.
-    # \cprogheader is the question box given by \cprogx; it is glued to the block.
-    TEXTW = 18.0
-    CH = 0.185                      # width of one \small typewriter character at 11pt (0.525em), cm
-    maxlen = max(len(l.expandtabs(4)) for l in meta['code'].split('\n'))
-    outtxt = meta['_run'][0].replace('@[', '').replace(']@', '')
-    outlen = max(len(l) for l in outtxt.split('\n'))
-    code_w = max(maxlen * CH + 1.2, outlen * CH + 0.9)   # code needs line numbers + frame; console its padding
-    flow_w = W * sc + 0.3
-    o = list(head)
-    lab0 = '~(' + tex(meta['variant']) + ')' if meta.get('variant') else ''
-    left = TEXTW - code_w - 0.5
-    if 'scale' not in meta:             # beside the code a chart is drawn at its natural size (or smaller)
-        sc1 = min(1.0, 15.0 / H)
-        flow_block = flow_block.replace('scale=%s,' % sc, 'scale=%.2f,' % sc1)
-        sc = sc1
-        flow_w = W * sc + 0.3
-    if flow_w > left and 'scale' not in meta and (left - 0.3) / W >= 0.9:
-        sc2 = (left - 0.3) / W          # a little smaller, so it fits beside the code
-        flow_w = W * sc2 + 0.3
-        flow_block = flow_block.replace('scale=%s,' % sc, 'scale=%.2f,' % (sc2 - 0.005))
-    # rough heights (cm) of the two columns; the whole block must stay well under a page (about 25 cm)
-    n_out = outtxt.count('\n') + 1
-    h_left = 1.2 + 0.6 * len(alg) + 1.0 + H * sc
-    h_right = 1.0 + 0.47 * meta['code'].count('\n') + 1.6 + 0.47 * n_out
-    tall = max(h_left, h_right) > 19.0
-    code_only = maxlen * CH + 1.2
-    aw = TEXTW - code_only - flow_w - 0.8       # room for the algorithm in a three-column layout
-    if H * sc > 7.0 and aw >= 4.0 and not tall:
-        # a tall, narrow chart (a loop): [ algorithm | flowchart | code + output ], about half the height
-        blk = ('\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\n'
-               '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (aw / TEXTW) + alg_block +
-               '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (flow_w / TEXTW) + flow_block +
-               '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (code_only / TEXTW) +
-               '\\cprogsrc{%s}{%s}' % (name, lab0) +
-               ('\n\\medskip\n\\cprogout{%s}' % name if outlen * CH + 0.9 <= code_only else '') +
-               '\n\\end{minipage}' +
-               ('' if outlen * CH + 0.9 <= code_only else '\\par\\medskip\\noindent\\cprogout{%s}' % name) +
-               '\\end{minipage}\\par\\medskip')
-        o.append(blk)
-        rest = variants
-    elif flow_w <= left and left >= 6.0 and not tall:
-        blk = ('\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\n'
-               '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (left / TEXTW) + alg_block +
-               '\n\\medskip\n' + flow_block +
-               '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (code_w / TEXTW) +
-               '\\cprogsrc{%s}{%s}\n\\medskip\n\\cprogout{%s}' % (name, lab0, name) +
-               '\n\\end{minipage}\\end{minipage}\\par\\medskip')
-        o.append(blk)
-        rest = variants
-    else:
-        # Row A: question + [ algorithm | flowchart ]; the chart may shrink to 0.7 to fit beside the steps
-        sc3 = min(1.0, 15.0 / H, 10.5 / W) if 'scale' not in meta else sc
-        fw = W * sc3 + 0.3
-        lw = TEXTW - fw - 0.4
-        fb = flow_block.replace('scale=%s,' % sc, 'scale=%.2f,' % sc3) if 'scale' not in meta else flow_block
-        if lw >= 6.0 and sc3 >= 0.7:
-            o.append('\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\n'
-                     '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (lw / TEXTW) + alg_block +
-                     '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (fw / TEXTW) + fb +
-                     '\n\\end{minipage}\\end{minipage}\\par\\medskip')
-        else:
-            o.append(af_h)
-        rest = [meta] + variants
-    for v in [meta] + variants:
+    # algorithm + flowchart only (used before C is taught), in an Example box
+    open(os.path.join(GEN, name + '_flow.tex'), 'w', encoding='utf-8').write('\n'.join(head + [
+        '\\begin{examplebox}[\\cprogT]\\renewcommand{\\progq}{\\cprogQ}', row1, '\\end{examplebox}']) + '\n')
+    allv = [meta] + variants
+    for v in allv:
         out, _ = v['_run']
         os.makedirs(os.path.join(GEN, 'src'), exist_ok=True)
         open(os.path.join(GEN, 'src', v['name'] + '.c'), 'w', encoding='utf-8').write(v['code'])
         open(os.path.join(GEN, 'src', v['name'] + '.txt'), 'w', encoding='utf-8').write(out)
-    # Row B for each code: [ code | output ] side by side when both fit, else the output under the code
-    for v in rest:
-        lab_ = '~(' + tex(v['variant']) + ')' if v.get('variant') else ''
+    def dims(v):
         ml = max(len(l.expandtabs(4)) for l in v['code'].split('\n'))
         ot = v['_run'][0].replace('@[', '').replace(']@', '')
-        cw = ml * CH + 1.2
-        ow = max(len(l) for l in ot.split('\n')) * CH + 0.9
-        if v['code'].count('\n') > 24:
-            # a long listing may run on to the next page, so no half-empty page is left; the output stays whole
-            o.append('\\par\\Needspace{6\\baselineskip}\\cprogsrc{%s}{%s}\n'
-                     '\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogout{%s}\\end{minipage}\\par\\medskip' % (v['name'], lab_, v['name']))
-        elif cw + ow + 0.4 <= TEXTW:
-            ow = TEXTW - cw - 0.4
-            o.append('\\par\\noindent\\begin{minipage}{\\linewidth}\n'
-                     '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n\\cprogsrc{%s}{%s}\n' % (cw / TEXTW, v['name'], lab_) +
-                     '\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n\\cprogout{%s}\n' % (ow / TEXTW, v['name']) +
-                     '\\end{minipage}\\end{minipage}\\par\\medskip')
-        else:
-            o.append('\\cprogcode{%s}{%s}' % (v['name'], lab_))
+        return ml * CH + 1.2, max(len(l) for l in ot.split('\n')) * CH + 0.9, v['code'].count('\n') + 1
+    def code(v, opt=''):
+        lab = 'C code' + (' (' + tex(v['variant']) + ')' if v.get('variant') else '')
+        return '\\codebox%s{%s}{Figures/ch5/gen/src/%s.c}{vscodeC}{\\detokenize{%s.c}}' % (opt, lab, v['name'], v['name'])
+    def output(v):
+        return '\\outputbox{Figures/ch5/gen/src/%s.txt}' % v['name']
+    o = head + ['\\begin{programbox}[\\cprogT]{\\cprogQ}', row1]
+    half = (BOXW - 0.5) / 2
+    if len(allv) >= 2 and all(dims(v)[0] <= half and dims(v)[1] <= half and dims(v)[2] <= 30 for v in allv):
+        for i in range(0, len(allv), 2):
+            pair = allv[i:i + 2]
+            cols = [code(v) + '\n' + output(v) for v in pair] + ([''] if len(pair) == 1 else [])
+            o.append('\\progcode{0.485\\linewidth}{%%\n%s}{%%\n%s}' % (cols[0], cols[1]))
+    else:
+        for v in allv:
+            cw, ow, n = dims(v)
+            if n <= 30 and cw + ow + 0.5 <= BOXW:
+                o.append('\\progcode{%.3f\\linewidth}{%%\n%s}{%%\n%s}' % (cw / BOXW, code(v), output(v)))
+            else:
+                o.append('\\par\\medskip\\Needspace{6\\baselineskip}' + code(v, '[breakable]') + '\n' + output(v))
+    o.append('\\end{programbox}')
     open(os.path.join(GEN, name + '.tex'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
     return alg, W, H
 

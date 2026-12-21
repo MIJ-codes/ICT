@@ -1,8 +1,6 @@
 % made by _tools/c5.py from _tools/c/sum_gap100.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.296\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Set sum = 0, t = 1, i = 1.
     \item If t $\le$ 100, go to Step 4; otherwise go to Step 7.
@@ -10,13 +8,8 @@
     \item Set t = t + i.
     \item Set i = i + 1. Go to Step 3.
     \item Print sum.
-    \item Stop.
-\end{steps}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.223\linewidth}\vspace{0pt}
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/sum_gap100.pdf}}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.437\linewidth}\vspace{0pt}
-\cprogsrc{sum_gap100}{}
-\medskip
-\cprogout{sum_gap100}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.89]{Figures/ch5/gen/charts/sum_gap100.pdf}}
+\progcode{0.457\linewidth}{%
+\codebox{C code}{Figures/ch5/gen/src/sum_gap100.c}{vscodeC}{\detokenize{sum_gap100.c}}}{%
+\outputbox{Figures/ch5/gen/src/sum_gap100.txt}}
+\end{programbox}

@@ -1,8 +1,6 @@
 % made by _tools/c5.py from _tools/c/thank_continue.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.505\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Set a = 1.
     \item If a $\le$ 5, go to Step 4; otherwise go to Step 8.
@@ -10,13 +8,8 @@
     \item If a == 2 or a == 4, go to Step 7; otherwise go to Step 6.
     \item Print \textquotedbl{} you\textquotedbl{}.
     \item Set a = a + 1. Go to Step 3.
-    \item Stop.
-\end{steps}\par}
-\medskip
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/thank_continue.pdf}}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.467\linewidth}\vspace{0pt}
-\cprogsrc{thank_continue}{}
-\medskip
-\cprogout{thank_continue}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.82]{Figures/ch5/gen/charts/thank_continue.pdf}}
+\progcode{0.489\linewidth}{%
+\codebox{C code}{Figures/ch5/gen/src/thank_continue.c}{vscodeC}{\detokenize{thank_continue.c}}}{%
+\outputbox{Figures/ch5/gen/src/thank_continue.txt}}
+\end{programbox}

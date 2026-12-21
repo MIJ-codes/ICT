@@ -1,8 +1,6 @@
 % made by _tools/c5.py from _tools/c/colour.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.507\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Input ch.
     \item If ch is 'r', go to Step 4; otherwise go to Step 5.
@@ -12,11 +10,7 @@
     \item If ch is 'b', go to Step 8; otherwise go to Step 9.
     \item Print \textquotedbl{}Black\textquotedbl{}. Go to Step 10.
     \item Print \textquotedbl{}Wrong choice\textquotedbl{}.
-    \item Stop.
-\end{steps}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.470\linewidth}\vspace{0pt}
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/colour.pdf}}\par}
-\end{minipage}\end{minipage}\par\medskip
-\par\Needspace{6\baselineskip}\cprogsrc{colour}{}
-\par\noindent\begin{minipage}{\linewidth}\cprogout{colour}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.88]{Figures/ch5/gen/charts/colour.pdf}}
+\par\medskip\Needspace{6\baselineskip}\codebox[breakable]{C code}{Figures/ch5/gen/src/colour.c}{vscodeC}{\detokenize{colour.c}}
+\outputbox{Figures/ch5/gen/src/colour.txt}
+\end{programbox}

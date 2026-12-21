@@ -18,10 +18,21 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - **Every idea once.** No definition repeated, no topic explained in two places (link instead).
 - **A figure wherever a picture teaches better than text** (SVG via `_tools/chN_figs.py` + `figlib`, saved to `Figures/chN/`,
   included with `\FigMid`/`\FigRight`). Look at the PNG before using it.
+- **One figure scale**, so the lettering is the same size in every figure: a 900-px-wide SVG is `\FigMid{.86}`
+  (others in proportion: 660 px = .63). A figure that is naturally tall and narrow goes beside its bullets with
+  `\FigRight` (text left, figure right); keep the block short, it cannot break across a page.
 - **Board-exam coverage stays complete**, including old HTML tags marked "exam/reference only".
 - **Not used in student notes:** "Where Are We?" sections, the end-of-chapter "Checklist / covered topics" table,
   `\WMCPYQ` / `\WMCSuggestion` (unless Miad gives board questions), summary boxes that repeat.
 - `alertbox[Common mistakes:]` for real common mistakes only.
+- **Boxes** (Miad approved the look, 2026-12-21; `style/ictboxes.tex`): new boxes belong to the template family, built on
+  `style/miad-boxes.tex`, colours from `style/ictcolors.tex` (template colours with a new hue). No window bars, no
+  `\htmlblocktitle` (swirly arrow) titles. Program box (amber, like Example), syntax box (slate, like Theorem),
+  framed code / output / browser boxes with one slim slate header.
+- **Textbook mistakes:** `\bookwrong{says}{correct}`; several in one place go into one box
+  (`\begin{bookmistakes} \mistake{..}{..} ... \end{bookmistakes}`): two alert boxes never touch.
+- **Tables:** `wmctable` with `|L{..}|` dividers, a header in every column, caption ending in a full stop, and the
+  last rule written `\tablastrule` (not `\hline`), so the caption is never left alone on a new page.
 
 ## C programs (Chapter 5)
 
@@ -49,6 +60,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Flow words: `in`, `out`, `set`, `next` (loop update), `proc`, `if`/`elif`/`else`, `while`, `do`...`while`, `forever`,
   `break`, `continue`; `//` splits a long condition into two lines. Styles: `style/c5chart.tex`.
 - Syntax boxes: `\begin{csyntax}{title}{chart}` (general flowchart from `SYNTAX` in c5.py) or `csyntaxonly`.
+- c5.py writes a program box: row 1 = question + [algorithm | flowchart] (one block, chart at most 8.5 cm tall beside
+  the steps; a wide chart goes under them), row 2 = [code | output]; two short codes side by side, a long code full
+  width (it may break). `\cprogflowx` (algorithm + flowchart only, before C) is an Example box.
+- A program goes after the topic it applies, and only when every idea in it has been taught.
 - Keep code lines short (comments above the line, `_tools/c5_fixcomments.py`): narrow code lets two programs share a page.
 
 ## HTML (Chapter 4)
@@ -56,7 +71,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
   renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
   (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
-- Examples use `\htmlexample{stem}{tab title}` (`\htmlexamplewide` for 760-px pages) from `style/ict.tex`.
+- Examples use `\htmlpair{stem}{tab}` (code up to 18 lines and 46 characters: code and page side by side, the same
+  width) or `\htmlstack{stem}{tab}` (longer code full width, may break; the page under it, the same width).
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
@@ -74,3 +90,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-21: Old terminal and browser outputs were invented by Codex; regenerate them from real runs.
 - 2026-12-21: A block taller than a page, or a breakable tcolorbox inside a minipage, makes pdfLaTeX loop forever
   (thousands of empty pages): c5.py caps chart height and estimates block height.
+- 2026-12-21: A tcolorbox `title code` is not drawn on the first part of a broken box: draw headers with
+  `overlay unbroken and first`.
+- 2026-12-21: longtable put a caption alone on a new page when the rows fit but the caption did not: patched in
+  `style/ict.tex` (split the page; `\tablastrule` forbids the break before the caption).

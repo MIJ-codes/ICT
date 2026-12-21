@@ -1,18 +1,12 @@
 % made by _tools/c5.py from _tools/c/alphabet.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.230\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Set ch = 'a'.
     \item If ch $\le$ 'z', go to Step 4; otherwise go to Step 6.
     \item Print ch.
     \item Set ch = ch + 1. Go to Step 3.
-    \item Stop.
-\end{steps}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.217\linewidth}\vspace{0pt}
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/alphabet.pdf}}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.509\linewidth}\vspace{0pt}
-\cprogsrc{alphabet}{}
-\end{minipage}\par\medskip\noindent\cprogout{alphabet}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=1.00]{Figures/ch5/gen/charts/alphabet.pdf}}
+\par\medskip\Needspace{6\baselineskip}\codebox[breakable]{C code}{Figures/ch5/gen/src/alphabet.c}{vscodeC}{\detokenize{alphabet.c}}
+\outputbox{Figures/ch5/gen/src/alphabet.txt}
+\end{programbox}

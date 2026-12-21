@@ -77,17 +77,18 @@ def computer():
     save('ch5/01_computer', W, H)
 
 def memory():
-    W, H = 900, 380
+    # narrow (drawn to stand beside the text): the pyramid, "faster" at the top left, "bigger" at the bottom right
+    W, H = 560, 410
     lv = [('Registers', 'inside the CPU', RD, LR), ('Cache', 'level 1, 2, 3', OR, LO), ('RAM', 'main memory', BL, LB_),
           ('Virtual memory', 'part of the hard disk', PU, LP)]
-    top, base = 40, 340
+    top, cx = 66, 280
     for i, (t, d, c, f) in enumerate(lv):
-        y1 = top + i * 75; y2 = y1 + 75
-        hw1 = 60 + i * 75; hw2 = hw1 + 75
-        o.append(f'<path d="M{450-hw1} {y1} L{450+hw1} {y1} L{450+hw2} {y2} L{450-hw2} {y2} Z" fill="{f}" stroke="{c}" stroke-width="2.4"/>')
-        Tb(450, y1 + 36, t, 19, c); Tn(450, y1 + 58, d, 14, c)
-    AR(100, 330, 100, 60, RD, 4, 13); Tb(88, 200, 'faster', 17, RD, 'end'); Tn(88, 222, 'costlier', 15, RD, 'end')
-    AR(800, 60, 800, 330, PU, 4, 13); Tb(812, 200, 'bigger', 17, PU, 'start'); Tn(812, 222, 'cheaper', 15, PU, 'start')
+        y1 = top + i * 72; y2 = y1 + 72
+        hw1 = 62 + i * 40; hw2 = hw1 + 40
+        o.append(f'<path d="M{cx-hw1} {y1} L{cx+hw1} {y1} L{cx+hw2} {y2} L{cx-hw2} {y2} Z" fill="{f}" stroke="{c}" stroke-width="2.4"/>')
+        Tb(cx, y1 + 34, t, 19, c); Tn(cx, y1 + 56, d, 14, c)
+    AR(40, 354, 40, 76, RD, 4, 13); Tb(40, 30, 'faster', 17, RD); Tn(40, 50, 'costlier', 15, RD)
+    AR(520, 66, 520, 344, PU, 4, 13); Tb(520, 374, 'bigger', 17, PU); Tn(520, 394, 'cheaper', 15, PU)
     save('ch5/02_memory', W, H)
 
 def generations():
@@ -125,7 +126,7 @@ def translators():
     save('ch5/04_translators', W, H)
 
 def dev_steps():
-    W, H = 900, 400
+    # narrow: the seven steps in one column, one after the other
     st = [('Problem specification', 'what is given, what is wanted', OR),
           ('Problem analysis', 'break it into small parts', RD),
           ('Program design', 'algorithm, flowchart', PU),
@@ -133,10 +134,12 @@ def dev_steps():
           ('Program implementation', 'test, debug, run', GR),
           ('Documentation', 'write it all down', OR),
           ('Program maintenance', 'fix and update later', BL)]
+    W, H = 380, 20 + 7 * 50 + 6 * 22
     for i, (t, d, c) in enumerate(st):
-        x = 20 + i * 96; y = 20 + i * 50
-        card(x, y, 280, 46, 'white', c, 8)
-        N(x + 22, y + 23, str(i + 1), c); Tb(x + 42, y + 21, t, 15, c, 'start'); Tn(x + 42, y + 39, d, 12.5, IN, 'start')
+        x = 20; y = 10 + i * 72
+        card(x, y, 340, 50, 'white', c, 8)
+        N(x + 26, y + 25, str(i + 1), c); Tb(x + 52, y + 22, t, 16, c, 'start'); Tn(x + 52, y + 41, d, 13, IN, 'start')
+        if i < 6: AR(x + 170, y + 52, x + 170, y + 70, LG, 3, 9)
     save('ch5/05_dev_steps', W, H)
 
 def ipo():

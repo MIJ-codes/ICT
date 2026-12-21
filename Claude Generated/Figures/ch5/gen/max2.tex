@@ -1,27 +1,17 @@
 % made by _tools/c5.py from _tools/c/max2.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.556\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Input a, b.
     \item If a > b, go to Step 4; otherwise go to Step 5.
     \item Set max = a. Go to Step 6.
     \item Set max = b.
     \item Print max.
-    \item Stop.
-\end{steps}\par}
-\medskip
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/max2.pdf}}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.416\linewidth}\vspace{0pt}
-\cprogsrc{max2}{~(if-else)}
-\medskip
-\cprogout{max2}
-\end{minipage}\end{minipage}\par\medskip
-\par\noindent\begin{minipage}{\linewidth}
-\noindent\begin{minipage}[t]{0.591\linewidth}\vspace{0pt}
-\cprogsrc{max2_cond}{~(conditional operator)}
-\end{minipage}\hfill\begin{minipage}[t]{0.387\linewidth}\vspace{0pt}
-\cprogout{max2_cond}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=1.00]{Figures/ch5/gen/charts/max2.pdf}}
+\progcode{0.435\linewidth}{%
+\codebox{C code (if-else)}{Figures/ch5/gen/src/max2.c}{vscodeC}{\detokenize{max2.c}}}{%
+\outputbox{Figures/ch5/gen/src/max2.txt}}
+\progcode{0.618\linewidth}{%
+\codebox{C code (conditional operator)}{Figures/ch5/gen/src/max2_cond.c}{vscodeC}{\detokenize{max2_cond.c}}}{%
+\outputbox{Figures/ch5/gen/src/max2_cond.txt}}
+\end{programbox}

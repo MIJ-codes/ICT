@@ -1,22 +1,12 @@
 % made by _tools/c5.py from _tools/c/leap.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.378\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Input y.
     \item If y \% 400 == 0 or (y \% 100 $\ne$ 0 and y \% 4 == 0), go to Step 4; otherwise go to Step 5.
     \item Print \textquotedbl{}Leap year\textquotedbl{}. Go to Step 6.
     \item Print \textquotedbl{}Not a leap year\textquotedbl{}.
-    \item Stop.
-\end{steps}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.600\linewidth}\vspace{0pt}
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/leap.pdf}}\par}
-\end{minipage}\end{minipage}\par\medskip
-\par\noindent\begin{minipage}{\linewidth}
-\noindent\begin{minipage}[t]{0.632\linewidth}\vspace{0pt}
-\cprogsrc{leap}{}
-\end{minipage}\hfill\begin{minipage}[t]{0.346\linewidth}\vspace{0pt}
-\cprogout{leap}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.77]{Figures/ch5/gen/charts/leap.pdf}}
+\par\medskip\Needspace{6\baselineskip}\codebox[breakable]{C code}{Figures/ch5/gen/src/leap.c}{vscodeC}{\detokenize{leap.c}}
+\outputbox{Figures/ch5/gen/src/leap.txt}
+\end{programbox}

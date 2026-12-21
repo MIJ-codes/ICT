@@ -1,8 +1,6 @@
 % made by _tools/c5.py from _tools/c/sum_odd.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.484\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Set sum = 0, a = 1.
     \item If a $\le$ 100, go to Step 4; otherwise go to Step 7.
@@ -10,13 +8,8 @@
     \item Set sum = sum + a.
     \item Set a = a + 1. Go to Step 3.
     \item Print sum.
-    \item Stop.
-\end{steps}\par}
-\medskip
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/sum_odd.pdf}}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.488\linewidth}\vspace{0pt}
-\cprogsrc{sum_odd}{}
-\medskip
-\cprogout{sum_odd}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.82]{Figures/ch5/gen/charts/sum_odd.pdf}}
+\progcode{0.511\linewidth}{%
+\codebox{C code}{Figures/ch5/gen/src/sum_odd.c}{vscodeC}{\detokenize{sum_odd.c}}}{%
+\outputbox{Figures/ch5/gen/src/sum_odd.txt}}
+\end{programbox}

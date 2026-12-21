@@ -1,8 +1,6 @@
 % made by _tools/c5.py from _tools/c/pattern_num.c: do not edit
-\par\noindent\begin{minipage}{\linewidth}\cprogheader
-\noindent\begin{minipage}[t]{0.706\linewidth}\vspace{0pt}
-\cblocktitle{Algorithm}
-{\raggedright\begin{steps}
+\begin{programbox}[\cprogT]{\cprogQ}
+\progpair{
     \item Start.
     \item Input n.
     \item Set i = 1.
@@ -13,15 +11,8 @@
     \item Set j = j + 1. Go to Step 6.
     \item Print new line.
     \item Set i = i + 1. Go to Step 4.
-    \item Stop.
-\end{steps}\par}
-\end{minipage}\hfill\begin{minipage}[t]{0.272\linewidth}\vspace{0pt}
-\cblocktitle{Flowchart}\par\smallskip
-{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/pattern_num.pdf}}\par}
-\end{minipage}\end{minipage}\par\medskip
-\par\noindent\begin{minipage}{\linewidth}
-\noindent\begin{minipage}[t]{0.509\linewidth}\vspace{0pt}
-\cprogsrc{pattern_num}{}
-\end{minipage}\hfill\begin{minipage}[t]{0.469\linewidth}\vspace{0pt}
-\cprogout{pattern_num}
-\end{minipage}\end{minipage}\par\medskip
+    \item Stop.}{\includegraphics[scale=0.75]{Figures/ch5/gen/charts/pattern_num.pdf}}
+\progcode{0.532\linewidth}{%
+\codebox{C code}{Figures/ch5/gen/src/pattern_num.c}{vscodeC}{\detokenize{pattern_num.c}}}{%
+\outputbox{Figures/ch5/gen/src/pattern_num.txt}}
+\end{programbox}

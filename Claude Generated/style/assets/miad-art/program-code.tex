@@ -1,0 +1,13 @@
+% Program box pin: </> in a ring, white on transparent (like the other pins). Compile with pdflatex.
+\documentclass[tikz,border=0pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round]
+\useasboundingbox (0,0) rectangle (70,70);
+\fill[white,opacity=.07] (35,35) circle (30);
+\draw[white,opacity=.9,line width=3] (35,35) circle (30);
+\draw[white,opacity=.35,line width=1.2] (35,35) circle (25.5);
+\draw[white,line width=4] (24,23)--(13,35)--(24,47);
+\draw[white,line width=4] (46,23)--(57,35)--(46,47);
+\draw[white,opacity=.85,line width=3.4] (39,20)--(31,50);
+\end{tikzpicture}
+\end{document}
