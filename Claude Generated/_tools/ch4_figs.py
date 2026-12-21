@@ -3,6 +3,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from figlib import *
+from icons import *
 
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def TT(x, y, s, z=19, c=IN, a='middle', b='bold'):
@@ -14,52 +15,56 @@ def brace(x1, x2, y, c, up=False):
     d = -10 if up else 10; m = (x1 + x2) / 2
     P([(x1, y), (x1, y + d), (m - 8, y + d), (m, y + 2 * d), (m + 8, y + d), (x2, y + d), (x2, y)], c, 2.4)
 def node(x, y, w, h, f, s, txt, z=17, mono=False):
-    rect(x - w / 2, y - h / 2, w, h, f, s)
+    card(x - w / 2, y - h / 2, w, h, f, s, 10)
     (TT if mono else Tb)(x, y + z * .35, txt, z, s if s != LG else IN)
 def line(x1, y1, x2, y2, c=LG, w=2.6): P([(x1, y1), (x2, y2)], c, w)
 
 def internet_www():
-    W, H = 900, 330
-    rect(40, 210, 820, 90, LB_, BL); Tb(450, 248, 'INTERNET: the network of networks', 22, BL)
-    Tn(450, 278, 'cables, routers, computers and phones joined all over the world', 17, BL)
-    svc = [('WWW', 'webpages', OR, LO), ('Email', 'messages', GR, LGn), ('FTP', 'files', PU, LP), ('VoIP', 'voice calls', RD, LR)]
-    for i, (a, b, c, f) in enumerate(svc):
+    W, H = 900, 380
+    Tb(450, 34, 'Services that RUN ON the Internet', 19, IN)
+    svc = [('WWW', 'web pages', OR, LO, lambda x, y: monitor(x, y, .62, OR)),
+           ('Email', 'messages', GR, LGn, lambda x, y: envelope(x, y, .6, GR)),
+           ('FTP', 'files', PU, LP, lambda x, y: folder(x, y, .58, PU)),
+           ('VoIP', 'voice calls', RD, LR, lambda x, y: mobile(x, y, .6, RD))]
+    for i, (a, b, c, f, icon) in enumerate(svc):
         x = 140 + i * 207
-        rect(x - 85, 60, 170, 80, f, c); Tb(x, 95, a, 21, c); Tn(x, 122, b, 16, c)
-        AR(x, 142, x, 206, c, 4, 12)
-    Tb(450, 38, 'Services that RUN ON the Internet', 19, IN)
+        card(x - 88, 52, 176, 140, f, c); icon(x, 98, ); Tb(x, 160, a, 20, c); Tn(x, 181, b, 15, c)
+        AR(x, 196, x, 238, c, 4, 12)
+    card(40, 244, 820, 110, LB_, BL)
+    globe(118, 299, .78, BL, 'white')
+    Tb(500, 290, 'INTERNET: the network of networks', 22, BL)
+    Tn(500, 320, 'cables, routers, computers and phones joined all over the world', 16, BL)
     save('ch4/01_internet_www', W, H)
 
 def web_works():
-    W, H = 900, 400
-    node(140, 250, 200, 110, LO, OR, '', 18); Tb(140, 225, 'Browser', 21, OR); Tn(140, 252, '(client)', 16, OR)
-    TT(140, 285, 'www.abc.com', 15, OR)
-    node(450, 70, 220, 74, LP, PU, '', 18); Tb(450, 64, 'DNS server', 20, PU); TT(450, 90, 'www.abc.com → 1.2.3.4', 14, PU)
-    node(760, 250, 200, 110, LB_, BL, '', 18); Tb(760, 225, 'Web server', 21, BL); Tn(760, 252, '1.2.3.4', 16, BL)
-    TT(760, 282, 'index.html', 15, BL)
-    AR(95, 194, 330, 72, PU, 4, 12); N(180, 118, '1', PU); Tn(160, 150, 'IP of www.abc.com?', 15, PU, 'end')
-    AR(372, 108, 190, 196, PU, 4, 12); N(300, 166, '2', PU); Tn(322, 192, '1.2.3.4', 15, PU, 'start')
-    AR(245, 232, 655, 232, OR, 4, 12); N(450, 208, '3', OR); Tn(450, 254, 'HTTP request: send index.html', 16, OR)
-    AR(655, 290, 245, 290, BL, 4, 12); N(450, 315, '4', BL); Tn(450, 345, 'HTTP response: the HTML file', 16, BL)
-    N(80, 340, '5', GR); Tb(100, 346, 'shows the page', 17, GR, 'start')
+    W, H = 900, 420
+    laptop(140, 232, 1.25, OR); Tb(140, 318, 'Browser (client)', 18, OR); TT(140, 342, 'www.abc.com', 15, OR)
+    server(450, 72, .78, PU); Tb(510, 62, 'DNS server', 19, PU, 'start'); TT(510, 88, 'www.abc.com → 1.2.3.4', 14, PU, 'start')
+    server(760, 232, 1.05, BL); Tb(760, 318, 'Web server', 18, BL); TT(760, 342, '1.2.3.4', 15, BL)
+    doc(852, 250, .5, BL, 'HTML')
+    AR(120, 178, 400, 62, PU, 4, 12); N(205, 116, '1', PU); Tn(185, 150, 'IP of www.abc.com?', 15, PU, 'end')
+    AR(418, 108, 186, 196, PU, 4, 12); N(320, 170, '2', PU); Tn(342, 196, '1.2.3.4', 15, PU, 'start')
+    AR(225, 222, 695, 222, OR, 4, 12); N(450, 198, '3', OR); Tn(450, 248, 'HTTP request: send index.html', 16, OR)
+    AR(695, 282, 225, 282, BL, 4, 12); N(450, 306, '4', BL); Tn(450, 336, 'HTTP response: the HTML file', 16, BL)
+    N(300, 388, '5', GR); Tb(322, 394, 'the browser draws the page', 17, GR, 'start')
     save('ch4/02_web_works', W, H)
 
 def static_dynamic():
-    W, H = 900, 400
-    Tb(30, 40, 'Static website', 21, OR, 'start')
-    node(120, 110, 170, 70, LO, OR, 'Browser', 19)
-    node(450, 110, 210, 70, LB_, BL, 'Web server', 19)
-    AR(210, 98, 340, 98, IN, 3.4, 11); AR(340, 124, 210, 124, IN, 3.4, 11)
-    rect(600, 80, 150, 60, 'white', LG); TT(675, 106, 'page.html', 15); Tn(675, 128, 'ready-made', 14)
-    line(556, 110, 598, 110)
-    Tn(450, 172, 'Every visitor gets the same stored file. Fast, no database.', 16, IN)
-    Tb(30, 232, 'Dynamic website', 21, GR, 'start')
-    node(120, 300, 170, 70, LO, OR, 'Browser', 19)
-    node(450, 300, 210, 70, LGn, GR, '', 19); Tb(450, 296, 'Web server', 19, GR); TT(450, 320, 'PHP / ASP', 14, GR)
-    node(760, 300, 170, 70, LP, PU, 'Database', 19); TT(760, 350, 'MySQL', 14, PU)
-    AR(210, 288, 340, 288, IN, 3.4, 11); AR(340, 314, 210, 314, IN, 3.4, 11)
-    AR(560, 288, 672, 288, IN, 3.4, 11); AR(672, 314, 560, 314, IN, 3.4, 11)
-    Tn(450, 372, 'The page is built when asked, from the data. Changes with the user.', 16, IN)
+    W, H = 900, 430
+    Tb(30, 34, 'Static website', 21, OR, 'start')
+    laptop(120, 110, .8, OR); Tn(120, 165, 'Browser', 15, OR)
+    server(450, 108, .75, BL); Tn(450, 165, 'Web server', 15, BL)
+    AR(185, 98, 400, 98, IN, 3.4, 11); AR(400, 122, 185, 122, IN, 3.4, 11)
+    doc(690, 108, .7, OR, 'HTML'); Tn(690, 165, 'page.html (ready-made)', 15, IN)
+    dash([(500, 108), (650, 108)], LG, 2.4)
+    Tn(450, 196, 'Every visitor gets the same stored file. Fast, no database.', 16, IN)
+    Tb(30, 248, 'Dynamic website', 21, GR, 'start')
+    laptop(120, 322, .8, OR); Tn(120, 377, 'Browser', 15, OR)
+    server(450, 320, .75, GR); Tn(450, 377, 'Web server + PHP / ASP', 15, GR)
+    database(760, 320, .65, PU); Tn(760, 377, 'Database (MySQL)', 15, PU)
+    AR(185, 310, 400, 310, IN, 3.4, 11); AR(400, 334, 185, 334, IN, 3.4, 11)
+    AR(500, 310, 712, 310, IN, 3.4, 11); AR(712, 334, 500, 334, IN, 3.4, 11)
+    Tn(450, 412, 'The page is built when asked, from the data. Changes with the user.', 16, IN)
     save('ch4/03_static_dynamic', W, H)
 
 def structures():
@@ -104,12 +109,12 @@ def structures():
     save('ch4/04_structures', W, H)
 
 def ftp():
-    W, H = 900, 260
-    node(150, 130, 220, 120, LO, OR, '', 18); Tb(150, 122, 'Your computer', 20, OR); Tn(150, 150, '(local)', 16, OR)
-    node(750, 130, 220, 120, LB_, BL, '', 18); Tb(750, 122, 'Server', 20, BL); Tn(750, 150, '(remote)', 16, BL)
-    AR(270, 95, 630, 95, GR, 5, 15); Tb(450, 80, 'Upload: send a file to the server', 17, GR)
-    AR(630, 170, 270, 170, PU, 5, 15); Tb(450, 205, 'Download: take a file from the server', 17, PU)
-    Tn(450, 245, 'Both use FTP (File Transfer Protocol). Example software: WS_FTP, FileZilla.', 16, IN)
+    W, H = 900, 300
+    monitor(150, 120, 1.25, OR); Tb(150, 210, 'Your computer', 19, OR); Tn(150, 234, '(local)', 15, OR)
+    server(750, 120, 1.15, BL); Tb(750, 210, 'Server', 19, BL); Tn(750, 234, '(remote)', 15, BL)
+    AR(240, 95, 670, 95, GR, 5, 15); doc(455, 95, .42, GR); Tb(455, 52, 'Upload: send a file to the server', 17, GR)
+    AR(670, 165, 240, 165, PU, 5, 15); doc(455, 165, .42, PU); Tb(455, 222, 'Download: take a file from the server', 17, PU)
+    Tn(450, 282, 'Both use FTP (File Transfer Protocol). Example software: WS_FTP, FileZilla.', 16, IN)
     save('ch4/05_ftp', W, H)
 
 def ip():
@@ -134,46 +139,53 @@ def ip():
     save('ch4/06_ip', W, H)
 
 def domain_tree():
-    W, H = 900, 400
-    node(450, 40, 90, 40, LG, IN, '. (root)', 15)
+    W, H = 900, 420
+    globe(450, 42, .5, IN); Tn(490, 48, '(root)', 15, IN, 'start')
     tl = [('.com', 110), ('.org', 230), ('.edu', 350), ('.net', 470), ('.bd', 640)]
-    for t, x in tl: line(450, 60, x, 104); node(x, 120, 84, 34, LO, OR, t, 16, True)
-    for t, x in (('gov.bd', 530), ('ac.bd', 640), ('com.bd', 750)): line(640, 137, x, 182); node(x, 198, 96, 34, LB_, BL, t, 15, True)
-    line(530, 215, 530, 258); node(530, 276, 190, 34, LGn, GR, 'dhakaboard.gov.bd', 15, True)
-    line(530, 293, 530, 334); node(530, 352, 230, 34, LP, PU, 'www.dhakaboard.gov.bd', 15, True)
-    line(110, 137, 110, 182); node(110, 198, 120, 34, LB_, BL, 'google.com', 15, True)
-    Tb(890, 125, 'top level', 15, OR, 'end'); Tb(890, 203, '2nd level', 15, BL, 'end')
-    Tb(890, 281, 'the name', 15, GR, 'end'); Tb(890, 357, 'host', 15, PU, 'end')
-    Tn(200, 300, 'Read a domain from right to left:', 15, IN); Tn(200, 324, 'country → category → name → host', 15, IN)
+    for t, x in tl: line(450, 66, x, 120); node(x, 138, 84, 34, LO, OR, t, 16, True)
+    for t, x in (('gov.bd', 530), ('ac.bd', 640), ('com.bd', 750)): line(640, 155, x, 200); node(x, 216, 96, 34, LB_, BL, t, 15, True)
+    line(530, 233, 530, 276); node(530, 294, 190, 34, LGn, GR, 'dhakaboard.gov.bd', 15, True)
+    line(530, 311, 530, 352); node(530, 370, 230, 34, LP, PU, 'www.dhakaboard.gov.bd', 15, True)
+    line(110, 155, 110, 200); node(110, 216, 120, 34, LB_, BL, 'google.com', 15, True)
+    Tb(890, 143, 'top level', 15, OR, 'end'); Tb(890, 221, '2nd level', 15, BL, 'end')
+    Tb(890, 299, 'the name', 15, GR, 'end'); Tb(890, 375, 'host', 15, PU, 'end')
+    Tn(200, 318, 'Read a domain from right to left:', 15, IN); Tn(200, 342, 'country → category → name → host', 15, IN)
     save('ch4/07_domain_tree', W, H)
 
 def url():
     W, H = 900, 300
     segs = [('https://', RD), ('www', PU), ('.', IN), ('dhakaboard', GR), ('.gov', OR), ('.bd', BL), ('/result/', IN), ('index.html', IN)]
-    cw = 18.4; x = 450 - cw * sum(len(s) for s, _ in segs) / 2; pos = []
+    cw = 16.2; tot = cw * sum(len(s) for s, _ in segs); x = 470 - tot / 2; pos = []
+    shadow(x - 62, 92, tot + 84, 56, 28); rect(x - 62, 92, tot + 84, 56, 'white', LG, 28, 2.4)
+    lock(x - 34, 120, .34, GR)
     for s, c in segs:
-        TT(x, 130, s, 31, c, 'start'); pos.append((x, x + cw * len(s))); x += cw * len(s)
+        TT(x, 130, s, 27, c, 'start'); pos.append((x, x + cw * len(s))); x += cw * len(s)
     lab = [(0, 'protocol', RD), (1, 'subdomain', PU), (3, 'second-level', GR), (4, 'category', OR), (5, 'country code', BL), (6, 'directory path', IN), (7, 'file', IN)]
     for k, (i, t, c) in enumerate(lab):
-        a, b = pos[i]; brace(a + 2, b - 2, 145, c)
-        y = 195 if k % 2 == 0 else 225
-        line((a + b) / 2, 166, (a + b) / 2, y - 18, c, 1.6); Tb((a + b) / 2, y, t, 15, c)
-    a, b = pos[1][0], pos[5][1]; brace(a, b, 100, IN, True); Tb((a + b) / 2, 66, 'domain name', 18, IN)
-    Tn(450, 280, 'URL = Uniform Resource Locator: the full address of one file on the web', 16, IN)
+        a, b = pos[i]; brace(a + 2, b - 2, 156, c)
+        y = 205 if k % 2 == 0 else 235
+        line((a + b) / 2, 177, (a + b) / 2, y - 18, c, 1.6); Tb((a + b) / 2, y, t, 15, c)
+    a, b = pos[1][0], pos[5][1]; brace(a, b, 84, IN, True); Tb((a + b) / 2, 52, 'domain name', 18, IN)
+    Tn(450, 285, 'URL = Uniform Resource Locator: the full address of one file on the web', 16, IN)
     save('ch4/08_url', W, H)
 
 def publish():
-    W, H = 900, 330
-    steps = [('1', 'Design the', 'webpages', OR, LO), ('2', 'Register a', 'domain name', PU, LP), ('3', 'Buy web', 'hosting', BL, LB_),
-             ('4', 'Upload files', 'with FTP', GR, LGn), ('5', 'Submit to a', 'search engine', RD, LR)]
-    for i, (n, a, b, c, f) in enumerate(steps):
+    W, H = 900, 400
+    steps = [('1', 'Design the', 'web pages', OR, LO, lambda x, y: code(x, y, .72, OR)),
+             ('2', 'Register a', 'domain name', PU, LP, lambda x, y: tag(x, y, .72, PU, '.bd')),
+             ('3', 'Buy web', 'hosting', BL, LB_, lambda x, y: server(x, y, .66, BL)),
+             ('4', 'Upload files', 'with FTP', GR, LGn, lambda x, y: cloud(x, y, .78, GR, 'up')),
+             ('5', 'Submit to a', 'search engine', RD, LR, lambda x, y: magnifier(x, y, .64, RD))]
+    for i, (n, a, b, c, f, icon) in enumerate(steps):
         x = 95 + i * 177
-        rect(x - 78, 40, 156, 90, f, c); N(x, 40, n, c); Tb(x, 86, a, 16, c); Tb(x, 110, b, 16, c)
-        if i < 4: AR(x + 80, 85, x + 97, 85, IN, 3, 9)
-    Tb(450, 180, 'Then anyone can visit:', 17, IN)
-    node(200, 255, 200, 70, LO, OR, 'User + browser', 17); node(700, 255, 200, 70, LB_, BL, 'Web server', 17)
-    AR(302, 243, 598, 243, IN, 3.4, 11); AR(598, 268, 302, 268, IN, 3.4, 11)
-    Tn(450, 233, 'URL, HTTP request', 15, IN); Tn(450, 292, 'the webpage', 15, IN)
+        card(x - 80, 36, 160, 160, f, c); badge(x, 36, 'Step ' + n, c, 14); icon(x, 95)
+        Tb(x, 152, a, 16, c); Tb(x, 175, b, 16, c)
+        if i < 4: AR(x + 82, 116, x + 95, 116, IN, 3, 9)
+    Tb(450, 232, 'Then anyone can visit:', 17, IN)
+    person(110, 320, .7, OR); laptop(200, 322, .8, OR); Tn(160, 386, 'User + browser', 15, OR)
+    server(720, 316, .75, BL); doc(790, 330, .4, BL, 'HTML'); Tn(740, 386, 'Web server', 15, BL)
+    AR(265, 304, 670, 304, IN, 3.4, 11); AR(670, 334, 265, 334, IN, 3.4, 11)
+    Tn(468, 292, 'URL, HTTP request', 15, IN); Tn(468, 358, 'the web page', 15, IN)
     save('ch4/09_publish', W, H)
 
 def element():
@@ -215,20 +227,21 @@ def block_inline():
     save('ch4/12_block_inline', W, H)
 
 def paths():
-    W, H = 900, 360
-    rows = [(0, 'college/', 'folder', LG), (1, 'index.html', 'you are here', OR), (1, 'about.html', '', IN), (1, 'images/', 'folder', LG),
-            (2, 'logo.png', '', IN), (1, 'pages/', 'folder', LG), (2, 'contact.html', '', IN)]
-    for i, (lv, n, note, c) in enumerate(rows):
-        y = 50 + i * 40; x = 40 + lv * 36
-        if lv: P([(x - 22, y - 30), (x - 22, y - 6), (x - 6, y - 6)], LG, 2)
-        TT(x, y, n, 18, OR if note == 'you are here' else (BL if n.endswith('/') else IN), 'start')
-        if note == 'you are here': Tn(x + 140, y, '← you are here', 15, OR, 'start')
-    Tb(640, 40, 'Relative path, from index.html', 17, GR)
+    W, H = 900, 380
+    rows = [(0, 'college/', 'folder'), (1, 'index.html', 'you are here'), (1, 'about.html', ''), (1, 'images/', 'folder'),
+            (2, 'logo.png', ''), (1, 'pages/', 'folder'), (2, 'contact.html', '')]
+    for i, (lv, n, note) in enumerate(rows):
+        y = 52 + i * 44; x = 40 + lv * 40
+        if lv: P([(x - 22, y - 36), (x - 22, y - 6), (x - 6, y - 6)], LG, 2)
+        (folder(x + 12, y - 6, .3, '#f2a93b') if note == 'folder' else doc(x + 12, y - 6, .28, OR if note else BL))
+        TT(x + 34, y, n, 18, OR if note == 'you are here' else IN, 'start')
+        if note == 'you are here': Tn(x + 170, y, '← you are here', 15, OR, 'start')
+    card(450, 22, 430, 210, LGn, GR); Tb(665, 50, 'Relative path, from index.html', 17, GR)
     for i, (h, m) in enumerate((('about.html', 'same folder'), ('images/logo.png', 'into a folder'), ('pages/contact.html', 'into a folder'))):
-        TT(470, 78 + i * 32, h, 16, GR, 'start'); Tn(880, 78 + i * 32, m, 14, IN, 'end')
-    Tb(640, 196, 'From pages/contact.html:', 15, GR); TT(470, 226, '../index.html', 16, GR, 'start'); Tn(880, 226, '.. = one folder up', 14, IN, 'end')
-    Tb(640, 280, 'Absolute path: the full address', 17, RD)
-    TT(470, 310, 'https://www.college.edu.bd/about.html', 13, RD, 'start'); TT(470, 336, 'C:\\college\\about.html', 15, RD, 'start')
+        TT(470, 84 + i * 30, h, 16, GR, 'start'); Tn(866, 84 + i * 30, m, 14, IN, 'end')
+    Tb(665, 186, 'From pages/contact.html:', 15, GR); TT(470, 214, '../index.html', 16, GR, 'start'); Tn(866, 214, '.. = one folder up', 14, IN, 'end')
+    card(450, 250, 430, 110, LR, RD); Tb(665, 278, 'Absolute path: the full address', 17, RD)
+    TT(470, 310, 'https://www.college.edu.bd/about.html', 14, RD, 'start'); TT(470, 340, 'C:\\college\\about.html', 15, RD, 'start')
     save('ch4/13_paths', W, H)
 
 def table_merge():
@@ -259,13 +272,13 @@ def spacing():
     save('ch4/15_spacing', W, H)
 
 def layout():
-    W, H = 640, 330
-    rect(20, 20, 600, 290, 'white', LG)
-    B(40, 36, 560, 50, LB_, BL, 'Header: title, logo', z=17, c=BL)
-    B(40, 94, 560, 36, LP, PU, 'Navigation: links to pages', z=16, c=PU)
-    B(40, 138, 140, 110, LGn, GR, 'Sidebar', z=16, c=GR)
-    B(188, 138, 412, 110, LO, OR, 'Main content', z=18, c=OR)
-    B(40, 256, 560, 40, '#eef1f4', IN, 'Footer: copyright, contact', z=16)
+    W, H = 660, 380
+    browser(20, 16, 620, 344, 'www.college.edu.bd')
+    B(40, 66, 580, 50, LB_, BL, 'Header: title, logo', z=17, c=BL)
+    B(40, 124, 580, 36, LP, PU, 'Navigation: links to pages', z=16, c=PU)
+    B(40, 168, 150, 120, LGn, GR, 'Sidebar', z=16, c=GR)
+    B(198, 168, 422, 120, LO, OR, 'Main content', z=18, c=OR)
+    B(40, 296, 580, 44, '#eef1f4', IN, 'Footer: copyright, contact', z=16)
     save('ch4/16_layout', W, H)
 
 def grid_method():

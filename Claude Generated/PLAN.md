@@ -6,7 +6,7 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 
 | Chapter | File | Status |
 | --- | --- | --- |
-| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt 2026-12-21 (55 pages, old 79); waits for Miad's review |
+| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt 2026-12-21 (75 pages, old 79: textbook mistakes flagged, 13 table practices, 4-page mini project, icon figures); waits for Miad's review |
 | 5 C Programming | `Chapter5_C_Programming.tex` | to rebuild from `../Archive/Chapters/Chapter5.tex` |
 | 6 Database | `Chapter6_Database.tex` | waits for Miad's approval of 4 and 5 |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |

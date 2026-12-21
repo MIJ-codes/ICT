@@ -6,6 +6,10 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{3}}{}
 \chapter{Web Design and HTML}\label{c4}
 
+\begin{infobox}
+\textbf{Textbook mistakes:} where the textbook is wrong, its words are kept and marked in a red \textbf{Textbook mistake} box, with the correct fact. Exam questions are set from the textbook, so know what it says, and know the correct fact too.
+\end{infobox}
+
 % =====================================================================
 \section{Web Basics}\label{c4-basics}
 
@@ -68,6 +72,10 @@
 
 \subsection{Kinds of websites}\label{c4-kinds}
 
+\begin{itemize}
+    \item \textbf{Why have a website:} open 24 hours, seen from the whole world, cheap advertising, quick notices, online sales and services.
+\end{itemize}
+
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-kinds]
 {Websites by purpose.}
@@ -86,9 +94,6 @@
 \WMCplain Portal & \miadlink{def:portal}{many services in one place} \\ \hline
 \end{wmctable}
 
-\begin{itemize}
-    \item \textbf{Why have a website:} open 24 hours, seen from the whole world, cheap advertising, quick notices, online sales and services.
-\end{itemize}
 
 \subsection{Browsers and search engines}\label{c4-browser}
 
@@ -232,6 +237,8 @@
     \item \textbf{Rules:} only letters, digits and hyphens (\texttt{-}); a hyphen \textbf{cannot} be at the start or the end; each part at most 63 characters; no spaces; capital and small letters are the same. A name is unique: first come, first served.
 \end{itemize}
 
+\bookwrong{``It can be started and ended with a hyphen.'' And: ``Domain name must be in between 63 characters. But, it has to be 67 letters with a dot.''}{A hyphen can be \textbf{inside} a name, never at its start or end (\texttt{dhaka-board.com} is fine, \texttt{-dhaka.com} is not). Each part between dots has at most 63 characters; the whole name at most 253.}
+
 \subsection{URL}\label{c4-url}
 
 \begin{itemize}
@@ -343,9 +350,11 @@
 
 \begin{itemize}
     \item \termdef{def:html}{HTML (HyperText Markup Language)}: the language of web pages. It \textbf{marks up} text with \miadlink{def:tag}{tags}, telling the browser what each part is (a heading, a paragraph, a picture).
-    \item \textbf{History:} Tim Berners-Lee made it in 1990 at CERN. It spread with the \textbf{Mosaic} browser of NCSA (USA). Versions: HTML 2.0 (1995), 3.2 (Jan 1997), 4.0 (Dec 1997), 4.01 (1999), HTML5 (2014), \textbf{HTML 5.2 (Dec 2017)}, the last numbered version; since 2019 HTML is a ``living standard'' that keeps growing.
+    \item \textbf{History:} Tim Berners-Lee made it in 1990 at CERN. It spread with the \textbf{Mosaic} browser of NCSA (USA). Versions: HTML 2.0 (1995), 3.2 (Jan 1997), 4.0 (Dec 1997), 4.01 (1999), HTML5 (2014), 5.1 (2016), \textbf{HTML 5.2 (Dec 2017)}.
     \item HTML alone makes \miadlink{c4-static}{static} pages. CSS adds style; JavaScript and server programs make them interactive and dynamic.
 \end{itemize}
+
+\bookwrong{``The latest version, HTML 5.2, was released in December 2017.''}{HTML 5.2 was the last \textbf{numbered} version. Since 2019 HTML is a ``living standard'': it keeps changing, with no version numbers.}
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-htmlpm]
@@ -541,11 +550,15 @@
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-fontsize]
-{Font sizes in the browser (measured in Chrome).}
+{Font sizes in the browser (measured in Chrome). 1 point = $\frac{1}{72}$ inch.}
 {|L{3.2cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|}
 {\tblcolhdcell{size} & \tblcolhdcell{1} & \tblcolhdcell{2} & \tblcolhdcell{3} & \tblcolhdcell{4} & \tblcolhdcell{5} & \tblcolhdcell{6} & \tblcolhdcell{7}}
-\WMCplain pixels & 10 & 13 & \textbf{16} & 18 & 24 & 32 & 48 \\ \hline
+\WMCplain same as & $-2$ & $-1$ & default & $+1$ & $+2$ & $+3$ & $+4$ \\ \hline
+\WMCshade pixels & 10 & 13 & \textbf{16} & 18 & 24 & 32 & 48 \\ \hline
+\WMCplain points & 7.5 & 10 & \textbf{12} & 13.5 & 18 & 24 & 36 \\ \hline
 \end{wmctable}
+
+\bookwrong{default size = 12 points; ``in every plus font size will increase by 2 points'': \texttt{+1} = 14 pt, \texttt{-1} = 10 pt, sizes 8 to 36 pt, and \texttt{size=+3} gives 18 pt.}{the default (size 3) is 12 pt, but the steps are \textbf{not} equal (table above): \texttt{+1} = 13.5 pt, \texttt{+2} = 18 pt, \texttt{+3} = \textbf{24 pt}, size 7 = 36 pt; size 1 = 7.5 pt.}
 
 \begin{itemize}
     \item \textbf{Colours} can be written 3 ways:
@@ -568,6 +581,8 @@
 \WMCplain aqua & \texttt{\#00FFFF} & fuchsia & \texttt{\#FF00FF} & purple & \texttt{\#800080} \\ \hline
 \WMCshade teal & \texttt{\#008080} &  &  &  &  \\ \hline
 \end{wmctable}
+
+\bookwrong{in the hex table, ``Green = \texttt{\#00FF00}''. And about rgb: ``It's preferable not to use it because all browsers do not support it.''}{\texttt{\#00FF00} is the colour named \textbf{lime}. The colour named \texttt{green} is \texttt{\#008000} (darker). Every browser today supports \texttt{rgb()}.}
 
 \begin{itemize}
     \item \textbf{The \texttt{style} attribute} (CSS inside a tag) is the modern way:
@@ -665,6 +680,8 @@
 
 \htmlexample{16_ol}{16\_ol.html}
 
+\bookwrong{Practice-17 writes \texttt{<ol type="a" start="5">} and shows the list as a, b, c.}{\texttt{start="5"} starts at the 5th letter: e, f, g. (Above, \texttt{start="4"} starts at iv.)}
+
 \htmlexample{17_ul}{17\_ul.html}
 
 \begin{itemize}
@@ -708,11 +725,13 @@
 \htmlexample{20_links}{20\_links.html}
 
 \begin{itemize}
-    \item \textbf{Email link:} \texttt{href="mailto:info@college.edu.bd"} opens the email program with this address filled in. No \texttt{http} in front.
+    \item \textbf{Email link:} \texttt{href="mailto:info@college.edu.bd"} opens the email program with this address filled in.
     \item \textbf{Bookmark (link inside a page):} name a place with \texttt{<a name="c4">} (or \texttt{id="c4"} on any tag), then link to it with \texttt{href="\#c4"}. On another page: \texttt{href="page.html\#c4"}.
 \end{itemize}
 
 \htmlexample{21_bookmark}{21\_bookmark.html}
+
+\bookwrong{the email link example \texttt{<a href="http:/mailto:...">}.}{\texttt{mailto:} is a protocol of its own: write \texttt{href="mailto:name@site.com"} with \textbf{no} \texttt{http} in front. \texttt{http:/mailto:} does not open an email.}
 
 % =====================================================================
 \section{Images}\label{c4-images}
@@ -903,7 +922,7 @@
 
 \FigMid[fig:c4-grid]{.95}{Figures/ch4/17_grid_method.pdf}{Practice 1 drawn on its grid.}
 
-\begin{examplebox}[Practice 1]
+\begin{examplebox}[Practice 1 (textbook Practice-3)]
 \textbf{Question:} Write the HTML for the table in \figref{fig:c4-grid}.
 
 \textbf{Thinking:} 4 columns, 5 rows. ``Harry Porter'' covers 3 columns: \texttt{colspan="3"}. ``Compulsory'' covers rows 2--4: \texttt{rowspan="3"}, so rows 3 and 4 write only one cell each. ``Bangla'', ``English'', ``ICT'' each cover 3 columns.
@@ -911,7 +930,7 @@
 
 \htmlexample{38_practice_subjects}{38\_practice\_subjects.html}
 
-\begin{examplebox}[Practice 2]
+\begin{examplebox}[Practice 2 (textbook Practice-7)]
 \textbf{Question:} Write the HTML for the table below: 4 columns, 4 rows; Section ``A'' is shared by the first two students.
 
 \textbf{Thinking:} ``A'' covers rows 2--3: \texttt{rowspan="2"} in row 2, so row 3 writes 3 cells, not 4.
@@ -919,7 +938,7 @@
 
 \htmlexample{39_practice_section}{39\_practice\_section.html}
 
-\begin{examplebox}[Practice 3]
+\begin{examplebox}[Practice 3 (textbook Practice-8)]
 \textbf{Question:} Write the HTML for the SPORTS table below.
 
 \textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: \texttt{align="center"} on each \tg{tr}.
@@ -927,13 +946,101 @@
 
 \htmlexample{40_practice_sports}{40\_practice\_sports.html}
 
-\begin{examplebox}[Practice 4]
+\begin{examplebox}[Practice 4 (textbook Practice-20)]
 \textbf{Question:} Write the HTML for the Number Table below.
 
 \textbf{Thinking:} grid of 4 columns and 4 rows. N: \texttt{rowspan="3"}. B: \texttt{colspan="2"}. E: \texttt{rowspan="4"} (the full height). R: \texttt{colspan="3"} in row 4. Cells written per row: 3, 2, 2, 1.
 \end{examplebox}
 
 \htmlexample{41_practice_number}{41\_practice\_number.html}
+
+\subsection{More practice: one new idea each}\label{c4-more-tables}
+
+\begin{itemize}
+    \item The textbook has 22 practice problems and 2 class works. Each example below adds \textbf{one new idea}. The others repeat an idea already shown:
+    \begin{itemize}
+        \item Practice-4 and 13: plain rowspan, colspan and row height, as in Practices 2 and 4 and the \texttt{valign} example.
+        \item Practice-14, 15, 18: the same ideas as Practices 6 and 7 below.
+        \item Practice-1, 5, 6, 10, 11 are lists and text formatting, not tables (\miadlink{c4-lists}{lists}, \miadlink{c4-format}{formatting}; $a^3+a_3$ is in the formatting example).
+        \item Practice-17 (a picture, a table and a list of links on one page) is what the \miadlink{c4-project}{mini project} does.
+    \end{itemize}
+\end{itemize}
+
+\begin{examplebox}[Practice 5 (textbook Class Work 1): anything can go inside a cell]
+\textbf{Question:} ``Bangladesh'' is red; ``Google'' links to \texttt{www.google.com}. Write the HTML.
+
+\textbf{Thinking:} a cell (\tg{td}) can hold any tag: \tg{font}, \tg{strike}, \tg{i}, \tg{u}, \tg{sub}, a whole \tg{ul}, an \tg{a}, an \tg{img}. The picture covers all 4 rows: \texttt{rowspan="4"}.
+\end{examplebox}
+
+\htmlexample{51_cell_content}{51\_cell\_content.html}
+
+\begin{examplebox}[Practice 6 (textbook Practice-9): lists inside cells]
+\textbf{Question:} Write the HTML for the table of subjects of the 3 groups.
+
+\textbf{Thinking:} one row of headers, then one row with 3 cells; each cell holds a whole list: \tg{ol} (1, 2, 3), \tg{ul} (bullets), \tg{ol type="a"} (a, b, c).
+\end{examplebox}
+
+\htmlexample{52_cell_lists}{52\_cell\_lists.html}
+
+\begin{examplebox}[Practice 7 (textbook Practice-2): a picture in a tall cell]
+\textbf{Question:} Write the HTML for the Test Result table with a picture on its right.
+
+\textbf{Thinking:} the picture's cell is as tall as all 6 rows: write it \textbf{once}, in row 1, with \texttt{rowspan="6"}. Rows 2--6 then write only their 4 cells.
+\end{examplebox}
+
+\htmlexample{53_cell_image}{53\_cell\_image.html}
+
+\begin{examplebox}[Practice 8 (textbook Practice-12): rowspan with valign]
+\textbf{Question:} Write the HTML; ``101'' sits at the top of its cell and ``Accessories'' at the bottom.
+
+\textbf{Thinking:} a tall (rowspan) cell has free space, so \texttt{valign} shows: \texttt{valign="top"} on 101 (2 rows), \texttt{valign="bottom"} on Accessories (3 rows). The picture covers 4 rows. Cells per row: 4, 3, 1, 2.
+\end{examplebox}
+
+\htmlexample{54_valign}{54\_valign.html}
+
+\begin{examplebox}[Practice 9 (textbook Practice-22): empty cells, sup and sub]
+\textbf{Question:} Write the HTML; the table is 25\% of the page wide.
+
+\textbf{Thinking:} the 2 empty cells get \texttt{\&nbsp;}. $(A+B)^2$ and R each cover 2 rows. \texttt{width="25\%"} is a quarter of the window, so the headings wrap onto two lines.
+\end{examplebox}
+
+\htmlexample{55_empty_cells}{55\_empty\_cells.html}
+
+\begin{examplebox}[Practice 10 (textbook Practice-16): a list in a tall cell, and align]
+\textbf{Question:} Write the HTML for the BANGLADESH table.
+
+\textbf{Thinking:} the Rivers cell (with its list) covers 3 rows. ``Mymensingh Division'' covers 2 columns, centred. \texttt{align="left"} and \texttt{"right"} place each district inside its cell.
+\end{examplebox}
+
+\htmlexample{56_rowspan_list}{56\_rowspan\_list.html}
+
+\begin{examplebox}[Practice 11 (textbook Practice-21, Fig. 2): a pure grid puzzle]
+\textbf{Question:} Write the HTML for the letter table: b is 2 cells wide, f is 3 cells tall, g is 2 cells tall.
+
+\textbf{Thinking:} grid of 3 columns and 4 rows. Row 1: a, b (\texttt{colspan="2"}). Row 2: c, d, f (\texttt{rowspan="3"}). Row 3: g (\texttt{rowspan="2"}), e. Row 4: only h, because g and f are already there. Cells per row: 2, 3, 2, 1.
+\end{examplebox}
+
+\htmlexample{57_letter_grid}{57\_letter\_grid.html}
+
+\bookwrong{in the code of Practice-21, \texttt{<td rowppan="2"> g </td>}.}{\texttt{rowspan}. A misspelt attribute is simply ignored by the browser (no error), so the table comes out wrong.}
+
+\begin{examplebox}[Practice 12 (textbook Class Work 2): rows become columns]
+\textbf{Question:} If all rows became columns and all columns became rows, how would the table look? Write both.
+
+\textbf{Thinking:} draw both grids. The first row becomes the first column. So every \texttt{colspan} becomes a \texttt{rowspan}, and every \texttt{rowspan} becomes a \texttt{colspan}: ``Student'' (3 columns wide) becomes 3 rows tall; ``Jamuna'' (2 rows tall) becomes 2 columns wide.
+\end{examplebox}
+
+\htmlexample{59_swap}{59\_swap.html}
+
+\begin{examplebox}[Practice 13 (textbook Practice-19): the hardest one]
+\textbf{Question:} Write the HTML for the ``My Website'' table.
+
+\textbf{Thinking:} grid of 5 columns and 6 rows. Row 1: ``My Website'', \texttt{colspan="5"}. Row 2: Bd. College, the list and the picture each cover rows 2--6 (\texttt{rowspan="5"}); between them, Chemistry and Teachers. Rows 3--6: only the 2 middle cells each.
+\end{examplebox}
+
+\htmlexample{58_challenge}{58\_challenge.html}
+
+\bookwrong{the code of Practice-19 puts the picture in row 1 with \texttt{rowspan="6"}, gives ``My Website'' only \texttt{colspan="4"}, and leaves out the Chemistry--Teachers row.}{that code does not draw the textbook's own picture. The code above does: it was checked in Chrome.}
 
 % =====================================================================
 \section{Page Layout and CSS}\label{c4-layout}
@@ -1037,6 +1144,8 @@
 
 \htmlexample{48_textarea}{48\_textarea.html}
 
+\bookwrong{``According to the default value, \texttt{<textarea>} has a height of 4 rows and a width of 40 characters.''}{without \texttt{rows} and \texttt{cols}, a textarea is \textbf{2 rows} high and \textbf{20 characters} wide (the HTML standard; checked in Chrome).}
+
 % =====================================================================
 \Needspace{6\baselineskip}
 \section{Other Tags}\label{c4-other}
@@ -1060,20 +1169,33 @@
 \htmlexample{49_other_tags}{49\_other\_tags.html}
 
 % =====================================================================
+\clearpage
 \section{Mini Project: A Student Forum Website}\label{c4-project}
 
 \begin{itemize}
-    \item \textbf{Goal:} a 4-page website for an ICT student forum, in one folder:
-    \begin{itemize}
-        \item \texttt{index.html}: the home page; introduces the forum.
-        \item \texttt{service.html}: the services of the forum (a list).
-        \item \texttt{link.html}: useful links (education board, results).
-        \item \texttt{contact.html}: the leaders' names and contacts (a table).
-    \end{itemize}
+    \item \textbf{Goal:} a 4-page website for an ICT student forum. It uses most of this chapter at once.
+    \item \textbf{Folders:} the 4 pages are in \texttt{project/}; the pictures are in \texttt{assets/}, one folder up, so the pages use the \miadlink{fig:c4-paths}{relative path} \texttt{../assets/banner.jpg}.
     \item \textbf{Structure:} \miadlink{c4-structure}{hierarchical}. The same menu is on every page, so every page links to every other page and back home.
-    \item \textbf{Tags used:} \tg{img} for the banner, \tg{table} for the menu, \tg{a} for the links, \tg{h2} and \tg{p} for the text. Below is \texttt{index.html}; the other 3 pages copy its banner and menu and change only the content.
+    \item \textbf{Same on every page:} the head, the banner picture, the menu table and the footer (copy and paste them). Only the middle part changes.
 \end{itemize}
 
-\htmlexamplewide{50_project_home}{Student Forum}
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-project]
+{The 4 pages and what each one uses.}
+{|L{2.8cm}|L{4.2cm}|L{8.8cm}|}
+{\tblcolhdcell{Page} & \tblcolhdcell{Shows} & \tblcolhdcell{Tags and attributes it uses}}
+\WMCplain \texttt{index.html} & the home page & \tg{img} banner, menu \tg{table}, \tg{marquee}, \tg{h2 align}, picture with \texttt{align="right"} and \texttt{hspace}, \tg{b}, \tg{br clear="all"} (moves the line below the picture), \tg{hr}, \texttt{\&copy;} \\ \hline
+\WMCshade \texttt{service.html} & the services & \tg{ol} with a nested \tg{ul type="circle"} \\ \hline
+\WMCplain \texttt{link.html} & useful links & \tg{ul type="square"}, external links with \texttt{target="\_blank"}, \tg{i} \\ \hline
+\WMCshade \texttt{contact.html} & leaders and a message form & a \tg{table} with \texttt{bgcolor} and \texttt{cellpadding}, \texttt{mailto:} links, a \tg{form} with text, email, \tg{textarea} and submit \\ \hline
+\end{wmctable}
+
+\htmlexample{project/index}{Student Forum: Home}
+
+\htmlexample{project/service}{Student Forum: Service}
+
+\htmlexample{project/link}{Student Forum: Link}
+
+\htmlexample{project/contact}{Student Forum: Contact}
 
 \end{document}

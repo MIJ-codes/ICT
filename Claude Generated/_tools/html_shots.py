@@ -10,8 +10,8 @@ SRC = os.path.normpath(os.path.join(HERE, '..', 'html'))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'Figures', 'ch4', 'html'))
 CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 WIDTH = 560                       # CSS pixels
-WIDE = {'42_div_layout': 760, '50_project_home': 760}   # pages that need a wider window
-WAIT = {'15_marquee': 3000}       # ms of page time before the shot (moving text)
+WIDE = {'42_div_layout': 760}   # pages that need a wider window (project/ pages are 760 too)
+WAIT = {'15_marquee': 3000, 'project/index': 6000}       # ms of page time before the shot (moving text)
 HEIGHT = {'25_bg_image': 150, '29_frameset': 200}   # pages that fill the window: fixed height (CSS px)
 SKELETON = '<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<title>{t}</title>\n</head>\n<body>\n{b}\n</body>\n</html>\n'
 os.makedirs(OUT, exist_ok=True)
@@ -21,14 +21,16 @@ def title_of(text, stem):
     return stem + '.html'
 
 def shoot(path):
-    stem = os.path.splitext(os.path.basename(path))[0]
+    stem = os.path.relpath(path, SRC)[:-5].replace('\\', '/')   # e.g. 12_style or project/index
+    name = os.path.basename(stem)
     text = open(path, encoding='utf-8').read()
     full = text.lstrip().lower().startswith(('<!doctype', '<html', '<frameset'))
     page = path
     if not full:
-        page = os.path.join(SRC, '_render_' + stem + '.html')
-        open(page, 'w', encoding='utf-8').write(SKELETON.format(t=stem + '.html', b=text.rstrip()))
-    w = WIDE.get(stem, WIDTH); png = os.path.join(OUT, stem + '.png')
+        page = os.path.join(os.path.dirname(path), '_render_' + name + '.html')
+        open(page, 'w', encoding='utf-8').write(SKELETON.format(t=name + '.html', b=text.rstrip()))
+    w = 760 if stem.startswith('project/') else WIDE.get(stem, WIDTH); png = os.path.join(OUT, stem + '.png')
+    os.makedirs(os.path.dirname(png), exist_ok=True)
     prof = os.path.join(tempfile.gettempdir(), 'ict_html_shots')
     cmd = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2',
            f'--window-size={w},1400', f'--virtual-time-budget={WAIT.get(stem, 1500)}', '--user-data-dir=' + prof,
@@ -45,9 +47,9 @@ def shoot(path):
     bottom = min(im.height, (box[3] if box else 60) + 24)
     if stem in HEIGHT: bottom = HEIGHT[stem] * 2
     im.crop((0, 0, im.width, max(bottom, 80))).save(png)
-    return stem, title_of(text, stem)
+    return stem, title_of(text, name)
 
 if __name__ == '__main__':
     stems = sys.argv[1:]
-    files = [os.path.join(SRC, s + '.html') for s in stems] if stems else sorted(glob.glob(os.path.join(SRC, '[0-9]*.html')))
+    files = [os.path.join(SRC, s + '.html') for s in stems] if stems else sorted(glob.glob(os.path.join(SRC, '[0-9]*.html'))) + sorted(glob.glob(os.path.join(SRC, 'project', '*.html')))
     for f in files: print(*shoot(f))

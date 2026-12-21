@@ -58,6 +58,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 2. Move files, never delete them. Old material goes to `../Archive/`.
 3. Commit and push (`origin` = MIJ-codes/ICT) after every major change.
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
+   After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
 6. Chapter 6 (Database) is written only after Miad approves the new Chapters 4 and 5.
 

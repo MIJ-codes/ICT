@@ -129,3 +129,14 @@
         \includegraphics[width=\linewidth]{Figures/ch4/html/#1.png}%
     \end{browseroutput}%
     \end{minipage}\par}
+
+% \bookwrong{what the textbook says}{what is correct}: the textbook's statement is kept (exams are set from it) and marked.
+\newcommand{\bookwrong}[2]{%
+    \par\noindent\begin{minipage}{\linewidth}% kept on one page
+    \begin{alertbox}[Textbook mistake:]
+    \begin{itemize}
+        \item \textbf{The textbook says:} #1
+        \item \textbf{Correct:} #2
+    \end{itemize}
+    \end{alertbox}
+    \end{minipage}\par}
