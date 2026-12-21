@@ -615,10 +615,9 @@ def run(meta):
 
 # ---------------------------------------------------------------- LaTeX
 def write(meta, variants):
-    # One program box (\begin{programbox} of style/ictboxes.tex):
-    #   row 1: question + [ algorithm | flowchart ] (or the chart under the algorithm when it is wide), one block
-    #   row 2: [ code | output ]; two short codes (for/while ...) side by side, each with its output under it;
-    #          a long code full width, allowed to run on to the next page.
+    # One program box (\cprogbox of style/ictgrid.tex): four framed parts, Algorithm, Flowchart, C code, Output.
+    # Two parts side by side have the same width (half the box); a long code, or a wide chart, goes full width.
+    # \cprogbox measures the room left on the page and places the parts (see style/ictgrid.tex).
     # \cprogT and \cprogQ (title, question) are set by \cprogx{name}{title}{question} in the chapter.
     os.makedirs(GEN, exist_ok=True)
     name = meta['name']
@@ -627,63 +626,38 @@ def write(meta, variants):
     tz, W, H, L = flowchart(tree)
     pdf = chart(name, tz)
     steps = '\n'.join(r'    \item ' + a for a in alg)
-    BOXW = 17.2                     # text width inside the program box, cm
-    CH = 0.185                      # width of one \small typewriter character at 11pt, cm
-    MINALG = 6.0                    # the algorithm needs at least this much beside the chart
+    COL = 7.9                       # inside one half-width part box, cm
+    FULL = 16.0                     # inside a full-width part box, cm
+    HALFCH = 41                     # characters of code that fit one half-width code box
     sc = float(meta['scale']) if 'scale' in meta else 1.0
     sc = min(sc, 15.0 / H)          # a block taller than the page makes LaTeX loop: never more than 15 cm
-    side = (BOXW - MINALG - 1.0) / W
-    if side >= 0.7 and meta.get('side') != 'no':
-        sc = min(sc, side, max(0.75, 8.5 / H))   # a shorter first block leaves less blank space at a page end
-        kind = 'pair'
+    if COL / W >= 0.75 and meta.get('side') != 'no':
+        sc = min(sc, COL / W)
+        kind = 'half'
     else:
-        sc = min(sc, (BOXW - 0.4) / W, max(0.55, (21.0 - 3.5 - 0.62 * len(alg)) / H))
-        kind = 'stack'
+        sc = min(sc, FULL / W)
+        kind = 'full'
     pic = '\\includegraphics[scale=%.2f]{%s}' % (sc - 0.004, pdf)
-    row1 = '\\prog%s{\n%s}{%s}' % (kind, steps, pic)
     head = [f'% made by _tools/c5.py from _tools/c/{name}.c: do not edit']
     # algorithm + flowchart only (used before C is taught), in an Example box
-    # (\progflowbox measures the room: a block that does not fit may run on, the chart under the steps)
     open(os.path.join(GEN, name + '_flow.tex'), 'w', encoding='utf-8').write('\n'.join(head + [
-        '\\progflowbox{%s}{\n%s}{%s}' % (kind, steps, pic)]) + '\n')
+        '\\cflowbox{%s}{\n%s}{%s}' % (kind, steps, pic)]) + '\n')
     allv = [meta] + variants
     for v in allv:
         out, _ = v['_run']
         os.makedirs(os.path.join(GEN, 'src'), exist_ok=True)
         open(os.path.join(GEN, 'src', v['name'] + '.c'), 'w', encoding='utf-8').write(v['code'])
         open(os.path.join(GEN, 'src', v['name'] + '.txt'), 'w', encoding='utf-8').write(out)
-    def dims(v):
-        ml = max(len(l.expandtabs(4)) for l in v['code'].split('\n'))
+    def args(v):
+        ml = max(len(l.rstrip().expandtabs(4)) for l in v['code'].split('\n'))
         ot = v['_run'][0].replace('@[', '').replace(']@', '')
-        return ml * CH + 1.2, max(len(l) for l in ot.split('\n')) * CH + 0.9, v['code'].count('\n') + 1
-    def code(v, w='\\linewidth'):
+        ol = max(len(l) for l in ot.split('\n'))
+        w = 'half' if ml <= HALFCH and ol <= HALFCH else 'full'
         lab = 'C code' + (' (' + tex(v['variant']) + ')' if v.get('variant') else '')
-        return '\\codebox[%s]{%s}{Figures/ch5/gen/src/%s.c}{vscodeC}{\\detokenize{%s.c}}' % (w, lab, v['name'], v['name'])
-    def output(v, w='\\linewidth'):
-        return '\\outputbox[%s]{Figures/ch5/gen/src/%s.txt}' % (w, v['name'])
-    # the code row side by side (used when it fits on the page) ...
-    side_rows = []
-    half = (BOXW - 0.5) / 2
-    if len(allv) >= 2 and all(dims(v)[0] <= half and dims(v)[1] <= half for v in allv):
-        for i in range(0, len(allv), 2):
-            pair = allv[i:i + 2]
-            cols = [code(v) + '\n' + output(v) for v in pair] + ([''] if len(pair) == 1 else [])
-            side_rows.append('\\progcode{0.485\\linewidth}{%%\n%s}{%%\n%s}' % (cols[0], cols[1]))
-    # ... and one under the other, each code at its own width, able to run on to the next page
-    stack_rows = []
-    for v in allv:
-        cw, ow, n = dims(v)
-        w = '%.3f\\linewidth' % (min(max(cw, ow, 7.0), BOXW) / BOXW)
-        stack_rows.append(code(v, w) + '\n' + output(v, w))
-        if not side_rows or len(allv) == 1:
-            pass
-    if not side_rows:
-        if len(allv) == 1 and dims(meta)[0] + dims(meta)[1] + 0.5 <= BOXW:
-            cw = dims(meta)[0]
-            side_rows.append('\\progcode{%.3f\\linewidth}{%%\n%s}{%%\n%s}' % (cw / BOXW, code(meta), output(meta)))
-        else:
-            side_rows = stack_rows
-    o = head + ['\\progbox{%s}{\n%s}{%s}{%%\n%s}{%%\n%s}' % (kind, steps, pic, '\n'.join(side_rows), '\n\\medskip\n'.join(stack_rows))]
+        return '{%s}{%s}{Figures/ch5/gen/src/%s.c}{\\detokenize{%s.c}}{Figures/ch5/gen/src/%s.txt}' % (
+            w, lab, v['name'], v['name'], v['name'])
+    more = ''.join('\n\\cpcode' + args(v) for v in variants)
+    o = head + ['\\cprogbox{%s}{\n%s}{%s}%s{%s}' % (kind, steps, pic, args(meta), more)]
     open(os.path.join(GEN, name + '.tex'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
     return alg, W, H
 

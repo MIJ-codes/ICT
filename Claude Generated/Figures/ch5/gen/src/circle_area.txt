@@ -1,2 +1,2 @@
 Enter the radius: @[5]@
-Area of the circle = 78.54
+Area = 78.54

@@ -4,13 +4,13 @@ int main()
 {
     float x, len, area;
 
-    printf("Length of the rope (metre): ");
+    printf("Rope length (metre): ");
     scanf("%f", &x);
     // one round = circumference = 2 pi r
     len = 2 * 3.1416 * x;
-    // the grass it can reach = pi r squared
+    // grass it can reach = pi r squared
     area = 3.1416 * x * x;
-    printf("Length of the path = %.2f metre\n", len);
-    printf("Area = %.2f square metre\n", area);
+    printf("Path = %.2f m\n", len);
+    printf("Area = %.2f sq m\n", area);
     return 0;
 }

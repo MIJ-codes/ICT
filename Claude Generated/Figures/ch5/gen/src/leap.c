@@ -7,14 +7,15 @@ int main()
     printf("Enter a year: ");
     scanf("%d", &y);
 
-    // leap: by 400, or by 4 but not by 100
-    if ((y % 400 == 0) || (y % 100 != 0 && y % 4 == 0))
+    // leap: by 400, or by 4 not by 100
+    if ((y % 400 == 0) ||
+        (y % 100 != 0 && y % 4 == 0))
     {
-        printf("%d is a leap year.\n", y);
+        printf("%d: leap year\n", y);
     }
     else
     {
-        printf("%d is not a leap year.\n", y);
+        printf("%d: not leap year\n", y);
     }
     return 0;
 }

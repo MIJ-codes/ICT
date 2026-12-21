@@ -7,6 +7,6 @@ int main()
     printf("Enter length and width: ");
     scanf("%d %d", &a, &b);
     area = a * b;
-    printf("Area of the rectangle = %d\n", area);
+    printf("Area = %d\n", area);
     return 0;
 }

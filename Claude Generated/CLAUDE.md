@@ -29,8 +29,12 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   `style/miad-boxes.tex`, colours from `style/ictcolors.tex` (template colours with a new hue). No window bars, no
   `\htmlblocktitle` (swirly arrow) titles. Program box (amber, like Example), syntax box (slate, like Theorem),
   framed code / output / browser boxes with one slim slate header.
-- **One program box for every language** (HTML, C, later SQL): the amber Program box holds the code box and the
-  output; only the output differs (terminal for C, browser window for HTML). The Example box is not used for code.
+- **One program box for every language** (HTML, C, later SQL): the amber Program box holds framed parts, each
+  with the same slim header, the header exactly as wide as its body (`style/ictgrid.tex`): Algorithm, Flowchart,
+  code, Output (terminal for C, browser window for HTML). Two parts side by side have the same width; parts in
+  one row get the same height. The Example box is not used for code.
+- **Box headers:** the title is in the header line (Program, Example, Q&A, Syntax), not a line in the body;
+  the Program number is centred in its tablet.
 - **Textbook mistakes:** `\bookwrong{says}{correct}`; several in one place go into one box
   (`\begin{bookmistakes} \mistake{..}{..} ... \end{bookmistakes}`): two alert boxes never touch.
 - **Tables:** `wmctable` with `|L{..}|` dividers, a header in every column, caption ending in a full stop, and the
@@ -62,13 +66,17 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Flow words: `in`, `out`, `set`, `next` (loop update), `proc`, `if`/`elif`/`else`, `while`, `do`...`while`, `forever`,
   `break`, `continue`; `//` splits a long condition into two lines. Styles: `style/c5chart.tex`.
 - Syntax boxes: `\begin{csyntax}{title}{chart}` (general flowchart from `SYNTAX` in c5.py) or `csyntaxonly`.
-- c5.py writes `\progbox` (program box): row 1 = question + [algorithm | flowchart] (chart at most 8.5 cm tall beside
-  the steps; a wide chart goes under them), row 2 = [code | output]. `\progbox` measures the room left on the page and
-  chooses: if a block does not fit, the chart goes under the steps and/or the output under the code (both can break),
-  but only when the empty space saved is bigger than the height added. `\cprogflowx` (algorithm + flowchart only,
-  before C) writes `\progflowbox`, an Example box with the same choice.
+- c5.py writes `\cprogbox` (style/ictgrid.tex): rows [Algorithm | Flowchart] and [C code | Output]; with one
+  half-width code and a tall flowchart, two columns [Algorithm, C code | Flowchart, Output] when that saves 1.5 cm.
+  A wide flowchart (scale under 0.75 at half width) or a code line over 41 characters goes full width (a
+  full-width code can run on to the next page). `\cprogbox` measures the room on the page first: the question and
+  the first block must fit, or the box starts on the next page (`\ictneed`, which takes a heading along); a code
+  row that would not fit goes full width when 4 cm or more is left. `\cprogflowx` (before C) writes `\cflowbox`,
+  an Example box with the same first block.
+- Code lines at most 41 characters (half a program box): comments above the line, short `printf` messages.
+  Only hello.c, sum2.c (line-by-line teaching comments), sizes.c (quoted by a textbook-mistake box),
+  vowel.c, tri_area3.c and alphabet.c (output) stay full width.
 - A program goes after the topic it applies, and only when every idea in it has been taught.
-- Keep code lines short (comments above the line, `_tools/c5_fixcomments.py`): narrow code lets two programs share a page.
 
 ## HTML (Chapter 4)
 
@@ -76,10 +84,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
   (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
 - Every example is one Program box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
-  pair: code up to 18 lines and 39 characters (longer lines wrap at half width), code and page side by side; when that
+  pair: code lines up to 39 characters, [HTML code | browser] side by side, the same width and height; when that
   does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added).
-  stack: code full width (the code box can break), the page centred under it at the same size as side by side
-  (every shot is a 560-px window, so text size is the same in every example).
+  stack: code full width (it can run on), the page centred under it at its side-by-side size (every shot is a
+  560-px window, so text size is the same in every example). Sample of all layouts: `Sample_Layout.tex`.
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
@@ -99,7 +107,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   (thousands of empty pages): c5.py caps chart height and estimates block height.
 - 2026-12-21: A tcolorbox `title code` is not drawn on the first part of a broken box: draw headers with
   `overlay unbroken and first`.
-- 2026-12-21: Measuring room on the page needs `\ictroom` (runs the page builder first); an Example box adds 82pt
-  (space above, header tab, title line, padding) to its content.
+- 2026-12-21: Measuring room on the page needs `\ictroom` (runs the page builder first); a Program box adds about
+  63pt (space above, header, padding) to its content: estimates use 75pt, or a block that "fits by 1pt" jumps a page.
+- 2026-12-21: A box ignores the depth of its last line: end a row of top-aligned minipages with `\par\kern0pt`.
+  tcolorbox's space before a box removes a negative glue just above it: protect it with a penalty.
+- 2026-12-21: Never pass scratch registers (`\dimen0`) or a macro named like a length (`\ictR`) into tcolorbox options.
 - 2026-12-21: longtable put a caption alone on a new page when the rows fit but the caption did not: patched in
   `style/ict.tex` (split the page; `\tablastrule` forbids the break before the caption).

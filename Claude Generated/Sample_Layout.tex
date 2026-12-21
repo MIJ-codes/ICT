@@ -1,0 +1,28 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Sample for Miad: program boxes with four framed parts (for approval).
+\setcounter{chapter}{5}
+\section*{Sample: program boxes with four parts}
+
+\subsection*{1. Before C: algorithm and flowchart only (Example box, title in the header)}
+\cprogflowx{even_odd}{Selection: even or odd}{Read a number and print whether it is even or odd.}
+
+\subsection*{2. A short program: two rows, each row the same height}
+\cprogx{feet_m}{Feet to metres}{Read a length in feet and print it in metres.}
+
+\subsection*{3. A loop: the flowchart is tall, so the code moves up beside it}
+\cprogx{sum_odd}{Sum of the odd numbers $1 + 3 + 5 + \dots$}{Add the odd numbers up to 100; \texttt{continue} skips the even ones.}
+
+\subsection*{4. The same algorithm, two codes}
+\cprogx{sum_n_for}{Sum of the series $1 + 2 + 3 + \dots + n$}{Read \texttt{n} and add 1 to \texttt{n}, with \texttt{for} and with \texttt{while}.}
+
+\subsection*{5. A wide flowchart and a long code: full width}
+\cprogx{vowel}{Vowel or consonant}{Read a letter and print whether it is a vowel.}
+
+\subsection*{6. HTML: code and page side by side, the same width and height}
+\htmlex[pair]{03_headings}{Headings \tg{h1} to \tg{h6}}{}
+
+\htmlex[stack]{38_practice_subjects}{Practice 1 (textbook Practice-3)}{\textbf{Question:} Write the HTML for the table in the figure.
+
+\textbf{Thinking:} 4 columns, 5 rows. ``Harry Porter'' covers 3 columns: \texttt{colspan="3"}.}
+\end{document}

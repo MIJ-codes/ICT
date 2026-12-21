@@ -1,2 +1,2 @@
 Enter length and width: @[12 5]@
-Area of the rectangle = 60
+Area = 60

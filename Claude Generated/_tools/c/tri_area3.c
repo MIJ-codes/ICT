@@ -20,6 +20,6 @@ int main()
     s = (a + b + c) / 2;
     // Heron's formula
     area = sqrt(s * (s - a) * (s - b) * (s - c));
-    printf("Area of the triangle = %.2f\n", area);
+    printf("Area = %.2f\n", area);
     return 0;
 }

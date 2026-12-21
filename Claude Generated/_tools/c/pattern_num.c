@@ -24,7 +24,7 @@ int main()
     // outer loop: one round per line
     for (i = 1; i <= n; i++)
     {
-        // inner loop: line i has i numbers
+        // inner: line i has i numbers
         for (j = 1; j <= i; j++)
         {
             printf("%d ", j);

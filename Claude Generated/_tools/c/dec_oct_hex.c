@@ -12,10 +12,11 @@ int main()
     int a;
 
     printf("Decimal number: ");
-    scanf("%d", &a);  // %d reads a decimal number
+    // %d reads a decimal number
+    scanf("%d", &a);
     // %o prints it in octal
-    printf("Octal number: %o\n", a);
+    printf("Octal: %o\n", a);
     // %x prints it in hexadecimal
-    printf("Hexadecimal number: %x\n", a);
+    printf("Hexadecimal: %x\n", a);
     return 0;
 }

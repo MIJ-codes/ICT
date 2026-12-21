@@ -7,13 +7,14 @@ int main()
     printf("Enter three numbers: ");
     scanf("%d %d %d", &a, &b, &c);
 
-    max = a;      // first guess: a is the largest
-    // b is bigger than the largest so far
+    // first guess: a is the largest
+    max = a;
+    // b beats the largest so far
     if (b > max)
     {
         max = b;
     }
-    // c is bigger than the largest so far
+    // c beats the largest so far
     if (c > max)
     {
         max = c;

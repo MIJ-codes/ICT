@@ -10,7 +10,7 @@ again:
     scanf("%d", &x);
     if (x < 0)
     {
-        printf("Negative number not allowed.\n");
+        printf("No negatives\n");
         goto again;
     }
 

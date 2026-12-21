@@ -6,7 +6,8 @@ int main()
 
     printf("Enter the radius: ");
     scanf("%f", &r);
-    area = 3.1416 * r * r;  // area = pi r squared
-    printf("Area of the circle = %.2f\n", area);
+    // area = pi r squared
+    area = 3.1416 * r * r;
+    printf("Area = %.2f\n", area);
     return 0;
 }

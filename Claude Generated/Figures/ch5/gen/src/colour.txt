@@ -1,8 +1,8 @@
-First letter of Red, White or Black: @[r]@
+Enter R, W or B: @[r]@
 You chose Red.
 
-First letter of Red, White or Black: @[b]@
+Enter R, W or B: @[b]@
 You chose Black.
 
-First letter of Red, White or Black: @[g]@
+Enter R, W or B: @[g]@
 Wrong choice!

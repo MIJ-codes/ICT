@@ -7,7 +7,7 @@ int main()
     printf("Enter a number: ");
     scanf("%d", &n);
 
-    // every if is checked; only a true one prints
+    // each if is tested; true ones print
     if (n > 0)
     {
         printf("%d is positive.\n", n);

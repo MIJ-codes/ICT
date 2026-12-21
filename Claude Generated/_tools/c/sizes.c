@@ -11,7 +11,7 @@ int main()
 {
     int c, i, f, d;
 
-    // sizeof gives the number of bytes a type uses
+    // sizeof: bytes a type uses
     c = sizeof(char);
     i = sizeof(int);
     f = sizeof(float);

@@ -7,11 +7,12 @@ int main()
 
     printf("Enter a string: ");
     gets(str);
-    // every letter to capital (upper case)
+    // every letter to capital
     strupr(str);
     printf("Upper case: ");
     puts(str);
-    strlwr(str);  // every letter to small letter
+    // every letter to small letter
+    strlwr(str);
     printf("Lower case: ");
     puts(str);
     return 0;

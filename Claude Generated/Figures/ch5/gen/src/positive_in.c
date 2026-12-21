@@ -7,7 +7,7 @@ int main()
     // no condition: an infinite loop
     for ( ; ; )
     {
-        printf("Enter a positive number: ");
+        printf("A positive number: ");
         scanf("%d", &a);
         if (a < 0)
         {

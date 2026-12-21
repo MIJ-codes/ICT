@@ -1,2 +1,2 @@
-Temperature in Fahrenheit: @[98.6]@
-Temperature in Celsius = 37.00
+Fahrenheit: @[98.6]@
+Celsius = 37.00

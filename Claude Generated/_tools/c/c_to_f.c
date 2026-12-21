@@ -16,6 +16,6 @@ int main()
     scanf("%f", &c);
     // C/5 = (F - 32)/9, so F = 9C/5 + 32
     f = 9 * c / 5 + 32;
-    printf("Temperature in Fahrenheit = %.2f\n", f);
+    printf("Fahrenheit = %.2f\n", f);
     return 0;
 }

@@ -1,2 +1,2 @@
 Temperature in Celsius: @[37]@
-Temperature in Fahrenheit = 98.60
+Fahrenheit = 98.60

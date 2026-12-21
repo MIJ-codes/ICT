@@ -20,7 +20,7 @@ int main()
 
     switch (ch)
     {
-        // a case with no break runs into the next
+        // no break: runs on to next case
         case 'a':
         case 'A':
         case 'e':
@@ -31,10 +31,10 @@ int main()
         case 'O':
         case 'u':
         case 'U':
-            printf("%c is a vowel.\n", ch);
+            printf("%c: vowel\n", ch);
             break;
         default:
-            printf("%c is a consonant.\n", ch);
+            printf("%c: consonant\n", ch);
     }
     return 0;
 }

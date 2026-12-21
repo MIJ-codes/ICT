@@ -1,15 +1,10 @@
 % made by _tools/c5.py from _tools/c/leap_ladder.c: do not edit
-\progbox{pair}{
+\cprogbox{half}{
     \item Start.
     \item Input y.
     \item If y \% 400 == 0, go to Step 4; otherwise go to Step 5.
     \item Print \textquotedbl{}Leap year\textquotedbl{}. Go to Step 8.
     \item If y \% 100 $\ne$ 0 and y \% 4 == 0, go to Step 6; otherwise go to Step 7.
     \item Print \textquotedbl{}Leap year\textquotedbl{}. Go to Step 8.
-    \item Print \textquotedbl{}Not a leap year\textquotedbl{}.
-    \item Stop.}{\includegraphics[scale=1.00]{Figures/ch5/gen/charts/leap_ladder.pdf}}{%
-\progcode{0.565\linewidth}{%
-\codebox[\linewidth]{C code}{Figures/ch5/gen/src/leap_ladder.c}{vscodeC}{\detokenize{leap_ladder.c}}}{%
-\outputbox[\linewidth]{Figures/ch5/gen/src/leap_ladder.txt}}}{%
-\codebox[0.565\linewidth]{C code}{Figures/ch5/gen/src/leap_ladder.c}{vscodeC}{\detokenize{leap_ladder.c}}
-\outputbox[0.565\linewidth]{Figures/ch5/gen/src/leap_ladder.txt}}
+    \item Print \textquotedbl{}Not leap year\textquotedbl{}.
+    \item Stop.}{\includegraphics[scale=0.83]{Figures/ch5/gen/charts/leap_ladder.pdf}}{half}{C code}{Figures/ch5/gen/src/leap_ladder.c}{\detokenize{leap_ladder.c}}{Figures/ch5/gen/src/leap_ladder.txt}{}

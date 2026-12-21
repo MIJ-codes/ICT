@@ -7,7 +7,7 @@ int main()
     printf("Enter two numbers: ");
     scanf("%d %d", &a, &b);
 
-    // work on copies: a and b are needed at the end
+    // copies: a, b are needed at the end
     x = a;
     y = b;
     // after this loop x is the GCD

@@ -6,7 +6,8 @@ int main()
 
     printf("Enter inches: ");
     scanf("%f", &inch);
-    cm = inch * 2.54;  // 1 inch = 2.54 centimetres
+    // 1 inch = 2.54 centimetres
+    cm = inch * 2.54;
     printf("Centimetre = %.2f\n", cm);
     return 0;
 }

@@ -7,7 +7,7 @@ int main()
     printf("Enter marks: ");
     scanf("%d", &m);
 
-    // checked from the top: the first true one wins
+    // from the top: first true one wins
     if (m >= 80)
     {
         printf("Grade: A+\n");

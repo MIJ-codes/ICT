@@ -4,7 +4,7 @@ int main()
 {
     char ch;
 
-    printf("First letter of Red, White or Black: ");
+    printf("Enter R, W or B: ");
     scanf("%c", &ch);
 
     switch (ch)

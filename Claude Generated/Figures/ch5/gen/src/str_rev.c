@@ -7,7 +7,7 @@ int main()
 
     printf("Enter a string: ");
     gets(str);
-    // reverses the string in its own place
+    // reverses the string in place
     strrev(str);
     printf("Reverse: ");
     puts(str);

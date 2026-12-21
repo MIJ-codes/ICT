@@ -6,7 +6,7 @@ flow:
   forever
     in x
     if x < 0
-      out "Negative number not allowed"
+      out "No negatives"
       continue
     break
   set fact = 1, i = 2
@@ -27,7 +27,7 @@ again:
     scanf("%d", &x);
     if (x < 0)
     {
-        printf("Negative number not allowed.\n");
+        printf("No negatives\n");
         goto again;
     }
 

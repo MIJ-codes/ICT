@@ -1,5 +1,5 @@
 Enter a year: @[2024]@
-February 2024 has 29 days.
+Feb 2024: 29 days
 
 Enter a year: @[2025]@
-February 2025 has 28 days.
+Feb 2025: 28 days

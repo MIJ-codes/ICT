@@ -606,27 +606,11 @@
     \item For Unicode, two things are needed: \texttt{<meta charset="UTF-8">} in the head, and the file saved with \textbf{Encoding: UTF-8}.
 \end{itemize}
 
+% the Bangla line is a picture (pdfLaTeX cannot typeset Bangla): the listing has it as an escape, |...|
 \begin{programbox}[Bangla text in a web page]{}
-\noindent
-\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
-\begin{codeframe}{HTML code}{13\_bangla.html}
-\begin{lstlisting}[style=htmlide,escapechar=|,frame=none,backgroundcolor={},xleftmargin=6mm,xrightmargin=0pt,framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt]
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Bangla Text</title>
-</head>
-<body>
-    <p>|\raisebox{-0.3ex}{\includegraphics[height=1.15em]{Figures/ch4/bangla_text.png}}|</p>
-</body>
-</html>
-\end{lstlisting}
-\end{codeframe}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
-\browserbox{13\_bangla.html}{Figures/ch4/html/13_bangla.png}
-\end{minipage}\par
+\def\ictpartC#1#2{\partcode{#1}{#2}{HTML code}{Figures/ch4/13_bangla_listing.html}{htmlide,escapechar=|}{13\_bangla.html}}%
+\def\ictpartD#1#2{\partweb{#1}{#2}{13\_bangla.html}{Figures/ch4/html/13_bangla.png}}%
+\ictrow\ictpartC\ictpartD
 \end{programbox}
 
 % =====================================================================
@@ -1117,7 +1101,6 @@
 \htmlex[stack]{49_other_tags}{Other form tags}{}
 
 % =====================================================================
-\clearpage
 \section{Mini Project: A Student Forum Website}\label{c4-project}
 
 \begin{itemize}

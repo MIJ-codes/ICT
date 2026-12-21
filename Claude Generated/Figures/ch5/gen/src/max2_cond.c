@@ -7,7 +7,7 @@ int main()
     printf("Enter two numbers: ");
     scanf("%d %d", &a, &b);
 
-    // if a > b is true, max = a; otherwise max = b
+    // a > b true: max = a; else max = b
     max = (a > b) ? a : b;
     printf("Larger = %d\n", max);
     return 0;

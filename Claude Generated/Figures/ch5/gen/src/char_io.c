@@ -5,7 +5,7 @@ int main()
     char ch;
 
     printf("Input one character: ");
-    // reads ONE character from the keyboard
+    // reads ONE character (keyboard)
     ch = getchar();
     printf("Output: ");
     putchar(ch);  // prints ONE character

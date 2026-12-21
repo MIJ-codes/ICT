@@ -19,7 +19,7 @@ int main()
     printf("Enter two numbers: ");
     scanf("%d %d", &a, &b);
 
-    // (a, b) becomes (b, a % b) until b is 0
+    // (a, b) -> (b, a % b) until b is 0
     while (b != 0)
     {
         r = a % b;

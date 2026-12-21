@@ -1,8 +1,8 @@
 Enter a year: @[2024]@
-2024 is a leap year.
+2024: leap year
 
 Enter a year: @[1900]@
-1900 is not a leap year.
+1900: not leap year
 
 Enter a year: @[2000]@
-2000 is a leap year.
+2000: leap year

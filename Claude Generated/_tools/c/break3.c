@@ -19,7 +19,7 @@ int main()
         printf("%d\n", a);
         if (a == 3)
         {
-            // leave the loop now; 4, 5, 6 are never printed
+            // leave: 4, 5, 6 never print
             break;
         }
     }

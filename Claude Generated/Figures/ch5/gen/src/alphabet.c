@@ -4,7 +4,7 @@ int main()
 {
     char ch;
 
-    // a char is a number (its ASCII code),
+    // a char is a number (ASCII code),
     // so it can count too
     for (ch = 'a'; ch <= 'z'; ch++)
     {

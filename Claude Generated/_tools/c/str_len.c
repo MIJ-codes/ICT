@@ -7,7 +7,8 @@ flow:
   out len
 @*/
 #include <stdio.h>
-#include <string.h>  // strlen() is in string.h
+// strlen() is in string.h
+#include <string.h>
 
 int main()
 {
@@ -16,8 +17,9 @@ int main()
 
     printf("Enter a string: ");
     gets(str);
-    // counts the characters (the space too, not '\0')
+    // counts characters, spaces too;
+    // the end mark '\0' is not counted
     len = strlen(str);
-    printf("Length of the string = %d\n", len);
+    printf("Length = %d\n", len);
     return 0;
 }

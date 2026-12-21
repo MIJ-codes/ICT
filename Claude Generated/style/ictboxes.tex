@@ -3,13 +3,11 @@
 % bottom line and pins, with new colours (style/ictcolors.tex, made from the template's colours)
 % and their own header shapes and pins (style/assets/miad-art/program-code, syntax-braces).
 %
-%   \begin{programbox}[title]{question}  \progpair{steps}{chart pdf}  \progcode{width}{code}{output} \end{programbox}
-%       a member of the Example / Q&A family: amber, "Program 5.3" tablet, </> pin
+%   \begin{programbox}[title]{}   a member of the Example / Q&A family: amber, "Program 5.3" tablet, </> pin,
+%       the title in the header; its parts (Algorithm, Flowchart, code, Output / browser) are in style/ictgrid.tex
 %   \begin{syntaxbox}{statement}{chart} code \end{syntaxbox}   a member of the Theorem / Summary family: slate, { } pin
 %   \begin{syntaxonly}{statement} code \end{syntaxonly}        the same box, syntax only
-%   \codebox[options]{label}{source file}{listing style}{file name shown}   the framed code box with a slim slate header
-%   \outputbox{file}                        the dark terminal with the same header ("Output")
-%   \browserbox{page name}{screenshot}      the page under a light address bar, with room around the screenshot
+%   \codehead, \codestrip                  the slim slate header strip of every part box
 %   \begin{bookmistakes} \mistake{says}{correct} ... \end{bookmistakes}   all textbook mistakes of one place, one alert box
 
 \input{style/ictcolors.tex}
@@ -28,7 +26,13 @@
 \newcommand{\miadprogramdisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
 \tcbset{miadprogramlayout/.style={left=12pt,right=10pt,top=7pt,bottom=9pt,
     before skip=10pt plus 2pt,after skip=10pt plus 2pt}}
-\tcbset{MTrialP1/.style={MTrialQ20}}
+% the title sits in the header, after the // strips; a long title wraps and the header grows with it
+\tcbset{MTrialP1/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
+  code={\MiadSetTitle{\linewidth-\MiadNumEnd-17pt-30pt-12pt}{programcolorintrotext}{\TrialTitle}{\miadprogramtitlefont}%
+   \let\MiadBodyIntro\relax},
+  lefttitle=\dimexpr\MiadNumEnd+47pt\relax, righttitle=12pt,
+  title={\phantom{\usebox{\MiadTitleBox}}}, miadmatchedheader}}
+\newcommand{\miadprogramtitlefont}{\normalfont\large\bfseries\linespread{1.04}\selectfont}
 \newdimen\MPs \newdimen\MPe
 % P1: a dark mount with the </> pin, the light word "Program", a slanted "/" seam into the dark
 % number tablet, and a slanted end followed by two thin strips, like the comment mark //.
@@ -49,123 +53,33 @@
  \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=4.4pt]\MPe,.03)--([xshift=13.4pt]\MPe,.97);
  \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MPe,0);
  \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (30pt,.5){\miadprogrambadgefont\strut\TrialLabel\strut};
- \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=8pt]\MPs,.5){\miadprogrambadgefont\strut\TrialNum\strut};
+ \node[anchor=center,inner sep=0pt,text=\MTrialfamily numbertext] at ($(\MPs,.5)!.5!(\MPe,.5)+(4.5pt,0)$){\miadprogrambadgefont\strut\TrialNum\strut};
  \ifmiadornaments\MiadArtPin{program-code}{14.4pt}{(13.5pt,.5)}{\MTrialfamily ornament}\fi
- \shade[left color=\MTrialfamily extensionleft,right color=\MTrialfamily extensionright]
-  ([xshift=26pt]\MPe,.49) rectangle ([xshift=-12pt,yshift=.48pt]1,.49);
+ \MiadDrawTitle{\dimexpr\MPe+30pt\relax}
  \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
-% #1 title, #2 question: the question is printed by \progpair, in one block with the algorithm and flowchart,
-% so a page never ends just after the question.
+% #1 title (shown in the header), #2 not used any more (the question is printed by \cprogbox / \htmlex)
 \newcommand{\progq}{}
 \newenvironment{programbox}[2][]{%
  \renewcommand{\progq}{#2}\TrialStart{P1}{program}{programcolor}{Program}{#1}}{\end{tcolorbox}}
 
-% A part's name inside the program box: a small amber tablet with the same slanted end and strip.
-\newcommand{\ppart}[1]{\par\noindent\hspace*{6pt}%
- \tikz[baseline=(t.base)]{\node[inner sep=0pt,outer sep=0pt,text opacity=0] (t) {\small\bfseries\strut #1};
-  \shade[left color=programcolortabletleft,right color=programcolortabletright]
-   ([xshift=-6pt,yshift=-2pt]t.south west)--([xshift=6pt,yshift=-2pt]t.south east)
-   --([xshift=10pt,yshift=1.5pt]t.north east)--([xshift=-6pt,yshift=1.5pt]t.north west)--cycle;
-  \shade[top color=programcolorclasptop,bottom color=programcolorclaspbottom]
-   ([xshift=8.5pt,yshift=-2pt]t.south east)--([xshift=11pt,yshift=-2pt]t.south east)
-   --([xshift=15pt,yshift=1.5pt]t.north east)--([xshift=12.5pt,yshift=1.5pt]t.north east)--cycle;
-  \node[inner sep=0pt,outer sep=0pt,text=programcolornumbertext] at (t.center) {\small\bfseries\strut #1};}%
- \par\nopagebreak\smallskip}
-\newsavebox{\progchart}
-\newlength{\progchartw}
-% row 1: the question, then [ algorithm (only as wide as its steps) | flowchart ], centred together.
-% #2 is the picture, e.g. \includegraphics[scale=0.9]{Figures/ch5/gen/charts/NAME.pdf}
-\newcommand{\progpair}[2]{%
- \sbox{\progchart}{#2}\setlength{\progchartw}{\wd\progchart}%
- \ifdim\progchartw<3.2cm\setlength{\progchartw}{3.2cm}\fi% at least as wide as the "Flowchart" tag
- \par\noindent\begin{minipage}{\linewidth}\progq\par\medskip\centering
- \begin{varwidth}[t]{\dimexpr\linewidth-\progchartw-10mm\relax}\vspace{0pt}
-  \ppart{Algorithm}{\raggedright\begin{steps}#1\end{steps}\par}
- \end{varwidth}\hspace{10mm}%
- \begin{minipage}[t]{\progchartw}\vspace{0pt}
-  \ppart{Flowchart}{\centering\usebox{\progchart}\par}
- \end{minipage}\par
- \end{minipage}\par}
-% row 1 for a wide chart: the question and the algorithm, then the flowchart centred under them
-\newcommand{\progstack}[2]{%
- \par\noindent\begin{minipage}{\linewidth}\progq\par\medskip
-  \ppart{Algorithm}{\raggedright\begin{steps}#1\end{steps}\par}\medskip
-  \ppart{Flowchart}{\centering #2\par}
- \end{minipage}\par}
-% row 2: [ code (#1 wide) | output (the rest) ]
-\newcommand{\progcode}[3]{\par\medskip\noindent
- \begin{minipage}[t]{#1}\vspace{0pt}#2\end{minipage}\hfill
- \begin{minipage}[t]{\dimexpr\linewidth-#1-5mm\relax}\vspace{0pt}#3\end{minipage}\par}
-
-% ---- choosing the layout from the room left on the page --------------------------------------------
+% ---- measuring the room left on the page (used by style/ictgrid.tex) -------------------------------------
 % A block that cannot break (side by side parts are one line) and does not fit moves to the next page and
-% leaves the rest of this page empty. So before a program or example box starts, the room left on the
-% page and the heights of its blocks are measured; when a block would not fit and the empty space would be
-% big (\ictgap or more), the box uses a layout that can run on to the next page instead.
+% leaves the rest of this page empty. So before a program box starts, the room left on the page and the
+% heights of its blocks are measured, and the layout is chosen from them.
 \newlength{\ictR}\newlength{\ictW}\newlength{\ictNeed}\newlength{\ictgap}\setlength{\ictgap}{3.5cm}
 \newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}
 % The page builder runs after a penalty: without it the box just before is not yet on the page and the
 % room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
 \makeatletter
-\newcommand{\ictroom}{\par\if@nobreak\else\penalty\z@\fi
+\newcommand{\ictroom}{\par\if@nobreak\penalty\@M\else\penalty\z@\fi
  \ifdim\pagegoal=\maxdimen\ictR=\textheight\else\ictR=\dimexpr\pagegoal-\pagetotal\relax\fi}
+% \ictneed{height}: the next block needs this much; if it is not there, the page ends here, or before the
+% heading just above (it moves to the next page with the block, never stays alone at the foot of a page)
+\newcommand{\ictneed}[1]{\par\penalty\@M\vskip#1\relax\penalty\@M\vskip-#1\relax\penalty\@M}
 \makeatother
 \newcommand{\icth}[1]{\dimexpr\ht#1+\dp#1\relax}
 % #1 width, #2 material: typeset to measure it
 \newcommand{\ictmeasure}[3]{\setbox#1\vbox{\hsize=#2\relax\linewidth=#2\relax\columnwidth=#2\relax #3}}
-\newif\ifictsplit\newif\ifictstack
-% row 1 that can break: the question, the algorithm (its steps can run on), then the flowchart
-\newcommand{\progsplitrow}[2]{%
- \progq\par\medskip
- \ppart{Algorithm}{\raggedright\begin{steps}#1\end{steps}\par}\medskip
- \ppart{Flowchart}{\centering #2\par}}
-% \progbox{pair|stack}{steps}{picture}{code row side by side}{code row stacked}: a whole program box.
-% Title and question come from \cprogT and \cprogQ. Each block is typeset once to measure it. A layout
-% that can run on to the next page is chosen only when the empty space it saves is bigger than the
-% height it adds (the flowchart under the algorithm, the output under the code).
-\newsavebox{\ictD}
-\newcommand{\progbox}[5]{%
- \ictroom
- \ictW=\dimexpr\linewidth-22pt\relax           % inside the program box (left 12pt, right 10pt)
- \renewcommand{\progq}{\cprogQ}%
- \ictmeasure{\ictA}{\ictW}{\csname prog#1\endcsname{#2}{#3}}% row 1 as one block
- \ictmeasure{\ictC}{\ictW}{\progsplitrow{#2}{#3}}%           row 1 that can run on
- \ictmeasure{\ictB}{\ictW}{#4}%                               code row side by side
- \ictmeasure{\ictD}{\ictW}{#5}%                               code row stacked
- \ictNeed=\dimexpr\icth{\ictA}+50pt\relax       % + space before the box, the header and the top padding
- \dimen2=\dimexpr\icth{\ictD}-\icth{\ictB}+.5cm\relax   % height added by stacking the code row
- \dimen4=\dimexpr\icth{\ictC}-\icth{\ictA}+\dimen2\relax % height added by splitting row 1 (and stacking)
- \ictsplitfalse\ictstackfalse
- \ifdim\ictNeed>\ictR
-   \ifdim\ictR>\dimen4 \ictsplittrue\ictstacktrue\else\ictR=\textheight\fi
- \fi
- \ifictsplit\else
-   \dimen0=\dimexpr\ictR-\ictNeed-\medskipamount\relax   % room left for the code row
-   \ifdim\icth{\ictB}>\dimen0 \ifdim\dimen0>\dimen2 \ictstacktrue\fi\fi
- \fi
- \ifdim\icth{\ictB}>\dimexpr\textheight-4cm\relax\ictstacktrue\fi
- \begin{programbox}[\cprogT]{\cprogQ}%
- \ifictsplit\progsplitrow{#2}{#3}\else\csname prog#1\endcsname{#2}{#3}\fi
- \par
- \ifictstack #5\else #4\fi
- \end{programbox}}
-
-% \progflowbox{pair|stack}{steps}{picture}: algorithm and flowchart only (before C is taught), in an
-% Example box. When the block does not fit, the flowchart goes under the steps and the box may run on,
-% if the empty space saved is bigger than the height added.
-\newcommand{\progflowbox}[3]{%
- \ictroom
- \ictW=\dimexpr\linewidth-26pt\relax           % inside the Example box (left 14pt, right 12pt)
- \renewcommand{\progq}{\cprogQ}%
- \ictmeasure{\ictA}{\ictW}{\csname prog#1\endcsname{#2}{#3}}%
- \ictmeasure{\ictC}{\ictW}{\progsplitrow{#2}{#3}}%
- \ictNeed=\dimexpr\icth{\ictA}+50pt\relax
- \ictsplitfalse
- \ifdim\ictNeed>\ictR \ifdim\ictR>\dimexpr\icth{\ictC}-\icth{\ictA}+2cm\relax\ictsplittrue\fi\fi
- \begin{examplebox}[\cprogT]\renewcommand{\progq}{\cprogQ}%
- \ifictsplit\progsplitrow{#2}{#3}\else\csname prog#1\endcsname{#2}{#3}\fi
- \end{examplebox}}
-
 % =====================================================================================
 % Code, output and browser: Miad's framed boxes, one slim header shape for all three.
 % The header is a glass strip with a small tablet at the left whose right end is a curve
@@ -199,43 +113,6 @@
   \codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}
   \draw[htmlcodeframecolor, line width=.6pt] (0,0)--(0,15pt)--(#1,15pt)--(#1,0);
  \end{tikzpicture}}
-% [#1 width, default the line], #2 label (C code, HTML code), #3 source file, #4 listing style (vscodeC or htmlide),
-% #5 file name shown
-\newcommand{\codebox}[5][\linewidth]{%
- \par\smallskip\noindent\codestrip{#1}{#2}{#5}\par\nopagebreak\vspace{-\baselineskip}\vspace{-.3pt}%
- \lstinputlisting[style=#4, frame=single, framerule=0.6pt, framesep=0pt, rulecolor=\color{htmlcodeframecolor},
-  backgroundcolor=\color{htmlcodebackgroundcolor}, xleftmargin=6mm, framexleftmargin=6mm,
-  xrightmargin=\dimexpr\linewidth-#1+3pt\relax, framexrightmargin=3pt, framextopmargin=3pt, framexbottommargin=3pt,
-  aboveskip=\baselineskip, belowskip=6pt]{#3}}
-% The same box around code typed in the chapter: \begin{codeframe}{label}{file name shown}
-% \begin{lstlisting}[style=htmlide, frame=none, backgroundcolor={}, xleftmargin=6mm, xrightmargin=0pt,
-% framexleftmargin=0pt, aboveskip=0pt, belowskip=0pt] ... \end{lstlisting} \end{codeframe}
-\newenvironment{codeframe}[3][]{%
- \sbox{\codelab}{\color{white}\footnotesize\bfseries #2}\codelabw=\dimexpr\wd\codelab+12pt\relax
- \begin{tcolorbox}[icthead, colback=htmlcodebackgroundcolor, colframe=htmlcodeframecolor,
-  left=0pt, right=4pt, top=4pt, bottom=4pt, pad at break*=4pt, #1,
-  overlay unbroken and first={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}}]}
- {\end{tcolorbox}}
-% [#1 width, default the line], #2 output file (typed input marked @[...]@ shows in yellow)
-\newcommand{\outputbox}[2][\linewidth]{%
- \sbox{\codelab}{\color{white}\footnotesize\bfseries Output}\codelabw=\dimexpr\wd\codelab+12pt\relax
- \begin{tcolorbox}[icthead, width=#1, colback=c5termbg, colframe=black!80, left=7pt, right=7pt, top=6pt, bottom=6pt,
-  overlay unbroken and first={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{black!62}{black!80}{white}{}}]
- \lstinputlisting[style=c5out]{#2}%
- \end{tcolorbox}}
-% #1 page name in the address field, #2 screenshot
-\newcommand{\browserbox}[3][\linewidth]{%
- \begin{tcolorbox}[icthead, width=#1, colback=white, colframe=htmlcodeframecolor, left=7pt, right=7pt, top=7pt, bottom=7pt,
-  overlay unbroken and first={%
-   \shade[top color=syntaxcolorheadtop,bottom color=syntaxcolorheadbottom] (title.south west) rectangle (title.north east);
-   \node[anchor=west,inner sep=0pt,text=syntaxcolortitletext] at ([xshift=7pt]title.west)
-    {\footnotesize$\leftarrow\;\rightarrow\;\circlearrowright$};
-   \draw[fill=white,draw=syntaxcolortitletext!40,rounded corners=4pt,line width=.4pt]
-    ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
-   \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #2};}]
- \includegraphics[width=\linewidth]{#3}%
- \end{tcolorbox}}
-
 % =====================================================================================
 % Syntax box: the Theorem / Summary family with its own slate plaque.
 % =====================================================================================
@@ -294,3 +171,49 @@
 % =====================================================================================
 \newenvironment{bookmistakes}{\begin{alertbox}[Textbook mistake:]\begin{itemize}}{\end{itemize}\end{alertbox}}
 \newcommand{\mistake}[2]{\item \textbf{The textbook says:} #1\par \textbf{Correct:} #2}
+
+% =====================================================================================
+% Example and Q&A (the template's Q20 header): the title sits in the header after the clasp,
+% not as a line in the body; a long title wraps and the header grows with it.
+% =====================================================================================
+\MTrialart{Q20}{%
+ \MiadPracticePane
+ \shade[left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright]
+ (0,0)--(\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)--(0,1)--cycle;
+ % QJ: the light label is scarfed into the dark tablet at left. Its
+ % opposite edge is a small polished, stepped clasp.
+ \shade[left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright]
+ (0,0)--([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--(0,1)--cycle;
+ \shade[left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid]
+ ([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--([xshift=8pt]\MiadNumStart,1)
+ --([xshift=1pt]\MiadNumStart,.47)--([xshift=-2.5pt]\MiadNumStart,0)--cycle;
+ \draw[\MTrialfamily seamglint,opacity=.62,line width=.43pt] ([xshift=-5.5pt]\MiadNumStart,.02)
+ --([xshift=-1.7pt]\MiadNumStart,.47)--([xshift=4.7pt]\MiadNumStart,.98);
+ \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
+ (\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)
+ --([xshift=21pt]\MiadNumEnd,1)--([xshift=12pt]\MiadNumEnd,.48)
+ --([xshift=12pt]\MiadNumEnd,.20)--([xshift=6pt]\MiadNumEnd,0)--cycle;
+ \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=20pt]\MiadNumEnd,.97)
+ --([xshift=11pt]\MiadNumEnd,.47)--([xshift=11pt]\MiadNumEnd,.22)--([xshift=5pt]\MiadNumEnd,.025);
+ \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MiadNumEnd,0);
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (13pt,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialLabel\strut};
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=8pt]\MiadNumStart,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialNum\strut};
+ \ifmiadornaments
+  \MiadArtPin{qa-clasp}{14.4pt}{([xshift=-3pt]\MiadNumEnd,.5)}{\MTrialfamily ornament}
+ \fi
+ \MiadDrawTitle{\dimexpr\MiadNumEnd+30pt\relax}
+ \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
+\MTrialart{Q21}{\csname MTrialartQ20\endcsname}
+\newcommand{\ictpracticefont}{\csname miad\MTrialkind introfont\endcsname}
+\tcbset{MTrialQ20/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
+  code={\MiadSetTitle{\linewidth-\MiadNumEnd-30pt-12pt}{\MTrialfamily introtext}{\TrialTitle}%
+   {\ictpracticefont}\let\MiadBodyIntro\relax},
+  lefttitle=\dimexpr\MiadNumEnd+30pt\relax, righttitle=12pt,
+  title={\phantom{\usebox{\MiadTitleBox}}}, miadmatchedheader},
+ MTrialQ21/.style={MTrialQ20}}
+
+\input{style/ictgrid.tex}
