@@ -224,16 +224,16 @@
  \lstinputlisting[style=c5out]{#2}%
  \end{tcolorbox}}
 % #1 page name in the address field, #2 screenshot
-\newcommand{\browserbox}[2]{%
- \begin{tcolorbox}[icthead, colback=white, colframe=htmlcodeframecolor, left=7pt, right=7pt, top=7pt, bottom=7pt,
+\newcommand{\browserbox}[3][\linewidth]{%
+ \begin{tcolorbox}[icthead, width=#1, colback=white, colframe=htmlcodeframecolor, left=7pt, right=7pt, top=7pt, bottom=7pt,
   overlay unbroken and first={%
    \shade[top color=syntaxcolorheadtop,bottom color=syntaxcolorheadbottom] (title.south west) rectangle (title.north east);
    \node[anchor=west,inner sep=0pt,text=syntaxcolortitletext] at ([xshift=7pt]title.west)
     {\footnotesize$\leftarrow\;\rightarrow\;\circlearrowright$};
    \draw[fill=white,draw=syntaxcolortitletext!40,rounded corners=4pt,line width=.4pt]
     ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
-   \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #1};}]
- \includegraphics[width=\linewidth]{#2}%
+   \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #2};}]
+ \includegraphics[width=\linewidth]{#3}%
  \end{tcolorbox}}
 
 % =====================================================================================

@@ -404,7 +404,7 @@
     \end{itemize}
 \end{itemize}
 
-\htmlex[pair]{01_skeleton}{My First Page}{}
+\htmlex[stack]{01_skeleton}{My First Page}{}
 
 \FigMid[fig:c4-tree]{.86}{Figures/ch4/11_html_tree.pdf}{An HTML page is a tree: \texttt{head} and \texttt{body} inside \texttt{html}.}
 
@@ -606,7 +606,7 @@
     \item For Unicode, two things are needed: \texttt{<meta charset="UTF-8">} in the head, and the file saved with \textbf{Encoding: UTF-8}.
 \end{itemize}
 
-\begin{examplebox}[Bangla text in a web page]
+\begin{programbox}[Bangla text in a web page]{}
 \noindent
 \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
 \begin{codeframe}{HTML code}{13\_bangla.html}
@@ -627,7 +627,7 @@
 \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
 \browserbox{13\_bangla.html}{Figures/ch4/html/13_bangla.png}
 \end{minipage}\par
-\end{examplebox}
+\end{programbox}
 
 % =====================================================================
 \section{Marquee}\label{c4-marquee}
@@ -729,7 +729,7 @@
     \item \textbf{Bookmark (link inside a page):} name a place with \texttt{<a name="c4">} (or \texttt{id="c4"} on any tag), then link to it with \texttt{href="\#c4"}. On another page: \texttt{href="page.html\#c4"}.
 \end{itemize}
 
-\htmlex[pair]{21_bookmark}{Bookmarks inside a page}{}
+\htmlex[stack]{21_bookmark}{Bookmarks inside a page}{}
 
 \bookwrong{the email link example \texttt{<a href="http:/mailto:...">}.}{\texttt{mailto:} is a protocol of its own: write \texttt{href="mailto:name@site.com"} with \textbf{no} \texttt{http} in front. \texttt{http:/mailto:} does not open an email.}
 
@@ -870,7 +870,7 @@
     \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
 \end{itemize}
 
-\htmlex[pair]{30_table_basic}{A basic table}{}
+\htmlex[stack]{30_table_basic}{A basic table}{}
 
 \Needspace{6\baselineskip}
 \begin{wmctable}[tab:c4-tableattr]
@@ -905,11 +905,11 @@
 
 \FigMid[fig:c4-spacing]{.86}{Figures/ch4/15_spacing.pdf}{cellspacing is between cells; cellpadding is inside a cell.}
 
-\htmlex[pair]{35_spacing}{\texttt{cellspacing} and \texttt{cellpadding}}{}
+\htmlex[stack]{35_spacing}{\texttt{cellspacing} and \texttt{cellpadding}}{}
 
 \htmlex[stack]{36_align}{Aligning cells}{}
 
-\htmlex[pair]{37_table_bgcolor}{Table colours}{}
+\htmlex[stack]{37_table_bgcolor}{Table colours}{}
 
 \subsection{Writing a table from its picture}\label{c4-grid}
 
@@ -932,7 +932,7 @@
 
 \htmlex[stack]{40_practice_sports}{Practice 3 (textbook Practice-8)}{\textbf{Question:} Write the HTML for the SPORTS table below.
 
-\textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: \texttt{align="center"} on each \tg{tr}.}
+\textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: each \tg{tr} gets \texttt{align="center"}.}
 
 \htmlex[stack]{41_practice_number}{Practice 4 (textbook Practice-20)}{\textbf{Question:} Write the HTML for the Number Table below.
 

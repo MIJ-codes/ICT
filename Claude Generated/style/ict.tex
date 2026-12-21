@@ -107,7 +107,7 @@
 % The code is read from html/stem.html (the file Chrome rendered); the page is the real screenshot
 % Figures/ch4/html/stem.png made by _tools/html_shots.py.
 \newcommand{\tg}[1]{\texttt{<#1>}}
-% \htmlex[pair|stack]{stem}{title}{text}: one Example box with the text (may be empty), the code and the page.
+% \htmlex[pair|stack]{stem}{title}{text}: one Program box (the same box as a C program) with the text (may be empty), the code and the page.
 %   pair:  short code (up to 18 lines, 46 characters): code and page side by side, the same width, when it
 %          fits on the page; otherwise stacked, when the empty space saved is bigger than the height added.
 %   stack: code full width (it may run on to the next page), the page under it, the same width.
@@ -121,11 +121,20 @@
     \end{minipage}\par}
 \newcommand{\htmlstack}[1]{%
     \codebox{HTML code}{html/#1.html}{htmlide}{\detokenize{#1.html}}%
-    \browserbox{\detokenize{#1.html}}{Figures/ch4/html/#1.png}}
+    \htmlwidth{Figures/ch4/html/#1.png}%
+    {\par\centering\browserbox[\htmlbw]{\detokenize{#1.html}}{Figures/ch4/html/#1.png}\par}}
+\newlength{\htmlbw}
+% \htmlwidth{png}: \htmlbw = width of the stacked browser box. Every shot is taken in a 560-px window (1120 px
+% at 2x), so the page keeps the size it has side by side (half width): the same text size in every example.
+\newcommand{\htmlwidth}[1]{%
+    \setbox0\hbox{\includegraphics{#1}}%                       natural size: 1 px = 1 pt
+    \htmlbw=\dimexpr\wd0*\number\dimexpr0.485\linewidth-15.2pt\relax/73400320+15.2pt\relax
+    \ifdim\htmlbw>\linewidth \htmlbw=\linewidth\fi}
+
 \newif\ifhtmlpair
 \newcommand{\htmlex}[4][pair]{%
     \ictroom
-    \ictW=\dimexpr\linewidth-26pt\relax          % inside the Example box (left 14pt, right 12pt)
+    \ictW=\dimexpr\linewidth-22pt\relax          % inside the Program box (left 12pt, right 10pt)
     \ictmeasure{\ictA}{\ictW}{#4}%
     \ictmeasure{\ictB}{\ictW}{\htmlpair{#2}}%
     \ictmeasure{\ictC}{\ictW}{\htmlstack{#2}}%
@@ -137,10 +146,10 @@
         \ifdim\icth{\ictB}>\dimen0
             \ifdim\dimen0>\dimexpr\icth{\ictC}-\icth{\ictB}+.5cm\relax\htmlpairfalse\fi
         \fi}{}%
-    \begin{examplebox}[#3]%
+    \begin{programbox}[#3]{}%
     \ifx\relax#4\relax\else #4\par\medskip\fi
     \ifhtmlpair\htmlpair{#2}\else\htmlstack{#2}\fi
-    \end{examplebox}}
+    \end{programbox}}
 
 % \bookwrong{what the textbook says}{what is correct}: the textbook's statement is kept (exams are set from it) and marked.
 % Several mistakes of one place go into one box: \begin{bookmistakes} \mistake{..}{..} \mistake{..}{..} \end{bookmistakes}.

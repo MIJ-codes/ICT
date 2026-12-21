@@ -29,6 +29,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   `style/miad-boxes.tex`, colours from `style/ictcolors.tex` (template colours with a new hue). No window bars, no
   `\htmlblocktitle` (swirly arrow) titles. Program box (amber, like Example), syntax box (slate, like Theorem),
   framed code / output / browser boxes with one slim slate header.
+- **One program box for every language** (HTML, C, later SQL): the amber Program box holds the code box and the
+  output; only the output differs (terminal for C, browser window for HTML). The Example box is not used for code.
 - **Textbook mistakes:** `\bookwrong{says}{correct}`; several in one place go into one box
   (`\begin{bookmistakes} \mistake{..}{..} ... \end{bookmistakes}`): two alert boxes never touch.
 - **Tables:** `wmctable` with `|L{..}|` dividers, a header in every column, caption ending in a full stop, and the
@@ -73,10 +75,11 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
   renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
   (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
-- Every example is one Example box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
-  pair: code up to 18 lines and 46 characters, code and page side by side, the same width; when that does not fit
-  the room left on the page it stacks instead (if the space saved is bigger than the height added). stack: code full
-  width (the code box can break), the page under it, the same width.
+- Every example is one Program box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
+  pair: code up to 18 lines and 39 characters (longer lines wrap at half width), code and page side by side; when that
+  does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added).
+  stack: code full width (the code box can break), the page centred under it at the same size as side by side
+  (every shot is a 560-px window, so text size is the same in every example).
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
