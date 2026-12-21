@@ -41,8 +41,15 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   - Short variable names, the same ones in every program (`n`, `i`, `sum`, `fact`, `max`, `r` ...). Simplest correct logic.
   - Textbook types only: `int`, `float`, `double`, `char`, `long` (`%ld`). No `long long`, `size_t`/`%zu`, `f` suffixes.
   - Every statement topic has a syntax box before its programs, and the programs follow it exactly.
-- Flowcharts use the shared TikZ styles in `style/ict.tex` (`fcterm`, `fcproc`, `fcio`, `fcdec`, `fcarrow`) and are
-  printed large enough to read; big ones go full width.
+- **Pipeline:** one file per program, `_tools/c/NAME.c`, with a `/*@ ... @*/` header (title, `input:` or one `run:`
+  per separate run, `share:`/`variant:` for a second code with the same algorithm, and a `flow:` description).
+  `python _tools/c5.py [names]` runs gcc, then writes the algorithm, the flowchart (precompiled PDF in
+  `Figures/ch5/gen/charts/`), code and real output to `Figures/ch5/gen/`. In the chapter: `\cprogx{NAME}{title}{question}`.
+  Algorithm and flowchart come from the same flow, so they agree; still read both against the code.
+- Flow words: `in`, `out`, `set`, `next` (loop update), `proc`, `if`/`elif`/`else`, `while`, `do`...`while`, `forever`,
+  `break`, `continue`; `//` splits a long condition into two lines. Styles: `style/c5chart.tex`.
+- Syntax boxes: `\begin{csyntax}{title}{chart}` (general flowchart from `SYNTAX` in c5.py) or `csyntaxonly`.
+- Keep code lines short (comments above the line, `_tools/c5_fixcomments.py`): narrow code lets two programs share a page.
 
 ## HTML (Chapter 4)
 
@@ -65,3 +72,5 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 ## Lessons (one line each, with the date)
 
 - 2026-12-21: Old terminal and browser outputs were invented by Codex; regenerate them from real runs.
+- 2026-12-21: A block taller than a page, or a breakable tcolorbox inside a minipage, makes pdfLaTeX loop forever
+  (thousands of empty pages): c5.py caps chart height and estimates block height.
