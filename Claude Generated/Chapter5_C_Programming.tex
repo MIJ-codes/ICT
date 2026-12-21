@@ -82,27 +82,25 @@
 \end{itemize}
 
 \begin{examplebox}[An assembly program: add A and B, put the result in C]
-\begin{minipage}[t]{.45\linewidth}
-\begin{tabular}{@{}ll@{}}
-\texttt{CLR}       & empty the accumulator \\
-\texttt{INP: A}    & read A into memory \\
-\texttt{INP: B}    & read B into memory \\
-\texttt{LDA: A}    & put A in the accumulator \\
-\texttt{ADD: B}    & add B to it \\
-\texttt{STA: C}    & store the result in C \\
-\texttt{OUT: C}    & show C \\
-\texttt{STP}       & stop
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{.5\linewidth}
-An assembly instruction has four parts:
-\begin{itemize}
+\def\ictpartA#1#2{\begin{tcolorbox}[ictpart={Assembly code}{}, width=#1, colback=htmlcodebackgroundcolor, #2]
+ \begin{tabular}[t]{@{}l@{\quad}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-5.6em\relax}@{}}
+ \texttt{CLR}    & empty the accumulator \\
+ \texttt{INP: A} & read A into memory \\
+ \texttt{INP: B} & read B into memory \\
+ \texttt{LDA: A} & put A in the accumulator \\
+ \texttt{ADD: B} & add B to it \\
+ \texttt{STA: C} & store the result in C \\
+ \texttt{OUT: C} & show C \\
+ \texttt{STP}    & stop
+ \end{tabular}\end{tcolorbox}}%
+\def\ictpartB#1#2{\begin{tcolorbox}[ictpart={The four parts of an instruction}{}, width=#1, colback=white, #2]
+ \begin{itemize}[leftmargin=*,nosep]
     \item \textbf{Label}: a name for the address of the instruction (used to jump to it).
     \item \textbf{Op-code} (operation code): what to do, e.g.\ \texttt{ADD}.
     \item \textbf{Operand}: the data or address it works on, e.g.\ \texttt{A}.
     \item \textbf{Comment}: a note for people; starts with \texttt{;} or \texttt{:}.
-\end{itemize}
-\end{minipage}
+ \end{itemize}\end{tcolorbox}}%
+\ictrow\ictpartA\ictpartB
 \end{examplebox}
 
 \begin{wmctable}[tab:c5-low-high]
@@ -280,7 +278,21 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \end{definitionbox}
 
 \begin{examplebox}[Pseudocode: the average of three numbers]
-\texttt{Start}\enspace$\to$\enspace\texttt{Input X, Y, Z}\enspace$\to$\enspace\texttt{Total = X + Y + Z}\enspace$\to$\enspace\texttt{Average = Total / 3}\enspace$\to$\enspace\texttt{Output Average}\enspace$\to$\enspace\texttt{End}
+\def\ictpartA#1#2{\begin{tcolorbox}[ictpart={Pseudocode}{}, width=#1, colback=htmlcodebackgroundcolor, #2]
+ \ttfamily\parskip0pt\parindent0pt
+ BEGIN\par
+ \quad INPUT X, Y, Z\par
+ \quad Total = X + Y + Z\par
+ \quad Average = Total / 3\par
+ \quad OUTPUT Average\par
+ END\par\end{tcolorbox}}%
+\def\ictpartB#1#2{\begin{tcolorbox}[ictpart={What to notice}{}, width=#1, colback=white, #2]
+ \begin{itemize}[leftmargin=*,nosep]
+    \item One step on each line, from \texttt{BEGIN} to \texttt{END}.
+    \item Words like \texttt{INPUT} and \texttt{OUTPUT}, not the rules of a language.
+    \item Each line turns into one or two lines of C.
+ \end{itemize}\end{tcolorbox}}%
+\ictrow\ictpartA\ictpartB
 \end{examplebox}
 
 % =====================================================================

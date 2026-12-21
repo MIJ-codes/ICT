@@ -390,6 +390,17 @@
     \item \termdef{def:element}{Element}: everything from the start tag to the end tag, content included.
 \end{itemize}
 
+\begin{htmlsyntax}[.56]{a tag}{\item Container tag: start tag, content, end tag with \texttt{/}.
+\item Empty tag: no content, no end tag.
+\item Attributes go in the start tag, \texttt{name="value"}, separated by spaces.
+\item In every syntax box, \texttt{a|b} means: write \texttt{a} or \texttt{b}.}
+<tag name="value">content</tag>
+
+<tag name="value" name2="value">
+
+<!-- a comment: not shown -->
+\end{htmlsyntax}
+
 \FigMid[fig:c4-element]{.86}{Figures/ch4/10_element.pdf}{The parts of an HTML element.}
 
 \subsection{The structure of a page}\label{c4-skeleton}
@@ -442,6 +453,17 @@
 \WMCshade \texttt{alink} & colour of a link while it is clicked (active; default red) \\ \tablastrule
 \end{wmctable}
 
+\begin{htmlsyntax}[.56]{body}{\item Every attribute is optional (old; CSS today).
+\item A colour is a name, \texttt{\#RRGGBB} or \texttt{rgb(r,g,b)}.}
+<body bgcolor="colour"
+      background="picture.jpg"
+      text="colour"
+      link="colour" vlink="colour"
+      alink="colour">
+    what the page shows
+</body>
+\end{htmlsyntax}
+
 \htmlex[stack]{14_body_colors}{Body Colours}{}
 
 \begin{itemize}
@@ -466,6 +488,21 @@
 \begin{itemize}
     \item \textbf{Headings:} \tg{h1} (biggest, most important) to \tg{h6} (smallest). 6 heading tags. Use \tg{h1} once for the main title; search engines read headings to learn what the page is about.
 \end{itemize}
+
+\begin{htmlsyntax}[.6]{text}{\item \tg{h1} biggest \dots\ \tg{h6} smallest.
+\item \texttt{align} is optional; \texttt{left} is the default.
+\item \tg{br} and \tg{hr} are empty tags.}
+<h1>heading</h1>  ...  <h6>heading</h6>
+
+<p align="left|center|right|justify">
+    text
+</p>
+
+first line<br>next line
+
+<hr size="px" width="px|%"
+    color="colour" align="center">
+\end{htmlsyntax}
 
 \htmlex[pair]{03_headings}{Headings \tg{h1} to \tg{h6}}{}
 
@@ -546,6 +583,16 @@
     \end{itemize}
 \end{itemize}
 
+\begin{htmlsyntax}[.58]{font and style}{\item \tg{font}: old, still asked. \texttt{size} 1 to 7 (default 3), or \texttt{+n}/\texttt{-n} from 3.
+\item \texttt{style}: CSS inside any tag; pairs \texttt{property:value} separated by \texttt{;}.}
+<font face="font name"
+      size="1-7|+n|-n"
+      color="colour">text</font>
+
+<tag style="property:value;
+            property:value">
+\end{htmlsyntax}
+
 \htmlex[stack]{11_font}{The \tg{font} tag}{}
 
 \Needspace{6\baselineskip}
@@ -609,7 +656,7 @@
 % the Bangla line is a picture (pdfLaTeX cannot typeset Bangla): the listing has it as an escape, |...|
 \begin{programbox}[Bangla text in a web page]{}
 \def\ictpartC#1#2{\partcode{#1}{#2}{HTML code}{Figures/ch4/13_bangla_listing.html}{htmlide,escapechar=|}{13\_bangla.html}}%
-\def\ictpartD#1#2{\partweb{#1}{#2}{13\_bangla.html}{Figures/ch4/html/13_bangla.png}}%
+\def\ictpartD#1#2{\partweb{#1}{#2}{13\_bangla.html}{Figures/ch4/html/13_bangla_half.png}}%
 \ictrow\ictpartC\ictpartD
 \end{programbox}
 
@@ -634,6 +681,16 @@
 \WMCplain \texttt{width}, \texttt{height} & pixels or \% & size of the moving area \\ \hline
 \WMCshade \texttt{hspace}, \texttt{vspace} & pixels & empty space outside it \\ \tablastrule
 \end{wmctable}
+
+\begin{htmlsyntax}[.6]{marquee}{\item Every attribute is optional: without them the text goes left, round and round, for ever.
+\item Values and defaults: \tabref{tab:c4-marquee}.}
+<marquee direction="left|right|up|down"
+         behavior="scroll|slide|alternate"
+         loop="n" scrollamount="px"
+         scrolldelay="ms" bgcolor="colour">
+    text or picture
+</marquee>
+\end{htmlsyntax}
 
 \htmlex[stack]{15_marquee}{Moving text}{}
 
@@ -662,6 +719,25 @@
     \item Old list tags \tg{dir} and \tg{menu} worked like \tg{ul}; they are not used now.
 \end{itemize}
 
+\begin{htmlsyntax}[.5]{lists}{\item One \tg{li} for each item.
+\item \tg{ol}: numbers; \tg{ul}: bullets.
+\item \tg{dl}: a term (\tg{dt}) and its description (\tg{dd}).
+\item A list can go inside an \tg{li}: a nested list.}
+<ol type="1|A|a|I|i" start="n">
+    <li>item</li>
+    <li>item</li>
+</ol>
+
+<ul type="disc|circle|square">
+    <li>item</li>
+</ul>
+
+<dl>
+    <dt>term</dt>
+    <dd>description</dd>
+</dl>
+\end{htmlsyntax}
+
 \htmlex[pair]{16_ol}{Ordered lists}{}
 
 \bookwrong{Practice-17 writes \texttt{<ol type="a" start="5">} and shows the list as a, b, c.}{\texttt{start="5"} starts at the 5th letter: e, f, g. (Above, \texttt{start="4"} starts at iv.)}
@@ -683,9 +759,15 @@
     \item \termdef{def:link}{Hyperlink}: clickable text or picture that opens another page, file or place. Made with the \textbf{anchor} tag:
 \end{itemize}
 
-\begin{formulabox}[Syntax of a link]
-\texttt{<a href="address">text to click</a>}
-\end{formulabox}
+\begin{htmlsyntax}[.58]{a (link)}{\item \texttt{href}: the address to open (must).
+\item \texttt{target}: optional; \texttt{\_self} is the default.
+\item A bookmark: name a place, then link to it with \texttt{\#}.}
+<a href="address"
+   target="_self|_blank">text to click</a>
+
+<a name="place">the place</a>
+<a href="#place">go to the place</a>
+\end{htmlsyntax}
 
 \begin{itemize}
     \item \textbf{Internal link:} to a page of the same website (\texttt{href="address.html"}). \textbf{External link:} to another website (\texttt{href="https://www.google.com"}).
@@ -751,6 +833,14 @@
 \WMCshade \texttt{usemap} & joins an \miadlink{c4-imagemap}{image map} \\ \tablastrule
 \end{wmctable}
 
+\begin{htmlsyntax}[.58]{img}{\item An empty tag; only \texttt{src} is a must.
+\item Give \texttt{width} or \texttt{height}, not both, to keep the shape.
+\item \texttt{align} (old): \tabref{tab:c4-img}.}
+<img src="file.jpg" alt="text"
+     width="px|%" height="px|%"
+     align="left|right" border="px">
+\end{htmlsyntax}
+
 \htmlex[stack]{22_image}{A picture}{}
 
 \htmlex[stack]{23_img_align}{Text beside a picture}{}
@@ -785,6 +875,18 @@
     \item Below: clicking the Library square opens \texttt{library.html}; clicking the ICT Lab circle opens \texttt{lab.html}.
 \end{itemize}
 
+\begin{htmlsyntax}[.6]{image map}{\item \texttt{usemap} has \texttt{\#}; \texttt{name} has none.
+\item One \tg{area} for each clickable part.
+\item \texttt{coords}: rect \texttt{x1,y1,x2,y2}; circle \texttt{x,y,r}; poly the corners.}
+<img src="file.jpg" usemap="#name">
+
+<map name="name">
+    <area shape="rect|circle|poly"
+          coords="numbers"
+          href="page.html">
+</map>
+\end{htmlsyntax}
+
 \htmlex[stack]{26_imagemap}{An image map}{}
 
 % =====================================================================
@@ -809,6 +911,18 @@
     \item \textbf{Attributes:} \texttt{controls} (play button, time bar, volume), \texttt{autoplay}, \texttt{loop}, \texttt{muted}; for video also \texttt{width}, \texttt{height} and \texttt{poster} (a picture shown before playing).
 \end{itemize}
 
+\begin{htmlsyntax}[.58]{audio and video}{\item \tg{source} gives a file and its type; the browser plays the first it knows.
+\item The text shows only in a browser that cannot play it.
+\item \tg{audio} is the same, without \texttt{width}, \texttt{height}, \texttt{poster}.}
+<video controls autoplay loop muted
+       width="px" height="px"
+       poster="picture.jpg">
+    <source src="file.mp4"
+            type="video/mp4">
+    text for old browsers
+</video>
+\end{htmlsyntax}
+
 \htmlex[stack]{27_audio_video}{Sound and video}{}
 
 \begin{itemize}
@@ -820,6 +934,18 @@
 \begin{itemize}
     \item \tg{iframe} (inline frame): shows another page \textbf{inside} this page. Attributes: \texttt{src}, \texttt{width}, \texttt{height}, \texttt{name} (for a link's \texttt{target}). Used for YouTube videos and Google Maps.
 \end{itemize}
+
+\begin{htmlsyntax}[.58]{iframe and frameset}{\item \tg{iframe}: a page inside this page.
+\item \tg{frameset} (old, exam only) replaces \tg{body}: \texttt{cols} splits left--right, \texttt{rows} top--bottom; \texttt{*} is the rest.
+\item A link with \texttt{target="name"} opens in that frame.}
+<iframe src="page.html" name="name"
+        width="px" height="px"></iframe>
+
+<frameset cols="30%,*">
+    <frame src="page1.html" name="name">
+    <frame src="page2.html">
+</frameset>
+\end{htmlsyntax}
 
 \htmlex[stack]{28_iframe}{An inline frame}{}
 
@@ -853,6 +979,23 @@
     \item A table is written \textbf{row by row}: each \tg{tr} holds its cells from left to right.
     \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
 \end{itemize}
+
+\begin{htmlsyntax}[.62]{table}{\item Row by row: each \tg{tr} holds its cells from left to right.
+\item \tg{th}: header cell; \tg{td}: data cell.
+\item Every attribute is optional: \tabref{tab:c4-tableattr}.}
+<table border="n" width="px|%"
+       cellspacing="n" cellpadding="n">
+    <caption>title</caption>
+    <tr>
+        <th>header</th>
+        <th>header</th>
+    </tr>
+    <tr>
+        <td colspan="n">data</td>
+        <td rowspan="n">data</td>
+    </tr>
+</table>
+\end{htmlsyntax}
 
 \htmlex[stack]{30_table_basic}{A basic table}{}
 
@@ -988,6 +1131,17 @@
     \item \tg{div} groups other tags into one block; its attributes: \texttt{id}, \texttt{class}, \texttt{style}, \texttt{align}. \tg{span} does the same for a piece of a line (inline).
 \end{itemize}
 
+\begin{htmlsyntax}[.58]{div and span}{\item \tg{div}: a block of other tags.
+\item \tg{span}: a piece of a line.
+\item \texttt{id} names one tag, \texttt{class} many; CSS uses them.}
+<div id="name" class="name"
+     style="property:value">
+    other tags
+</div>
+
+<span style="property:value">words</span>
+\end{htmlsyntax}
+
 \FigMid[fig:c4-layout]{.63}{Figures/ch4/16_layout.pdf}{The parts of a page layout.}
 
 \htmlex[stack]{42_div_layout}{A page layout with \tg{div}}{}
@@ -1022,6 +1176,19 @@
 \begin{itemize}
     \item \textbf{Selectors:} a tag name (\texttt{h1}); a \textbf{class} with a dot (\texttt{.notice}, for many tags: \texttt{class="notice"}); an \textbf{id} with \# (\texttt{\#main}, for one tag: \texttt{id="main"}).
 \end{itemize}
+
+\begin{htmlsyntax}[.55]{a CSS rule}{\item Selector: \texttt{h1} (a tag), \texttt{.name} (a class), \texttt{\#name} (an id).
+\item Each \texttt{property: value} ends with \texttt{;}.
+\item Internal CSS: rules in \tg{style} in the \tg{head}.}
+selector {
+    property: value;
+    property: value;
+}
+
+<style>
+    h1 { color: blue; }
+</style>
+\end{htmlsyntax}
 
 \htmlex[stack]{44_css}{Internal CSS}{}
 
@@ -1067,6 +1234,21 @@
 \begin{itemize}
     \item \textbf{More attributes:} \texttt{value} (starting value, or the text on a button), \texttt{checked} (radio, checkbox), \texttt{required}, \texttt{readonly}, \texttt{disabled}.
 \end{itemize}
+
+\begin{htmlsyntax}[.62]{form}{\item \texttt{action}: the program that gets the data; \texttt{method}: \texttt{get} (default) or \texttt{post}.
+\item Every control needs a \texttt{name}.
+\item \texttt{type}: \tabref{tab:c4-inputs}.}
+<form action="program" method="get|post">
+    <input type="text" name="name"
+           value="start value">
+    <select name="name">
+        <option value="v">choice</option>
+    </select>
+    <textarea name="name" rows="n"
+              cols="n">text</textarea>
+    <input type="submit" value="Send">
+</form>
+\end{htmlsyntax}
 
 \htmlex[stack]{45_form_text}{A form with text boxes}{}
 

@@ -71,8 +71,11 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   A wide flowchart (scale under 0.75 at half width) or a code line over 41 characters goes full width (a
   full-width code can run on to the next page). `\cprogbox` measures the room on the page first: the question and
   the first block must fit, or the box starts on the next page (`\ictneed`, which takes a heading along); a code
-  row that would not fit goes full width when 4 cm or more is left. `\cprogflowx` (before C) writes `\cflowbox`,
+  row that would not fit goes full width when 2.5 cm or more is left. A first block that misses the room by a little
+  gets its flowchart scaled down to fit (not below 88%). `\cprogflowx` (before C) writes `\cflowbox`,
   an Example box with the same first block.
+- Syntax boxes centre the code in its half (the widest line is measured) and the chart in the other half.
+- Flowchart labels: a Yes/No beside a diamond tip keeps `LABW` (0.95 cm) clear of the line beside it.
 - Code lines at most 41 characters (half a program box): comments above the line, short `printf` messages.
   Only hello.c, sum2.c (line-by-line teaching comments), sizes.c (quoted by a textbook-mistake box),
   vowel.c, tri_area3.c and alphabet.c (output) stay full width.
@@ -81,13 +84,19 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 ## HTML (Chapter 4)
 
 - Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
-  renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
-  (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
+  renders it in one headless Chrome (`_tools/html_shots.mjs`, real waiting time, so a marquee is caught moving)
+  into `Figures/ch4/html/`, twice: `NAME.png` (700-px window, shown full width) and `NAME_half.png` (330-px
+  window, shown half width), so page text is about body-text size in both. A page wider than the window gets
+  a wider shot. `NAME_splits.tex` lists the empty bands where a tall page may be cut.
 - Every example is one Program box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
   pair: code lines up to 39 characters, [HTML code | browser] side by side, the same width and height; when that
-  does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added).
-  stack: code full width (it can run on), the page centred under it at its side-by-side size (every shot is a
-  560-px window, so text size is the same in every example). Sample of all layouts: `Sample_Layout.tex`.
+  does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added);
+  a pair whose half shot had to widen past 360 px (a wide table) is stacked.
+  stack: code full width (it can run on), the browser full width under it, the same width as the code. When the
+  code fits on the page but the page under it does not, the page is cut at an empty band and continues in a
+  second frame ("(continued)") on the next page. Sample of all layouts: `Sample_Layout.tex`.
+- HTML syntax boxes: `\begin{htmlsyntax}[code width, .5]{statement}{\item note ...} code \end{htmlsyntax}`
+  (code | short notes; `a|b` in a syntax box means a or b) or `htmlsyntaxonly`. One before each tag's examples.
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
@@ -114,3 +123,9 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-21: Never pass scratch registers (`\dimen0`) or a macro named like a length (`\ictR`) into tcolorbox options.
 - 2026-12-21: longtable put a caption alone on a new page when the rows fit but the caption did not: patched in
   `style/ict.tex` (split the page; `\tablastrule` forbids the break before the caption).
+- 2026-12-21: `\dimen0=\dimen2\fi` then a new line starting `\ifdim`: TeX reads on for more digits and expands the
+  `\ifdim` before the assignment. End a register number with `\relax` (it chose a layout taller than the page).
+- 2026-12-21: glue right after a kern is no place to break: a row ending `\par\kern0pt` needs `\penalty0` before the
+  next gap, or the block after it cannot move to the next page (it ran off the page).
+- 2026-12-21: a header strip over a framed listing: listing `frame=lrb`, `\nointerlineskip`, strip rules outside its
+  edge (as listings draws them); shades overlap the body by .3pt (fills that only touch show a hairline).

@@ -55,16 +55,18 @@
    \draw[fill=white,draw=syntaxcolortitletext!40,rounded corners=4pt,line width=.4pt]
     ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
    \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #3};}]
-  \includegraphics[width=\linewidth]{#4}%
+  \begingroup\edef\ictx{\endgroup\noexpand\includegraphics[width=\noexpand\linewidth,\ictwebgopt]}\ictx{#4}%
  \end{tcolorbox}}
+\newcommand{\ictwebgopt}{}   % extra \includegraphics keys: the trim of a page cut in two
 % A long code, full width: a framed listing under a header strip of exactly the same width; it can run on
 % to the next page (a box inside the breakable program box could not).
+% The listing frame has no top rule and starts right under the strip (no line skip in between).
 \newcommand{\partcodeflow}[4]{%
- \par\noindent\ictpw=\linewidth\codestrip{\ictpw}{#1}{#4}\par\nopagebreak\vspace{-\baselineskip}\vspace{-.3pt}%
- \lstinputlisting[style=#3, frame=single, framerule=0.6pt, framesep=0pt, rulecolor=\color{htmlcodeframecolor},
+ \par\noindent\ictpw=\linewidth\codestrip{\ictpw}{#1}{#4}\par\nopagebreak\nointerlineskip
+ \lstinputlisting[style=#3, frame=lrb, framerule=0.6pt, framesep=0pt, rulecolor=\color{htmlcodeframecolor},
   backgroundcolor=\color{htmlcodebackgroundcolor}, xleftmargin=6mm, framexleftmargin=6mm,
   xrightmargin=3pt, framexrightmargin=3pt, framextopmargin=3pt, framexbottommargin=3pt,
-  aboveskip=\baselineskip, belowskip=0pt]{#2}\par}
+  aboveskip=0pt, belowskip=0pt]{#2}\par}
 
 % ---- placing the parts --------------------------------------------------------------------------------
 % A part is given as a macro with two arguments, {width}{options}: \ictpartA, \ictpartB, \ictpartC, \ictpartD below.
@@ -109,8 +111,10 @@
 \newif\ifictcols
 \def\ictpartA#1#2{\partalg{#1}{#2}{\ictsteps}}
 \def\ictpartB#1#2{\partflow{#1}{#2}{\ictpic}}
+% \penalty0: a row ends with \kern0pt, and glue after a kern is no place to break: without it a code row that
+% does not fit under the first block could not move to the next page (it ran off the page).
 \newcommand{\cpcode}[5]{%
- \par\vspace{\ictpartgap}%
+ \par\penalty0\vspace{\ictpartgap}%
  \ifstrequal{#1}{half}{%
   \def\ictpartC##1##2{\partcode{##1}{##2}{#2}{#3}{vscodeC}{#4}}\def\ictpartD##1##2{\partout{##1}{##2}{#5}}%
   \ictrow\ictpartC\ictpartD}{%
@@ -125,6 +129,7 @@
  \ictW=\dimexpr\linewidth-22pt\relax
  \ictmeasure{\ictA}{\ictW}{\cprogQ\par\medskip}%
  \ictfirstcheck{#1}%
+ \ifstrequal{#1}{half}{\ictfitchart}{}%
  \ictcolsfalse
  \ifstrequal{#1#4}{halfhalf}{\ifx\relax#9\relax
   % rows: max(a,b) + gap + max(c,d); columns: max(a+c, b+d) + gap
@@ -135,8 +140,8 @@
   \ifdim\ictHd>\ictHc \advance\dimen0 by \ictHd\else\advance\dimen0 by \ictHc\fi
   \advance\dimen0 by \ictpartgap
   \dimen2=\dimexpr\ictHa+\ictHc+\ictpartgap\relax \dimen4=\dimexpr\ictHb+\ictHd+\ictpartgap\relax
-  \ifdim\dimen4>\dimen2 \dimen2=\dimen4\fi
-  \ifdim\dimen2>\dimexpr\textheight-4cm\relax\dimen0=\dimen2\fi   % a block that tall never
+  \ifdim\dimen4>\dimen2 \dimen2=\dimen4\relax\fi   % \relax: ends the register number (TeX would expand on)
+  \ifdim\dimen2>\dimexpr\textheight-4cm\relax\dimen0=\dimen2\relax\fi   % a block that tall never
   \ifdim\dimexpr\dimen0-\dimen2\relax>1.5cm
    % the columns block must fit where it starts, or it would push the box to the next page:
    % then the rows are used, which can break between them
@@ -145,7 +150,7 @@
   \fi\fi}{}%
  \ifictcols\ictneed{\dimexpr\icth{\ictA}+\dimen2+75pt\relax}\else\ictneed{\ictNeed}\fi
  % a code row side by side cannot break: when it would not fit under the first block and the room
- % there is 4 cm or more, the code goes full width instead (it can run on to the next page)
+ % there is 2.5 cm or more, the code goes full width instead (it can run on to the next page)
  \def\ictcodekind{#4}%
  \ifictcols\else\ifstrequal{#4}{half}{%
   \ictcol=\dimexpr(\ictW-\ictcolgap)/2\relax
@@ -153,7 +158,7 @@
   \ictHc=\icth{\ictPc}\ictHd=\icth{\ictPd}\ifdim\ictHd>\ictHc \ictHc=\ictHd\fi
   \ifdim\ictNeed>\ictR \dimen6=\dimexpr\textheight-\ictNeed\relax\else\dimen6=\dimexpr\ictR-\ictNeed\relax\fi
   \advance\dimen6 by -\ictpartgap
-  \ifdim\ictHc>\dimen6 \ifdim\dimen6>4cm \def\ictcodekind{full}\fi\fi}{}\fi
+  \ifdim\ictHc>\dimen6 \ifdim\dimen6>2.5cm \def\ictcodekind{full}\fi\fi}{}\fi
  \begin{programbox}[\cprogT]{}%
  \cprogQ\par\nopagebreak\medskip
  \ifictcols\ictcols\ictpartA\ictpartB\ictpartC\ictpartD
@@ -162,6 +167,29 @@
  \fi
  #9%
  \end{programbox}}
+% \ictfitchart: when [Algorithm | Flowchart] misses the room on the page by a little and the flowchart is the
+% taller part, the flowchart is scaled down just enough to fit (never below 88%): a few points must not send
+% the whole program to the next page and leave the rest of this one empty.
+\newlength{\ictPh}\newlength{\ictPt}
+\makeatletter
+\newcommand{\ictfitchart}{%
+ \ifdim\ictNeed>\ictR
+  \ictcol=\dimexpr(\ictW-\ictcolgap)/2\relax
+  \sbox{\ictPa}{\ictpartA{\ictcol}{}}\sbox{\ictPb}{\ictpartB{\ictcol}{}}%
+  \setbox\ictD\hbox{\adjustbox{max width=\dimexpr\ictcol-15.2pt\relax}{\ictpic}}%
+  \ictPh=\icth{\ictD}%                                      the picture's height now
+  \ictPt=\dimexpr\icth{\ictPb}-\ictNeed+\ictR-2pt\relax      % the flowchart box height that would fit
+  \ifdim\ictPt>\icth{\ictPa}\relax
+   \ictPt=\dimexpr\ictPh-\icth{\ictPb}+\ictPt\relax          % the picture height that would fit
+   \ifdim\ictPt>.88\ictPh
+    \edef\ictscale{\strip@pt\dimexpr1pt*\ictPt/\ictPh\relax}%
+    \let\ictpicorig\ictpic
+    \def\ictpic{\scalebox{\ictscale}{\adjustbox{max width=\dimexpr\ictcol-15.2pt\relax}{\ictpicorig}}}%
+    \ictfirstcheck{half}%
+   \fi
+  \fi
+ \fi}
+\makeatother
 % \ictNeed = height from the start of the box to the end of its first block
 % (75pt: the space above the box, its header and padding (about 63pt), and a little to spare)
 \newcommand{\ictfirstcheck}[1]{%
@@ -182,12 +210,23 @@
  \end{examplebox}}
 
 % ---- an HTML example --------------------------------------------------------------------------------------
-% [pair]: code and page side by side, the same width and height. [stack]: code full width (it can run on),
-% then the page centred under it at the size it has side by side (the same text size in every example).
+% [pair]: code and page side by side, the same width and height; the page is the shot of a 330-px window
+% (stem_half.png). [stack]: code full width (it can run on), then the page full width, the shot of a 700-px
+% window (stem.png). Both put the page text at about the size of the body text.
 \newcommand{\webprog}[2][pair]{%
  \def\ictpartC##1##2{\partcode{##1}{##2}{HTML code}{html/#2.html}{htmlide}{\detokenize{#2.html}}}%
- \def\ictpartD##1##2{\partweb{##1}{##2}{\detokenize{#2.html}}{Figures/ch4/html/#2.png}}%
+ \def\ictpartD##1##2{\partweb{##1}{##2}{\detokenize{#2.html}}{Figures/ch4/html/#2_half.png}}%
  \ifstrequal{#1}{pair}{\ictrow\ictpartC\ictpartD}{%
   \partcodeflow{HTML code}{html/#2.html}{htmlide}{\detokenize{#2.html}}\vspace{\ictpartgap}%
-  \htmlwidth{Figures/ch4/html/#2.png}%
-  {\centering\partweb{\htmlbw}{}{\detokenize{#2.html}}{Figures/ch4/html/#2.png}\par}}}
+  \ifnum\ictwebcut>0
+   % the page does not fit under the code: cut at row \ictwebcut (an empty band, from #2_splits.tex);
+   % the rest goes on in a second frame on the next page
+   \setbox0\hbox{\includegraphics{Figures/ch4/html/#2.png}}%
+   \edef\ictwebgopt{trim=0pt \the\dimexpr\ht0*(\ictwebpx-\ictwebcut)/\ictwebpx\relax\space 0pt 0pt,clip}%
+   \noindent\partweb{\linewidth}{}{\detokenize{#2.html}}{Figures/ch4/html/#2.png}\par\penalty0\vspace{\ictpartgap}%
+   \edef\ictwebgopt{trim=0pt 0pt 0pt \the\dimexpr\ht0*\ictwebcut/\ictwebpx\relax,clip}%
+   \noindent\partweb{\linewidth}{}{\detokenize{#2.html} (continued)}{Figures/ch4/html/#2.png}\par
+   \def\ictwebgopt{}\global\ictwebcut=0
+  \else
+   \noindent\partweb{\linewidth}{}{\detokenize{#2.html}}{Figures/ch4/html/#2.png}\par
+  \fi}}

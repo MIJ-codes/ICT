@@ -275,7 +275,8 @@ class Ladder:
         # the Yes column must clear the diamonds and the whole else part below them (a nested if there spreads right)
         clear = max(max(self.dw) / 2, self.els.R if self.els else 0)
         self.xa = clear + 0.55 + max([a.L for a in acts] + [0])
-        right = max([self.xa + a.R for a in acts] + [max(self.dw) / 2])
+        # with an empty Yes side the merge line runs up right of the diamond: room for the Yes label first
+        right = max([self.xa + a.R for a in acts] + [max(self.dw) / 2 + LABW - LANE])
         self.xl = right + LANE
         self.L = max([w / 2 for w in self.dw] + ([self.els.L] if self.els else []))
         self.R = self.xl
@@ -358,6 +359,8 @@ def has_break(items):
                 return True
     return False
 
+LABW = 0.95   # cm beside a diamond tip for a Yes/No label and its clearance
+
 class Loop:   # while (pre-test), dowhile (post-test), forever
     entry_dot = True
     def __init__(self, n):
@@ -367,6 +370,12 @@ class Loop:   # while (pre-test), dowhile (post-test), forever
         self.dw = max(2.6, vis_len(self.cond) * CW * 1.45 + 0.7) if self.kind != 'forever' else 0
         self.L = max(self.dw / 2, self.body.L) + LANE
         self.R = max(self.dw / 2, self.body.R) + LANE
+        # the label beside the diamond's side tip (No of a while on the right, Yes of a do-while on the left)
+        # must sit clear of the line that runs up or down at the side: room for the word and a gap
+        if self.kind == 'while':
+            self.R = max(self.R, self.dw / 2 + LABW)
+        elif self.kind == 'dowhile':
+            self.L = max(self.L, self.dw / 2 + LABW)
         if self.kind == 'while':
             self.H = GAP + DH + GAP + self.body.H + STUB + 0.4
         elif self.kind == 'dowhile':

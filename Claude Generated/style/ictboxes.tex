@@ -67,7 +67,7 @@
 % leaves the rest of this page empty. So before a program box starts, the room left on the page and the
 % heights of its blocks are measured, and the layout is chosen from them.
 \newlength{\ictR}\newlength{\ictW}\newlength{\ictNeed}\newlength{\ictgap}\setlength{\ictgap}{3.5cm}
-\newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}
+\newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}\newsavebox{\ictD}
 % The page builder runs after a penalty: without it the box just before is not yet on the page and the
 % room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
 \makeatletter
@@ -88,11 +88,12 @@
 \newsavebox{\codelab}
 \newdimen\codelabw
 % #1 tablet left, #2 tablet right, #3 strip top, #4 strip bottom, #5 file name colour, #6 file name
+% The shades reach .3pt below the title area, over the top of the body: two fills that only touch show a hairline seam.
 \newcommand{\codehead}[6]{%
- \shade[top color=#3,bottom color=#4] (title.south west) rectangle (title.north east);
- \coordinate (P) at ([xshift=\codelabw]title.south west);
+ \shade[top color=#3,bottom color=#4] ([yshift=-.3pt]title.south west) rectangle (title.north east);
+ \coordinate (P) at ([xshift=\codelabw,yshift=-.3pt]title.south west);
  \coordinate (Q) at ([xshift=\codelabw]title.north west);
- \shade[left color=#1,right color=#2] (title.south west)--(P)
+ \shade[left color=#1,right color=#2] ([yshift=-.3pt]title.south west)--(P)
   ..controls ([xshift=7pt]P) and ([xshift=7pt]Q)..(Q)--(title.north west)--cycle;
  \draw[white,opacity=.55,line width=.5pt] ([xshift=2.5pt]P)
   ..controls ([xshift=9.5pt]P) and ([xshift=9.5pt]Q)..([xshift=2.5pt]Q);
@@ -111,7 +112,8 @@
   \useasboundingbox (0,0) rectangle (#1,15pt);
   \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
   \codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}
-  \draw[htmlcodeframecolor, line width=.6pt] (0,0)--(0,15pt)--(#1,15pt)--(#1,0);
+  % the rules lie outside the strip, as the rules of the listing frame under it do
+  \draw[htmlcodeframecolor, line width=.6pt] (-.3pt,-.3pt)--(-.3pt,15.3pt)--([xshift=.3pt]#1,15.3pt)--([xshift=.3pt]#1,-.3pt);
  \end{tikzpicture}}
 % =====================================================================================
 % Syntax box: the Theorem / Summary family with its own slate plaque.
@@ -157,14 +159,40 @@
   lefttitle=\MSleft, righttitle=13pt, miadmatchedheader,
   title={\phantom{\usebox{\MiadTitleBox}}},
   overlay={\MXrail\MXheader\MXbottom},
-  listing options={style=vscodeC, numbers=none, frame=none, backgroundcolor={}, xleftmargin=0pt,
-   basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt}}}
+  listing options={style=vscodeC, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt, xleftmargin=\ictsynx}}}
+% Side by side, the code is centred in its half (and the chart in its half; both centred vertically):
+% \ictsyncentre reads the box's listing file, finds the widest line and sets the left margin to half the room left.
+\newlength{\ictsynx}\newlength{\ictsynw}\newread\ictsynread
+\makeatletter
+\newcommand{\ictsyncentre}{%
+ \begingroup\linespread{1.05}\ttfamily\small\endlinechar=-1 \global\ictsynw=0pt
+ \openin\ictsynread=\kvtcb@listingfile\relax
+ \loop\unless\ifeof\ictsynread
+  \readline\ictsynread to \ictsynline
+  \setbox0\hbox{\ictsynline}\ifdim\wd0>\ictsynw \global\ictsynw=\wd0\fi
+ \repeat
+ \closein\ictsynread\endgroup
+ \global\ictsynx=0pt
+ \ifdim\ictsynw<\linewidth \global\ictsynx=\dimexpr(\linewidth-\ictsynw)/2\relax\fi}
+\makeatother
 % #1 statement, #2 general chart (syn_NAME from _tools/c5.py)
 \newtcblisting{syntaxbox}[2]{code={\MXprepare{#1}}, syntaxbase, listing side comment, lefthand width=0.45\linewidth,
- sidebyside gap=8mm, sidebyside align=center,
+ sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
  segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
  comment={\centering\adjustbox{max width=\linewidth}{\input{Figures/ch5/gen/syn_#2.tex}}}}
-\newtcblisting{syntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only}
+\newtcblisting{syntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only, before upper={\global\ictsynx=0pt}}
+% HTML: the same box with HTML colours. HTML has no flowchart: short notes on the parts stand on the right.
+% \begin{htmlsyntax}[code width, default .5]{statement}{notes} code \end{htmlsyntax}     code | notes
+% \begin{htmlsyntaxonly}{statement} code \end{htmlsyntaxonly}                            code only
+\tcbset{htmlsynlisting/.style={listing options={style=htmlide, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small\color{htmlcodetextcolor}, aboveskip=0pt, belowskip=0pt, xleftmargin=\ictsynx}}}
+\newtcblisting{htmlsyntax}[3][.5]{code={\MXprepare{#2}}, syntaxbase, htmlsynlisting, listing side comment,
+ lefthand width=#1\linewidth, sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\raggedright\small\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=0pt,parsep=0pt]#3\end{itemize}}}
+\newtcblisting{htmlsyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, htmlsynlisting, listing only,
+ before upper={\global\ictsynx=0pt}}
 
 % =====================================================================================
 % Textbook mistakes: one alert box for all mistakes of one place.

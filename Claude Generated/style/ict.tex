@@ -110,33 +110,55 @@
 % \htmlex[pair|stack]{stem}{title}{text}: one Program box (the same box as a C program) with the text (may be empty), the code and the page.
 %   pair:  code up to 39 characters a line: [HTML code | browser] side by side, the same width and height (style/ictgrid.tex),
 %          when it fits on the page; otherwise stacked, when the empty space saved is bigger than the height added.
-%   stack: code full width (it may run on to the next page), the page centred under it at its side-by-side size.
-\newlength{\htmlbw}
-% \htmlwidth{png}: \htmlbw = width of the stacked browser box. Every shot is taken in a 560-px window (1120 px
-% at 2x), so the page keeps the size it has side by side (half width): the same text size in every example.
-\newcommand{\htmlwidth}[1]{%
-    \setbox0\hbox{\includegraphics{#1}}%                       natural size: 1 px = 1 pt
-    \htmlbw=\dimexpr\wd0*\number\dimexpr(\linewidth-\ictcolgap)/2-15.2pt\relax/73400320+15.2pt\relax
-    \ifdim\htmlbw>\linewidth \htmlbw=\linewidth\fi}
+%   stack: code full width (it may run on to the next page), the page full width under it.
+% A page with a table wider than the half-width window got a wider shot (smaller text): such a pair is stacked.
+\newcommand{\htmlhalfwide}[1]{\setbox0\hbox{\includegraphics{Figures/ch4/html/#1_half.png}}\ifdim\wd0>720pt\relax}
+
+% \ictwebcutfind{stem}: a stacked page that would not fit under its code (the code fits on this page, the
+% picture cannot break) is cut at the lowest empty band that fits (the rows are in stem_splits.tex,
+% made by _tools/html_shots.py); \ictwebcut = that row, or 0. Both parts must be at least 2 cm tall.
+\newcount\ictwebcut
+\makeatletter
+\newcommand{\ictwebcutfind}[1]{%
+    \global\ictwebcut=0
+    \IfFileExists{Figures/ch4/html/#1_splits.tex}{\input{Figures/ch4/html/#1_splits.tex}}{\def\ictwebsplits{}}%
+    \ifx\ictwebsplits\empty\else
+    \ictmeasure{\ictB}{\ictW}{\partcodeflow{HTML code}{html/#1.html}{htmlide}{x}}%
+    \ictmeasure{\ictC}{\ictW}{\noindent\partweb{\linewidth}{}{x}{Figures/ch4/html/#1.png}}%
+    \setbox\ictD\hbox{\includegraphics[width=\dimexpr\ictW-15.2pt\relax]{Figures/ch4/html/#1.png}}%
+    \ictH=\dimexpr\ictR-\icth{\ictA}-\icth{\ictB}-\ictpartgap-60pt\relax   % room left for the page
+    \ifdim\icth{\ictC}>\ictH \ifdim\ictH>2cm
+        \@for\ictx:=\ictwebsplits\do{%
+            \ifdim\dimexpr\icth{\ictC}-\ht\ictD+\ht\ictD*\ictx/\ictwebpx\relax<\ictH
+            \ifdim\dimexpr\ht\ictD*(\ictwebpx-\ictx)/\ictwebpx\relax>2cm
+            \ifdim\dimexpr\ht\ictD*\ictx/\ictwebpx\relax>2cm
+                \global\ictwebcut=\ictx\relax
+            \fi\fi\fi}%
+    \fi\fi\fi}
+\makeatother
+\newlength{\ictH}
 
 \newif\ifhtmlpair
 \newcommand{\htmlex}[4][pair]{%
     \ictroom
     \ictW=\dimexpr\linewidth-22pt\relax          % inside the Program box (left 12pt, right 10pt)
     \ictmeasure{\ictA}{\ictW}{#4\par\medskip}%
-    \ictmeasure{\ictB}{\ictW}{\webprog{#2}}%
-    \ictmeasure{\ictC}{\ictW}{\webprog[stack]{#2}}%
     \htmlpairfalse
-    \ifstrequal{#1}{pair}{%
-        \htmlpairtrue
+    \ifstrequal{#1}{pair}{\htmlpairtrue\htmlhalfwide{#2}\htmlpairfalse\fi}{}%
+    \ifhtmlpair
+        \ictmeasure{\ictB}{\ictW}{\webprog{#2}}%
+        \ictmeasure{\ictC}{\ictW}{\webprog[stack]{#2}}%
         \ictNeed=\dimexpr\icth{\ictA}+\icth{\ictB}+75pt\relax   % 75pt: space above, header, padding, to spare
         \ifdim\ictNeed>\ictR
             % stacked, the code can start on this page: worth it when the room saved is more than the height added
             \ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax>\dimexpr\icth{\ictC}-\icth{\ictB}+.5cm\relax
                 \htmlpairfalse\else\ictneed{\ictNeed}\fi
-        \fi}{}%
+        \fi
+    \fi
     \ifhtmlpair\else
         \ictneed{\dimexpr\icth{\ictA}+75pt+3cm\relax}%   the text and a few lines of code
+        \ifdim\dimexpr\icth{\ictA}+75pt+3cm\relax>\ictR \ictR=\textheight\fi   % the box starts on a new page
+        \ictwebcutfind{#2}%
     \fi
     \begin{programbox}[#3]{}%
     \ifx\relax#4\relax\else #4\par\nopagebreak\medskip\fi
@@ -171,10 +193,10 @@
 % Both are the syntax box of style/ictboxes.tex (defined there as syntaxbox / syntaxonly).
 \input{style/ictboxes.tex}
 \newtcblisting{csyntax}[2]{code={\MXprepare{#1}}, syntaxbase, listing side comment, lefthand width=0.45\linewidth,
- sidebyside gap=8mm, sidebyside align=center,
+ sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
  segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
  comment={\centering\adjustbox{max width=\linewidth}{\input{Figures/ch5/gen/syn_#2.tex}}}}
-\newtcblisting{csyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only}
+\newtcblisting{csyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only, before upper={\global\ictsynx=0pt}}
 
 % ---- Tables: the caption never goes alone to a new page ----------------------------
 % The caption is in longtable's last footer. When the rows fit on the page but the footer does not,
