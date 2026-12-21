@@ -72,7 +72,11 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   full-width code can run on to the next page). `\cprogbox` measures the room on the page first: the question and
   the first block must fit, or the box starts on the next page (`\ictneed`, which takes a heading along); a code
   row that would not fit goes full width when 2.5 cm or more is left. A first block that misses the room by a little
-  gets its flowchart scaled down to fit (not below 88%). `\cprogflowx` (before C) writes `\cflowbox`,
+  gets its flowchart scaled down to fit (not below 88%). When [Algorithm | Flowchart] still does not fit
+  and 4 cm or more is left (two half-width parts), the text parts go first and split at the page end:
+  [Algorithm | C code] side by side, cut between steps and between lines, each piece framed, "(continued)"
+  on the next page; then [Flowchart | Output] whole (`\ictsplitprog`). Flowcharts and outputs never split.
+  `\cprogflowx` (before C) writes `\cflowbox`,
   an Example box with the same first block.
 - Syntax boxes centre the code in its half (the widest line is measured) and the chart in the other half.
 - Flowchart labels: a Yes/No beside a diamond tip keeps `LABW` (0.95 cm) clear of the line beside it.
@@ -83,11 +87,15 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 
 ## HTML (Chapter 4)
 
-- Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
-  renders it in one headless Chrome (`_tools/html_shots.mjs`, real waiting time, so a marquee is caught moving)
-  into `Figures/ch4/html/`, twice: `NAME.png` (700-px window, shown full width) and `NAME_half.png` (330-px
-  window, shown half width), so page text is about body-text size in both. A page wider than the window gets
-  a wider shot. `NAME_splits.tex` lists the empty bands where a tall page may be cut.
+- Every browser output is **real and vector**: the example's HTML is in `html/` and `_tools/html_shots.py` opens it
+  in one headless Chrome (`_tools/html_shots.mjs`, real waiting time, so a marquee is caught moving) and prints
+  it to PDF (`Page.printToPDF`, screen media), cropped to the page's content, into `Figures/ch4/html/`, twice:
+  `NAME.pdf` (700-px window, shown full width) and `NAME_half.pdf` (330-px window, shown half width), so page
+  text is about body-text size in both. A page wider than the window gets a wider window. `NAME_splits.tex`
+  lists the empty bands where a tall page may be cut. Old PNG shots: `../Archive/ch4_html_png/`.
+- Pictures used by the examples are **drawn SVG illustrations** in `html/assets/` (campus, logo, map, poster,
+  bg tile, banner; no photos), so they stay sharp inside the vector output. `campas.svg` in 22_image is the
+  deliberate wrong name (broken image). Old jpg/png assets: `../Archive/html_assets_old/`.
 - Every example is one Program box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
   pair: code lines up to 39 characters, [HTML code | browser] side by side, the same width and height; when that
   does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added);
@@ -129,3 +137,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   next gap, or the block after it cannot move to the next page (it ran off the page).
 - 2026-12-21: a header strip over a framed listing: listing `frame=lrb`, `\nointerlineskip`, strip rules outside its
   edge (as listings draws them); shades overlap the body by .3pt (fills that only touch show a hairline).
+- 2026-12-22: never `\newlength` for a measuring register: after `\len=<value>` TeX looks on for `plus` and expands
+  an `\ifdim` on the next line before storing the value (it tested the previous box's value; the HTML cut and
+  several layout choices were decided wrongly). Use `\newdimen` (style/ictboxes.tex, ictgrid.tex, ict.tex).
+- 2026-12-22: a breakable box whose first row does not fit moves whole: a split's first piece leaves 20pt to
+  spare (a two-line title makes the header taller).

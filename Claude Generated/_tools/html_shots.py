@@ -1,7 +1,8 @@
 # Real browser outputs for Chapter 4. Run: python _tools/html_shots.py [stem ...]
-# Each html/NN_name.html is opened in one headless Chrome (_tools/html_shots.mjs) and shot twice:
-#   Figures/ch4/html/NN_name.png       a 700-px window, shown full width (stacked under the code)
-#   Figures/ch4/html/NN_name_half.png  a 330-px window, shown half width (beside the code)
+# Each html/NN_name.html is opened in one headless Chrome (_tools/html_shots.mjs) and printed twice to vector PDF:
+#   Figures/ch4/html/NN_name.pdf       a 700-px window, shown full width (stacked under the code)
+#   Figures/ch4/html/NN_name_half.pdf  a 330-px window, shown half width (beside the code)
+# Each PDF is cropped to its content (below the last thing on the page, 12 px are kept).
 # so the page text comes out at about the size of the body text in both. A page wider than the window
 # (a wide table) gets a window just wide enough.
 # A file that is only body content (does not start with <!DOCTYPE, <html or <frameset) is wrapped in the
@@ -35,25 +36,37 @@ def prepare(path, jobs, temps):
         open(page, 'w', encoding='utf-8').write(SKELETON.format(t=name + '.html', b=text.rstrip()))
         temps.append(page)
     url = 'file:///' + page.replace('\\', '/')
-    png = os.path.join(OUT, stem + '.png')
+    png = os.path.join(OUT, stem + '.pdf')
     os.makedirs(os.path.dirname(png), exist_ok=True)
     w = 760 if stem.startswith('project/') else WIDE.get(stem, WIDTH)
     jobs.append({'url': url, 'out': png, 'width': w, 'wait': WAIT.get(stem, 700), 'height': HEIGHT.get(stem, 0)})
     if not stem.startswith('project/'):
-        jobs.append({'url': url, 'out': os.path.join(OUT, stem + '_half.png'), 'width': HALF,
+        jobs.append({'url': url, 'out': os.path.join(OUT, stem + '_half.pdf'), 'width': HALF,
                      'wait': WAIT.get(stem, 700), 'height': HEIGHT.get(stem, 0)})
     return stem, title_of(text, name)
 
-def crop(png, fixed):
-    im = Image.open(png).convert('RGB')
-    if not fixed:
+def crop(pdf, fixed):
+    # render the PDF (2 px per CSS px), find the last row with content, cut the page there (+12 CSS px)
+    import pymupdf
+    doc = pymupdf.open(pdf); page = doc[0]
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(8 / 3, 8 / 3))        # 1 pt = 4/3 CSS px; x2
+    im = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+    r = page.rect
+    if fixed:
+        bottom = fixed * 0.75
+    else:
+        # the page colour is taken a little above the bottom edge: the last rows of the print may be paper white
+        im = im.crop((0, 0, im.width - 4, im.height - 16))
         bg = Image.new('RGB', im.size, im.getpixel((im.width - 1, im.height - 1)))
         box = ImageChops.difference(im, bg).getbbox()
-        bottom = min(im.height, (box[3] if box else 60) + 24)
-        im = im.crop((0, 0, im.width, max(bottom, 80)))
-    im.save(png)
-    if not png.endswith('_half.png'):
-        splits(im, png[:-4] + '_splits.tex', fixed)
+        bottom = min(r.height, ((box[3] if box else 60) + 24) * 3 / 8)
+        bottom = max(bottom, 40 * 0.75)
+    page.set_mediabox(pymupdf.Rect(0, r.height - bottom, r.width, r.height))
+    out = pdf + '.tmp'; doc.save(out, garbage=3, deflate=True); doc.close(); os.replace(out, pdf)
+    if not pdf.endswith('_half.pdf'):
+        doc = pymupdf.open(pdf); pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(8 / 3, 8 / 3))
+        im = Image.frombytes('RGB', (pix.width, pix.height), pix.samples); doc.close()
+        splits(im, pdf[:-4] + '_splits.tex', fixed)
 
 def splits(im, out, fixed):
     # Rows where the page may be cut when it does not fit under its code (style/ict.tex, \htmlex):

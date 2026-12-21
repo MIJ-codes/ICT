@@ -105,14 +105,14 @@
 
 % ---- HTML examples (Chapter 4) ---------------------------------------------
 % The code is read from html/stem.html (the file Chrome rendered); the page is the real screenshot
-% Figures/ch4/html/stem.png made by _tools/html_shots.py.
+% Figures/ch4/html/stem.pdf (vector) made by _tools/html_shots.py.
 \newcommand{\tg}[1]{\texttt{<#1>}}
 % \htmlex[pair|stack]{stem}{title}{text}: one Program box (the same box as a C program) with the text (may be empty), the code and the page.
 %   pair:  code up to 39 characters a line: [HTML code | browser] side by side, the same width and height (style/ictgrid.tex),
 %          when it fits on the page; otherwise stacked, when the empty space saved is bigger than the height added.
 %   stack: code full width (it may run on to the next page), the page full width under it.
 % A page with a table wider than the half-width window got a wider shot (smaller text): such a pair is stacked.
-\newcommand{\htmlhalfwide}[1]{\setbox0\hbox{\includegraphics{Figures/ch4/html/#1_half.png}}\ifdim\wd0>720pt\relax}
+\newcommand{\htmlhalfwide}[1]{\setbox0\hbox{\includegraphics{Figures/ch4/html/#1_half.pdf}}\ifdim\wd0>271pt\relax}
 
 % \ictwebcutfind{stem}: a stacked page that would not fit under its code (the code fits on this page, the
 % picture cannot break) is cut at the lowest empty band that fits (the rows are in stem_splits.tex,
@@ -124,8 +124,8 @@
     \IfFileExists{Figures/ch4/html/#1_splits.tex}{\input{Figures/ch4/html/#1_splits.tex}}{\def\ictwebsplits{}}%
     \ifx\ictwebsplits\empty\else
     \ictmeasure{\ictB}{\ictW}{\partcodeflow{HTML code}{html/#1.html}{htmlide}{x}}%
-    \ictmeasure{\ictC}{\ictW}{\noindent\partweb{\linewidth}{}{x}{Figures/ch4/html/#1.png}}%
-    \setbox\ictD\hbox{\includegraphics[width=\dimexpr\ictW-15.2pt\relax]{Figures/ch4/html/#1.png}}%
+    \ictmeasure{\ictC}{\ictW}{\noindent\partweb{\linewidth}{}{x}{Figures/ch4/html/#1.pdf}}%
+    \setbox\ictD\hbox{\includegraphics[width=\dimexpr\ictW-15.2pt\relax]{Figures/ch4/html/#1.pdf}}%
     \ictH=\dimexpr\ictR-\icth{\ictA}-\icth{\ictB}-\ictpartgap-60pt\relax   % room left for the page
     \ifdim\icth{\ictC}>\ictH \ifdim\ictH>2cm
         \@for\ictx:=\ictwebsplits\do{%
@@ -136,7 +136,7 @@
             \fi\fi\fi}%
     \fi\fi\fi}
 \makeatother
-\newlength{\ictH}
+\newdimen\ictH
 
 \newif\ifhtmlpair
 \newcommand{\htmlex}[4][pair]{%

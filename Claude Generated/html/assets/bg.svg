@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- A small tile: <body background="..."> repeats it to fill the page. Seamless: the corner flowers
+       are cut in four and meet at the joins. -->
+  <rect width="80" height="80" fill="#fff8e6"/>
+  <g id="flower">
+    <g fill="#ffd27a" opacity="0.75">
+      <ellipse cx="0" cy="-7" rx="3.6" ry="6"/>
+      <ellipse cx="0" cy="7" rx="3.6" ry="6"/>
+      <ellipse cx="-7" cy="0" rx="6" ry="3.6"/>
+      <ellipse cx="7" cy="0" rx="6" ry="3.6"/>
+    </g>
+    <circle r="3.2" fill="#f2a541"/>
+  </g>
+  <use href="#flower" x="80" y="0"/><use href="#flower" x="0" y="80"/><use href="#flower" x="80" y="80"/>
+  <g transform="translate(40 40) rotate(45)">
+    <g fill="#b8e0c2" opacity="0.8">
+      <ellipse cx="0" cy="-6" rx="3" ry="5.5"/>
+      <ellipse cx="0" cy="6" rx="3" ry="5.5"/>
+    </g>
+    <circle r="2" fill="#7cc49a"/>
+  </g>
+  <g fill="#f6c6d0" opacity="0.9">
+    <circle cx="40" cy="12" r="1.6"/><circle cx="12" cy="40" r="1.6"/>
+    <circle cx="68" cy="40" r="1.6"/><circle cx="40" cy="68" r="1.6"/>
+  </g>
+</svg>

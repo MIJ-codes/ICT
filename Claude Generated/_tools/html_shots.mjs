@@ -1,6 +1,8 @@
-// Screenshots of HTML pages in one real Chrome, driven over the DevTools protocol. Used by html_shots.py.
+// Browser outputs of HTML pages, printed to vector PDF by one real Chrome over the DevTools protocol
+// (real waiting time, so a marquee is caught moving). Used by html_shots.py.
 // node _tools/html_shots.mjs <jobs.json>
 // jobs.json: [{url, out, width, wait, height}]  width in CSS px; height 0 = the whole page.
+// The PDF is one page exactly as wide as the window, drawn as the screen shows it (screen media, backgrounds).
 // A page wider than the window (a wide table) gets a wider window, just wide enough, so nothing is cut off.
 // Prints one line per job: out, the width used.
 import { spawn } from 'node:child_process';
@@ -39,8 +41,10 @@ for (const j of jobs) {
   if (!h) { h = await value('Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)'); }
   h = Math.max(40, Math.min(h, 3000));
   await metrics(w, h); await sleep(150);
-  const shot = await send('Page.captureScreenshot', { format: 'png' });
-  writeFileSync(j.out, Buffer.from(shot.data, 'base64'));
+  await send('Emulation.setEmulatedMedia', { media: 'screen' });
+  const pdf = await send('Page.printToPDF', { printBackground: true, paperWidth: w / 96, paperHeight: (h + 4) / 96,
+    marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0, pageRanges: '1', scale: 1, preferCSSPageSize: false });
+  writeFileSync(j.out, Buffer.from(pdf.data, 'base64'));
   console.log(j.out, w);
 }
 ws.close(); chrome.kill();

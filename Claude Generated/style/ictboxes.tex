@@ -66,7 +66,9 @@
 % A block that cannot break (side by side parts are one line) and does not fit moves to the next page and
 % leaves the rest of this page empty. So before a program box starts, the room left on the page and the
 % heights of its blocks are measured, and the layout is chosen from them.
-\newlength{\ictR}\newlength{\ictW}\newlength{\ictNeed}\newlength{\ictgap}\setlength{\ictgap}{3.5cm}
+% plain dimen registers, never \newlength: after "\len=<value>" TeX looks on for "plus", and an \ifdim on the
+% next line is then tested BEFORE the value is stored (it compared the previous box's value)
+\newdimen\ictR\newdimen\ictW\newdimen\ictNeed\newdimen\ictgap\setlength{\ictgap}{3.5cm}
 \newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}\newsavebox{\ictD}
 % The page builder runs after a penalty: without it the box just before is not yet on the page and the
 % room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
@@ -163,7 +165,7 @@
    basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt, xleftmargin=\ictsynx}}}
 % Side by side, the code is centred in its half (and the chart in its half; both centred vertically):
 % \ictsyncentre reads the box's listing file, finds the widest line and sets the left margin to half the room left.
-\newlength{\ictsynx}\newlength{\ictsynw}\newread\ictsynread
+\newdimen\ictsynx\newdimen\ictsynw\newread\ictsynread
 \makeatletter
 \newcommand{\ictsyncentre}{%
  \begingroup\linespread{1.05}\ttfamily\small\endlinechar=-1 \global\ictsynw=0pt

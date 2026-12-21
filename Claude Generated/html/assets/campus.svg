@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fc3f7"/>
+      <stop offset="1" stop-color="#e4f5ff"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7c2"/>
+      <stop offset="0.45" stop-color="#ffd95a"/>
+      <stop offset="1" stop-color="#ffd95a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86cc6c"/>
+      <stop offset="1" stop-color="#4c9a44"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4634a"/>
+      <stop offset="1" stop-color="#b44a35"/>
+    </linearGradient>
+    <linearGradient id="brickDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bc533d"/>
+      <stop offset="1" stop-color="#9b3d2c"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fd4f2"/>
+      <stop offset="0.55" stop-color="#3f7fa8"/>
+      <stop offset="1" stop-color="#2b5c7e"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe2c2"/>
+      <stop offset="1" stop-color="#d9c59a"/>
+    </linearGradient>
+    <radialGradient id="crown" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#7ccf62"/>
+      <stop offset="1" stop-color="#2f7d32"/>
+    </radialGradient>
+    <!-- one window: frame, glass, reflection, sill -->
+    <g id="win">
+      <rect x="-1.5" y="-1.5" width="17" height="19" rx="1" fill="#f6efe4"/>
+      <rect x="0" y="0" width="14" height="16" fill="url(#glass)"/>
+      <path d="M1 15 L9 1 L12 1 L4 15 Z" fill="#ffffff" opacity="0.28"/>
+      <rect x="6.4" y="0" width="1.2" height="16" fill="#f6efe4"/>
+      <rect x="-2.5" y="16.5" width="19" height="2.2" fill="#e9dccb"/>
+    </g>
+    <g id="winS">
+      <rect x="-1.2" y="-1.2" width="14.4" height="16.4" rx="1" fill="#f6efe4"/>
+      <rect x="0" y="0" width="12" height="14" fill="url(#glass)"/>
+      <path d="M1 13 L8 1 L10.5 1 L3.5 13 Z" fill="#ffffff" opacity="0.28"/>
+      <rect x="5.4" y="0" width="1.2" height="14" fill="#f6efe4"/>
+      <rect x="-2" y="14.2" width="16" height="2" fill="#e9dccb"/>
+    </g>
+    <g id="cloud" fill="#ffffff">
+      <ellipse cx="0" cy="0" rx="18" ry="9"/>
+      <circle cx="-8" cy="-5" r="8"/>
+      <circle cx="5" cy="-8" r="10"/>
+      <circle cx="16" cy="-2" r="7"/>
+    </g>
+  </defs>
+
+  <!-- sky, sun, clouds -->
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <circle cx="345" cy="40" r="34" fill="url(#sun)"/>
+  <circle cx="345" cy="40" r="13" fill="#ffe27a"/>
+  <use href="#cloud" x="70" y="40" opacity="0.95"/>
+  <use href="#cloud" opacity="0.85" transform="translate(230 28) scale(0.8)"/>
+  <use href="#cloud" opacity="0.6" transform="translate(150 66) scale(0.6)"/>
+
+  <!-- far hills and tree line -->
+  <path d="M0 160 Q60 128 130 150 T260 146 T400 140 V200 H0 Z" fill="#a9d89a"/>
+  <g fill="#5f9e5b">
+    <circle cx="8" cy="160" r="13"/><circle cx="26" cy="155" r="15"/><circle cx="46" cy="161" r="11"/>
+    <circle cx="350" cy="156" r="14"/><circle cx="372" cy="150" r="17"/><circle cx="394" cy="157" r="13"/>
+  </g>
+
+  <!-- side wings -->
+  <rect x="58" y="118" width="54" height="74" fill="url(#brickDark)"/>
+  <rect x="288" y="118" width="54" height="74" fill="url(#brickDark)"/>
+  <rect x="55" y="113" width="60" height="7" fill="#efe5d6"/>
+  <rect x="285" y="113" width="60" height="7" fill="#efe5d6"/>
+  <rect x="58" y="150" width="54" height="3" fill="#efe5d6" opacity="0.8"/>
+  <rect x="288" y="150" width="54" height="3" fill="#efe5d6" opacity="0.8"/>
+  <use href="#winS" x="67" y="128"/><use href="#winS" x="91" y="128"/>
+  <use href="#winS" x="67" y="161"/><use href="#winS" x="91" y="161"/>
+  <use href="#winS" x="297" y="128"/><use href="#winS" x="321" y="128"/>
+  <use href="#winS" x="297" y="161"/><use href="#winS" x="321" y="161"/>
+
+  <!-- main block -->
+  <rect x="112" y="96" width="176" height="96" fill="url(#brick)"/>
+  <rect x="108" y="90" width="184" height="8" fill="#f4ece0"/>
+  <rect x="108" y="97" width="184" height="2" fill="#000" opacity="0.12"/>
+  <rect x="112" y="141" width="176" height="3.5" fill="#f4ece0" opacity="0.85"/>
+  <use href="#win" x="122" y="108"/><use href="#win" x="146" y="108"/>
+  <use href="#win" x="240" y="108"/><use href="#win" x="264" y="108"/>
+  <use href="#win" x="122" y="153"/><use href="#win" x="146" y="153"/>
+  <use href="#win" x="240" y="153"/><use href="#win" x="264" y="153"/>
+
+  <!-- portico: pediment, columns, door, steps -->
+  <path d="M164 92 L200 66 L236 92 Z" fill="#f4ece0"/>
+  <path d="M171 89 L200 71 L229 89 Z" fill="#e3d5c1"/>
+  <circle cx="200" cy="82" r="5" fill="#2e7d6b"/><circle cx="200" cy="82" r="2.2" fill="#f4ece0"/>
+  <rect x="166" y="92" width="68" height="8" fill="#f4ece0"/>
+  <rect x="172" y="100" width="56" height="92" fill="#8f3a2a" opacity="0.45"/>
+  <rect x="190" y="152" width="20" height="40" rx="9" ry="9" fill="#5a3522"/>
+  <rect x="190" y="166" width="20" height="26" fill="#5a3522"/>
+  <rect x="199.4" y="156" width="1.2" height="36" fill="#3e2416"/>
+  <circle cx="196" cy="175" r="1" fill="#e8c46a"/><circle cx="204" cy="175" r="1" fill="#e8c46a"/>
+  <g fill="#fbf6ee">
+    <rect x="172" y="101" width="7" height="90"/><rect x="185" y="101" width="7" height="90"/>
+    <rect x="208" y="101" width="7" height="90"/><rect x="221" y="101" width="7" height="90"/>
+  </g>
+  <g fill="#000" opacity="0.10">
+    <rect x="177" y="101" width="2" height="90"/><rect x="190" y="101" width="2" height="90"/>
+    <rect x="213" y="101" width="2" height="90"/><rect x="226" y="101" width="2" height="90"/>
+  </g>
+  <rect x="168" y="100" width="64" height="4" fill="#f4ece0"/>
+  <rect x="181" y="122" width="38" height="9" rx="1.5" fill="#1f4e79"/>
+  <text x="200" y="129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#ffffff" letter-spacing="0.6">COLLEGE</text>
+
+  <!-- flag of Bangladesh -->
+  <rect x="37" y="58" width="2.4" height="134" fill="#8d99a6"/>
+  <circle cx="38.2" cy="57" r="2.2" fill="#d9b44a"/>
+  <path d="M39.4 62 Q55 58 73 63 V84 Q55 79 39.4 83 Z" fill="#006a4e"/>
+  <circle cx="54.6" cy="72.5" r="6.6" fill="#f42a41"/>
+
+  <!-- lawn, path, hedges -->
+  <rect x="0" y="190" width="400" height="50" fill="url(#lawn)"/>
+  <path d="M156 203 H244 L300 240 H100 Z" fill="url(#path)"/>
+  <path d="M156 203 L100 240 M244 203 L300 240" stroke="#c8b07e" stroke-width="1.2"/>
+  <rect x="164" y="191" width="72" height="4" fill="#e6dccd"/>
+  <rect x="160" y="195" width="80" height="4" fill="#d9cdbb"/>
+  <rect x="156" y="199" width="88" height="4" fill="#cbbea9"/>
+  <g fill="#3f8f3d">
+    <rect x="56" y="180" width="100" height="13" rx="6.5"/>
+    <rect x="244" y="180" width="100" height="13" rx="6.5"/>
+  </g>
+  <g fill="#5fae4f">
+    <rect x="58" y="181" width="96" height="5" rx="2.5"/>
+    <rect x="246" y="181" width="96" height="5" rx="2.5"/>
+  </g>
+  <g>
+    <circle cx="70" cy="184" r="2" fill="#ff7aa2"/><circle cx="92" cy="183" r="2" fill="#ffd23f"/>
+    <circle cx="118" cy="185" r="2" fill="#ff7aa2"/><circle cx="140" cy="183" r="2" fill="#ffffff"/>
+    <circle cx="262" cy="184" r="2" fill="#ffd23f"/><circle cx="286" cy="183" r="2" fill="#ff7aa2"/>
+    <circle cx="310" cy="185" r="2" fill="#ffffff"/><circle cx="332" cy="183" r="2" fill="#ffd23f"/>
+  </g>
+
+  <!-- trees in front -->
+  <ellipse cx="372" cy="222" rx="24" ry="5" fill="#2d6b2b" opacity="0.35"/>
+  <rect x="367" y="178" width="9" height="44" rx="2" fill="#7a5233"/>
+  <circle cx="372" cy="168" r="25" fill="url(#crown)"/>
+  <circle cx="354" cy="180" r="15" fill="url(#crown)"/>
+  <circle cx="390" cy="178" r="16" fill="url(#crown)"/>
+  <circle cx="364" cy="158" r="7" fill="#9be07f" opacity="0.5"/>
+  <ellipse cx="22" cy="226" rx="20" ry="4.5" fill="#2d6b2b" opacity="0.35"/>
+  <rect x="17" y="190" width="8" height="36" rx="2" fill="#7a5233"/>
+  <circle cx="21" cy="180" r="21" fill="url(#crown)"/>
+  <circle cx="6" cy="192" r="12" fill="url(#crown)"/>
+  <circle cx="14" cy="171" r="6" fill="#9be07f" opacity="0.5"/>
+  <!-- grass tufts -->
+  <g stroke="#3d8a37" stroke-width="1.2" stroke-linecap="round" fill="none">
+    <path d="M60 226 l-2 -6 M62 226 l0 -7 M64 226 l2 -6"/>
+    <path d="M330 232 l-2 -6 M332 232 l0 -7 M334 232 l2 -6"/>
+    <path d="M120 214 l-2 -5 M122 214 l0 -6 M124 214 l2 -5"/>
+    <path d="M280 216 l-2 -5 M282 216 l0 -6 M284 216 l2 -5"/>
+  </g>
+</svg>
