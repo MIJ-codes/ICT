@@ -1,0 +1,918 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Chapter 5: Programming Language (C). Labels: c5, sections c5-name, figures fig:c5-name, tables tab:c5-name.
+% Every C program lives in _tools/c/NAME.c (code + input + flow). _tools/c5.py compiles and runs it with gcc and
+% writes its algorithm, flowchart, code and REAL output into Figures/ch5/gen/; \cprogx{NAME}{title}{question} puts the question box and all four parts here, kept together.
+% The concept figures are made by _tools/ch5_figs.py.
+\ifSubfilesClassLoaded{\setcounter{chapter}{4}}{}
+\chapter{Programming Language}\label{c5}
+
+\begin{infobox}
+\begin{itemize}
+    \item \textbf{Every program here was compiled and run} with the gcc compiler. The output boxes show the real output; what the user typed is in \textcolor{c5input!70!black}{\textbf{yellow}}.
+    \item Each program has four parts: \textbf{algorithm, flowchart, code, output}. The algorithm and the flowchart are made from the same plan, so their step numbers and arrows always agree with the code.
+    \item \textbf{Textbook mistakes:} where the textbook is wrong, its words are kept and marked in a red \textbf{Textbook mistake} box, with the correct fact. Exam questions follow the textbook, so know both.
+\end{itemize}
+\end{infobox}
+
+% =====================================================================
+\section{Program and Programming Language}\label{c5-program}
+
+\begin{definitionbox}[Program and programming language]
+\begin{itemize}
+    \item \termdef{def:program}{Program}: a set of instructions, written in order, that makes the computer do one job.
+    \item \termdef{def:proglang}{Programming language}: the words, signs and rules used to write a program. Its rules are its \textbf{syntax}.
+    \item \textbf{Programmer}: the person who writes programs. The first programmer was \textbf{Ada Lovelace}; the language \textbf{Ada} is named after her.
+\end{itemize}
+\end{definitionbox}
+
+\FigMid[fig:c5-computer]{.82}{Figures/ch5/01_computer.pdf}{A computer: input, the CPU, memory and output. A program tells the CPU what to do.}
+
+\begin{itemize}
+    \item \textbf{CPU} (Central Processing Unit, the \emph{processor} or \emph{microprocessor}): runs the program.
+    \begin{itemize}
+        \item \textbf{ALU} (Arithmetic and Logic Unit): calculates ($+\ -\ \times\ \div$) and compares (AND, OR, NOT, $<$, $>$).
+        \item \textbf{Control Unit}: reads the instructions one by one and controls every part.
+        \item \textbf{Registers}: tiny memory inside the CPU; the fastest memory.
+    \end{itemize}
+    \item \textbf{Volatile (temporary) memory} loses its data when the power goes: RAM, cache, registers.
+    \item \textbf{Non-volatile (permanent) memory} keeps it: ROM, hard disk, DVD, pen drive.
+    \item \textbf{Virtual memory}: when RAM is full, a part of the hard disk is used as memory (slow).
+\end{itemize}
+
+\FigMid[fig:c5-memory]{.70}{Figures/ch5/02_memory.pdf}{Memory from the fastest (top) to the biggest (bottom).}
+
+% =====================================================================
+\section{Generations of Programming Languages}\label{c5-generations}
+
+\FigMid[fig:c5-generations]{.86}{Figures/ch5/03_generations.pdf}{The five generations. Each one is closer to human language.}
+
+\begin{wmctable}[tab:c5-gen]
+{The five generations of programming languages.}
+{|L{1.3cm}|L{3.2cm}|L{6.2cm}|L{4.9cm}|}
+{\tblcolhdcell{Gen.} & \tblcolhdcell{Name, year} & \tblcolhdcell{What it is} & \tblcolhdcell{Examples}}
+\WMCplain 1GL & Machine language, 1945 & only 0 and 1; the CPU understands it directly, no translator & \texttt{10110000 01100001} \\ \hline
+\WMCshade 2GL & Assembly language, 1950 & short words (\textbf{mnemonics}) for the 0/1 codes; needs an \textbf{assembler} & \texttt{ADD}, \texttt{SUB}, \texttt{MUL}, \texttt{DIV}, \texttt{LDA} \\ \hline
+\WMCplain 3GL & High-level language, 1960 & English-like words; needs a \textbf{compiler} or \textbf{interpreter} & C, C++, Java, Python, BASIC, FORTRAN, COBOL, Pascal \\ \hline
+\WMCshade 4GL & Very high-level language, 1970 & say \emph{what} you want, not \emph{how} (non-procedural); mostly for databases and reports & SQL, NOMAD, RPG III, FOCUS, Intellect \\ \hline
+\WMCplain 5GL & Natural language, 1980 & close to human language; used in artificial intelligence (AI); its translator is called an intelligent compiler & Prolog, OPS5, Mercury \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Low-level languages}: 1GL and 2GL. They depend on the machine: a program made for one CPU does not run on another.
+    \item \textbf{High-level languages}: 3GL and above. They do not depend on the machine.
+    \item \textbf{Mid-level language}: has both high-level and low-level features, so it can talk to the hardware too. Examples: \textbf{C}, FORTH, Macro-Assembler.
+\end{itemize}
+
+\subsection{Machine language and assembly language}\label{c5-lowlevel}
+
+\begin{itemize}
+    \item \textbf{Machine language} (1GL): the computer's own language, made of bits (0 and 1).
+    \begin{itemize}
+        \item[\textbf{+}] Runs directly and fast; needs no translator and little memory.
+        \item[\textbf{--}] Hard to write, read and correct; the programmer must know the inner structure of the computer; machine-dependent.
+    \end{itemize}
+    \item \textbf{Assembly language} (2GL): a \textbf{symbolic language}. Each instruction is a short word (\textbf{mnemonic}) such as \texttt{ADD}.
+    \begin{itemize}
+        \item[\textbf{+}] Easier to write and correct than 0 and 1; takes less time.
+        \item[\textbf{--}] Needs an assembler; still machine-dependent; still needs knowledge of the hardware.
+    \end{itemize}
+\end{itemize}
+
+\begin{examplebox}[An assembly program: add A and B, put the result in C]
+\begin{minipage}[t]{.45\linewidth}
+\begin{tabular}{@{}ll@{}}
+\texttt{CLR}       & empty the accumulator \\
+\texttt{INP: A}    & read A into memory \\
+\texttt{INP: B}    & read B into memory \\
+\texttt{LDA: A}    & put A in the accumulator \\
+\texttt{ADD: B}    & add B to it \\
+\texttt{STA: C}    & store the result in C \\
+\texttt{OUT: C}    & show C \\
+\texttt{STP}       & stop
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.5\linewidth}
+An assembly instruction has four parts:
+\begin{itemize}
+    \item \textbf{Label}: a name for the address of the instruction (used to jump to it).
+    \item \textbf{Op-code} (operation code): what to do, e.g.\ \texttt{ADD}.
+    \item \textbf{Operand}: the data or address it works on, e.g.\ \texttt{A}.
+    \item \textbf{Comment}: a note for people; starts with \texttt{;} or \texttt{:}.
+\end{itemize}
+\end{minipage}
+\end{examplebox}
+
+\begin{wmctable}[tab:c5-low-high]
+{Low-level and high-level languages.}
+{|L{4.6cm}|L{5.4cm}|L{5.6cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{Low-level (machine, assembly)} & \tblcolhdcell{High-level}}
+\WMCplain Written with & 0 and 1, or short symbols & English-like words \\ \hline
+\WMCshade Depends on the machine & yes; one program for one kind of CPU & no; runs on any computer \\ \hline
+\WMCplain Translator & none (machine) or assembler & compiler or interpreter \\ \hline
+\WMCshade Writing and correcting & hard, slow; errors hard to find & easy, fast; errors easy to find \\ \hline
+\WMCplain Knowledge of hardware & needed & not needed \\ \hline
+\WMCshade Speed, memory & runs faster, needs less memory & runs slower, needs more memory \\ \hline
+\end{wmctable}
+
+\subsection{Some high-level languages}\label{c5-hll}
+
+\begin{itemize}
+    \item \textbf{General-purpose} languages do every kind of work: C, BASIC, Pascal, Java, Python.
+    \item \textbf{Special-purpose} languages are made for one field: COBOL (business), FORTRAN and ALGOL (science, engineering).
+\end{itemize}
+
+\begin{wmctable}[tab:c5-languages]
+{Well-known high-level languages.}
+{|L{2.9cm}|L{6.4cm}|L{6.3cm}|}
+{\tblcolhdcell{Language} & \tblcolhdcell{Made by, year} & \tblcolhdcell{Known for}}
+\WMCplain FORTRAN & John Backus, IBM, 1957 & FORmula TRANslation; the oldest high-level language; science, engineering \\ \hline
+\WMCshade ALGOL & European and American scientists, 1958 & ALGOrithmic Language; research, describing algorithms \\ \hline
+\WMCplain C & Dennis Ritchie, Bell Laboratories, 1972 & system programs (UNIX, Windows); mid-level \\ \hline
+\WMCshade C++ & Bjarne Stroustrup, AT\&T Bell Laboratories, 1983 & C with classes: object-oriented; next version of C \\ \hline
+\WMCplain Visual Basic & Microsoft, 1991 & Windows programs with a graphical user interface (GUI) \\ \hline
+\WMCshade Java & James Gosling, Sun Microsystems, 1995 (first name: OAK) & object-oriented; runs on every system \\ \hline
+\WMCplain Python & Guido van Rossum, 1991 & easy; machine learning, AI; named after the comedy show ``Monty Python'' \\ \hline
+\end{wmctable}
+
+\bookwrong{``Programming language was invented in 1972.''}{the \textbf{C} language was made in 1972. Programming languages are older: machine language (1945), assembly (1950), FORTRAN (1957).}
+
+% =====================================================================
+\section{Translator Programs}\label{c5-translators}
+
+\begin{definitionbox}[Translator]
+\begin{itemize}
+    \item \termdef{def:source}{Source program}: the program the programmer writes (in assembly or a high-level language).
+    \item \termdef{def:object}{Object program}: the same program in machine language, made by the translator.
+    \item \termdef{def:translator}{Translator}: a program that turns a source program into an object program. There are three: \textbf{assembler}, \textbf{compiler}, \textbf{interpreter}.
+\end{itemize}
+\end{definitionbox}
+
+\FigMid[fig:c5-translators]{.86}{Figures/ch5/04_translators.pdf}{The three translators.}
+
+\begin{itemize}
+    \item \textbf{Assembler}: assembly language $\to$ machine language. It turns mnemonics into 0/1 codes and symbolic addresses into real addresses, and reports errors.
+    \item \textbf{Compiler}: reads the \textbf{whole} high-level program, lists all its errors together, then makes the object program. The object program runs again and again without compiling again. C uses a compiler.
+    \item \textbf{Interpreter}: reads \textbf{one line}, turns it into machine code and runs it at once, then the next line. It stops at the first error. BASIC and Python use an interpreter.
+\end{itemize}
+
+\begin{wmctable}[tab:c5-compiler]
+{Compiler and interpreter.}
+{|L{7.6cm}|L{8cm}|}
+{\tblcolhdcell{Compiler} & \tblcolhdcell{Interpreter}}
+\WMCplain translates the whole program together & translates line by line \\ \hline
+\WMCshade fast: the program runs from its object program & slow: translates every time it runs \\ \hline
+\WMCplain shows all errors together, after reading everything & shows an error as soon as it reaches it, and stops \\ \hline
+\WMCshade takes more time to correct errors & takes less time to correct errors \\ \hline
+\WMCplain needs more memory; used in big computers & needs less memory; used in small computers \\ \hline
+\WMCshade makes an object program & makes no object program (only intermediate code) \\ \hline
+\WMCplain once compiled, it need not be translated again & must be translated every time \\ \hline
+\end{wmctable}
+
+% =====================================================================
+\section{Program Organisation and Development}\label{c5-organisation}
+
+\begin{itemize}
+    \item \textbf{Program organisation}: every program has three parts: \textbf{input}, \textbf{processing}, \textbf{output}.
+\end{itemize}
+
+\FigMid[fig:c5-ipo]{.75}{Figures/ch5/06_ipo.pdf}{Input, processing, output.}
+
+\begin{itemize}
+    \item \textbf{An ideal program} has five phases: introduction, declaration, input, process, output. It is easy to understand (clear algorithm and flowchart, meaningful names, comments), short, correct and easy to change.
+\end{itemize}
+
+\subsection{Steps of developing a program}\label{c5-dev-steps}
+
+\FigMid[fig:c5-dev-steps]{.80}{Figures/ch5/05_dev_steps.pdf}{The seven steps of developing a program.}
+
+\begin{enumerate}
+    \item \textbf{Problem specification}: find out exactly what the problem is, what is given (input) and what is wanted (output).
+    \item \textbf{Problem analysis}: break the problem into small parts; decide the method (data flow diagram, decision table, decision tree).
+    \item \textbf{Program design}: plan the solution as an \miadlink{c5-algorithm}{algorithm}, a flowchart or pseudocode.
+    \item \textbf{Program development (coding)}: write the program in a language (C, Pascal and so on).
+    \item \textbf{Program implementation}: \textbf{testing} (run it with test data, compare with the correct result) and \textbf{debugging} (find and remove errors).
+    \item \textbf{Documentation}: write down the description, flowchart, program, steps and test results, for the future.
+    \item \textbf{Program maintenance}: change and update the program later as needs change.
+\end{enumerate}
+
+\begin{definitionbox}[Errors in a program]
+\begin{itemize}
+    \item \termdef{def:bug}{Bug}: an error in a program. \termdef{def:debug}{Debugging}: finding and fixing bugs.
+    \item \textbf{Syntax error}: a rule of the language is broken (for example a missing semicolon \texttt{;}). The compiler finds it and the program does not run.
+    \item \textbf{Logical error}: the program runs, but the answer is wrong (for example \texttt{x - y} written where \texttt{x + y} was needed). No error message comes.
+    \item \textbf{Run-time (execution) error}: the program stops while running, for example when divided by zero or given wrong data.
+\end{itemize}
+\end{definitionbox}
+
+% =====================================================================
+\section{Algorithm, Flowchart and Pseudocode}\label{c5-algorithm}
+
+\begin{definitionbox}[Algorithm]
+\termdef{def:algorithm}{Algorithm}: the steps that solve a problem, written one by one in a fixed order in plain language. The word comes from the Muslim mathematician \textbf{Musa Al-Khwarizmi}.
+\end{definitionbox}
+
+\begin{itemize}
+    \item \textbf{A good algorithm}: is easy; every step is clear; it ends after a fixed number of steps; it works in general (for every input).
+    \item \textbf{Why write it}: the program becomes easy to understand, errors become fewer, big programs become easy to write and change.
+\end{itemize}
+
+\begin{definitionbox}[Flowchart]
+\termdef{def:flowchart}{Flowchart}: a picture of an algorithm, made with standard symbols joined by arrows.
+\begin{itemize}
+    \item \textbf{System flowchart}: shows how data moves through a whole system (input, storage, output devices).
+    \item \textbf{Program flowchart}: shows the steps and decisions of one program. This chapter uses program flowcharts.
+\end{itemize}
+\end{definitionbox}
+
+\begin{wmctable}[tab:c5-symbols]
+{Program flowchart symbols. The colours are the ones used in this chapter.}
+{|C{3.6cm}|L{3.4cm}|L{8.6cm}|}
+{\tblcolhdcell{Symbol} & \tblcolhdcell{Name} & \tblcolhdcell{Used for}}
+\WMCplain \tikz[baseline=-.6ex]\node[c5t, minimum width=2cm]{Start}; & Terminal & start and end (Start, Stop) \\ \hline
+\WMCshade \tikz[baseline=-.6ex]\node[c5io, minimum width=2cm]{Input a}; & Input / Output & reading data, printing results \\ \hline
+\WMCplain \tikz[baseline=-.6ex]\node[c5p, minimum width=2cm]{sum = a + b}; & Process & a calculation or giving a value \\ \hline
+\WMCshade \tikz[baseline=-.6ex]\node[c5d, aspect=2.2, minimum width=2.2cm, minimum height=1cm]{a $>$ b}; & Decision & a question with two answers: Yes / No \\ \hline
+\WMCplain \tikz[baseline=-.6ex]\node[c5c, minimum width=2cm]{max(a, b)}; & Predefined process & a function written somewhere else \\ \hline
+\WMCshade \tikz[baseline=-.6ex]\draw[c5line, fill=white] (0,0) circle (2.5mm) node{\scriptsize A}; & Connector & joins two parts of the chart (on the same page or another page) \\ \hline
+\WMCplain \tikz[baseline=-.6ex]\draw[c5ar] (0,0) -- (1.6,0); & Flow line & the direction: top to bottom, left to right \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Rules for drawing}: use the standard symbols; flow goes top to bottom and left to right; write short text, not program code; avoid crossing lines (use connectors); add comments where needed.
+    \item \textbf{System flowchart symbols} (exam/reference only): document, punch card, magnetic tape, magnetic disk, manual input, manual operation, online storage, display, merge, collate, communication link.
+\end{itemize}
+
+\subsection{The four basic structures}\label{c5-structures}
+
+\begin{wmctable}[tab:c5-structs]
+{The basic structures of a flowchart (and of every program).}
+{|L{3.6cm}|L{12cm}|}
+{\tblcolhdcell{Structure} & \tblcolhdcell{Meaning}}
+\WMCplain Sequence & the steps run one after another, each once \\ \hline
+\WMCshade Selection (decision) & a condition is tested; one of two paths is taken \\ \hline
+\WMCplain Repetition (loop) & some steps run again and again while a condition is true \\ \hline
+\WMCshade Jump & control moves to another place in the program \\ \hline
+\end{wmctable}
+
+The three algorithms below show sequence, selection and repetition. Their C programs come in \miadlink{c5-io-programs}{Section~\ref*{c5-io-programs}} and later.
+
+\cprogflowx{avg3}{Sequence: the average of three numbers}{Read three numbers \texttt{a}, \texttt{b}, \texttt{c} and print their average.}
+
+\cprogflowx{even_odd}{Selection: even or odd}{Read a number and print whether it is even or odd. A number is even when the remainder of \texttt{n / 2} (written \texttt{n \% 2}) is 0.}
+
+\cprogflowx{sum_n_for}{Repetition: the sum $1 + 2 + 3 + \dots + n$}{Read \texttt{n}; add 1, 2, 3, \dots, n one at a time.}
+
+\begin{wmctable}[tab:c5-alg-flow]
+{Algorithm and flowchart.}
+{|L{7.8cm}|L{7.8cm}|}
+{\tblcolhdcell{Algorithm} & \tblcolhdcell{Flowchart}}
+\WMCplain the steps written in words & the steps drawn with symbols \\ \hline
+\WMCshade a description (text) & a picture \\ \hline
+\WMCplain harder to follow & easier to follow \\ \hline
+\WMCshade does not show the flow (direction) clearly & shows the direction clearly with arrows \\ \hline
+\WMCplain made first & made from the algorithm; helps to find mistakes \\ \hline
+\end{wmctable}
+
+\begin{definitionbox}[Pseudocode]
+\termdef{def:pseudo}{Pseudocode}: a program-like description in plain English that follows no language's rules. ``Pseudo'' (Greek) means ``not real''. Anyone can read it, and it is easy to turn into any language.
+\end{definitionbox}
+
+\begin{examplebox}[Pseudocode: the average of three numbers]
+\texttt{Start}\enspace$\to$\enspace\texttt{Input X, Y, Z}\enspace$\to$\enspace\texttt{Total = X + Y + Z}\enspace$\to$\enspace\texttt{Average = Total / 3}\enspace$\to$\enspace\texttt{Output Average}\enspace$\to$\enspace\texttt{End}
+\end{examplebox}
+
+% =====================================================================
+\section{Program Design Models}\label{c5-models}
+
+\FigMid[fig:c5-waterfall]{.80}{Figures/ch5/07_waterfall.pdf}{The waterfall model.}
+
+\begin{itemize}
+    \item \textbf{Waterfall model}: the oldest model of the Software Development Life Cycle (SDLC). Six phases run one after another like a waterfall: requirement analysis, system design, coding, testing, deployment, maintenance. Easy to plan and document; changing a requirement later is hard.
+    \item \textbf{Structured programming}: a big program is divided into small parts (\textbf{modules}, functions) that are written and tested one by one (top-down design). Idea of \textbf{Edsger W.\ Dijkstra}. It uses three structures: sequence, decision, loop. Examples: C, BASIC, FORTRAN, Pascal, COBOL.
+    \item \textbf{Object-oriented programming (OOP)}: data and the functions that use it are kept together in a \textbf{class}; a program is made of \textbf{objects} of classes. Examples: C++, Java, C\#, Python.
+    \begin{itemize}
+        \item \textbf{Inheritance}: a new class gets the features of an old class.
+        \item \textbf{Encapsulation}: data is hidden inside its class; outside code cannot change it directly.
+        \item \textbf{Polymorphism}: one name, many forms (the same function works in different ways).
+    \end{itemize}
+    \item \textbf{Visual programming}: the program is built with pictures, buttons and menus (GUI) instead of typing every line. Examples: Visual Basic, Visual C++, Delphi, Microsoft Access.
+    \item \textbf{Event-driven programming}: code runs when an \textbf{event} happens, such as a mouse click or a key press. Visual programs are event-driven.
+\end{itemize}
+
+% =====================================================================
+\section{The C Language}\label{c5-c}
+
+\begin{itemize}
+    \item C was made by \textbf{Dennis Ritchie} at \textbf{Bell Laboratories}, USA, in \textbf{1972}, to write the \textbf{UNIX} operating system. It grew from BCPL (Martin Richards) and B (Ken Thompson).
+    \item C is \textbf{structured} (procedure-oriented), \textbf{general-purpose}, \textbf{mid-level} and \textbf{case-sensitive} (\texttt{sum} and \texttt{Sum} are different names).
+\end{itemize}
+
+\begin{wmctable}[tab:c5-c-features]
+{The C language at a glance.}
+{|L{3.8cm}|L{11.8cm}|}
+{\tblcolhdcell{Topic} & \tblcolhdcell{Details}}
+\WMCplain Features & procedural; fast; portable (runs on any computer); modular (made of functions); statically typed (the type of each variable is fixed and checked at compile time); has a rich library \\ \hline
+\WMCshade Advantages & easy to learn; English-like statements; few keywords (32); talks to the hardware; small and fast programs; easy to find errors; comments anywhere \\ \hline
+\WMCplain Disadvantages & case-sensitive; not object-oriented; no checking at run time; variable names cannot have spaces; header files must be included correctly \\ \hline
+\WMCshade Made with C & Windows, UNIX, Linux, compilers, assemblers, text editors, databases, network drivers, interpreters \\ \hline
+\WMCplain IDEs to write C & Code::Blocks, Turbo C/C++, Dev C++, Visual Studio, Borland C/C++ \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{IDE} (Integrated Development Environment): one program where we write, compile, run and correct a program.
+\end{itemize}
+
+\FigMid[fig:c5-build]{.86}{Figures/ch5/08_c_build.pdf}{From a C file to a running program.}
+
+\begin{itemize}
+    \item \textbf{Compiling}: the compiler checks the \textbf{source code} (\texttt{.c} file) for errors and makes an \textbf{object file}.
+    \item \textbf{Linking}: the linker joins the object file with the library functions (such as \texttt{printf}) and makes the \textbf{executable file} (\texttt{.exe}). The main file of a program is this \textbf{execution file}.
+    \item Compilers: GCC-GNU, Intel C++, Turbo C, Borland, Clang, Microsoft Visual C++.
+\end{itemize}
+
+% =====================================================================
+\section{Structure of a C Program}\label{c5-structure}
+
+\FigMid[fig:c5-cstructure]{.86}{Figures/ch5/09_c_structure.pdf}{The sections of a C program.}
+
+\begin{itemize}
+    \item \textbf{Documentation section}: comments about the program. A comment is ignored by the compiler: \texttt{/* ... */} for many lines, \texttt{//} for one line.
+    \item \textbf{Link section}: \texttt{\#include <header.h>} joins a header file. \texttt{scanf()} and \texttt{printf()} are in \texttt{stdio.h}, so almost every program starts with \texttt{\#include <stdio.h>}.
+    \item \textbf{Definition section}: named constants, such as \texttt{\#define PI 3.1416}.
+    \item \textbf{Global declaration section}: variables and function prototypes used by all functions.
+    \item \textbf{\texttt{main()} function section} (must be there): every program starts running from \texttt{main()}. Its body \texttt{\{ \}} has a \textbf{declaration part} (variables) and an \textbf{execution part} (statements). Every statement ends with a semicolon \texttt{;}.
+    \item \textbf{Sub-function section}: the user's own functions.
+\end{itemize}
+
+\begin{wmctable}[tab:c5-headers]
+{Header files and some of their functions.}
+{|L{2.4cm}|L{4.2cm}|L{9cm}|}
+{\tblcolhdcell{Header} & \tblcolhdcell{Function} & \tblcolhdcell{Work}}
+\WMCplain \texttt{stdio.h} & \texttt{scanf()}, \texttt{printf()} & read any type of data from the keyboard; show data on the screen \\ \hline
+\WMCshade & \texttt{getchar()}, \texttt{putchar()} & read one character (shown on screen); show one character \\ \hline
+\WMCplain & \texttt{gets()}, \texttt{puts()} & read a line of text (a string); show a string \\ \hline
+\WMCshade \texttt{conio.h} & \texttt{getch()}, \texttt{clrscr()} & read one character without showing it; clear the screen (Turbo C only) \\ \hline
+\WMCplain \texttt{math.h} & \texttt{sqrt()}, \texttt{pow()} & square root; power ($x^y$) \\ \hline
+\WMCshade \texttt{string.h} & \texttt{strlen()}, \texttt{strcpy()}, \texttt{strcmp()} & length of a string; copy a string; compare two strings \\ \hline
+\end{wmctable}
+
+\cprogx{hello}{The first C program}{Print \texttt{Hello World!} on the screen. Every line of this program is explained in its comments.}
+
+\cprogx{sum2}{Sum of two numbers}{Read two numbers, add them and print the sum. This is the shape of almost every program: declare, input, calculate, output.}
+
+\begin{itemize}
+    \item \textbf{\texttt{int main()} and \texttt{return 0;}}: \texttt{main()} gives back an \texttt{int} to the system; \texttt{return 0;} means the program ended without error. The textbook also shows \texttt{main()} with no type and \texttt{void main()} (no return value): old compilers such as Turbo C accept them, but \texttt{int main()} with \texttt{return 0;} is the standard form, used in every program of these notes.
+\end{itemize}
+
+% =====================================================================
+\section{Data Types}\label{c5-datatypes}
+
+\begin{definitionbox}[Data type]
+\termdef{def:datatype}{Data type}: tells the compiler what kind of value a variable holds (whole number, number with a point, character) and so how much memory to give it.
+\end{definitionbox}
+
+\begin{itemize}
+    \item \textbf{Primary (built-in) types}: \texttt{char}, \texttt{int}, \texttt{float}, \texttt{double}, \texttt{void} (no value).
+    \item \textbf{Derived types}: made from the primary ones: array, pointer, function.
+    \item \textbf{User-defined types}: \texttt{struct}, \texttt{union}, \texttt{enum}, \texttt{typedef}.
+    \item \textbf{Modifiers} change the size or range of a type: \texttt{signed}, \texttt{unsigned}, \texttt{short}, \texttt{long}. They are written before the type: \texttt{unsigned int}, \texttt{long int}, \texttt{long double}.
+\end{itemize}
+
+\begin{wmctable}[tab:c5-types]
+{The basic data types (sizes on today's 32/64-bit computers).}
+{|L{2.8cm}|L{1.6cm}|L{5.2cm}|L{6cm}|}
+{\tblcolhdcell{Type} & \tblcolhdcell{Size} & \tblcolhdcell{Range} & \tblcolhdcell{Holds, format, example}}
+\WMCplain \texttt{char} & 1 byte & $-128$ to $+127$ & one character; \texttt{\%c}; \texttt{char g = 'A';} \\ \hline
+\WMCshade \texttt{unsigned char} & 1 byte & 0 to 255 & \\ \hline
+\WMCplain \texttt{int} & 4 bytes & $-2{,}147{,}483{,}648$ to $+2{,}147{,}483{,}647$ ($-2^{31}$ to $2^{31}-1$) & whole number; \texttt{\%d}; \texttt{int roll = 17;} \\ \hline
+\WMCshade \texttt{unsigned int} & 4 bytes & 0 to $4{,}294{,}967{,}295$ ($2^{32}-1$) & \texttt{\%u} \\ \hline
+\WMCplain \texttt{long int} & 4 bytes & same as \texttt{int} & \texttt{\%ld}; \texttt{long fact = 1;} \\ \hline
+\WMCshade \texttt{float} & 4 bytes & $3.4\times10^{-38}$ to $3.4\times10^{38}$ & number with a point, about 6 digits after the point; \texttt{\%f}; \texttt{float gpa = 4.75;} \\ \hline
+\WMCplain \texttt{double} & 8 bytes & $1.7\times10^{-308}$ to $1.7\times10^{308}$ & about 14 digits after the point; \texttt{\%lf} \\ \hline
+\WMCshade \texttt{long double} & 10 bytes (80 bits) & $3.4\times10^{-4932}$ to $1.1\times10^{4932}$ & \texttt{\%Lf} \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item The size of \texttt{int} depends on the computer and the compiler: 2 bytes on old 16-bit systems (Turbo C), 4 bytes on today's 32-bit and 64-bit systems.
+    \item \texttt{sizeof} gives the size of a type in bytes:
+\end{itemize}
+
+\cprogx{sizes}{The size of each data type}{Print the size of \texttt{char}, \texttt{int}, \texttt{float} and \texttt{double} with \texttt{sizeof}.}
+
+\bookwrong{the output of this program is ``Integer size: 2 bytes''.}{2 bytes is the size on old 16-bit compilers (Turbo C). On today's computers (gcc, Code::Blocks) the real output is \textbf{4 bytes}, as shown above. The textbook's own Remember box also says ``the integer data type is 32-bit'' (= 4 bytes).}
+
+\bookwrong{``In C program, 32.41 is float type data.''}{a number with a point written in a program, such as \texttt{32.41}, is a \texttt{double} constant in C. It becomes \texttt{float} only when written \texttt{32.41f} or stored in a \texttt{float} variable. (In exams, ``a number with a fraction is real (float) data'' is what is meant.)}
+
+% =====================================================================
+\section{Identifiers, Variables, Constants and Keywords}\label{c5-variables}
+
+\begin{definitionbox}[Identifier and variable]
+\begin{itemize}
+    \item \termdef{def:identifier}{Identifier}: a name given by the programmer to a variable, constant, function or array.
+    \item \termdef{def:variable}{Variable}: a named place in memory (RAM) whose value can change while the program runs.
+\end{itemize}
+\end{definitionbox}
+
+\FigMid[fig:c5-variable]{.82}{Figures/ch5/10_variable.pdf}{A variable is a named box in RAM.}
+
+\begin{itemize}
+    \item \textbf{Declare} (before use): \texttt{type name;}\quad e.g.\ \texttt{int roll;}\quad several: \texttt{int a, b, sum;}
+    \item \textbf{Initialise} (give the first value while declaring): \texttt{int count = 0;}
+\end{itemize}
+
+\begin{formulabox}[Rules for naming a variable (identifier)]
+\begin{enumerate}
+    \item Use only letters (A--Z, a--z), digits (0--9) and underscore (\texttt{\_}).
+    \item The first character must be a letter or underscore, never a digit: \texttt{roll1} \checkmark, \texttt{1roll} $\times$.
+    \item No space and no other sign: \texttt{my\_roll} \checkmark, \texttt{my roll} $\times$, \texttt{my\$roll} $\times$, \texttt{my-roll} $\times$.
+    \item A keyword cannot be a name: \texttt{int}, \texttt{for}, \texttt{main} $\times$ (\texttt{main} is not a keyword, but it is the name of the main function, so avoid it).
+    \item Capital and small letters are different (case-sensitive): \texttt{Roll} and \texttt{roll} are two variables.
+    \item Two variables in the same function cannot have the same name.
+    \item The ANSI standard reads only the first 31 characters; keep names short and meaningful (\texttt{sum}, \texttt{avg}, \texttt{max}).
+\end{enumerate}
+\end{formulabox}
+
+\begin{examplebox}[Valid or not? (textbook individual work)]
+\texttt{num} \checkmark\quad \texttt{1num} $\times$ (starts with a digit)\quad \texttt{n\_um} \checkmark\quad \texttt{\_num} \checkmark\quad \texttt{!num} $\times$\quad \texttt{.num} $\times$\quad \texttt{num\_} \checkmark\quad \texttt{n um} $\times$ (space)\quad \texttt{Roll07} \checkmark\quad \texttt{int} $\times$ (keyword)\quad \texttt{char fa-name;} $\times$ (hyphen)\quad \texttt{float marks 50;} $\times$ (no \texttt{=})
+\end{examplebox}
+
+\begin{wmctable}[tab:c5-var-kinds]
+{Kinds of variables.}
+{|L{3.4cm}|L{12.2cm}|}
+{\tblcolhdcell{Based on} & \tblcolhdcell{Kinds}}
+\WMCplain Where it is declared & \textbf{Local}: declared inside a function; used only in that function; lost when the function ends. \textbf{Global}: declared outside every function (before \texttt{main()}); every function can use it, for the whole run. \\ \hline
+\WMCshade Data type & numeric (\texttt{int}, \texttt{float}), character, string (\texttt{char name[20]}), array, pointer (holds an address), user-defined (\texttt{struct}) \\ \hline
+\WMCplain How long it lives & \textbf{automatic} (\texttt{auto}, the normal local variable), \textbf{static} (keeps its value between calls), \textbf{external} (\texttt{extern}, a global variable of another file), \textbf{register} (kept in a CPU register, faster) \\ \hline
+\end{wmctable}
+
+\subsection{Constants}\label{c5-constants}
+
+\begin{itemize}
+    \item \termdef{def:constant}{Constant}: a value that never changes while the program runs.
+    \item Two ways to name a constant:
+    \begin{itemize}
+        \item \texttt{const float PI = 3.1416;}\quad (\texttt{const} keyword, with type and \texttt{=}, ends with \texttt{;})
+        \item \texttt{\#define PI 3.1416}\quad (preprocessor; no type, no \texttt{=}, no \texttt{;})
+    \end{itemize}
+\end{itemize}
+
+\begin{wmctable}[tab:c5-const-kinds]
+{Kinds of constants.}
+{|L{4.6cm}|L{11cm}|}
+{\tblcolhdcell{Kind} & \tblcolhdcell{Example}}
+\WMCplain \textbf{Numeric}: integer & \texttt{546}, \texttt{-32767}, \texttt{0} (no point, no comma) \\ \hline
+\WMCshade \hspace{1em}floating point (real) & \texttt{56.0}, \texttt{3.141592}, \texttt{-0.5} \\ \hline
+\WMCplain \hspace{1em}exponential & \texttt{3.5E5} ($3.5\times10^5$), \texttt{3.5E-5} \\ \hline
+\WMCshade \hspace{1em}octal (starts with 0) & \texttt{0348}\,$\times$ (8 is not octal), \texttt{01234} \\ \hline
+\WMCplain \hspace{1em}hexadecimal (starts with 0x) & \texttt{0x12}, \texttt{0xA2B} \\ \hline
+\WMCshade \textbf{String}: single character & \texttt{'A'}, \texttt{'5'} (single quotes) \\ \hline
+\WMCplain \hspace{1em}string & \texttt{"Khoka"}, \texttt{"58.58"} (double quotes) \\ \hline
+\WMCshade \hspace{1em}backslash (escape) character & \texttt{'\textbackslash n'}, \texttt{'\textbackslash t'} (table below) \\ \hline
+\end{wmctable}
+
+\begin{wmctable}[tab:c5-escape]
+{Escape sequences (backslash characters), used inside \texttt{printf("...")}.}
+{|L{1.6cm}|L{4.6cm}|L{4.8cm}|L{4.6cm}|}
+{\tblcolhdcell{Sign} & \tblcolhdcell{Work} & \tblcolhdcell{printf("...")} & \tblcolhdcell{Shows}}
+\WMCplain \texttt{\textbackslash n} & new line & \texttt{This is\textbackslash nDhaka} & This is \newline Dhaka \\ \hline
+\WMCshade \texttt{\textbackslash t} & tab (a wide space) & \texttt{This is\textbackslash tDhaka} & This is\quad\quad Dhaka \\ \hline
+\WMCplain \texttt{\textbackslash r} & back to the start of the line & \texttt{\textbackslash tThis is\textbackslash rDhaka} & Dhaka\quad This is \\ \hline
+\WMCshade \texttt{\textbackslash a} & alarm (a beep) & \texttt{\textbackslash aThis is} & This is (with a beep) \\ \hline
+\WMCplain \texttt{\textbackslash b} & backspace & \texttt{This is\textbackslash bDhaka} & This iDhaka \\ \hline
+\WMCshade \texttt{\textbackslash "} & a double quote & \texttt{\textbackslash "Dhaka\textbackslash "} & "Dhaka" \\ \hline
+\WMCplain \texttt{\textbackslash '} & a single quote & \texttt{\textbackslash 'Dhaka\textbackslash '} & 'Dhaka' \\ \hline
+\WMCshade \texttt{\textbackslash\textbackslash} & a backslash & \texttt{C:\textbackslash\textbackslash TC} & C:\textbackslash TC \\ \hline
+\WMCplain \texttt{\textbackslash ?} & a question mark & \texttt{Dhaka\textbackslash ?} & Dhaka? \\ \hline
+\WMCshade \texttt{\textbackslash 0} & null: the end mark of a string & & \\ \hline
+\end{wmctable}
+
+\begin{wmctable}[tab:c5-const-var]
+{Constant and variable.}
+{|L{7.8cm}|L{7.8cm}|}
+{\tblcolhdcell{Constant} & \tblcolhdcell{Variable}}
+\WMCplain its value never changes & its value can change while the program runs \\ \hline
+\WMCshade a fixed value & a named place in memory \\ \hline
+\WMCplain declared with \texttt{const} or \texttt{\#define} & declared with a data type: \texttt{int a;} \\ \hline
+\end{wmctable}
+
+\subsection{Keywords}\label{c5-keywords}
+
+\begin{itemize}
+    \item \termdef{def:keyword}{Keyword (reserved word)}: a word with a fixed meaning in C. It is written in small letters and cannot be used as a name. C (C89) has \textbf{32 keywords}:
+\end{itemize}
+
+\begin{center}\small\ttfamily
+\begin{tabular}{llllllll}
+auto & break & case & char & const & continue & default & do \\
+double & else & enum & extern & float & for & goto & if \\
+int & long & register & return & short & signed & sizeof & static \\
+struct & switch & typedef & union & unsigned & void & volatile & while
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item C99 added 5 more (\texttt{\_Bool}, \texttt{\_Complex}, \texttt{\_Imaginary}, \texttt{inline}, \texttt{restrict}); C11 added 7 more.
+    \item \texttt{printf}, \texttt{scanf}, \texttt{main} are \textbf{not} keywords: they are names of functions.
+\end{itemize}
+
+% =====================================================================
+\section{Operators and Expressions}\label{c5-operators}
+
+\begin{definitionbox}[Operator and expression]
+\begin{itemize}
+    \item \termdef{def:operator}{Operator}: a sign that does a job on values: \texttt{+}, \texttt{>}, \texttt{\&\&}, \dots
+    \item \textbf{Operand}: the value an operator works on. In \texttt{a + b}, \texttt{+} is the operator, \texttt{a} and \texttt{b} are operands.
+    \item \termdef{def:expression}{Expression}: operators and operands joined to make a value: \texttt{avg = (v1 + v2) / 2}.
+    \item By the number of operands: \textbf{unary} (one: \texttt{-a}, \texttt{++a}, \texttt{!a}), \textbf{binary} (two: \texttt{a + b}), \textbf{ternary} (three: \texttt{?:}).
+\end{itemize}
+\end{definitionbox}
+
+\begin{wmctable}[tab:c5-ops]
+{The operators of C. Examples with \texttt{a = 11}, \texttt{b = 5}.}
+{|L{2.6cm}|L{3.4cm}|L{9.6cm}|}
+{\tblcolhdcell{Kind} & \tblcolhdcell{Operators} & \tblcolhdcell{Example and result}}
+\WMCplain Arithmetic & \texttt{+ - * / \%} & \texttt{a / b} $\to$ 2 (int $\div$ int drops the fraction);\enspace \texttt{a \% b} $\to$ 1 (remainder; only for whole numbers) \\ \hline
+\WMCshade Assignment & \texttt{= += -= *= /= \%=} & \texttt{a += b} means \texttt{a = a + b} $\to$ 16;\enspace \texttt{a *= b} $\to$ 55;\enspace \texttt{a \%= b} $\to$ 1 \\ \hline
+\WMCplain Relational & \texttt{< <= > >= == !=} & \texttt{a > b} $\to$ 1 (true);\enspace \texttt{a == b} $\to$ 0 (false). The answer is always 1 or 0. \\ \hline
+\WMCshade Logical & \texttt{\&\& || !} & \texttt{(a > 5) \&\& (b > 5)} $\to$ 0;\enspace \texttt{(a > 5) || (b > 5)} $\to$ 1;\enspace \texttt{!(a > 5)} $\to$ 0 \\ \hline
+\WMCplain Increment, decrement & \texttt{++ --} & \texttt{a++} or \texttt{++a} adds 1;\enspace \texttt{a--} or \texttt{--a} takes away 1 \\ \hline
+\WMCshade Bitwise & \texttt{\& | \^{} \~{} << >>} & work on the bits of whole numbers (table below) \\ \hline
+\WMCplain Conditional (ternary) & \texttt{? :} & \texttt{max = (a > b) ? a : b;} $\to$ 11 \\ \hline
+\WMCshade Special & \texttt{sizeof , \& . ->} & \texttt{sizeof(int)} $\to$ 4;\enspace \texttt{\&a} is the address of \texttt{a};\enspace comma: \texttt{int a = 4, b = 9;} \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \texttt{=} \textbf{gives} a value (assignment); \texttt{==} \textbf{compares} two values. \texttt{if (a = 5)} is a common mistake: it puts 5 in \texttt{a}.
+    \item In C, \textbf{0 means false} and any other value means true.
+\end{itemize}
+
+\subsection{Prefix and postfix: \texttt{++y} and \texttt{y++}}\label{c5-incdec}
+
+\begin{wmctable}[tab:c5-prepost]
+{Prefix and postfix (checked with gcc).}
+{|L{3.4cm}|L{6cm}|L{6.2cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{Prefix: \texttt{y = 10; x = ++y;}} & \tblcolhdcell{Postfix: \texttt{y = 10; x = y++;}}}
+\WMCplain What happens & first \texttt{y} becomes 11, then \texttt{x} gets 11 & first \texttt{x} gets 10, then \texttt{y} becomes 11 \\ \hline
+\WMCshade Result & \texttt{x = 11}, \texttt{y = 11} & \texttt{x = 10}, \texttt{y = 11} \\ \hline
+\end{wmctable}
+
+\subsection{Bitwise operators}\label{c5-bitwise}
+
+\begin{wmctable}[tab:c5-bit]
+{Bitwise operators with \texttt{A = 4 = 00000100} and \texttt{B = 5 = 00000101}.}
+{|L{3.2cm}|L{6.6cm}|L{5.8cm}|}
+{\tblcolhdcell{Operator} & \tblcolhdcell{Work} & \tblcolhdcell{Example}}
+\WMCplain \texttt{\&} (AND) & 1 only where both bits are 1 & \texttt{A \& B} = \texttt{00000100} = 4 \\ \hline
+\WMCshade \texttt{|} (OR) & 1 where any bit is 1 & \texttt{A | B} = \texttt{00000101} = 5 \\ \hline
+\WMCplain \texttt{\^{}} (XOR) & 1 where the bits differ & \texttt{A \^{} B} = \texttt{00000001} = 1 \\ \hline
+\WMCshade \texttt{<<} (shift left) & bits move left; each step doubles the value & \texttt{A << 2} = \texttt{00010000} = 16 \\ \hline
+\WMCplain \texttt{>>} (shift right) & bits move right; each step halves it & \texttt{A >> 2} = \texttt{00000001} = 1 \\ \hline
+\WMCshade \texttt{\~{}} (complement) & every bit flips: 0 to 1, 1 to 0 & \texttt{\~{}A} = $-5$, because \texttt{\~{}A} $= -(A+1)$ \\ \hline
+\end{wmctable}
+
+\subsection{Writing mathematics in C}\label{c5-expressions}
+
+\begin{wmctable}[tab:c5-math]
+{Mathematical expressions in C (\texttt{sqrt}, \texttt{pow}, \texttt{abs} need \texttt{math.h}).}
+{|L{5cm}|L{10.6cm}|}
+{\tblcolhdcell{Mathematics} & \tblcolhdcell{C}}
+\WMCplain $y = a + \dfrac{b}{c} + d$ & \texttt{y = a + b / c + d} \\ \hline
+\WMCshade $y = \dfrac{a+b}{b+c}$ & \texttt{y = (a + b) / (b + c)} \\ \hline
+\WMCplain $a = x^2 + 2xy + y^3$ & \texttt{a = x*x + 2*x*y + y*y*y} \\ \hline
+\WMCshade $y = \sqrt{b^2 - 4ac}$ & \texttt{y = sqrt(b*b - 4*a*c)} \\ \hline
+\WMCplain $y = \left(\dfrac{a+b}{c+d}\right)^3$ & \texttt{y = pow((a + b) / (c + d), 3)} \\ \hline
+\WMCshade $y = \sqrt{9x^2 + 4ac}$ & \texttt{y = sqrt(9*x*x + 4*a*c)} \\ \hline
+\WMCplain $y = a + \dfrac{1}{1 + \frac{1}{a+b}}$ & \texttt{y = a + 1 / (1 + 1 / (a + b))} \\ \hline
+\WMCshade $y = \dfrac{|a-b|}{|c-d|} + \dfrac{x}{|m-n|}$ & \texttt{y = abs(a - b) / abs(c - d) + x / abs(m - n)} \\ \hline
+\WMCplain $ax^2 + bx + c = 0$ & \texttt{a*x*x + b*x + c == 0} \\ \hline
+\end{wmctable}
+
+\begin{formulabox}[Precedence: which operator works first]
+\begin{enumerate}
+    \item \texttt{( )}\quad brackets first, the innermost first
+    \item \texttt{++ -- ! \~{}}\quad unary (right to left)
+    \item \texttt{* / \%}\quad left to right
+    \item \texttt{+ -}\quad left to right
+    \item \texttt{<< >>}, then \texttt{< <= > >=}, then \texttt{== !=}
+    \item \texttt{\&}, \texttt{\^{}}, \texttt{|}, then \texttt{\&\&}, then \texttt{||}
+    \item \texttt{?:}, then \texttt{= += -= \dots}\quad (right to left)
+\end{enumerate}
+\end{formulabox}
+
+\begin{examplebox}[Worked expressions (textbook examples, checked with gcc)]
+\begin{itemize}
+    \item \texttt{a + b*c/d} with \texttt{a=10, b=20, c=7, d=2}:\quad $10 + 20\times7/2 = 10 + 140/2 = 10 + 70 = \mathbf{80}$
+    \item \texttt{a+(a*b-(c\%d)/2)*3-(c-d+(a-b))} with \texttt{a=10, b=20, c=30, d=5}:\quad $10 + (200 - 0/2)\times3 - (25 - 10) = 10 + 600 - 15 = \mathbf{595}$
+\end{itemize}
+\end{examplebox}
+
+\begin{wmctable}[tab:c5-classwork]
+{Answers of the textbook class work on operators (each was run in C).}
+{|L{8.2cm}|L{7.4cm}|}
+{\tblcolhdcell{Question} & \tblcolhdcell{Answer}}
+\WMCplain \texttt{pow((6/2+4/2),(13\%5))-4*2+7} & $5^3 - 8 + 7 = $ \textbf{124} \\ \hline
+\WMCshade \texttt{pow((15/3-9/3),(17\%5))-4+3*2+7} & $2^2 - 4 + 6 + 7 = $ \textbf{13} \\ \hline
+\WMCplain \texttt{49/7-pow((18/3-3/3),(14\%4))-5+2*2+29} & $7 - 5^2 - 5 + 4 + 29 = $ \textbf{10} \\ \hline
+\WMCshade \texttt{int a=2,b=3,c=4; a=a+b+c; b=a+b+c; c=a+b+c;} & \texttt{a = 9}, \texttt{b = 16}, \texttt{c = 29} \\ \hline
+\WMCplain \texttt{x=5, y=6, z=7}:\ \texttt{(x+y)>z}, \texttt{(x+y)<=z}, \texttt{x!=y}, \texttt{(x<y)\&\&(y==6)}, \texttt{(x<y)\&\&(z!=y)}, \texttt{(x>y)||(z!=y)}, \texttt{(x>y)\&\&(z!=y)}, \texttt{(x<y)\&\&(z==y)}, \texttt{(x<y)||(z==y)} & 1, 0, 1, 1, 1, 1, 0, 0, 1 \\ \hline
+\WMCshade \texttt{a=5, b=5, c=10}:\ \texttt{(a==b)\&\&(c>b)}, \texttt{(a==b)\&\&(c<b)}, \texttt{(a==b)||(c<b)}, \texttt{(a!=b)||(c<b)}, \texttt{!(a!=b)}, \texttt{!(a==b)} & 1, 0, 1, 0, 1, 0 \\ \hline
+\WMCplain \texttt{A=10, B=12}:\ \texttt{A|B}, \texttt{A\&B}, \texttt{A\^{}B}, \texttt{A<<2}, \texttt{B>>2}, \texttt{\~{}A}, \texttt{\~{}A+1}, \texttt{\~{}B}, \texttt{\~{}B+1} & 14, 8, 6, 40, 3, $-11$, $-10$, $-13$, $-12$ \\ \hline
+\WMCshade Task 1: \texttt{a=35; b=8; s=a+b; d=a-b; m=a*b; mod=a\%b; di=a/b; a++; ++a; b--; --b;} & \texttt{a=37, b=6, s=43, d=27, m=280, mod=3, di=4} \\ \hline
+\WMCplain Task 2: \texttt{a=5; b=10+a; b++; ++b; c=b-a;} & \texttt{c = 12} (\texttt{a = 5}, \texttt{b = 17}) \\ \hline
+\WMCshade Task 3: \texttt{a=21, b=8; if(a>b) b++; if(b==9) --a; if(a<21\&\&b>=9) a=10; if(a!=10) b=10;} & \texttt{a = 10}, \texttt{b = 9} \\ \hline
+\end{wmctable}
+
+% =====================================================================
+\section{Input and Output}\label{c5-io}
+
+\begin{wmctable}[tab:c5-iofuncs]
+{Input and output functions (all in \texttt{stdio.h}).}
+{|L{3cm}|L{4.4cm}|L{8.2cm}|}
+{\tblcolhdcell{Function} & \tblcolhdcell{Form} & \tblcolhdcell{Work}}
+\WMCplain \texttt{scanf()} & \texttt{scanf("\%d", \&a);} & reads data of any type from the keyboard into a variable. \texttt{\&} = address of. \\ \hline
+\WMCshade \texttt{printf()} & \texttt{printf("Sum = \%d", sum);} & prints text and values. The format specifier \texttt{\%d} is replaced by the value. \\ \hline
+\WMCplain \texttt{getchar()} & \texttt{ch = getchar();} & reads one character \\ \hline
+\WMCshade \texttt{putchar()} & \texttt{putchar(ch);} & prints one character \\ \hline
+\WMCplain \texttt{gets()} & \texttt{gets(name);} & reads a whole line of text, spaces included \\ \hline
+\WMCshade \texttt{puts()} & \texttt{puts(name);} & prints a string, then a new line \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Formatted} I/O (\texttt{scanf}, \texttt{printf}) work with every type and need a format specifier. \textbf{Unformatted} I/O (\texttt{getchar}, \texttt{putchar}, \texttt{gets}, \texttt{puts}) work only with characters and strings.
+    \item Several values at once: \texttt{scanf("\%d \%d", \&a, \&b);}\quad \texttt{printf("\%d \%d", a, b);}
+\end{itemize}
+
+\begin{wmctable}[tab:c5-format]
+{Format specifiers.}
+{|L{1.6cm}|L{6cm}|L{8cm}|}
+{\tblcolhdcell{Sign} & \tblcolhdcell{Type} & \tblcolhdcell{Example}}
+\WMCplain \texttt{\%c} & \texttt{char} & \texttt{scanf("\%c", \&ch);} \\ \hline
+\WMCshade \texttt{\%d} (\texttt{\%i}) & \texttt{int} (decimal) & \texttt{printf("\%d", n);} \\ \hline
+\WMCplain \texttt{\%ld} & \texttt{long int} & \texttt{printf("\%ld", fact);} \\ \hline
+\WMCshade \texttt{\%u} & \texttt{unsigned int} & \\ \hline
+\WMCplain \texttt{\%hd} & \texttt{short int} & \\ \hline
+\WMCshade \texttt{\%f} & \texttt{float} & \texttt{printf("\%.2f", avg);} (2 digits after the point) \\ \hline
+\WMCplain \texttt{\%lf} & \texttt{double} & \texttt{scanf("\%lf", \&x);} \\ \hline
+\WMCshade \texttt{\%e}, \texttt{\%E} & \texttt{float} in exponent form & $1.5\times10^3$ prints as \texttt{1.500000e+03} \\ \hline
+\WMCplain \texttt{\%g}, \texttt{\%G} & \texttt{float}, the shorter of \texttt{\%f} and \texttt{\%e} & \\ \hline
+\WMCshade \texttt{\%o} & \texttt{int} in octal & 10 prints as \texttt{12} \\ \hline
+\WMCplain \texttt{\%x}, \texttt{\%X} & \texttt{int} in hexadecimal & 255 prints as \texttt{ff} / \texttt{FF} \\ \hline
+\WMCshade \texttt{\%s} & string & \texttt{printf("\%s", name);} (no \texttt{\&} in \texttt{scanf} for a string) \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Width and precision}: \texttt{\%5d} uses 5 places (blanks on the left); \texttt{\%-5d} puts the blanks on the right; \texttt{\%8.2f} uses 8 places with 2 digits after the point; \texttt{\%.2f} only fixes the 2 digits.
+\end{itemize}
+
+\subsection{Programs with input and output}\label{c5-io-programs}
+
+\cprogx{char_io}{One character in, one character out}{Read one character with \texttt{getchar()} and print it with \texttt{putchar()}.}
+
+\cprogx{string_io}{A line of text in and out}{Read a line with spaces using \texttt{gets()} and print it with \texttt{puts()}.}
+
+\cprogx{scanf_word}{Why \texttt{scanf("\%s")} is not enough for a name}{Read a name with \texttt{scanf("\%s")}. The user types two words, but only the first is read: \texttt{\%s} stops at a space.}
+
+\begin{itemize}
+    \item To read a name with spaces, use \texttt{gets(name);} as in the program before. The textbook also shows \texttt{scanf("\%[\^{}\textbackslash n]", name);} (read up to the end of the line); it works, but \texttt{gets()} is simpler to remember.
+\end{itemize}
+
+\begin{wmctable}[tab:c5-strfuncs]
+{String functions (\texttt{string.h}).}
+{|L{2.6cm}|L{13cm}|}
+{\tblcolhdcell{Function} & \tblcolhdcell{Work}}
+\WMCplain \texttt{strlen(s)} & the length of \texttt{s} (characters before the end mark \texttt{'\textbackslash 0'}) \\ \hline
+\WMCshade \texttt{strrev(s)} & reverses \texttt{s}: the first character goes to the end \\ \hline
+\WMCplain \texttt{strlwr(s)} & all letters of \texttt{s} to small letters \\ \hline
+\WMCshade \texttt{strupr(s)} & all letters of \texttt{s} to capital letters \\ \hline
+\WMCplain \texttt{strcpy(a, b)} & copies \texttt{b} into \texttt{a} \\ \hline
+\WMCshade \texttt{strcmp(a, b)} & compares: 0 when equal \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \texttt{strrev}, \texttt{strlwr} and \texttt{strupr} work in Turbo C and Code::Blocks (Windows), as here, but are not part of standard C, so gcc on Linux does not have them.
+\end{itemize}
+
+\cprogx{str_len}{Length of a string}{Read a line and print how many characters it has.}
+
+\cprogx{str_rev}{Reverse a string}{Read a line and print it backwards.}
+
+\cprogx{str_case}{A string in capital and small letters}{Read a line, print it in capital letters, then in small letters.}
+
+\begin{itemize}
+    \item \textbf{ASCII codes}: \texttt{'A'} = 65, \dots, \texttt{'Z'} = 90;\quad \texttt{'a'} = 97, \dots, \texttt{'z'} = 122;\quad \texttt{'0'} = 48. A small letter is always 32 more than its capital letter. A \texttt{char} is stored as this number, so we can add and subtract.
+\end{itemize}
+
+\cprogx{lower_upper}{Small letter to capital letter}{Read a small letter and print its capital letter.}
+
+\cprogx{upper_lower}{Capital letter to small letter}{Read a capital letter and print its small letter.}
+
+\cprogx{dec_oct_hex}{Decimal to octal and hexadecimal}{Read a decimal number; print it in octal and hexadecimal. Only the format specifier changes.}
+
+\cprogx{oct_dec_hex}{Octal to decimal and hexadecimal}{Read an octal number with \texttt{\%o}; print it in decimal and hexadecimal.}
+
+\cprogx{hex_dec_oct}{Hexadecimal to decimal and octal}{Read a hexadecimal number with \texttt{\%x}; print it in decimal and octal.}
+
+\subsection{Formula programs}\label{c5-formulas}
+
+All of these have the same shape: \textbf{input $\to$ one formula $\to$ output}. Learn one and the rest follow.
+
+\cprogx{avg3}{Average of three numbers}{Read three numbers and print their average. (The algorithm and flowchart were first shown in Section~\ref*{c5-structures}.)}
+
+\cprogx{marks_diff}{Difference of two marks (textbook individual work)}{Sumaiya got \texttt{x} and Jafrin got \texttt{y} marks in mathematics. Print the difference.}
+
+\cprogx{tri_area}{Area of a triangle from base and height}{$\text{area} = \tfrac12 \times \text{base} \times \text{height}$.}
+
+\cprogx{tri_area3}{Area of a triangle from its three sides}{$s = \dfrac{a+b+c}{2}$,\quad $\text{area} = \sqrt{s(s-a)(s-b)(s-c)}$.}
+
+\cprogx{circle_area}{Area of a circle}{$\text{area} = \pi r^2$, with $\pi = 3.1416$.}
+
+\cprogx{rect_area}{Area of a rectangle}{$\text{area} = \text{length} \times \text{width}$.}
+
+\cprogx{cow_path}{A cow tied to a pillar (textbook individual work)}{A cow is tied to a pillar with a rope of \texttt{x} metres and walks round once with the rope tight. Find the length of its path ($2\pi x$) and the area it can graze ($\pi x^2$).}
+
+\cprogx{c_to_f}{Celsius to Fahrenheit}{$\dfrac{C}{5} = \dfrac{F-32}{9}$, so $F = \dfrac{9C}{5} + 32$.}
+
+\cprogx{f_to_c}{Fahrenheit to Celsius}{$C = \dfrac{5(F-32)}{9}$.}
+
+\cprogx{feet_m}{Feet to metres}{1 metre = 3.28 feet, so metre = feet $\div$ 3.28.}
+
+\cprogx{inch_cm}{Inches to centimetres}{1 inch = 2.54 centimetres.}
+
+% =====================================================================
+\section{Conditional Control Statements}\label{c5-control}
+
+\begin{itemize}
+    \item \termdef{def:c5-control}{Conditional control statement}: runs a statement only when a \textbf{condition} is true; when it is false, something else (or nothing) runs.
+    \item A \textbf{condition} is a relational or logical expression (\miadlink{c5-operators}{Section~\ref*{c5-operators}}). In C, true = any non-zero value, false = 0.
+    \item The four kinds:
+    \begin{itemize}
+        \item \texttt{if}: one choice: do it or skip it.
+        \item \texttt{if...else}: two choices.
+        \item nested \texttt{if...else} and the \texttt{else if} ladder: many choices.
+        \item \texttt{switch}: choose by matching one value.
+    \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{The if statement}\label{c5-if}
+
+\begin{csyntax}{if}{if}
+if (condition)
+{
+    statement(s);
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item The condition is checked first. True: the statements inside \texttt{\{ \}} run. False: they are skipped.
+    \item The condition is written inside \texttt{( )}. \textbf{No semicolon} after \texttt{if (condition)}: \texttt{if (n > 0);} ends the if right there, and the block below runs every time.
+    \item With one statement the braces may be left out, but in these notes they are always written: fewer mistakes.
+\end{itemize}
+
+\cprogx{pos_neg}{Positive, negative or zero}{Read a number and say whether it is positive, negative or zero. Three separate \texttt{if}s; each is checked.}
+
+\bookwrong{\texttt{if (a >= 0)} prints ``\dots\ is a positive number''.}{with \texttt{>=}, the number 0 is called positive, but \textbf{0 is neither positive nor negative}. Use \texttt{n > 0}, \texttt{n < 0} and \texttt{n == 0}, as above.}
+
+\cprogx{max3_if}{Largest of three numbers using only if}{Read three numbers. Take \texttt{a} as the largest first; replace it whenever \texttt{b} or \texttt{c} is bigger.}
+
+% ---------------------------------------------------------------------
+\subsection{The if...else statement}\label{c5-ifelse}
+
+\begin{csyntax}{if...else}{ifelse}
+if (condition)
+{
+    statement 1;
+}
+else
+{
+    statement 2;
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item True: statement 1 runs. False: statement 2 runs. \textbf{Exactly one} of the two always runs.
+    \item \texttt{else} has no condition of its own.
+\end{itemize}
+
+\cprogx{even_odd}{Even or odd}{Read a number and print whether it is even or odd. (Its algorithm and flowchart were first shown in \miadlink{c5-structures}{Section~\ref*{c5-structures}}.)}
+
+\bookwrong{the odd test is \texttt{if (a \% 2 == 1)}.}{for a negative odd number the remainder is $-1$, not 1 (gcc: \texttt{-7 \% 2} = \texttt{-1}), so $-7$ is called neither even nor odd. Test \texttt{n \% 2 == 0} and use \texttt{else} for odd, as above.}
+
+\paragraph{The conditional operator \texttt{?:}} A short \texttt{if...else} that gives a value.
+
+\begin{csyntaxonly}{conditional (ternary) operator}
+variable = (condition) ? value_if_true : value_if_false;
+\end{csyntaxonly}
+
+\cprogx{max2}{Larger of two numbers}{Read two numbers and print the larger one, once with \texttt{if...else} and once with the conditional operator. Both have the same algorithm and flowchart.}
+
+\cprogx{leap}{Leap year}{A year is a leap year when it is divisible by 400, \textbf{or} divisible by 4 but \textbf{not} by 100. So 2024 and 2000 are leap years; 1900 is not.}
+
+\cprogx{feb_days}{Days in February (textbook individual work)}{Read a year and print how many days February has in that year: 29 in a leap year, otherwise 28.}
+
+% ---------------------------------------------------------------------
+\subsection{Nested if...else}\label{c5-nested}
+
+An \texttt{if...else} written inside another \texttt{if...else}. The inner one is checked only when the outer one leads to it.
+
+\begin{csyntax}{nested if...else}{nested}
+if (condition 1)
+{
+    if (condition 2)
+    {
+        action 1;
+    }
+    else
+    {
+        action 2;
+    }
+}
+else
+{
+    if (condition 3)
+    {
+        action 3;
+    }
+    else
+    {
+        action 4;
+    }
+}
+\end{csyntax}
+
+\cprogx{max3_nested}{Largest of three numbers (nested if...else)}{Compare \texttt{a} with \texttt{b} first; the winner is then compared with \texttt{c}.}
+
+% ---------------------------------------------------------------------
+\subsection{The else if ladder}\label{c5-ladder}
+
+Many conditions, checked \textbf{from the top}. The first true one runs its action and the rest are skipped. If none is true, the last \texttt{else} (the default action) runs.
+
+\begin{csyntax}{else if ladder}{ladder}
+if (condition 1)
+{
+    action 1;
+}
+else if (condition 2)
+{
+    action 2;
+}
+else
+{
+    default action;
+}
+\end{csyntax}
+
+\cprogx{max3_ladder}{Largest of three numbers (else if ladder)}{If \texttt{a} is bigger than both, it is the largest; otherwise the larger of \texttt{b} and \texttt{c} is.}
+
+\cprogx{leap_ladder}{Leap year (else if ladder)}{The same leap-year rule, one part per condition.}
+
+\cprogx{grade}{Letter grade from marks (textbook individual work)}{Read marks out of 100 and print the HSC letter grade: 80--100 A+, 70--79 A, 60--69 A$-$, 50--59 B, 40--49 C, 33--39 D, below 33 F.}
+
+\begin{alertbox}[Common mistakes:]
+\begin{itemize}
+    \item \texttt{if (n = 0)} \emph{stores} 0 in \texttt{n} (and is always false). Compare with \texttt{==}.
+    \item \texttt{if (n > 0);} with a semicolon: the if ends there, the block below always runs.
+    \item \texttt{if (80 <= m <= 100)} does not mean ``between'': write \texttt{if (m >= 80 \&\& m <= 100)}.
+\end{itemize}
+\end{alertbox}
+
+% ---------------------------------------------------------------------
+\subsection{The switch statement}\label{c5-switch}
+
+Chooses one block by matching a value (an \texttt{int} or a \texttt{char}) with fixed \texttt{case} values. It replaces a long \texttt{else if} ladder of \texttt{==} tests.
+
+\begin{csyntax}{switch}{switch}
+switch (expression)
+{
+    case value 1:
+        block 1;
+        break;
+    case value 2:
+        block 2;
+        break;
+    default:
+        default block;
+}
+\end{csyntax}
+
+\begin{wmctable}[tab:c5-switch]{The four keywords of a switch statement}{L{2.6cm}L{14cm}}
+{\tblcolhdcell{Keyword} & \tblcolhdcell{Work}}
+\WMCplain \texttt{switch} & starts the statement; its expression is worked out once \\ \hline
+\WMCshade \texttt{case} & a fixed value (\texttt{1}, \texttt{'r'}); if the expression equals it, running starts here \\ \hline
+\WMCplain \texttt{break} & leaves the switch. Without it, running \textbf{falls through} into the next case \\ \hline
+\WMCshade \texttt{default} & runs when no case matches (optional) \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item A case value must be a constant: \texttt{case 'a':} is correct; \texttt{case n > 0:} is not allowed (use if for ranges).
+    \item Two cases cannot have the same value.
+\end{itemize}
+
+\bookwrong{``A total of 256 case statements can be used in switch() statements according to ANSI standards.''}{ANSI C (C89) promises that a compiler accepts \textbf{at least 257} case labels in one switch; C99 raised this to at least 1023. It is a lower limit, not a maximum: gcc accepts far more.}
+
+\cprogx{colour}{Colour from its first letter}{Read \texttt{r}, \texttt{w} or \texttt{b} and print Red, White or Black; any other letter is a wrong choice.}
+
+\cprogx{vowel}{Vowel or consonant}{Read a letter and print whether it is a vowel. The ten cases \texttt{a A e E i I o O u U} share one block: a case with no \texttt{break} falls through to the next.}
+
+\end{document}

@@ -1,0 +1,2 @@
+Enter a capital letter: @[A]@
+Small letter: a

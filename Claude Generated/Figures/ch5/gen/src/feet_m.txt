@@ -1,0 +1,2 @@
+Enter feet: @[6.56]@
+Metre = 2.00

@@ -1,0 +1,2 @@
+Enter three numbers: @[10 20 45]@
+Average = 25.00

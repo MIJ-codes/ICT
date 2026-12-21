@@ -1,0 +1,3 @@
+Enter a string: @[Adnan Jaame]@
+Upper case: ADNAN JAAME
+Lower case: adnan jaame

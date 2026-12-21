@@ -1,0 +1,8 @@
+First letter of Red, White or Black: @[r]@
+You chose Red.
+
+First letter of Red, White or Black: @[b]@
+You chose Black.
+
+First letter of Red, White or Black: @[g]@
+Wrong choice!

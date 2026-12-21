@@ -1,0 +1,24 @@
+% made by _tools/c5.py from _tools/c/leap_ladder.c: do not edit
+\par\noindent\begin{minipage}{\linewidth}\cprogheader
+\noindent\begin{minipage}[t]{0.435\linewidth}\vspace{0pt}
+\cblocktitle{Algorithm}
+\begin{steps}
+    \item Start.
+    \item Input y.
+    \item If y \% 400 == 0, go to Step 4; otherwise go to Step 5.
+    \item Print \textquotedbl{}Leap year\textquotedbl{}. Go to Step 8.
+    \item If y \% 100 $\ne$ 0 and y \% 4 == 0, go to Step 6; otherwise go to Step 7.
+    \item Print \textquotedbl{}Leap year\textquotedbl{}. Go to Step 8.
+    \item Print \textquotedbl{}Not a leap year\textquotedbl{}.
+    \item Stop.
+\end{steps}
+\end{minipage}\hfill\begin{minipage}[t]{0.543\linewidth}\vspace{0pt}
+\cblocktitle{Flowchart}\par\smallskip
+{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/leap_ladder.pdf}}\par}
+\end{minipage}\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\noindent\begin{minipage}[t]{0.539\linewidth}\vspace{0pt}
+\cprogsrc{leap_ladder}{}
+\end{minipage}\hfill\begin{minipage}[t]{0.438\linewidth}\vspace{0pt}
+\cprogout{leap_ladder}
+\end{minipage}\end{minipage}\par\medskip

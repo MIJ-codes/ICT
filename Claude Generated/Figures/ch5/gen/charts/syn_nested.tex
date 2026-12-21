@@ -1,0 +1,46 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5p, minimum width=2.93cm] at (0.00,-0.36) {statement before};
+\draw[c5ar] (0.00,-0.72) -- (0.00,-1.22);
+\node[c5d, aspect=2.88, minimum width=3.17cm, minimum height=1.10cm] at (0.00,-1.77) {condition 1};
+\node[c5lab, anchor=south west] at (1.64,-1.74) {Yes};
+\draw[c5ar] (1.59,-1.77) -- (7.17,-1.77) -- (7.17,-2.27);
+\node[c5d, aspect=2.88, minimum width=3.17cm, minimum height=1.10cm] at (7.17,-2.82) {condition 2};
+\node[c5lab, anchor=south west] at (8.81,-2.79) {Yes};
+\draw[c5ar] (8.76,-2.82) -- (10.51,-2.82) -- (10.51,-3.32);
+\node[c5p, minimum width=2.40cm] at (10.51,-3.68) {action 1};
+\draw[c5ln] (10.51,-4.04) -- (10.51,-4.34) -- (12.21,-4.34);
+\draw[c5ar] (7.17,-3.37) -- (7.17,-3.87);
+\node[c5lab, anchor=north west] at (7.25,-3.42) {No};
+\node[c5p, minimum width=2.40cm] at (7.17,-4.23) {action 2};
+\draw[c5ln] (7.17,-4.59) -- (7.17,-4.99);
+\draw[c5ar] (12.21,-4.34) -- (12.21,-4.99) -- (7.17,-4.99);
+\fill[c5dot] (7.17,-4.99) circle (1.6pt);
+\draw[c5ln] (7.17,-4.99) -- (7.17,-5.29) -- (12.71,-5.29);
+\draw[c5ar] (0.00,-2.32) -- (0.00,-2.82);
+\node[c5lab, anchor=north west] at (0.08,-2.37) {No};
+\node[c5d, aspect=2.88, minimum width=3.17cm, minimum height=1.10cm] at (0.00,-3.37) {condition 3};
+\node[c5lab, anchor=south west] at (1.64,-3.34) {Yes};
+\draw[c5ar] (1.59,-3.37) -- (3.34,-3.37) -- (3.34,-3.87);
+\node[c5p, minimum width=2.40cm] at (3.34,-4.23) {action 3};
+\draw[c5ln] (3.34,-4.59) -- (3.34,-4.89) -- (5.04,-4.89);
+\draw[c5ar] (0.00,-3.92) -- (0.00,-4.42);
+\node[c5lab, anchor=north west] at (0.08,-3.97) {No};
+\node[c5p, minimum width=2.40cm] at (0.00,-4.78) {action 4};
+\draw[c5ln] (0.00,-5.14) -- (0.00,-5.54);
+\draw[c5ar] (5.04,-4.89) -- (5.04,-5.54) -- (0.00,-5.54);
+\fill[c5dot] (0.00,-5.54) circle (1.6pt);
+\draw[c5ln] (0.00,-5.54) -- (0.00,-5.94);
+\draw[c5ar] (12.71,-5.29) -- (12.71,-5.94) -- (0.00,-5.94);
+\fill[c5dot] (0.00,-5.94) circle (1.6pt);
+\draw[c5ar] (0.00,-5.94) -- (0.00,-6.44);
+\node[c5p, minimum width=2.62cm] at (0.00,-6.80) {next statement};
+\end{tikzpicture}
+\end{document}

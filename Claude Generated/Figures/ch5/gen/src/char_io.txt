@@ -1,0 +1,2 @@
+Input one character: @[B]@
+Output: B

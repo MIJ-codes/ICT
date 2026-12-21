@@ -1,0 +1,2 @@
+Enter the three sides: @[3 4 5]@
+Area of the triangle = 6.00

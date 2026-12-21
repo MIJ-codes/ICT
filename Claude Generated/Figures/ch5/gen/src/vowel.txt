@@ -1,0 +1,5 @@
+Enter a letter: @[U]@
+U is a vowel.
+
+Enter a letter: @[R]@
+R is a consonant.

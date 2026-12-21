@@ -14,7 +14,7 @@
 \lstdefinestyle{vscodeC}{
     style=htmlide,
     language=C,
-    basicstyle=\ttfamily\footnotesize,
+    basicstyle=\linespread{1.05}\ttfamily\small,   % code lines closer than the 1.25 prose spacing
     backgroundcolor=\color{white},
     keywordstyle=\color{vscBlue}\bfseries,
     commentstyle=\color{vscComment}\itshape,
@@ -24,10 +24,10 @@
     emphstyle=\color{vscPurple}\bfseries,
     emph={[2]printf,scanf,getchar,putchar,puts,gets,fgets,strlen,strcspn,sqrt,pow,strcmp,strcpy,main},
     emphstyle={[2]\color{vscRed}},
-    numbers=none,
-    xleftmargin=1mm, xrightmargin=1mm, framexleftmargin=1mm, framexrightmargin=1mm,
+    numbers=left,
     breaklines=true, breakatwhitespace=true,
-    columns=fullflexible, keepspaces=true
+    columns=fullflexible, keepspaces=true,
+    xleftmargin=5mm, xrightmargin=0pt   % room for line numbers only; the column is sized to the code
 }
 
 % ---- Terminal: the real output of the compiled program --------------------
@@ -140,3 +140,51 @@
     \end{itemize}
     \end{alertbox}
     \end{minipage}\par}
+
+% ---- C programs (Chapter 5) ---------------------------------------------------
+% \cprog{name}: algorithm, flowchart, code and real output, all made by _tools/c5.py from _tools/c/name.c.
+% The flowchart and the algorithm come from the same flow, so they always agree.
+\input{style/c5chart.tex}
+\newcommand{\cblocktitle}[1]{\htmlblocktitle{#1}}
+\definecolor{c5termbg}{HTML}{1E1E1E}\definecolor{c5termfg}{HTML}{E6E6E6}\definecolor{c5input}{HTML}{F5D76E}
+\lstdefinestyle{c5out}{
+    basicstyle=\linespread{1.05}\ttfamily\small\color{c5termfg}, backgroundcolor=\color{c5termbg},
+    frame=none, numbers=none, columns=fullflexible, keepspaces=true, showstringspaces=false,
+    breaklines=true, xleftmargin=0pt, xrightmargin=0pt, aboveskip=0pt, belowskip=0pt,
+    moredelim=[is][\color{c5input}\bfseries]{@[}{]@}, upquote=true
+}
+\newtcolorbox{c5console}{enhanced, colback=c5termbg, colframe=black!80, boxrule=0.5pt, arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=6pt,
+    colbacktitle=black!75, coltitle=white, fonttitle=\scriptsize\ttfamily, title={Terminal}}
+% #1 program name, #2 label after "C Code" such as "~(while loop)"
+\newcommand{\cprogsrc}[2]{\cblocktitle{C Code#2}\lstinputlisting[style=vscodeC]{Figures/ch5/gen/src/#1.c}}
+\newcommand{\cprogout}[1]{\cblocktitle{Output}\begin{c5console}\lstinputlisting[style=c5out]{Figures/ch5/gen/src/#1.txt}\end{c5console}}
+\newcommand{\cprogcode}[2]{%
+    \par\noindent\begin{minipage}{\linewidth}\cprogsrc{#1}{#2}\end{minipage}\par
+    \noindent\begin{minipage}{\linewidth}\cprogout{#1}\end{minipage}\par}
+\newcommand{\cprog}[1]{\input{Figures/ch5/gen/#1.tex}}
+\newcommand{\cprogheader}{}
+% \cprogx{name}{title}{question}: the question box and the program, kept together on one page.
+% The box is made unbreakable (its 'breakable' key does nothing inside the group): a breakable box
+% inside a minipage splits at the page end and leaves its title outside the frame.
+\newcommand{\cprogx}[3]{%
+    \renewcommand{\cprogheader}{\begingroup\tcbset{breakable/.code={}}\begin{examplebox}[#2]#3\end{examplebox}\endgroup}%
+    \input{Figures/ch5/gen/#1.tex}\renewcommand{\cprogheader}{}}
+\newcommand{\cprogflowx}[3]{%
+    \renewcommand{\cprogheader}{\begingroup\tcbset{breakable/.code={}}\begin{examplebox}[#2]#3\end{examplebox}\endgroup}%
+    \input{Figures/ch5/gen/#1_flow.tex}\renewcommand{\cprogheader}{}}
+
+
+% ---- C syntax boxes ----
+% \begin{csyntax}{title}{chart} ...code... \end{csyntax}   syntax (left) + general flowchart syn_chart made by _tools/c5.py
+% \begin{csyntaxonly}{title}    ...code... \end{csyntaxonly}   syntax only
+\tcbuselibrary{listings}
+\tcbset{c5syn/.style={enhanced, unbreakable, arc=2pt, boxrule=0.6pt,
+    colback=c5dec!35, colframe=c5line, colbacktitle=c5line, coltitle=white,
+    fonttitle=\small\bfseries, title={Syntax: #1}, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    listing options={style=vscodeC, numbers=none, frame=none, backgroundcolor={}, xleftmargin=0pt,
+        basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt}}}
+\newtcblisting{csyntax}[2]{c5syn={#1}, listing side comment, lefthand width=0.42\linewidth,
+    sidebyside gap=4mm, sidebyside align=center,
+    comment={\centering\adjustbox{max width=\linewidth}{\input{Figures/ch5/gen/syn_#2.tex}}}}
+\newtcblisting{csyntaxonly}[1]{c5syn={#1}, listing only}

@@ -1,0 +1,3 @@
+Hexadecimal number: @[a]@
+Decimal number: 10
+Octal number: 12

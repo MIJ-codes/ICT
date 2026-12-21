@@ -1,0 +1,8 @@
+Enter a number: @[15]@
+15 is positive.
+
+Enter a number: @[-4]@
+-4 is negative.
+
+Enter a number: @[0]@
+The number is zero.

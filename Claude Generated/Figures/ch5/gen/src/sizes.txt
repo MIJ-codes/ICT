@@ -1,0 +1,4 @@
+Char size: 1 byte
+Integer size: 4 bytes
+Float size: 4 bytes
+Double size: 8 bytes

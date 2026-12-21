@@ -62,3 +62,8 @@ desktop.ini
 *.pfx
 /.aws/
 /.ssh/
+
+# Chapter 5 program pipeline: gcc builds, Python caches, tcolorbox listing scratch file
+_tools/c/build/
+__pycache__/
+*.listing

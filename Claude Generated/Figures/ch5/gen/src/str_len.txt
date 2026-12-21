@@ -1,0 +1,2 @@
+Enter a string: @[Adnan Jaame]@
+Length of the string = 11

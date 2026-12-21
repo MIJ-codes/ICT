@@ -1,0 +1,3 @@
+Octal number: @[177]@
+Decimal number: 127
+Hexadecimal number: 7f

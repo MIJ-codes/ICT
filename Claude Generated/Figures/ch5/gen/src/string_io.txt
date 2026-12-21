@@ -1,0 +1,2 @@
+Type string: @[I Love Bangladesh.]@
+Output string: I Love Bangladesh.

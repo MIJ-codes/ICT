@@ -1,0 +1,2 @@
+Enter base and height: @[10 6]@
+Area of the triangle = 30.00
