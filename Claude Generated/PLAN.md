@@ -6,12 +6,12 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 
 | Chapter | File | Status |
 | --- | --- | --- |
-| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | to rebuild from `../Archive/Chapters/Chapter4.tex` |
+| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt 2026-12-21 (55 pages, old 79); waits for Miad's review |
 | 5 C Programming | `Chapter5_C_Programming.tex` | to rebuild from `../Archive/Chapters/Chapter5.tex` |
 | 6 Database | `Chapter6_Database.tex` | waits for Miad's approval of 4 and 5 |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |
 
-## Chapter 4 work list
+## Chapter 4 work list (done 2026-12-21; kept for the review)
 
 - Shorten theory to bullets/tables; merge repeated definitions (homepage, subdomain, request–response flow told 4 times).
 - Remove triple coverage (attribute table + example + "what to notice" repeating it); merge duplicate examples.

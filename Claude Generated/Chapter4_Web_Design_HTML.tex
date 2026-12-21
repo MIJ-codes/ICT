@@ -1,0 +1,1079 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Chapter 4: Web Design and HTML. Labels: c4, sections c4-name, figures fig:c4-name, tables tab:c4-name.
+% Every browser output is a real Chrome screenshot: the code is in html/, the picture in Figures/ch4/html/
+% (made by _tools/html_shots.py). The figures are made by _tools/ch4_figs.py.
+\ifSubfilesClassLoaded{\setcounter{chapter}{3}}{}
+\chapter{Web Design and HTML}\label{c4}
+
+% =====================================================================
+\section{Web Basics}\label{c4-basics}
+
+\begin{definitionbox}[The words of the web]
+\begin{itemize}
+    \item \termdef{def:internet}{Internet}: the worldwide network of connected computers. It is the road.
+    \item \termdef{def:www}{World Wide Web (WWW, the web)}: all the web pages on the internet, joined by links. It is one service that runs on the road. Email and FTP are other services.
+    \item \termdef{def:webpage}{Web page}: one document of the web, written in HTML and opened in a browser.
+    \item \termdef{def:website}{Website}: a group of related web pages under one \miadlink{def:domain}{domain name}.
+    \item \termdef{def:homepage}{Homepage}: the first page of a website (usually \texttt{index.html}). It links to the other pages.
+    \item \termdef{def:portal}{Web portal}: a website that gathers many services and links in one place. Example: \texttt{bangladesh.gov.bd}.
+    \item \termdef{def:hypertext}{Hypertext}: text with \miadlink{c4-links}{links}; clicking it opens another page or place.
+    \item \textbf{Hypermedia:} hypertext plus pictures, sound and video that can also be links.
+    \item \termdef{def:webdesign}{Web design}: planning and making the look and the content of a website.
+\end{itemize}
+\end{definitionbox}
+
+\FigMid[fig:c4-www]{.80}{Figures/ch4/01_internet_www.pdf}{The internet is the network; the WWW is the web pages on it.}
+
+\begin{itemize}
+    \item \textbf{Inventor:} Tim Berners-Lee made the WWW (1989) and HTML (1990) at \textbf{CERN} (Geneva, Switzerland). He is called the \textbf{father of the WWW}.
+    \item \textbf{A web page can hold:} text, pictures, sound, video, links, tables and forms.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-files]
+{Files of a website.}
+{|L{2.6cm}|L{13.4cm}|}
+{\tblcolhdcell{Extension} & \tblcolhdcell{What the file holds}}
+\WMCplain \texttt{.html}, \texttt{.htm} & the page itself (HTML) \\ \hline
+\WMCshade \texttt{.css} & the style: colours, fonts, layout \\ \hline
+\WMCplain \texttt{.js} & JavaScript: actions on the page (runs in the browser) \\ \hline
+\WMCshade \texttt{.php}, \texttt{.asp} & programs that run on the server and build the page (dynamic pages) \\ \hline
+\WMCplain \texttt{.jpg}, \texttt{.png}, \texttt{.gif} & \miadlink{c4-images}{pictures} \\ \hline
+\end{wmctable}
+
+\subsection{Static and dynamic web pages}\label{c4-static}
+
+\FigMid[fig:c4-static]{.92}{Figures/ch4/03_static_dynamic.pdf}{A static page is sent as it is stored; a dynamic page is built by a program for each visitor.}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-static]
+{Static and dynamic web pages.}
+{|L{3.2cm}|L{6.3cm}|L{6.3cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{Static} & \tblcolhdcell{Dynamic}}
+\WMCplain Content & the same for every visitor & changes with the visitor, time or input \\ \hline
+\WMCshade Made with & HTML, CSS only & HTML plus PHP, ASP, JSP and a \textbf{database} \\ \hline
+\WMCplain To change it & edit the file by hand & change the data; the page changes itself \\ \hline
+\WMCshade Speed & fast (no program runs) & slower (a program runs each time) \\ \hline
+\WMCplain Cost, skill & cheap, easy to make & costly, needs a programmer \\ \hline
+\WMCshade Interaction & none (only reading) & login, search, comments, shopping \\ \hline
+\WMCplain Hosting & any simple server & a server that runs the program and the database \\ \hline
+\WMCshade Good for & small sites: a personal page, a notice & big sites: Facebook, online banking, result sites \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Local web page:} the file is on your own computer; it opens without the internet (\nolinkurl{file:///D:/site/index.html}).
+    \item \textbf{Remote web page:} the file is on a web server; it opens over the internet (\texttt{https://...}).
+\end{itemize}
+
+\subsection{Kinds of websites}\label{c4-kinds}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-kinds]
+{Websites by purpose.}
+{|L{3.4cm}|L{12.6cm}|}
+{\tblcolhdcell{Kind} & \tblcolhdcell{Example and use}}
+\WMCplain Government & \texttt{bangladesh.gov.bd}: services and notices for citizens \\ \hline
+\WMCshade Educational & \texttt{dhakaeducationboard.gov.bd}: results, notices; online classes \\ \hline
+\WMCplain News & \texttt{prothomalo.com}: daily news \\ \hline
+\WMCshade E-commerce & \texttt{daraz.com.bd}: buying and selling \\ \hline
+\WMCplain Social media & \texttt{facebook.com}: sharing with friends \\ \hline
+\WMCshade Search engine & \texttt{google.com}: finding pages \\ \hline
+\WMCplain Personal, blog & one person's page or writing \\ \hline
+\WMCshade Business & a company's products and contacts \\ \hline
+\WMCplain Entertainment & \texttt{youtube.com}: video, music, games \\ \hline
+\WMCshade Wiki, reference & \texttt{wikipedia.org}: knowledge written by many people \\ \hline
+\WMCplain Portal & \miadlink{def:portal}{many services in one place} \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Why have a website:} open 24 hours, seen from the whole world, cheap advertising, quick notices, online sales and services.
+\end{itemize}
+
+\subsection{Browsers and search engines}\label{c4-browser}
+
+\begin{itemize}
+    \item \termdef{def:browser}{Web browser}: the program that fetches web pages and shows them.
+    \begin{itemize}
+        \item Examples: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari, Opera. Old ones: Mosaic (the first popular one), Netscape Navigator, Internet Explorer.
+        \item Its work: takes a \miadlink{c4-url}{URL}, asks the server for the page, reads the HTML and draws the page; keeps history, bookmarks and tabs; downloads files.
+    \end{itemize}
+    \item \termdef{def:search}{Search engine}: a website that finds pages by keywords.
+    \begin{itemize}
+        \item Examples: Google, Bing, Yahoo, DuckDuckGo, Baidu (China), \textbf{Pipilika} (the first Bangla search engine, made in Bangladesh).
+        \item \textbf{WolframAlpha} is a \textbf{computational} knowledge engine: it calculates the answer instead of listing pages.
+    \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-brvsse]
+{Browser and search engine.}
+{|L{3.2cm}|L{6.3cm}|L{6.3cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{Browser} & \tblcolhdcell{Search engine}}
+\WMCplain What it is & a program installed on the device & a website (opened inside a browser) \\ \hline
+\WMCshade Work & opens a page whose address is known & finds pages when the address is not known \\ \hline
+\WMCplain Example & Chrome, Firefox & Google, Bing \\ \hline
+\end{wmctable}
+
+% =====================================================================
+\section{Website Structure}\label{c4-structure}
+
+\begin{itemize}
+    \item A website has a \miadlink{def:homepage}{\textbf{home page}}, \textbf{main pages} (one per big topic, linked from the home page) and \textbf{sub pages} (details under a main page).
+    \item The \textbf{structure} is how the pages are linked. There are four kinds:
+\end{itemize}
+
+\FigMid[fig:c4-structures]{.95}{Figures/ch4/04_structures.pdf}{The four website structures.}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-structures]
+{Website structures.}
+{|L{2.6cm}|L{7.6cm}|L{5.6cm}|}
+{\tblcolhdcell{Structure} & \tblcolhdcell{How pages are linked} & \tblcolhdcell{Used for}}
+\WMCplain Hierarchical (tree) & home page on top, main pages under it, sub pages under them & most websites: college, company \\ \hline
+\WMCshade Linear (sequential) & one after another: next and previous. A second form also links every page back to the home page. & a book, a tutorial, a slide show \\ \hline
+\WMCplain Network (web) & any page links to any page & Wikipedia; sites with frames \\ \hline
+\WMCshade Hybrid (mixed) & a tree, with linear chains inside & big sites: Google, news sites \\ \hline
+\end{wmctable}
+
+% =====================================================================
+\section{How the Web Works}\label{c4-works}
+
+\begin{itemize}
+    \item \textbf{Client--server model:} the \textbf{client} (your browser) asks; the \textbf{server} (a computer that stores the website) answers.
+    \item \termdef{def:webserver}{Web server}: a computer that is always on and connected, and sends web pages to clients. Examples of server programs: Apache, Nginx, IIS.
+\end{itemize}
+
+\FigMid[fig:c4-works]{.95}{Figures/ch4/02_web_works.pdf}{What happens when you type a URL and press Enter.}
+
+\begin{steps}
+    \item You type the \miadlink{c4-url}{URL} in the browser.
+    \item The browser asks a \textbf{DNS server} for the \miadlink{c4-ip}{IP address} of the \miadlink{def:domain}{domain}.
+    \item The DNS server answers with the IP address.
+    \item The browser sends an \textbf{HTTP request} to the web server at that IP address.
+    \item The server sends back the page (HTML, pictures); the browser draws it.
+\end{steps}
+
+\subsection{Protocols}\label{c4-protocols}
+
+\begin{itemize}
+    \item \termdef{def:protocol}{Protocol}: a set of rules that two computers follow to talk to each other.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-protocols]
+{Protocols of the internet.}
+{|L{2.4cm}|L{5.4cm}|L{8cm}|}
+{\tblcolhdcell{Protocol} & \tblcolhdcell{Full form} & \tblcolhdcell{Work}}
+\WMCplain HTTP & HyperText Transfer Protocol & carries web pages from server to browser \\ \hline
+\WMCshade HTTPS & HTTP Secure & HTTP with encryption (passwords, banking); a lock in the address bar \\ \hline
+\WMCplain FTP & File Transfer Protocol & copies files between computers; uploads a website to the server \\ \hline
+\WMCshade TCP/IP & Transmission Control Protocol / Internet Protocol & the base of the internet: IP addresses and moves the data; TCP checks that it all arrived in order \\ \hline
+\WMCplain SMTP & Simple Mail Transfer Protocol & \textbf{sends} email \\ \hline
+\WMCshade POP3, IMAP & Post Office Protocol / Internet Message Access Protocol & \textbf{receive} email (POP downloads it; IMAP keeps it on the server) \\ \hline
+\WMCplain VoIP & Voice over Internet Protocol & voice calls over the internet (Messenger, WhatsApp calls) \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{HTTP's jobs:} the browser sends a \textbf{request} (GET to ask for a page, POST to send form data); the server sends a \textbf{response} with a status (200 OK, 404 Not Found) and the page. HTTP does not remember earlier requests.
+    \item \textbf{FTP:} \textbf{upload} = your computer to the server; \textbf{download} = server to your computer. Needs an FTP program (FileZilla, WS\_FTP) or the hosting control panel. A \textbf{private} FTP site needs a username and password; a \textbf{public} (anonymous) one does not.
+\end{itemize}
+
+\FigMid[fig:c4-ftp]{.80}{Figures/ch4/05_ftp.pdf}{FTP: upload and download.}
+
+\subsection{IP address}\label{c4-ip}
+
+\begin{itemize}
+    \item \termdef{def:ip}{IP address}: the number that identifies a device on the internet, like a house address. Given out under \textbf{IANA} (Internet Assigned Numbers Authority).
+    \item \textbf{IPv4:} 32 bits, written as 4 parts of 8 bits (each 0--255) with dots: \texttt{192.168.15.5}. In all $2^{32}=4{,}294{,}967{,}296$ addresses (about 4.3 billion); not enough today.
+    \item \textbf{IPv6:} 128 bits, 8 parts of 16 bits, written in hexadecimal with colons: \nolinkurl{2001:0db8:85a3:0000:0000:8a2e:0370:7334}. $2^{128}$ addresses.
+    \item The same IPv4 address can be written in 3 notations: \textbf{dotted decimal}, \textbf{binary} and \textbf{hexadecimal} (\figref{fig:c4-ip}).
+    \item An IP address has two parts: the \textbf{network} part (which network) and the \textbf{host} part (which device in it). In a Class C (/24) address the first 3 parts are the network, the last part the host.
+\end{itemize}
+
+\FigMid[fig:c4-ip]{.92}{Figures/ch4/06_ip.pdf}{One IPv4 address in 3 notations, and its network and host parts (Class C, /24).}
+
+\subsection{Domain name and DNS}\label{c4-domain}
+
+\begin{itemize}
+    \item \termdef{def:domain}{Domain name}: the easy-to-remember name of a website, used in place of its IP address. Example: \texttt{google.com}. Controlled worldwide by \textbf{ICANN}.
+    \item \termdef{def:dns}{DNS (Domain Name System)}: the internet's phone book. DNS servers change a domain name into its IP address.
+    \item Read a domain from the \textbf{right}: top-level domain, second level, then the name and the host (\figref{fig:c4-domain}).
+\end{itemize}
+
+\FigMid[fig:c4-domain]{.95}{Figures/ch4/07_domain_tree.pdf}{The domain tree. \texttt{www.dhakaboard.gov.bd} is read from the right.}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-tld]
+{Generic top-level domains (gTLD).}
+{|L{2cm}|L{6cm}|L{2cm}|L{5.8cm}|}
+{\tblcolhdcell{TLD} & \tblcolhdcell{For} & \tblcolhdcell{TLD} & \tblcolhdcell{For}}
+\WMCplain \texttt{.com} & commercial (business) & \texttt{.gov} & government \\ \hline
+\WMCshade \texttt{.org} & organisation (non-profit) & \texttt{.mil} & military \\ \hline
+\WMCplain \texttt{.edu} & education (USA) & \texttt{.int} & international bodies (\texttt{who.int}) \\ \hline
+\WMCshade \texttt{.ac} & academic (with a country: \texttt{.ac.bd}) & \texttt{.biz} & business \\ \hline
+\WMCplain \texttt{.net} & network providers & \texttt{.info} & information sites \\ \hline
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-cctld]
+{Country-code top-level domains (ccTLD): 2 letters.}
+{|L{2cm}|L{6cm}|L{2cm}|L{5.8cm}|}
+{\tblcolhdcell{ccTLD} & \tblcolhdcell{Country} & \tblcolhdcell{ccTLD} & \tblcolhdcell{Country}}
+\WMCplain \texttt{.bd} & Bangladesh & \texttt{.uk} & United Kingdom \\ \hline
+\WMCshade \texttt{.in} & India & \texttt{.us} & United States \\ \hline
+\WMCplain \texttt{.pk} & Pakistan & \texttt{.jp} & Japan \\ \hline
+\WMCshade \texttt{.cn} & China & \texttt{.au} & Australia \\ \hline
+\WMCplain \texttt{.sa} & Saudi Arabia & \texttt{.ca} & Canada \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{A good domain name:} short, easy to spell and say, related to the organisation, no numbers.
+    \item \textbf{Rules:} only letters, digits and hyphens (\texttt{-}); a hyphen \textbf{cannot} be at the start or the end; each part at most 63 characters; no spaces; capital and small letters are the same. A name is unique: first come, first served.
+\end{itemize}
+
+\subsection{URL}\label{c4-url}
+
+\begin{itemize}
+    \item \termdef{def:url}{URL (Uniform Resource Locator)}: the full address of one file on the web: which protocol, which server, which folder, which file.
+\end{itemize}
+
+\FigMid[fig:c4-url]{.98}{Figures/ch4/08_url.pdf}{The parts of a URL.}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-ipdomurl]
+{IP address, domain name and URL.}
+{|L{2.6cm}|L{4.2cm}|L{4.2cm}|L{4.8cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{IP address} & \tblcolhdcell{Domain name} & \tblcolhdcell{URL}}
+\WMCplain What & number of a device & name of a website & address of one file \\ \hline
+\WMCshade Example & \texttt{142.250.193.4} & \texttt{google.com} & \nolinkurl{https://www.google.com/index.html} \\ \hline
+\WMCplain Made of & digits (and hex in IPv6) & letters, digits, hyphen & protocol + domain + path + file \\ \hline
+\WMCshade Easy to remember & no & yes & long \\ \hline
+\WMCplain Given by & IANA (through ISPs) & ICANN (through registrars) & made by the site owner \\ \hline
+\WMCshade Used by & computers & people; changed to IP by DNS & browsers \\ \hline
+\end{wmctable}
+
+% =====================================================================
+\section{Making and Publishing a Website}\label{c4-publish}
+
+\subsection{Steps of web design}\label{c4-design-steps}
+
+\begin{steps}
+    \item \textbf{Planning:} the goal of the site, its visitors, its content, budget and time.
+    \item \textbf{Information architecture:} which pages, and how they link (the \miadlink{c4-structure}{structure}).
+    \item \textbf{Design:} the look. Keep it \textbf{logical, simple, compatible} (works in all browsers and on phones) and \textbf{accessible} (usable by everyone). First draw a \textbf{wireframe}: a rough sketch of where each part goes.
+    \item \textbf{Programming:} write the pages in HTML, CSS, JavaScript (and PHP with a database for a dynamic site).
+    \item \textbf{Testing:} check every page and link in different browsers and devices.
+    \item \textbf{Public relations:} tell people about the site (social media, search engines).
+    \item \textbf{Success control:} measure visitors and results with \textbf{KPIs} (Key Performance Indicators).
+    \item \textbf{Update and maintenance:} keep the content new and fix problems.
+\end{steps}
+
+\begin{alertbox}[Cautions in web design:]
+\begin{enumerate}
+    \item Make the design easy to change later.
+    \item Decide the content of each page first; link pages simply; show the site's purpose on the first screen.
+    \item Give the home page the most care: it is the starting point.
+    \item Do not crowd a small space with text and pictures.
+    \item Do not use too many colours.
+    \item Do not use needless pictures: they slow the page down.
+    \item Use tags that every browser supports.
+    \item Put a link back to the home page on every page.
+\end{enumerate}
+\end{alertbox}
+
+\subsection{Publishing}\label{c4-publishing}
+
+\FigMid[fig:c4-publish]{.95}{Figures/ch4/09_publish.pdf}{From your computer to the world.}
+
+\begin{steps}
+    \item \textbf{Make the website} on your computer and test it.
+    \item \textbf{Register a domain name} from a registrar (paid every year).
+    \item \textbf{Buy web hosting:} space on a web server.
+    \item \textbf{Upload} the files to the server with FTP.
+    \item \textbf{Submit} the site to search engines (Google Search Console) so people can find it.
+\end{steps}
+
+\begin{itemize}
+    \item \textbf{Needed to register a domain:}
+    \begin{itemize}
+        \item \textbf{administrative contact:} the person who manages the domain;
+        \item \textbf{technical contact:} the person for technical problems;
+        \item \textbf{name server addresses:} two \textbf{name servers} (DNS servers) of the hosting company. Without them the domain cannot be registered.
+    \end{itemize}
+    \item \termdef{def:hosting}{Web hosting}: renting space on a web server that is always on and connected, so that the website can be seen by everyone.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-hosting]
+{Kinds of web hosting.}
+{|L{3.4cm}|L{12.4cm}|}
+{\tblcolhdcell{Kind} & \tblcolhdcell{What it is}}
+\WMCplain Free & no money; little space, adverts, a sub-domain name (\texttt{name.wordpress.com}) \\ \hline
+\WMCshade Shared & many websites share one server; cheap; good for small sites \\ \hline
+\WMCplain Dedicated & a whole server for one website; costly; fast and safe. \textbf{Managed:} the company looks after the server. \textbf{Unmanaged:} the owner does it. \\ \hline
+\WMCshade Collocated & the owner buys the server and keeps it in the hosting company's building (power, internet) \\ \hline
+\WMCplain Cloud, VPS & a virtual server on many machines; pay for what is used \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Operating system:} \textbf{Linux} hosting (PHP, MySQL; cheaper) or \textbf{Windows} hosting (ASP.NET).
+    \item \textbf{Email with hosting:} POP, IMAP, or \textbf{webmail} (email read in the browser).
+    \item \textbf{Before buying, check:} disk space, bandwidth (data per month), uptime (99.9\%), speed, support, backup, security, price.
+    \item \textbf{Control panel:} a website to manage the hosting: files, email, database, domains. Examples: cPanel, Plesk.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-domhost]
+{Domain and hosting.}
+{|L{3cm}|L{6.4cm}|L{6.4cm}|}
+{\tblcolhdcell{} & \tblcolhdcell{Domain} & \tblcolhdcell{Hosting}}
+\WMCplain What & the name (address) of the site & the space where the files live \\ \hline
+\WMCshade Like & the address of a house & the house itself \\ \hline
+\WMCplain Bought from & a domain registrar & a hosting company \\ \hline
+\WMCshade Without the other & a name that opens nothing & a site with only an IP address \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Uploading with WS\_FTP} (or FileZilla): open the program $\rightarrow$ give the host name, username and password from the hosting company $\rightarrow$ connect $\rightarrow$ the left side shows your files, the right side the server $\rightarrow$ select the website files and click the upload arrow ($\rightarrow$).
+\end{itemize}
+
+% =====================================================================
+\section{HTML Basics}\label{c4-html}
+
+\begin{itemize}
+    \item \termdef{def:html}{HTML (HyperText Markup Language)}: the language of web pages. It \textbf{marks up} text with \miadlink{def:tag}{tags}, telling the browser what each part is (a heading, a paragraph, a picture).
+    \item \textbf{History:} Tim Berners-Lee made it in 1990 at CERN. It spread with the \textbf{Mosaic} browser of NCSA (USA). Versions: HTML 2.0 (1995), 3.2 (Jan 1997), 4.0 (Dec 1997), 4.01 (1999), HTML5 (2014), \textbf{HTML 5.2 (Dec 2017)}, the last numbered version; since 2019 HTML is a ``living standard'' that keeps growing.
+    \item HTML alone makes \miadlink{c4-static}{static} pages. CSS adds style; JavaScript and server programs make them interactive and dynamic.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-htmlpm]
+{Good and bad sides of HTML.}
+{|L{7.9cm}|L{7.9cm}|}
+{\tblcolhdcell{Advantages} & \tblcolhdcell{Disadvantages}}
+\WMCplain easy to learn; free; needs only Notepad & only static pages; no calculations or decisions \\ \hline
+\WMCshade runs in every browser, on every system & long code for big pages \\ \hline
+\WMCplain mistakes do not stop the page & a mistake shows no error message, so it is hard to find \\ \hline
+\WMCshade works with CSS, JavaScript, PHP & no security of its own \\ \hline
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-markup]
+{Markup language and programming language.}
+{|L{7.9cm}|L{7.9cm}|}
+{\tblcolhdcell{Markup language (HTML)} & \tblcolhdcell{Programming language (C)}}
+\WMCplain describes how content looks and its structure & gives instructions to solve a problem \\ \hline
+\WMCshade no variables, loops or conditions & has variables, loops, conditions \\ \hline
+\WMCplain read and shown by a browser & compiled or interpreted, then run \\ \hline
+\WMCshade examples: HTML, XML & examples: C, Java, Python \\ \hline
+\end{wmctable}
+
+\subsection{Tags, attributes and elements}\label{c4-tags}
+
+\begin{itemize}
+    \item \termdef{def:tag}{Tag}: a word in angle brackets: \tg{p}. Tags are not case sensitive (\tg{P} = \tg{p}); small letters are the custom.
+    \begin{itemize}
+        \item \textbf{Container (paired) tag:} has a start tag and an end tag with \texttt{/}: \tg{b}\texttt{...}\tg{/b}.
+        \item \textbf{Empty (single) tag:} no end tag, no content: \tg{br}, \tg{hr}, \tg{img}, \tg{input}, \tg{meta}.
+    \end{itemize}
+    \item \termdef{def:attr}{Attribute}: extra information written \textbf{inside the start tag} as \texttt{name="value"}: \texttt{<p align="center">}. Several attributes are separated by spaces. Quotes are safest; they are a must when the value has a space.
+    \item \termdef{def:element}{Element}: everything from the start tag to the end tag, content included.
+\end{itemize}
+
+\FigMid[fig:c4-element]{.90}{Figures/ch4/10_element.pdf}{The parts of an HTML element.}
+
+\subsection{The structure of a page}\label{c4-skeleton}
+
+\begin{itemize}
+    \item Every page has this skeleton (\figref{fig:c4-tree}):
+    \begin{itemize}
+        \item \texttt{<!DOCTYPE html>}: tells the browser this is HTML5. Not a tag.
+        \item \tg{html}: the root; holds everything.
+        \item \tg{head}: information \textbf{about} the page (title, character set, style). Not shown in the page.
+        \item \tg{body}: everything \textbf{shown} in the page.
+    \end{itemize}
+\end{itemize}
+
+\htmlexample{01_skeleton}{My First Page}
+
+\FigMid[fig:c4-tree]{.86}{Figures/ch4/11_html_tree.pdf}{An HTML page is a tree: \texttt{head} and \texttt{body} inside \texttt{html}.}
+
+\begin{infobox}
+\textbf{Examples in this chapter:} an example that starts with \texttt{<!DOCTYPE html>} is a whole page. The other examples show only the tags that matter: put them inside the \tg{body} of the skeleton above. The browser outputs are real screenshots from Chrome.
+\end{infobox}
+
+\begin{itemize}
+    \item \textbf{To make a page in Notepad:} open Notepad $\rightarrow$ type the code $\rightarrow$ File, Save As $\rightarrow$ ``Save as type'': \textbf{All Files} $\rightarrow$ name it \texttt{index.html} (with \texttt{.html}) $\rightarrow$ Encoding: \textbf{UTF-8} $\rightarrow$ Save $\rightarrow$ double-click the file to open it in the browser. After a change, save and press \textbf{F5} (reload).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-head]
+{Tags of the head.}
+{|L{2.4cm}|L{13.4cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Work}}
+\WMCplain \tg{title} & the name in the browser tab, bookmarks and search results. One per page; 40--80 characters is best. \\ \hline
+\WMCshade \tg{meta} & information for the browser and search engines: \texttt{<meta charset="UTF-8">} (character set), \texttt{name="description"}, \texttt{name="keywords"}, \texttt{name="author"} \\ \hline
+\WMCplain \tg{link} & joins an outside file, mostly a CSS file: \texttt{<link rel="stylesheet" href="style.css">} \\ \hline
+\WMCshade \tg{style} & CSS written inside the page (\miadlink{c4-css}{internal CSS}) \\ \hline
+\WMCplain \tg{script} & JavaScript code, or a link to a \texttt{.js} file \\ \hline
+\WMCshade \tg{base} & the base address for all relative links of the page: \texttt{<base href="https://site.com/">} \\ \hline
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-body]
+{Attributes of \texttt{<body>} (old; CSS is used today).}
+{|L{2.8cm}|L{13cm}|}
+{\tblcolhdcell{Attribute} & \tblcolhdcell{Sets}}
+\WMCplain \texttt{bgcolor} & background colour of the page \\ \hline
+\WMCshade \texttt{background} & a background picture (\miadlink{c4-bgimage}{example}) \\ \hline
+\WMCplain \texttt{text} & colour of all text \\ \hline
+\WMCshade \texttt{link} & colour of a link not yet visited (default blue) \\ \hline
+\WMCplain \texttt{vlink} & colour of a visited link (default purple) \\ \hline
+\WMCshade \texttt{alink} & colour of a link while it is clicked (active; default red) \\ \hline
+\end{wmctable}
+
+\htmlexample{14_body_colors}{Body Colours}
+
+\begin{itemize}
+    \item \textbf{Block and inline elements} (\figref{fig:c4-block}):
+    \begin{itemize}
+        \item \textbf{Block:} starts on a new line and takes the full width: \tg{h1}--\tg{h6}, \tg{p}, \tg{div}, \tg{ul}, \tg{ol}, \tg{table}, \tg{form}, \tg{hr}.
+        \item \textbf{Inline:} stays in the line and takes only its own width: \tg{b}, \tg{i}, \tg{a}, \tg{img}, \tg{span}, \tg{br}, \tg{input}.
+    \end{itemize}
+\end{itemize}
+
+\FigMid[fig:c4-block]{.90}{Figures/ch4/12_block_inline.pdf}{Block elements stack; inline elements sit in the line.}
+
+\begin{itemize}
+    \item \textbf{Comment:} \texttt{<!-- ... -->}. The browser does not show it. Use it for notes in the code, or to switch code off.
+\end{itemize}
+
+\htmlexample{02_comments}{02\_comments.html}
+
+% =====================================================================
+\section{Text}\label{c4-text}
+
+\begin{itemize}
+    \item \textbf{Headings:} \tg{h1} (biggest, most important) to \tg{h6} (smallest). 6 heading tags. Use \tg{h1} once for the main title; search engines read headings to learn what the page is about.
+\end{itemize}
+
+\htmlexample{03_headings}{03\_headings.html}
+
+\begin{itemize}
+    \item \textbf{Paragraph} \tg{p}: a block of text with a blank line before and after.
+    \item The browser \textbf{ignores extra spaces and line breaks} in the code: many spaces or Enters become one space.
+\end{itemize}
+
+\htmlexample{04_paragraph}{04\_paragraph.html}
+
+\begin{itemize}
+    \item \tg{br} (empty tag): breaks the line, without a blank line.
+\end{itemize}
+
+\htmlexample{05_br}{05\_br.html}
+
+\begin{itemize}
+    \item \texttt{\&nbsp;} (non-breaking space): a space that the browser keeps. Five \texttt{\&nbsp;} give five spaces.
+\end{itemize}
+
+\htmlexample{06_nbsp}{06\_nbsp.html}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-entities]
+{Character entities: special characters in HTML.}
+{|L{3.4cm}|L{2cm}|L{10.4cm}|}
+{\tblcolhdcell{Write} & \tblcolhdcell{Shows} & \tblcolhdcell{Why}}
+\WMCplain \texttt{\&nbsp;} & (space) & a space that is kept \\ \hline
+\WMCshade \texttt{\&lt;} \ \texttt{\&gt;} & \texttt{<} \ \texttt{>} & a plain \texttt{<} would start a tag \\ \hline
+\WMCplain \texttt{\&amp;} & \& & a plain \& starts an entity \\ \hline
+\WMCshade \texttt{\&copy;} & \textcopyright & copyright sign \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \tg{hr} (empty tag): a horizontal line across the page. Attributes (old): \texttt{size} (thickness in pixels), \texttt{color}, \texttt{align} (left, center, right; default center), \texttt{width} (pixels or \% of the page; default 100\%).
+\end{itemize}
+
+\htmlexample{07_hr}{07\_hr.html}
+
+\begin{itemize}
+    \item \textbf{\texttt{align}} of \tg{p}, \tg{h1}--\tg{h6}, \tg{div}: \texttt{left} (default), \texttt{center}, \texttt{right}, \texttt{justify} (both edges straight).
+\end{itemize}
+
+\htmlexample{08_align}{08\_align.html}
+
+\subsection{Formatting tags}\label{c4-format}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-format]
+{Text formatting tags (all are container tags).}
+{|L{3.4cm}|L{5cm}|L{7.4cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Shows} & \tblcolhdcell{Note}}
+\WMCplain \tg{b}, \tg{strong} & \textbf{bold} & \tg{strong} also means ``important'' \\ \hline
+\WMCshade \tg{i}, \tg{em} & \textit{italic} & \tg{em} also means ``stressed'' \\ \hline
+\WMCplain \tg{u}, \tg{ins} & \underline{underline} & \tg{ins} = inserted text \\ \hline
+\WMCshade \tg{del}, \tg{s}, \tg{strike} & a line through the text & \tg{del} = deleted text; \tg{strike} is old \\ \hline
+\WMCplain \tg{big}, \tg{small} & {\large bigger}, {\small smaller} text & \tg{big} is old (not in HTML5) \\ \hline
+\WMCshade \tg{sub} & H\textsubscript{2}O & subscript: below the line \\ \hline
+\WMCplain \tg{sup} & x\textsuperscript{2} & superscript: above the line \\ \hline
+\WMCshade \tg{q} & ``short quote'' & adds quotation marks \\ \hline
+\WMCplain \tg{mark} & \colorbox{yellow}{marked} & highlight \\ \hline
+\WMCshade \tg{pre} & {\ttfamily fixed-width text} & preformatted: keeps every space and line break \\ \hline
+\end{wmctable}
+
+\htmlexample{09_formatting}{09\_formatting.html}
+
+\htmlexample{10_pre}{10\_pre.html}
+
+% =====================================================================
+\section{Font, Colour, Style and Bangla}\label{c4-font}
+
+\begin{itemize}
+    \item \tg{font} (old, not in HTML5, still asked): changes the text's font with 3 attributes:
+    \begin{itemize}
+        \item \texttt{face}: the font name: \texttt{face="Verdana"}. The font must be installed on the visitor's computer.
+        \item \texttt{color}: a colour name or code.
+        \item \texttt{size}: 1 to 7; \textbf{default 3}. \texttt{size="+2"} means 2 more than the default: $3+2=5$.
+    \end{itemize}
+\end{itemize}
+
+\htmlexample{11_font}{11\_font.html}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-fontsize]
+{Font sizes in the browser (measured in Chrome).}
+{|L{3.2cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|L{1.4cm}|}
+{\tblcolhdcell{size} & \tblcolhdcell{1} & \tblcolhdcell{2} & \tblcolhdcell{3} & \tblcolhdcell{4} & \tblcolhdcell{5} & \tblcolhdcell{6} & \tblcolhdcell{7}}
+\WMCplain pixels & 10 & 13 & \textbf{16} & 18 & 24 & 32 & 48 \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Colours} can be written 3 ways:
+    \begin{itemize}
+        \item \textbf{name:} \texttt{red}, \texttt{lightyellow} (16 basic names below; browsers know 140).
+        \item \textbf{hex code:} \texttt{\#RRGGBB}: red, green, blue, each 00 to FF (0 to 255). \texttt{\#FF0000} = red.
+        \item \textbf{rgb:} \texttt{rgb(255,0,0)} = red.
+    \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-colours]
+{The 16 basic colour names and their hex codes.}
+{|L{2.4cm}|L{2.6cm}|L{2.4cm}|L{2.6cm}|L{2.4cm}|L{2.6cm}|}
+{\tblcolhdcell{Name} & \tblcolhdcell{Hex} & \tblcolhdcell{Name} & \tblcolhdcell{Hex} & \tblcolhdcell{Name} & \tblcolhdcell{Hex}}
+\WMCplain black & \texttt{\#000000} & red & \texttt{\#FF0000} & maroon & \texttt{\#800000} \\ \hline
+\WMCshade white & \texttt{\#FFFFFF} & lime & \texttt{\#00FF00} & green & \texttt{\#008000} \\ \hline
+\WMCplain gray & \texttt{\#808080} & blue & \texttt{\#0000FF} & navy & \texttt{\#000080} \\ \hline
+\WMCshade silver & \texttt{\#C0C0C0} & yellow & \texttt{\#FFFF00} & olive & \texttt{\#808000} \\ \hline
+\WMCplain aqua & \texttt{\#00FFFF} & fuchsia & \texttt{\#FF00FF} & purple & \texttt{\#800080} \\ \hline
+\WMCshade teal & \texttt{\#008080} &  &  &  &  \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{The \texttt{style} attribute} (CSS inside a tag) is the modern way:
+    \begin{itemize}
+        \item written as \texttt{style="property:value; property:value"};
+        \item common properties: \texttt{color}, \texttt{background-color}, \texttt{font-family}, \texttt{font-size}, \texttt{font-style}, \texttt{text-align}.
+    \end{itemize}
+\end{itemize}
+
+\htmlexample{12_style}{12\_style.html}
+
+\subsection{Bangla in a web page}\label{c4-bangla}
+
+\begin{itemize}
+    \item \textbf{3 ways:}
+    \begin{enumerate}
+        \item \textbf{\tg{font face}} with a Bangla font: \texttt{<font face="SutonnyMJ">} and text typed in Bijoy. Works only where SutonnyMJ is installed.
+        \item \textbf{CSS \texttt{font-family}:} \texttt{<p style="font-family:SutonnyMJ">}. Same limit.
+        \item \textbf{Unicode} (best): type with a Unicode keyboard (Avro, Bijoy Unicode). Works everywhere.
+    \end{enumerate}
+    \item For Unicode, two things are needed: \texttt{<meta charset="UTF-8">} in the head, and the file saved with \textbf{Encoding: UTF-8}.
+\end{itemize}
+
+\noindent\begin{minipage}{\linewidth}
+\htmlblocktitle{HTML Code}
+\begin{lstlisting}[style=htmlide,escapechar=|,columns=fullflexible,keepspaces=true]
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bangla Text</title>
+</head>
+<body>
+    <p>|\raisebox{-0.3ex}{\includegraphics[height=1.15em]{Figures/ch4/bangla_text.png}}|</p>
+</body>
+</html>
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\htmlblocktitle{Browser Output}
+\begin{browseroutputcompact}{Bangla Text}{13\_bangla.html}
+\includegraphics[width=\linewidth]{Figures/ch4/html/13_bangla.png}
+\end{browseroutputcompact}
+\end{minipage}
+
+% =====================================================================
+\section{Marquee}\label{c4-marquee}
+
+\begin{itemize}
+    \item \tg{marquee} (old, not standard, still works): makes text or a picture \textbf{move} across the page.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-marquee]
+{Attributes of \texttt{<marquee>}.}
+{|L{3cm}|L{6.4cm}|L{6.4cm}|}
+{\tblcolhdcell{Attribute} & \tblcolhdcell{Values} & \tblcolhdcell{Work}}
+\WMCplain \texttt{direction} & \texttt{left} (default), \texttt{right}, \texttt{up}, \texttt{down} & the way it moves \\ \hline
+\WMCshade \texttt{behavior} & \texttt{scroll} (default), \texttt{slide}, \texttt{alternate} & scroll: goes round and round; slide: stops at the edge; alternate: back and forth \\ \hline
+\WMCplain \texttt{loop} & a number; default $-1$ (for ever) & how many times it moves \\ \hline
+\WMCshade \texttt{scrollamount} & pixels; default 6 & size of each step (speed) \\ \hline
+\WMCplain \texttt{scrolldelay} & milliseconds; default 85 & wait between steps \\ \hline
+\WMCshade \texttt{bgcolor} & a colour & background colour \\ \hline
+\WMCplain \texttt{width}, \texttt{height} & pixels or \% & size of the moving area \\ \hline
+\WMCshade \texttt{hspace}, \texttt{vspace} & pixels & empty space outside it \\ \hline
+\end{wmctable}
+
+\htmlexample{15_marquee}{15\_marquee.html}
+
+\begin{itemize}
+    \item The screenshot is taken 3 seconds after opening; the texts keep moving.
+\end{itemize}
+
+% =====================================================================
+\section{Lists}\label{c4-lists}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-lists]
+{List tags and their attributes.}
+{|L{2.6cm}|L{4.6cm}|L{8.6cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Makes} & \tblcolhdcell{Attributes = values}}
+\WMCplain \tg{ol} & ordered (numbered) list & \texttt{type} = \texttt{1} (default), \texttt{A}, \texttt{a}, \texttt{I}, \texttt{i}; \ \texttt{start} = first number (\texttt{start="4"}); \ \texttt{reversed} \\ \hline
+\WMCshade \tg{ul} & unordered (bulleted) list & \texttt{type} = \texttt{disc} (default), \texttt{circle}, \texttt{square} \\ \hline
+\WMCplain \tg{li} & one item of \tg{ol} or \tg{ul} & \texttt{value} = number of this item (in \tg{ol}); \texttt{type} \\ \hline
+\WMCshade \tg{dl} & description (definition) list & -- \\ \hline
+\WMCplain \tg{dt} & a term in \tg{dl} & -- \\ \hline
+\WMCshade \tg{dd} & its description, pushed right & -- \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item The number goes on from \texttt{value} or \texttt{start}: after \texttt{value="5"} the next item is 6.
+    \item Old list tags \tg{dir} and \tg{menu} worked like \tg{ul}; they are not used now.
+\end{itemize}
+
+\htmlexample{16_ol}{16\_ol.html}
+
+\htmlexample{17_ul}{17\_ul.html}
+
+\begin{itemize}
+    \item \textbf{Nested list:} a list inside an \tg{li} of another list. Each inner level gets a new bullet shape.
+\end{itemize}
+
+\htmlexample{18_nested}{18\_nested.html}
+
+\htmlexample{19_dl}{19\_dl.html}
+
+% =====================================================================
+\section{Hyperlinks}\label{c4-links}
+
+\begin{itemize}
+    \item \termdef{def:link}{Hyperlink}: clickable text or picture that opens another page, file or place. Made with the \textbf{anchor} tag:
+\end{itemize}
+
+\begin{formulabox}[Syntax of a link]
+\texttt{<a href="address">text to click</a>}
+\end{formulabox}
+
+\begin{itemize}
+    \item \textbf{Internal link:} to a page of the same website (\texttt{href="address.html"}). \textbf{External link:} to another website (\texttt{href="https://www.google.com"}).
+    \item \textbf{Relative path:} the address from the current page's folder: \texttt{images/logo.png}, \texttt{../index.html} (\texttt{..} = one folder up). Use it inside your own site: it still works after the site is moved.
+    \item \textbf{Absolute path:} the full address with protocol and domain: \texttt{https://www.site.com/images/logo.png}. Use it for other websites.
+\end{itemize}
+
+\FigMid[fig:c4-paths]{.92}{Figures/ch4/13_paths.pdf}{Relative and absolute paths, seen from \texttt{index.html}.}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-a]
+{Attributes of \texttt{<a>}.}
+{|L{2.4cm}|L{13.4cm}|}
+{\tblcolhdcell{Attribute} & \tblcolhdcell{Work}}
+\WMCplain \texttt{href} & the address to open (must) \\ \hline
+\WMCshade \texttt{target} & where to open it: \texttt{\_self} (same tab; default), \texttt{\_blank} (new tab or window), \texttt{\_parent} (the parent frame), \texttt{\_top} (the full window, out of all frames), or a frame's name \\ \hline
+\WMCplain \texttt{title} & text shown when the mouse rests on the link \\ \hline
+\WMCshade \texttt{name} & gives a place a name, so a link can jump to it (old; \texttt{id} today) \\ \hline
+\end{wmctable}
+
+\htmlexample{20_links}{20\_links.html}
+
+\begin{itemize}
+    \item \textbf{Email link:} \texttt{href="mailto:info@college.edu.bd"} opens the email program with this address filled in. No \texttt{http} in front.
+    \item \textbf{Bookmark (link inside a page):} name a place with \texttt{<a name="c4">} (or \texttt{id="c4"} on any tag), then link to it with \texttt{href="\#c4"}. On another page: \texttt{href="page.html\#c4"}.
+\end{itemize}
+
+\htmlexample{21_bookmark}{21\_bookmark.html}
+
+% =====================================================================
+\section{Images}\label{c4-images}
+
+\begin{itemize}
+    \item \textbf{Why pictures:} they explain fast, look good and catch the eye. \textbf{But} big pictures make the page slow and use more data, and too many distract the reader.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-formats]
+{Picture formats of the web.}
+{|L{2.6cm}|L{13.2cm}|}
+{\tblcolhdcell{Format} & \tblcolhdcell{Good for}}
+\WMCplain JPEG (\texttt{.jpg}) & photos: millions of colours, small files (some quality is lost) \\ \hline
+\WMCshade PNG (\texttt{.png}) & logos, screenshots: no quality lost, transparent background \\ \hline
+\WMCplain GIF (\texttt{.gif}) & simple pictures and \textbf{animation}; only 256 colours \\ \hline
+\WMCshade SVG (\texttt{.svg}) & drawings that stay sharp at any size (vector) \\ \hline
+\WMCplain BMP (\texttt{.bmp}) & not for the web: very big files \\ \hline
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-img]
+{Attributes of \texttt{<img>} (an empty tag).}
+{|L{2.6cm}|L{13.2cm}|}
+{\tblcolhdcell{Attribute} & \tblcolhdcell{Work}}
+\WMCplain \texttt{src} & the picture file (must): \texttt{src="assets/campus.jpg"} \\ \hline
+\WMCshade \texttt{alt} & text shown if the picture cannot load; read aloud to blind users \\ \hline
+\WMCplain \texttt{title} & text shown when the mouse rests on it \\ \hline
+\WMCshade \texttt{width}, \texttt{height} & size in pixels or \%. Give only one to keep the shape. \\ \hline
+\WMCplain \texttt{align} & \texttt{left}, \texttt{right}: the picture moves to that side and text flows round it; \texttt{top}, \texttt{middle}, \texttt{bottom}: where the line of text meets it (old) \\ \hline
+\WMCshade \texttt{border} & a border, in pixels (old) \\ \hline
+\WMCplain \texttt{hspace}, \texttt{vspace} & empty space left--right and top--bottom, in pixels (old) \\ \hline
+\WMCshade \texttt{usemap} & joins an \miadlink{c4-imagemap}{image map} \\ \hline
+\end{wmctable}
+
+\htmlexample{22_image}{22\_image.html}
+
+\htmlexample{23_img_align}{23\_img\_align.html}
+
+\begin{itemize}
+    \item \textbf{Inline image:} shown \textbf{inside} the page with \tg{img}; it loads with the page.
+    \item \textbf{External image:} the page shows only a \textbf{link}; the picture opens by itself when the link is clicked. It keeps the page light.
+    \item \textbf{Image link:} put an \tg{img} inside \tg{a}: the picture becomes clickable.
+\end{itemize}
+
+\htmlexample{24_img_link}{24\_img\_link.html}
+
+\begin{itemize}
+    \item \textbf{Background picture:}\label{c4-bgimage} \texttt{<body background="bg.jpg">}. A small picture repeats to fill the page.
+\end{itemize}
+
+\htmlexample{25_bg_image}{Background Image}
+
+\subsection{Image map}\label{c4-imagemap}
+
+\begin{itemize}
+    \item \textbf{Image map:} one picture with several clickable areas, each with its own link.
+    \begin{itemize}
+        \item \tg{map name="campus"} holds the areas; the picture joins it with \texttt{usemap="\#campus"}.
+        \item \tg{area} gives one clickable area:
+        \begin{itemize}
+            \item \texttt{shape="rect"}, \texttt{coords="x1,y1,x2,y2"}: top-left and bottom-right corners;
+            \item \texttt{shape="circle"}, \texttt{coords="x,y,r"}: centre and radius;
+            \item \texttt{shape="poly"}: the corner points.
+        \end{itemize}
+    \end{itemize}
+    \item Below: clicking the Library square opens \texttt{library.html}; clicking the ICT Lab circle opens \texttt{lab.html}.
+\end{itemize}
+
+\htmlexample{26_imagemap}{26\_imagemap.html}
+
+% =====================================================================
+\section{Sound, Video and Frames}\label{c4-media}
+
+\begin{itemize}
+    \item \tg{embed} (old way): \texttt{<embed src="song.mp3" width="300" height="50" autostart="false">}. Needs a \textbf{plug-in} (an add-on program such as Flash) in the browser. \texttt{autostart="true"} plays at once.
+    \item \tg{audio} and \tg{video} (HTML5): play without a plug-in. Inside them, \tg{source} gives the file and its type; the browser plays the first type it knows. The text inside shows only in old browsers.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-media]
+{Sound and video files and their types.}
+{|L{2.8cm}|L{3.4cm}|L{1.2cm}|L{2.8cm}|L{3.4cm}|}
+{\tblcolhdcell{Sound} & \tblcolhdcell{\texttt{type}} & \tblcolhdcell{} & \tblcolhdcell{Video} & \tblcolhdcell{\texttt{type}}}
+\WMCplain MP3 & \texttt{audio/mpeg} & & MP4 & \texttt{video/mp4} \\ \hline
+\WMCshade WAV & \texttt{audio/wav} & & WebM & \texttt{video/webm} \\ \hline
+\WMCplain OGG & \texttt{audio/ogg} & & Ogg & \texttt{video/ogg} \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Attributes:} \texttt{controls} (play button, time bar, volume), \texttt{autoplay}, \texttt{loop}, \texttt{muted}; for video also \texttt{width}, \texttt{height} and \texttt{poster} (a picture shown before playing).
+\end{itemize}
+
+\htmlexample{27_audio_video}{27\_audio\_video.html}
+
+\begin{itemize}
+    \item In this example the file \texttt{video.mp4} is not in the folder, so the video box shows only its poster.
+\end{itemize}
+
+\subsection{Frames}\label{c4-frames}
+
+\begin{itemize}
+    \item \tg{iframe} (inline frame): shows another page \textbf{inside} this page. Attributes: \texttt{src}, \texttt{width}, \texttt{height}, \texttt{name} (for a link's \texttt{target}). Used for YouTube videos and Google Maps.
+\end{itemize}
+
+\htmlexample{28_iframe}{28\_iframe.html}
+
+\begin{itemize}
+    \item \tg{frameset} (old, not in HTML5, exam only): splits the whole window into frames, each showing one page.
+    \begin{itemize}
+        \item It \textbf{replaces} \tg{body}. \texttt{cols="30\%,70\%"} splits left--right; \texttt{rows="20\%,80\%"} splits top--bottom; \texttt{*} = the rest.
+        \item \tg{frame src="page.html" name="..."}: one frame. A link with \texttt{target="name"} opens in that frame.
+    \end{itemize}
+\end{itemize}
+
+\htmlexample{29_frameset}{Frames}
+
+% =====================================================================
+\section{Tables}\label{c4-tables}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-tabletags]
+{Table tags.}
+{|L{2.6cm}|L{13.2cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Work}}
+\WMCplain \tg{table} & the whole table \\ \hline
+\WMCshade \tg{caption} & the table's title, centred above it (\texttt{align="bottom"} puts it below). One, right after \tg{table}. \\ \hline
+\WMCplain \tg{tr} & table row \\ \hline
+\WMCshade \tg{th} & table \textbf{header} cell: bold and centred \\ \hline
+\WMCplain \tg{td} & table data cell: normal, left \\ \hline
+\WMCshade \tg{thead}, \tg{tbody}, \tg{tfoot} & group the header rows, the body rows and the footer rows \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item A table is written \textbf{row by row}: each \tg{tr} holds its cells from left to right.
+    \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
+\end{itemize}
+
+\htmlexample{30_table_basic}{30\_table\_basic.html}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-tableattr]
+{Table attributes and their defaults.}
+{|L{2.6cm}|L{2.8cm}|L{10.4cm}|}
+{\tblcolhdcell{Attribute} & \tblcolhdcell{Goes in} & \tblcolhdcell{Work and default}}
+\WMCplain \texttt{border} & \tg{table} & outer border in pixels. No \texttt{border} (or \texttt{"0"}): no lines. \texttt{border} alone = \texttt{"1"}. Cell lines are always 1 pixel. \\ \hline
+\WMCshade \texttt{width} & \tg{table}, \tg{td}, \tg{th} & pixels (\texttt{"300"}, fixed) or \% of the page or table (\texttt{"80\%"}, changes with the window). Default: as wide as the content. \\ \hline
+\WMCplain \texttt{height} & \tg{tr}, \tg{td} & height of the row or cell \\ \hline
+\WMCshade \texttt{cellspacing} & \tg{table} & space \textbf{between} cells; default 2 pixels \\ \hline
+\WMCplain \texttt{cellpadding} & \tg{table} & space \textbf{inside} a cell, between its border and its text; default 1 pixel \\ \hline
+\WMCshade \texttt{align} & \tg{table}, \tg{tr}, \tg{td}, \tg{th} & side-to-side place: \texttt{left}, \texttt{center}, \texttt{right}. Default: \tg{td} left, \tg{th} center. On \tg{table} it places the whole table. \\ \hline
+\WMCplain \texttt{valign} & \tg{tr}, \tg{td}, \tg{th} & up-down place: \texttt{top}, \texttt{middle} (default), \texttt{bottom}, \texttt{baseline} \\ \hline
+\WMCshade \texttt{bgcolor} & \tg{table}, \tg{tr}, \tg{td}, \tg{th} & background colour (\tg{caption} has none) \\ \hline
+\WMCplain \texttt{colspan} & \tg{td}, \tg{th} & merges cells sideways (\figref{fig:c4-merge}) \\ \hline
+\WMCshade \texttt{rowspan} & \tg{td}, \tg{th} & merges cells downwards \\ \hline
+\end{wmctable}
+
+\htmlexample{31_table_size}{31\_table\_size.html}
+
+\begin{itemize}
+    \item \textbf{Row headers}\label{c4-rowheader}, and an \textbf{empty cell}: write \texttt{\&nbsp;} inside it. A cell with nothing in it (\tg{td}\tg{/td}) may lose its border in old browsers.
+\end{itemize}
+
+\htmlexample{32_row_header}{32\_row\_header.html}
+
+\FigMid[fig:c4-merge]{.92}{Figures/ch4/14_table_merge.pdf}{colspan and rowspan.}
+
+\htmlexample{33_colspan}{33\_colspan.html}
+
+\htmlexample{34_rowspan}{34\_rowspan.html}
+
+\FigMid[fig:c4-spacing]{.86}{Figures/ch4/15_spacing.pdf}{cellspacing is between cells; cellpadding is inside a cell.}
+
+\htmlexample{35_spacing}{35\_spacing.html}
+
+\htmlexample{36_align}{36\_align.html}
+
+\htmlexample{37_table_bgcolor}{37\_table\_bgcolor.html}
+
+\subsection{Writing a table from its picture}\label{c4-grid}
+
+\begin{steps}
+    \item \textbf{Draw the grid:} count the most columns and rows the table has; number them.
+    \item \textbf{Find merged cells:} a cell wider than one column gets \texttt{colspan}; taller than one row gets \texttt{rowspan}. Write it in the cell's first (top-left) place.
+    \item \textbf{Count the cells of each row:} a cell covered by a rowspan from above is \textbf{not} written again.
+    \item \textbf{Write row by row}, left to right. Headers (bold) are \tg{th}, the rest \tg{td}.
+\end{steps}
+
+\FigMid[fig:c4-grid]{.95}{Figures/ch4/17_grid_method.pdf}{Practice 1 drawn on its grid.}
+
+\begin{examplebox}[Practice 1]
+\textbf{Question:} Write the HTML for the table in \figref{fig:c4-grid}.
+
+\textbf{Thinking:} 4 columns, 5 rows. ``Harry Porter'' covers 3 columns: \texttt{colspan="3"}. ``Compulsory'' covers rows 2--4: \texttt{rowspan="3"}, so rows 3 and 4 write only one cell each. ``Bangla'', ``English'', ``ICT'' each cover 3 columns.
+\end{examplebox}
+
+\htmlexample{38_practice_subjects}{38\_practice\_subjects.html}
+
+\begin{examplebox}[Practice 2]
+\textbf{Question:} Write the HTML for the table below: 4 columns, 4 rows; Section ``A'' is shared by the first two students.
+
+\textbf{Thinking:} ``A'' covers rows 2--3: \texttt{rowspan="2"} in row 2, so row 3 writes 3 cells, not 4.
+\end{examplebox}
+
+\htmlexample{39_practice_section}{39\_practice\_section.html}
+
+\begin{examplebox}[Practice 3]
+\textbf{Question:} Write the HTML for the SPORTS table below.
+
+\textbf{Thinking:} 3 columns. ``SECTION'' covers 2 columns: \texttt{colspan="2"}. Every row is centred: \texttt{align="center"} on each \tg{tr}.
+\end{examplebox}
+
+\htmlexample{40_practice_sports}{40\_practice\_sports.html}
+
+\begin{examplebox}[Practice 4]
+\textbf{Question:} Write the HTML for the Number Table below.
+
+\textbf{Thinking:} grid of 4 columns and 4 rows. N: \texttt{rowspan="3"}. B: \texttt{colspan="2"}. E: \texttt{rowspan="4"} (the full height). R: \texttt{colspan="3"} in row 4. Cells written per row: 3, 2, 2, 1.
+\end{examplebox}
+
+\htmlexample{41_practice_number}{41\_practice\_number.html}
+
+% =====================================================================
+\section{Page Layout and CSS}\label{c4-layout}
+
+\begin{itemize}
+    \item \textbf{Layout:} where each part of the page sits: header, menu (navigation), sidebar, content, footer.
+    \item \textbf{3 ways to make it:}
+    \begin{enumerate}
+        \item \textbf{Table:} each part in a cell. Old; hard to change.
+        \item \textbf{\tg{div} + CSS:} each part in a \tg{div} (a block box), placed with CSS. The modern way.
+        \item \textbf{Frameset:} each part is a separate page (\miadlink{c4-frames}{frames}). Old.
+    \end{enumerate}
+    \item \tg{div} groups other tags into one block; its attributes: \texttt{id}, \texttt{class}, \texttt{style}, \texttt{align}. \tg{span} does the same for a piece of a line (inline).
+\end{itemize}
+
+\FigMid[fig:c4-layout]{.75}{Figures/ch4/16_layout.pdf}{The parts of a page layout.}
+
+\htmlexamplewide{42_div_layout}{42\_div\_layout.html}
+
+\begin{itemize}
+    \item \texttt{float:left} puts the two middle boxes side by side; \texttt{clear:left} starts the footer below them.
+    \item \textbf{Semantic tags} (HTML5): blocks with meaningful names. They look like plain blocks, but tell browsers and search engines what each part is:
+    \begin{itemize}
+        \item \tg{header}, \tg{nav}, \tg{main}, \tg{article}, \tg{section}, \tg{aside}, \tg{footer}.
+    \end{itemize}
+\end{itemize}
+
+\htmlexample{43_semantic}{43\_semantic.html}
+
+\subsection{CSS}\label{c4-css}
+
+\begin{itemize}
+    \item \termdef{def:css}{CSS (Cascading Style Sheets)}: the language that gives HTML its look: colour, font, size, layout. HTML says \textbf{what} it is; CSS says \textbf{how it looks}.
+    \item \textbf{A CSS rule:} \texttt{selector \{ property: value; \}}. Example: \texttt{h1 \{ color: blue; \}}.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-css]
+{3 ways to add CSS.}
+{|L{2.4cm}|L{7.2cm}|L{6.2cm}|}
+{\tblcolhdcell{Way} & \tblcolhdcell{How} & \tblcolhdcell{Works on}}
+\WMCplain Inline & \texttt{style} attribute: \texttt{<p style="color:red">} & that one tag \\ \hline
+\WMCshade Internal & \tg{style} in the \tg{head} & the whole page \\ \hline
+\WMCplain External & a \texttt{.css} file joined by \tg{link} in the \tg{head} & every page that links it (the whole site) \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Selectors:} a tag name (\texttt{h1}); a \textbf{class} with a dot (\texttt{.notice}, for many tags: \texttt{class="notice"}); an \textbf{id} with \# (\texttt{\#main}, for one tag: \texttt{id="main"}).
+\end{itemize}
+
+\htmlexample{44_css}{Internal CSS}
+
+% =====================================================================
+\section{Forms}\label{c4-forms}
+
+\begin{itemize}
+    \item \termdef{def:form}{Form}: the part of a page that takes input from the visitor (login, admission, search) and sends it to the server.
+    \item \tg{form} attributes: \texttt{action} = the program (on the server) that receives the data; \texttt{method} = \texttt{get} (default; data shown in the URL) or \texttt{post} (data hidden; for passwords and big data); \texttt{name}.
+    \item Every input needs \texttt{type} and \texttt{name}: the server knows each value by its name.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-formtags]
+{Form tags.}
+{|L{2.8cm}|L{13cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Makes}}
+\WMCplain \tg{input} & a one-line control; its \texttt{type} says which (table below). Empty tag. \\ \hline
+\WMCshade \tg{textarea} & a box for many lines; \texttt{rows} (default 2) and \texttt{cols} (default 20 characters) \\ \hline
+\WMCplain \tg{select} & a drop-down list; \texttt{size} = rows shown, \texttt{multiple} = more than one can be chosen (Ctrl + click) \\ \hline
+\WMCshade \tg{option} & one choice in \tg{select}; \texttt{value}, \texttt{selected}. \tg{optgroup label="..."} groups options. \\ \hline
+\WMCplain \tg{button} & a button \\ \hline
+\WMCshade \tg{label} & the name of a control; clicking it selects the control \\ \hline
+\WMCplain \tg{fieldset}, \tg{legend} & a frame round related controls, and its title \\ \hline
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-inputs]
+{Types of \texttt{<input>}.}
+{|L{3cm}|L{12.8cm}|}
+{\tblcolhdcell{\texttt{type}} & \tblcolhdcell{Makes}}
+\WMCplain \texttt{text} & a one-line text box (default); \texttt{size}, \texttt{maxlength}, \texttt{placeholder} \\ \hline
+\WMCshade \texttt{password} & a text box that shows dots \\ \hline
+\WMCplain \texttt{radio} & a round button: \textbf{only one} of a group (same \texttt{name}) can be chosen \\ \hline
+\WMCshade \texttt{checkbox} & a square box: \textbf{any number} can be ticked \\ \hline
+\WMCplain \texttt{submit} & a button that sends the form to \texttt{action} \\ \hline
+\WMCshade \texttt{reset} & a button that clears the form \\ \hline
+\WMCplain \texttt{button} & a button that does nothing by itself (used with JavaScript) \\ \hline
+\WMCshade \texttt{file}, \texttt{hidden} & choose a file to upload; a value sent but not shown \\ \hline
+\WMCplain \texttt{email}, \texttt{number}, \texttt{date}, \texttt{color} & HTML5 boxes that check or pick that kind of value \\ \hline
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{More attributes:} \texttt{value} (starting value, or the text on a button), \texttt{checked} (radio, checkbox), \texttt{required}, \texttt{readonly}, \texttt{disabled}.
+\end{itemize}
+
+\htmlexample{45_form_text}{45\_form\_text.html}
+
+\htmlexample{46_radio_checkbox}{46\_radio\_checkbox.html}
+
+\htmlexample{47_select}{47\_select.html}
+
+\htmlexample{48_textarea}{48\_textarea.html}
+
+% =====================================================================
+\Needspace{6\baselineskip}
+\section{Other Tags}\label{c4-other}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:c4-other]
+{A few more tags.}
+{|L{3cm}|L{12.8cm}|}
+{\tblcolhdcell{Tag} & \tblcolhdcell{Work}}
+\WMCplain \tg{code} & computer code, in a fixed-width font \\ \hline
+\WMCshade \tg{kbd} & a key to press \\ \hline
+\WMCplain \tg{blockquote} & a long quotation, pushed right \\ \hline
+\WMCshade \tg{abbr title="..."} & a short form; the full form shows when the mouse rests on it \\ \hline
+\WMCplain \tg{bdo dir="rtl"} & writes text right to left \\ \hline
+\WMCshade \tg{address} & contact information (italic) \\ \hline
+\WMCplain \tg{center} & centres everything inside (old; use \texttt{align} or CSS) \\ \hline
+\WMCshade \tg{span} & marks a piece of a line, to style it with CSS \\ \hline
+\WMCplain \tg{object} & puts another file (PDF, video) into the page (old) \\ \hline
+\end{wmctable}
+
+\htmlexample{49_other_tags}{49\_other\_tags.html}
+
+% =====================================================================
+\section{Mini Project: A Student Forum Website}\label{c4-project}
+
+\begin{itemize}
+    \item \textbf{Goal:} a 4-page website for an ICT student forum, in one folder:
+    \begin{itemize}
+        \item \texttt{index.html}: the home page; introduces the forum.
+        \item \texttt{service.html}: the services of the forum (a list).
+        \item \texttt{link.html}: useful links (education board, results).
+        \item \texttt{contact.html}: the leaders' names and contacts (a table).
+    \end{itemize}
+    \item \textbf{Structure:} \miadlink{c4-structure}{hierarchical}. The same menu is on every page, so every page links to every other page and back home.
+    \item \textbf{Tags used:} \tg{img} for the banner, \tg{table} for the menu, \tg{a} for the links, \tg{h2} and \tg{p} for the text. Below is \texttt{index.html}; the other 3 pages copy its banner and menu and change only the content.
+\end{itemize}
+
+\htmlexamplewide{50_project_home}{Student Forum}
+
+\end{document}

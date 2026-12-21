@@ -102,3 +102,30 @@
 
 % ---- Small helpers ---------------------------------------------------------
 \providecommand{\Note}{\note}
+
+% ---- HTML examples (Chapter 4) ---------------------------------------------
+% \htmlexample{stem}{tab title}: the code is read from html/stem.html (the file Chrome rendered),
+% the output is the real screenshot Figures/ch4/html/stem.png made by _tools/html_shots.py.
+% The code (with its title) and the output (with its title) are each kept on one page.
+\newcommand{\tg}[1]{\texttt{<#1>}}
+\newcommand{\htmlcodeblock}[1]{%
+    \par\noindent\begin{minipage}{\linewidth}%
+    \htmlblocktitle{HTML Code}%
+    \lstinputlisting[style=htmlide]{html/#1.html}%
+    \end{minipage}\par}
+\newcommand{\htmlexample}[2]{%
+    \htmlcodeblock{#1}%
+    \noindent\begin{minipage}{\linewidth}%
+    \htmlblocktitle{Browser Output}%
+    \begin{browseroutputcompact}{#2}{\detokenize{#1.html}}%
+        \includegraphics[width=\linewidth]{Figures/ch4/html/#1.png}%
+    \end{browseroutputcompact}%
+    \end{minipage}\par}
+\newcommand{\htmlexamplewide}[2]{%
+    \htmlcodeblock{#1}%
+    \noindent\begin{minipage}{\linewidth}%
+    \htmlblocktitle{Browser Output}%
+    \begin{browseroutput}{#2}{\detokenize{#1.html}}%
+        \includegraphics[width=\linewidth]{Figures/ch4/html/#1.png}%
+    \end{browseroutput}%
+    \end{minipage}\par}

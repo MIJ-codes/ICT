@@ -47,7 +47,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 ## HTML (Chapter 4)
 
 - Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
-  renders it with headless Chrome into `Figures/ch4/html/`.
+  renders it with headless Chrome into `Figures/ch4/html/`. Moving content (marquee) goes through `_tools/shot_live.mjs`
+  (a real Chrome tab and real waiting time), because quick headless shots freeze animation.
+- Examples use `\htmlexample{stem}{tab title}` (`\htmlexamplewide` for 760-px pages) from `style/ict.tex`.
+  Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
 ## Behaviour
 
