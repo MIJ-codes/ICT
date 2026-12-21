@@ -1,0 +1,4 @@
+Enter a positive integer: @[-12]@
+Negative number not allowed.
+Enter a positive integer: @[7]@
+Factorial = 5040

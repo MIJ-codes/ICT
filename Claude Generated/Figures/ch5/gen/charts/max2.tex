@@ -7,24 +7,24 @@
 \input{style/c5chart.tex}
 \begin{document}
 \begin{tikzpicture}[c5chart]
-\node[c5t, minimum width=2.00cm] at (0.00,-0.36) {Start};
-\draw[c5ar] (0.00,-0.72) -- (0.00,-1.22);
-\node[c5io, minimum width=2.05cm] at (0.00,-1.58) {Input a, b};
-\draw[c5ar] (0.00,-1.94) -- (0.00,-2.44);
-\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-2.99) {a > b};
-\node[c5lab, anchor=south west] at (1.35,-2.96) {Yes};
-\draw[c5ar] (1.30,-2.99) -- (3.05,-2.99) -- (3.05,-3.49);
-\node[c5p, minimum width=2.40cm] at (3.05,-3.85) {max = a};
-\draw[c5ln] (3.05,-4.21) -- (3.05,-4.51) -- (4.75,-4.51);
-\draw[c5ar] (0.00,-3.54) -- (0.00,-4.04);
-\node[c5lab, anchor=north west] at (0.08,-3.59) {No};
-\node[c5p, minimum width=2.40cm] at (0.00,-4.40) {max = b};
-\draw[c5ln] (0.00,-4.76) -- (0.00,-5.16);
-\draw[c5ar] (4.75,-4.51) -- (4.75,-5.16) -- (0.00,-5.16);
-\fill[c5dot] (0.00,-5.16) circle (1.6pt);
-\draw[c5ar] (0.00,-5.16) -- (0.00,-5.66);
-\node[c5io, minimum width=1.90cm] at (0.00,-6.02) {Print max};
-\draw[c5ar] (0.00,-6.38) -- (0.00,-6.88);
-\node[c5t, minimum width=2.00cm] at (0.00,-7.24) {Stop};
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=2.05cm] at (0.00,-1.36) {Input a, b};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-2.63) {a > b};
+\node[c5lab, anchor=south west] at (1.35,-2.60) {Yes};
+\draw[c5ar] (1.30,-2.63) -- (3.05,-2.63) -- (3.05,-3.13);
+\node[c5p, minimum width=2.40cm] at (3.05,-3.45) {max = a};
+\draw[c5ln] (3.05,-3.77) -- (3.05,-4.07) -- (4.75,-4.07);
+\draw[c5ar] (0.00,-3.18) -- (0.00,-3.58);
+\node[c5lab, anchor=north west] at (0.08,-3.23) {No};
+\node[c5p, minimum width=2.40cm] at (0.00,-3.90) {max = b};
+\draw[c5ln] (0.00,-4.22) -- (0.00,-4.62);
+\draw[c5ar] (4.75,-4.07) -- (4.75,-4.62) -- (0.00,-4.62);
+\fill[c5dot] (0.00,-4.62) circle (1.6pt);
+\draw[c5ar] (0.00,-4.62) -- (0.00,-5.02);
+\node[c5io, minimum width=1.90cm] at (0.00,-5.34) {Print max};
+\draw[c5ar] (0.00,-5.66) -- (0.00,-6.06);
+\node[c5t, minimum width=2.00cm] at (0.00,-6.38) {Stop};
 \end{tikzpicture}
 \end{document}

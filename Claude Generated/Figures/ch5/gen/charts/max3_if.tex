@@ -7,34 +7,34 @@
 \input{style/c5chart.tex}
 \begin{document}
 \begin{tikzpicture}[c5chart]
-\node[c5t, minimum width=2.00cm] at (0.00,-0.36) {Start};
-\draw[c5ar] (0.00,-0.72) -- (0.00,-1.22);
-\node[c5io, minimum width=2.52cm] at (0.00,-1.58) {Input a, b, c};
-\draw[c5ar] (0.00,-1.94) -- (0.00,-2.44);
-\node[c5p, minimum width=2.40cm] at (0.00,-2.80) {max = a};
-\draw[c5ar] (0.00,-3.16) -- (0.00,-3.66);
-\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-4.21) {b > max};
-\node[c5lab, anchor=south west] at (1.35,-4.18) {Yes};
-\draw[c5ar] (1.30,-4.21) -- (3.05,-4.21) -- (3.05,-4.71);
-\node[c5p, minimum width=2.40cm] at (3.05,-5.07) {max = b};
-\draw[c5ln] (3.05,-5.43) -- (3.05,-5.73) -- (4.75,-5.73);
-\draw[c5ln] (0.00,-4.76) -- (0.00,-6.13);
-\node[c5lab, anchor=north west] at (0.08,-4.81) {No};
-\draw[c5ar] (4.75,-5.73) -- (4.75,-6.13) -- (0.00,-6.13);
-\fill[c5dot] (0.00,-6.13) circle (1.6pt);
-\draw[c5ar] (0.00,-6.13) -- (0.00,-6.63);
-\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-7.18) {c > max};
-\node[c5lab, anchor=south west] at (1.35,-7.15) {Yes};
-\draw[c5ar] (1.30,-7.18) -- (3.05,-7.18) -- (3.05,-7.68);
-\node[c5p, minimum width=2.40cm] at (3.05,-8.04) {max = c};
-\draw[c5ln] (3.05,-8.40) -- (3.05,-8.70) -- (4.75,-8.70);
-\draw[c5ln] (0.00,-7.73) -- (0.00,-9.10);
-\node[c5lab, anchor=north west] at (0.08,-7.78) {No};
-\draw[c5ar] (4.75,-8.70) -- (4.75,-9.10) -- (0.00,-9.10);
-\fill[c5dot] (0.00,-9.10) circle (1.6pt);
-\draw[c5ar] (0.00,-9.10) -- (0.00,-9.60);
-\node[c5io, minimum width=1.90cm] at (0.00,-9.96) {Print max};
-\draw[c5ar] (0.00,-10.32) -- (0.00,-10.82);
-\node[c5t, minimum width=2.00cm] at (0.00,-11.18) {Stop};
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=2.52cm] at (0.00,-1.36) {Input a, b, c};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5p, minimum width=2.40cm] at (0.00,-2.40) {max = a};
+\draw[c5ar] (0.00,-2.72) -- (0.00,-3.12);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-3.67) {b > max};
+\node[c5lab, anchor=south west] at (1.35,-3.64) {Yes};
+\draw[c5ar] (1.30,-3.67) -- (3.05,-3.67) -- (3.05,-4.17);
+\node[c5p, minimum width=2.40cm] at (3.05,-4.49) {max = b};
+\draw[c5ln] (3.05,-4.81) -- (3.05,-5.11) -- (4.75,-5.11);
+\draw[c5ln] (0.00,-4.22) -- (0.00,-5.51);
+\node[c5lab, anchor=north west] at (0.08,-4.27) {No};
+\draw[c5ar] (4.75,-5.11) -- (4.75,-5.51) -- (0.00,-5.51);
+\fill[c5dot] (0.00,-5.51) circle (1.6pt);
+\draw[c5ar] (0.00,-5.51) -- (0.00,-5.91);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-6.46) {c > max};
+\node[c5lab, anchor=south west] at (1.35,-6.43) {Yes};
+\draw[c5ar] (1.30,-6.46) -- (3.05,-6.46) -- (3.05,-6.96);
+\node[c5p, minimum width=2.40cm] at (3.05,-7.28) {max = c};
+\draw[c5ln] (3.05,-7.60) -- (3.05,-7.90) -- (4.75,-7.90);
+\draw[c5ln] (0.00,-7.01) -- (0.00,-8.30);
+\node[c5lab, anchor=north west] at (0.08,-7.06) {No};
+\draw[c5ar] (4.75,-7.90) -- (4.75,-8.30) -- (0.00,-8.30);
+\fill[c5dot] (0.00,-8.30) circle (1.6pt);
+\draw[c5ar] (0.00,-8.30) -- (0.00,-8.70);
+\node[c5io, minimum width=1.90cm] at (0.00,-9.02) {Print max};
+\draw[c5ar] (0.00,-9.34) -- (0.00,-9.74);
+\node[c5t, minimum width=2.00cm] at (0.00,-10.06) {Stop};
 \end{tikzpicture}
 \end{document}

@@ -4,7 +4,7 @@
 # hello.c and sum2.c keep their wide, hand-aligned teaching comments.
 # Usage: python _tools/c5_fixcomments.py [file.c ...]
 import re, sys, os, glob
-LIMIT = 54
+LIMIT = int(os.environ.get("C5_LIMIT", "54"))   # C5_LIMIT=42 for programs shown in three columns
 KEEP = ('hello.c', 'sum2.c')
 RX = re.compile(r'^(\s*)(.*?\S)\s+(//.*)$')
 files = sys.argv[1:] or glob.glob(os.path.join(os.path.dirname(__file__), 'c', '*.c'))

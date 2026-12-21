@@ -1,0 +1,26 @@
+% made by _tools/c5.py from _tools/c/fact_goto.c: do not edit
+\par\noindent\begin{minipage}{\linewidth}\cprogheader
+\noindent\begin{minipage}[t]{0.378\linewidth}\vspace{0pt}
+\cblocktitle{Algorithm}
+{\raggedright\begin{steps}
+    \item Start.
+    \item Input x.
+    \item If x < 0, go to Step 4; otherwise go to Step 5.
+    \item Print \textquotedbl{}Negative number not allowed\textquotedbl{}. Go to Step 2.
+    \item Set fact = 1, i = 2.
+    \item If i $\le$ x, go to Step 7; otherwise go to Step 9.
+    \item Set fact = fact * i.
+    \item Set i = i + 1. Go to Step 6.
+    \item Print fact.
+    \item Stop.
+\end{steps}\par}
+\end{minipage}\hfill\begin{minipage}[t]{0.600\linewidth}\vspace{0pt}
+\cblocktitle{Flowchart}\par\smallskip
+{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/fact_goto.pdf}}\par}
+\end{minipage}\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\noindent\begin{minipage}[t]{0.570\linewidth}\vspace{0pt}
+\cprogsrc{fact_goto}{}
+\end{minipage}\hfill\begin{minipage}[t]{0.408\linewidth}\vspace{0pt}
+\cprogout{fact_goto}
+\end{minipage}\end{minipage}\par\medskip

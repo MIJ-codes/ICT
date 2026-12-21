@@ -1,0 +1,5 @@
+Enter two numbers: @[48 18]@
+GCD = 6
+
+Enter two numbers: @[17 5]@
+GCD = 1

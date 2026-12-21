@@ -1,0 +1,26 @@
+% made by _tools/c5.py from _tools/c/lcm.c: do not edit
+\par\noindent\begin{minipage}{\linewidth}\cprogheader
+\noindent\begin{minipage}[t]{0.761\linewidth}\vspace{0pt}
+\cblocktitle{Algorithm}
+{\raggedright\begin{steps}
+    \item Start.
+    \item Input a, b.
+    \item Set x = a, y = b.
+    \item If y $\ne$ 0, go to Step 5; otherwise go to Step 8.
+    \item Set r = x \% y.
+    \item Set x = y.
+    \item Set y = r. Go to Step 4.
+    \item Set lcm = a * b / x.
+    \item Print lcm.
+    \item Stop.
+\end{steps}\par}
+\end{minipage}\hfill\begin{minipage}[t]{0.217\linewidth}\vspace{0pt}
+\cblocktitle{Flowchart}\par\smallskip
+{\centering\adjustbox{max width=\linewidth}{\includegraphics[scale=1.00, keepaspectratio]{Figures/ch5/gen/charts/lcm.pdf}}\par}
+\end{minipage}\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\noindent\begin{minipage}[t]{0.601\linewidth}\vspace{0pt}
+\cprogsrc{lcm}{}
+\end{minipage}\hfill\begin{minipage}[t]{0.377\linewidth}\vspace{0pt}
+\cprogout{lcm}
+\end{minipage}\end{minipage}\par\medskip

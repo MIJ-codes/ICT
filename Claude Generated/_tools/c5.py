@@ -201,8 +201,8 @@ def alg_text(n):
 
 # ---------------------------------------------------------------- flowchart layout
 CW = 0.155      # cm per character (\footnotesize)
-GAP = 0.5       # arrow between two boxes
-NH = 0.72       # height of a box
+GAP = 0.4       # arrow between two boxes
+NH = 0.64       # height of a box (style c5base: minimum height=6.4mm)
 DH = 1.1        # height of a diamond
 LANE = 0.5      # side lane distance
 STUB = 0.3
@@ -626,7 +626,7 @@ def write(meta, variants):
     side = (W * sc <= 8.4) if side == 'auto' else side == 'yes'
     pic = '\\includegraphics[scale=%s, keepaspectratio]{%s}' % (sc, chart(name, tz))
     steps = '\n'.join(r'    \item ' + a for a in alg)
-    alg_block = '\\cblocktitle{Algorithm}\n\\begin{steps}\n' + steps + '\n\\end{steps}'
+    alg_block = '\\cblocktitle{Algorithm}\n{\\raggedright\\begin{steps}\n' + steps + '\n\\end{steps}\\par}'
     flow_block = '\\cblocktitle{Flowchart}\\par\\smallskip\n{\\centering\\adjustbox{max width=\\linewidth}{' + pic + '}\\par}'
     head = [f'% made by _tools/c5.py from _tools/c/{name}.c: do not edit']
     # the stand-alone algorithm + flowchart (used before C is taught)
@@ -667,7 +667,22 @@ def write(meta, variants):
     h_left = 1.2 + 0.6 * len(alg) + 1.0 + H * sc
     h_right = 1.0 + 0.47 * meta['code'].count('\n') + 1.6 + 0.47 * n_out
     tall = max(h_left, h_right) > 19.0
-    if flow_w <= left and left >= 6.0 and not tall:
+    code_only = maxlen * CH + 1.2
+    aw = TEXTW - code_only - flow_w - 0.8       # room for the algorithm in a three-column layout
+    if H * sc > 7.0 and aw >= 4.0 and not tall:
+        # a tall, narrow chart (a loop): [ algorithm | flowchart | code + output ], about half the height
+        blk = ('\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\n'
+               '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (aw / TEXTW) + alg_block +
+               '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (flow_w / TEXTW) + flow_block +
+               '\n\\end{minipage}\\hfill\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (code_only / TEXTW) +
+               '\\cprogsrc{%s}{%s}' % (name, lab0) +
+               ('\n\\medskip\n\\cprogout{%s}' % name if outlen * CH + 0.9 <= code_only else '') +
+               '\n\\end{minipage}' +
+               ('' if outlen * CH + 0.9 <= code_only else '\\par\\medskip\\noindent\\cprogout{%s}' % name) +
+               '\\end{minipage}\\par\\medskip')
+        o.append(blk)
+        rest = variants
+    elif flow_w <= left and left >= 6.0 and not tall:
         blk = ('\\par\\noindent\\begin{minipage}{\\linewidth}\\cprogheader\n'
                '\\noindent\\begin{minipage}[t]{%.3f\\linewidth}\\vspace{0pt}\n' % (left / TEXTW) + alg_block +
                '\n\\medskip\n' + flow_block +
@@ -742,6 +757,25 @@ elif condition 2
   proc action 2
 else
   proc default action''',
+    'loop': '''set initial value
+while condition
+  proc statement(s)
+  next update''',
+    'dowhile': '''set initial value
+do
+  proc statement(s)
+  next update
+while condition''',
+    'continue': '''while condition
+  proc statement(s)
+  if continue condition
+    continue
+  proc rest of the body''',
+    'break': '''while condition
+  proc statement(s)
+  if break condition
+    break
+  proc rest of the body''',
     'switch': '''if value matches case 1
   proc block 1; break
 elif value matches case 2

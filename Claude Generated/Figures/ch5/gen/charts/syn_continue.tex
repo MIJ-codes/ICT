@@ -1,0 +1,35 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5p, minimum width=2.93cm] at (0.00,-0.32) {statement before};
+\draw[c5ln] (0.00,-0.64) -- (0.00,-1.04);
+\fill[c5dot] (0.00,-1.04) circle (1.6pt);
+\draw[c5ar] (0.00,-1.04) -- (0.00,-1.44);
+\node[c5d, aspect=2.48, minimum width=2.72cm, minimum height=1.10cm] at (0.00,-1.99) {condition};
+\draw[c5ar] (0.00,-2.54) -- (0.00,-2.94);
+\node[c5lab, anchor=north west] at (0.08,-2.59) {Yes};
+\node[c5p, minimum width=2.40cm] at (0.00,-3.26) {statement(s)};
+\draw[c5ar] (0.00,-3.58) -- (0.00,-3.98);
+\node[c5d, aspect=4.31, minimum width=4.75cm, minimum height=1.10cm] at (0.00,-4.53) {continue condition};
+\node[c5lab, anchor=south west] at (2.42,-4.50) {Yes};
+\draw[c5ln] (2.37,-4.53) -- (2.87,-4.53);
+\draw[c5ar] (0.00,-5.08) -- (0.00,-5.48);
+\node[c5lab, anchor=north west] at (0.08,-5.13) {No};
+\node[c5p, minimum width=2.93cm] at (0.00,-5.80) {rest of the body};
+\draw[c5ln] (0.00,-6.12) -- (0.00,-6.52);
+\draw[c5ar] (2.87,-4.53) -- (2.87,-6.52) -- (0.00,-6.52);
+\fill[c5dot] (0.00,-6.52) circle (1.6pt);
+\draw[c5ar] (0.00,-6.52) -- (0.00,-6.82) -- (-2.87,-6.82) -- (-2.87,-1.04) -- (0.00,-1.04);
+\draw[c5ar] (1.36,-1.99) -- (3.37,-1.99) -- (3.37,-7.22) -- (0.00,-7.22);
+\node[c5lab, anchor=south west] at (1.41,-1.96) {No};
+\fill[c5dot] (0.00,-7.22) circle (1.6pt);
+\draw[c5ar] (0.00,-7.22) -- (0.00,-7.62);
+\node[c5p, minimum width=2.62cm] at (0.00,-7.94) {next statement};
+\end{tikzpicture}
+\end{document}

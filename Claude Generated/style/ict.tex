@@ -164,14 +164,24 @@
     \noindent\begin{minipage}{\linewidth}\cprogout{#1}\end{minipage}\par}
 \newcommand{\cprog}[1]{\input{Figures/ch5/gen/#1.tex}}
 \newcommand{\cprogheader}{}
+% The program's own slim header: "Program 5.12  title" and the question (Example boxes take twice the height).
+\newcounter{cprog}[chapter]
+\renewcommand{\thecprog}{\thechapter.\arabic{cprog}}
+\newcommand{\cprogbar}[2]{\refstepcounter{cprog}%
+    \begin{tcolorbox}[enhanced, unbreakable, colback=examplecolorbgmid, colframe=examplecolorrightborder,
+        boxrule=0.5pt, leftrule=3.5pt, arc=1.5pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
+        before skip=2pt, after skip=4pt]
+    \colorbox{examplecolortabletleft}{\textcolor{white}{\small\bfseries Program \thecprog}}\enspace
+    {\bfseries\color{examplecolortitletext}#1}\par\smallskip
+    #2
+    \end{tcolorbox}}
 % \cprogx{name}{title}{question}: the question box and the program, kept together on one page.
-% The box is made unbreakable (its 'breakable' key does nothing inside the group): a breakable box
-% inside a minipage splits at the page end and leaves its title outside the frame.
+% The header box is unbreakable: a breakable box inside a minipage splits at the page end.
 \newcommand{\cprogx}[3]{%
-    \renewcommand{\cprogheader}{\begingroup\tcbset{breakable/.code={}}\begin{examplebox}[#2]#3\end{examplebox}\endgroup}%
+    \renewcommand{\cprogheader}{\cprogbar{#2}{#3}}%
     \input{Figures/ch5/gen/#1.tex}\renewcommand{\cprogheader}{}}
 \newcommand{\cprogflowx}[3]{%
-    \renewcommand{\cprogheader}{\begingroup\tcbset{breakable/.code={}}\begin{examplebox}[#2]#3\end{examplebox}\endgroup}%
+    \renewcommand{\cprogheader}{\cprogbar{#2}{#3}}%
     \input{Figures/ch5/gen/#1_flow.tex}\renewcommand{\cprogheader}{}}
 
 

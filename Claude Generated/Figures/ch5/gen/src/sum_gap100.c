@@ -1,0 +1,17 @@
+#include <stdio.h>
+
+int main()
+{
+    int i, t, sum;
+
+    sum = 0;
+    t = 1;
+    // stop when the term passes 100
+    for (i = 1; t <= 100; i++)
+    {
+        sum = sum + t;
+        t = t + i;
+    }
+    printf("Sum = %d\n", sum);
+    return 0;
+}

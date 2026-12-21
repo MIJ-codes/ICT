@@ -915,4 +915,243 @@ switch (expression)
 
 \cprogx{vowel}{Vowel or consonant}{Read a letter and print whether it is a vowel. The ten cases \texttt{a A e E i I o O u U} share one block: a case with no \texttt{break} falls through to the next.}
 
+% =====================================================================
+\section{Loops}\label{c5-loops}
+
+\begin{itemize}
+    \item \termdef{def:c5-loop}{Loop}: a group of statements that runs again and again while a condition is true.
+    \item Every loop has four parts: \textbf{initial value} (start), \textbf{condition} (test), \textbf{body} (the work) and \textbf{update} (increment/decrement). Forget the update and the loop never ends.
+    \item By how long it runs: \textbf{finite} loop (ends after some rounds), \textbf{infinite} loop (never ends), \textbf{nested} loop (a loop inside a loop).
+\end{itemize}
+
+\begin{wmctable}[tab:c5-loop-kinds]{Entry-controlled and exit-controlled loops}{L{3.2cm}L{6.6cm}L{6.6cm}}
+{\tblcolhdcell{} & \tblcolhdcell{Entry-controlled} & \tblcolhdcell{Exit-controlled}}
+\WMCplain Test & \textbf{before} the body & \textbf{after} the body \\ \hline
+\WMCshade False at the start & the body runs \textbf{0} times & the body runs \textbf{once} \\ \hline
+\WMCplain C statements & \texttt{for}, \texttt{while} & \texttt{do...while} \\ \hline
+\end{wmctable}
+
+% ---------------------------------------------------------------------
+\subsection{The for loop}\label{c5-for}
+
+\begin{csyntax}{for}{loop}
+for (initial value; condition; update)
+{
+    statement(s);
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item The initial value runs \textbf{once}, at the start.
+    \item Then: test the condition $\to$ true: run the body, do the update, test again $\to$ false: the loop ends.
+    \item Used when the number of rounds is known in advance.
+\end{itemize}
+
+\cprogx{count1_5}{Print 1 to 5}{Print the numbers 1 to 5. The first loop program: each part of the \texttt{for} is commented.}
+
+\cprogx{powers2}{Print 1 2 4 8 16}{The update need not be \texttt{i++}: here it doubles the term.}
+
+\cprogx{sum_n_for}{Sum of the series $1 + 2 + 3 + \dots + n$}{Read \texttt{n} and add 1 to \texttt{n}. The same program with \texttt{while} is shown too: one algorithm and flowchart, two codes.}
+
+\cprogx{sum_pow2}{Sum of the series $1 + 2 + 4 + 8 + \dots + n$}{Read the last term \texttt{n} (a power of 2) and add the terms.}
+
+\cprogx{series_gap}{Print the series 1 2 4 7 11 16}{The gap between terms grows by 1 each time (+1, +2, +3, \dots). Read how many terms to print.}
+
+\cprogx{sum_gap100}{Sum of the series $1 + 2 + 4 + 7 + 11 + 16 + \dots + 100$}{The same series, added while the term is at most 100.}
+
+\cprogx{sum_3_7_11}{Sum of the first 30 terms of $3 + 7 + 11 + \dots$}{Each term is 4 more than the one before.}
+
+\cprogx{sum_3_9_27}{Sum of the first 7 terms of $3 + 9 + 27 + \dots$}{Each term is 3 times the one before.}
+
+\cprogx{alphabet}{Print a to z}{The loop variable can be a \texttt{char}: \texttt{'a'} is the number 97, so \texttt{ch++} gives the next letter.}
+
+\begin{examplebox}[Class work: write the output (textbook)]
+\begin{minipage}[t]{0.48\linewidth}
+\begin{lstlisting}[style=vscodeC, numbers=none]
+for (i = 1, j = 2; i <= 5; i++)
+    printf("%d %d\n", i, j);
+\end{lstlisting}
+Output (gcc): \texttt{1 2}, \texttt{2 2}, \texttt{3 2}, \texttt{4 2}, \texttt{5 2}, one pair per line. Only \texttt{i} changes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{lstlisting}[style=vscodeC, numbers=none]
+for (i = 1, j = 2; i <= 5; i++, j++)
+    printf("%d %d\n", i, j);
+\end{lstlisting}
+Output (gcc): \texttt{1 2}, \texttt{2 3}, \texttt{3 4}, \texttt{4 5}, \texttt{5 6}. Both change.
+\end{minipage}
+
+\smallskip
+A comma lets one part of a \texttt{for} hold two expressions. Without braces, only the \textbf{one} statement after \texttt{for} is the body. (The textbook's third program is the same as the second.)
+\end{examplebox}
+
+% ---------------------------------------------------------------------
+\subsection{Nested for loop}\label{c5-nested-for}
+
+A loop inside another loop. For \textbf{each} round of the outer loop, the inner loop runs \textbf{all} its rounds. Used for rows and columns: patterns, tables, matrices.
+
+\begin{csyntaxonly}{nested for}
+for (initial value; condition; update)          // outer loop: rows
+{
+    for (initial value; condition; update)      // inner loop: columns
+    {
+        statement(s);
+    }
+}
+\end{csyntaxonly}
+
+\cprogx{pattern_num}{Number triangle: 1 / 1 2 / 1 2 3 / \dots}{Read the number of lines \texttt{n}; line \texttt{i} prints the numbers 1 to \texttt{i}.}
+
+\cprogx{pattern_row}{Number triangle: 1 / 2 2 / 3 3 3 / \dots}{Only one thing changes from the program above: print \texttt{i} (the line number) instead of \texttt{j}.}
+
+% ---------------------------------------------------------------------
+\subsection{The while loop}\label{c5-while}
+
+\begin{csyntax}{while}{loop}
+initial value;
+while (condition)
+{
+    statement(s);
+    update;
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item The same four parts as \texttt{for}, written in three places. An entry-controlled loop.
+    \item Used when the number of rounds is \textbf{not} known in advance (``until the remainder is 0'').
+\end{itemize}
+
+\cprogx{count0_3_while}{Print 0 to 3 (while)}{The four parts of a loop, one per line.}
+
+\cprogx{gcd}{GCD of two numbers}{GCD (greatest common divisor) by division: divide \texttt{a} by \texttt{b}; then the divisor becomes the dividend and the remainder the divisor; repeat until the remainder is 0. The last divisor is the GCD. Example: $48, 18 \to 18, 12 \to 12, 6 \to 6, 0$, so GCD = 6.}
+
+\cprogx{lcm}{LCM of two numbers}{LCM (least common multiple) $= \dfrac{a \times b}{\text{GCD}}$. Example: $\dfrac{12 \times 18}{6} = 36$.}
+
+% ---------------------------------------------------------------------
+\subsection{The do...while loop}\label{c5-dowhile}
+
+\begin{csyntax}{do...while}{dowhile}
+initial value;
+do
+{
+    statement(s);
+    update;
+} while (condition);
+\end{csyntax}
+
+\begin{itemize}
+    \item The body runs first, then the condition is tested: an \textbf{exit-controlled} loop. The body always runs \textbf{at least once}.
+    \item A \textbf{semicolon} ends \texttt{while (condition);} here (and only here).
+\end{itemize}
+
+\cprogx{count0_3_do}{Print 0 to 3 (do...while)}{The same output as the while program; compare the two flowcharts: here the test is at the bottom.}
+
+\begin{wmctable}[tab:c5-loop-compare]{for, while and do...while}{L{3.4cm}L{4.4cm}L{4.4cm}L{4.4cm}}
+{\tblcolhdcell{} & \tblcolhdcell{\texttt{for}} & \tblcolhdcell{\texttt{while}} & \tblcolhdcell{\texttt{do...while}}}
+\WMCplain Test & before the body & before the body & after the body \\ \hline
+\WMCshade Runs at least & 0 times & 0 times & 1 time \\ \hline
+\WMCplain Parts written & all three in one line & start before, update inside & start before, update inside \\ \hline
+\WMCshade Semicolon after \texttt{( )} & no & no & yes: \texttt{while (c);} \\ \hline
+\WMCplain Best when & rounds are known & rounds are not known & the body must run once (a menu, an input check) \\ \hline
+\end{wmctable}
+
+% ---------------------------------------------------------------------
+\subsection{Infinite loops}\label{c5-infinite}
+
+A loop whose condition never becomes false. Leave out the condition of a \texttt{for}, or write a condition that is always true (any non-zero number, such as 1):
+
+\begin{csyntaxonly}{infinite loops}
+for ( ; ; )          while (1)          do
+{                    {                  {
+    statement(s);        statement(s);      statement(s);
+}                    }                  } while (1);
+\end{csyntaxonly}
+
+\begin{itemize}
+    \item Stop a running program with \textbf{Ctrl\,+\,C}.
+    \item An infinite loop is useful only with a \texttt{break} inside it (\miadlink{c5-break}{Section~\ref*{c5-break}}).
+\end{itemize}
+
+% =====================================================================
+\section{Jump Statements}\label{c5-jumps}
+
+Jump statements move control to another place instead of the next line: \texttt{continue}, \texttt{break} and \texttt{goto}.
+
+% ---------------------------------------------------------------------
+\subsection{continue}\label{c5-continue}
+
+\begin{csyntax}{continue}{continue}
+for (initial value; condition; update)
+{
+    statement(s);
+    if (condition for continue)
+    {
+        continue;
+    }
+    rest of the body;
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item \texttt{continue} skips the rest of the body for \textbf{this round only}; the loop goes on with the next round.
+    \item In a \texttt{for} loop the next step is the update; in \texttt{while} and \texttt{do...while} it is the test.
+    \item It is always inside a loop, almost always under an \texttt{if}.
+\end{itemize}
+
+\cprogx{thank_you}{Thank you five times}{The loop without \texttt{continue}. Each print starts with \texttt{\textbackslash n}, so the output begins with an empty line.}
+
+\cprogx{thank_continue}{Thank you, with continue}{The same loop, but in rounds 2 and 4 the \texttt{continue} skips the \texttt{printf(" you")}.}
+
+\cprogx{sum_even}{Sum of even numbers from 1 to 100 (textbook class work)}{Add only the even numbers: \texttt{continue} skips every odd \texttt{a}. The loop line itself is not changed.}
+
+\cprogx{sum_odd}{Sum of odd numbers from 1 to 100 (textbook class work)}{Only the condition changes: now \texttt{continue} skips every even \texttt{a}.}
+
+\bookwrong{``The continue statement cannot work without an if \dots\ But the conditional continue statement creates an infinity loop.''}{\texttt{continue} without \texttt{if} is legal C (the rest of the body just never runs). A conditional \texttt{continue} makes an infinite loop only when it jumps over the update, as in a \texttt{while} loop whose \texttt{i++} is at the end of the body. In a \texttt{for} loop the update still runs, as the programs above show.}
+
+% ---------------------------------------------------------------------
+\subsection{break}\label{c5-break}
+
+\begin{csyntax}{break}{break}
+for (initial value; condition; update)
+{
+    statement(s);
+    if (condition for break)
+    {
+        break;
+    }
+    rest of the body;
+}
+\end{csyntax}
+
+\begin{itemize}
+    \item \texttt{break} ends the \textbf{whole loop} at once; control goes to the first statement after the loop.
+    \item \texttt{break} also ends a \texttt{switch} (\miadlink{c5-switch}{Section~\ref*{c5-switch}}).
+    \item \texttt{continue}: skip one round. \texttt{break}: leave the loop.
+\end{itemize}
+
+\cprogx{break3}{Stop the loop at 3}{The loop is written for 1 to 6, but \texttt{break} stops it after 3 is printed. (\texttt{if (a > 2)} would do the same.)}
+
+\cprogx{positive_in}{Read until a positive number is given}{An infinite \texttt{for} loop: a negative number makes it ask again (\texttt{continue}); a positive one ends it (\texttt{break}).}
+
+% ---------------------------------------------------------------------
+\subsection{goto}\label{c5-goto}
+
+\begin{csyntaxonly}{goto}
+label:               // a name and a colon, before a statement
+    statement(s);
+    goto label;      // jump to the label (up or down)
+\end{csyntaxonly}
+
+\begin{itemize}
+    \item A label follows the rules of a variable name and ends with a colon. A program can have many labels, each with a different name.
+    \item \texttt{goto} can jump up (to repeat, like a loop) or down (to skip). It works without any loop.
+    \item A program full of \texttt{goto}s is hard to follow; programmers prefer loops. In exams, write \texttt{goto} only when it is asked.
+\end{itemize}
+
+\bookwrong{``LevelName:'' and ``goto LevelName;''}{the word is \textbf{label}, not level. A label belongs to its function: \texttt{goto} can jump only inside the same function, not across the whole program.}
+
+\cprogx{count1_10_goto}{Print 1 to 10 using goto}{\texttt{if} + \texttt{goto} make a loop that tests at the bottom, so its flowchart is the same as a \texttt{do...while} loop's.}
+
+\cprogx{fact_goto}{Factorial, asking again for a negative number}{Read a number; if it is negative, say so and \texttt{goto} the input again. Then $\text{fact} = 1 \times 2 \times \dots \times x$. A \texttt{long} is used: factorials grow fast.}
+
 \end{document}
