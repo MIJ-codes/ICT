@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build ICT notes (XeLaTeX, pass 1)",
+      "type": "shell",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$latex"
+    },
+    {
+      "label": "Build ICT notes (XeLaTeX)",
+      "dependsOn": [
+        "Build ICT notes (XeLaTeX, pass 1)",
+        "Build ICT notes (XeLaTeX, pass 2)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": "$latex",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build ICT notes (XeLaTeX, pass 2)",
+      "type": "shell",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$latex"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+<title>Information — interlaced ribbon brooch</title>
+<defs><linearGradient id="r" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="white" stop-opacity=".95"/><stop offset=".43" stop-color="white" stop-opacity=".33"/><stop offset=".73" stop-color="white" stop-opacity=".92"/><stop offset="1" stop-color="white" stop-opacity=".6"/></linearGradient></defs>
+<path fill="url(#r)" d="M7 15C21 4 41 9 44 25C46 39 20 45 19 55Q18 61 27 65C7 62 5 45 22 36C36 29 37 17 24 17Q15 17 7 15Z"/>
+<path fill="url(#r)" d="M65 57C51 68 31 63 28 47C26 33 52 27 53 17Q54 11 45 7C65 10 67 27 50 36C36 43 35 55 48 55Q57 55 65 57Z"/>
+<path d="M10 15C27 8 41 15 38 26Q37 32 30 36M62 57C45 64 31 57 34 46Q35 40 42 36" fill="none" stroke="#fff" stroke-width="1.7" stroke-opacity=".94" stroke-linecap="round"/>
+<circle cx="36" cy="36" r="4" fill="#fff" fill-opacity=".94"/>
+</svg>

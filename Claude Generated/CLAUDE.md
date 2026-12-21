@@ -1,0 +1,56 @@
+# ICT student notes: instructions for Claude
+
+These are Miad's notes **for his HSC (Class 11–12) ICT students**, built on "Miad Notes Template v2"
+(the untouched master copy is `../Miad Notes Template v2/`; its own CLAUDE.md was written for Miad's
+university exam notes and does **not** apply here where it differs from this file).
+Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read only, never edit).
+
+## Who reads these notes
+
+- First-time learners who **do not like reading long text**. Knowledge stays; words go.
+- They read on **phones/iPads**: only the plain-link book is built (`Book.tex` defines `\miadplainlinks`).
+  No hover text, no `words.tex` entries, no `\miadpreview`. Normal `\miadlink`, `\figref`, `\secref` links are fine.
+
+## How to write
+
+- **Short.** Bullets, tables and figures instead of paragraphs. One idea per bullet. At most 2 levels of nesting.
+- **Plain English.** A technical term is explained the first time it appears. No Bengali in the prose.
+- **Every idea once.** No definition repeated, no topic explained in two places (link instead).
+- **A figure wherever a picture teaches better than text** (SVG via `_tools/chN_figs.py` + `figlib`, saved to `Figures/chN/`,
+  included with `\FigMid`/`\FigRight`). Look at the PNG before using it.
+- **Board-exam coverage stays complete**, including old HTML tags marked "exam/reference only".
+- **Not used in student notes:** "Where Are We?" sections, the end-of-chapter "Checklist / covered topics" table,
+  `\WMCPYQ` / `\WMCSuggestion` (unless Miad gives board questions), summary boxes that repeat.
+- `alertbox[Common mistakes:]` for real common mistakes only.
+
+## C programs (Chapter 5)
+
+- Every program has **four parts: algorithm, flowchart, code, output** (`cprogram` pattern, see Chapter 5).
+- **The same program in for / while / do-while / goto stays**: students are learning the language.
+  When `for` and `while` have the identical algorithm and flowchart, show them once with both codes.
+- **Everything must be checked, nothing trusted from the old notes:**
+  - Compile and run every program with gcc using the input shown; the output box shows the **real** output.
+    The sources live in `_tools/c/` and `_tools/run_c.py` runs them all.
+  - Every algorithm step and every flowchart arrow is traced against the code.
+- **Comments:** the first program of a topic is commented line by line in plain teacher language;
+  later variants comment only what is new or different. No comments on bare braces or `return 0;`.
+- Flowcharts use the shared TikZ styles in `style/ict.tex` (`fcterm`, `fcproc`, `fcio`, `fcdec`, `fcarrow`) and are
+  printed large enough to read; big ones go full width.
+
+## HTML (Chapter 4)
+
+- Every browser output is a **real screenshot**: the example's HTML is in `html/` and `_tools/html_shots.py`
+  renders it with headless Chrome into `Figures/ch4/html/`.
+
+## Behaviour
+
+1. Do the work; short replies; real page counts; never say "verified" without checking.
+2. Move files, never delete them. Old material goes to `../Archive/`.
+3. Commit and push (`origin` = MIJ-codes/ICT) after every major change.
+4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
+5. Never more than `\Needspace{6\baselineskip}`.
+6. Chapter 6 (Database) is written only after Miad approves the new Chapters 4 and 5.
+
+## Lessons (one line each, with the date)
+
+- 2026-12-21: Old terminal and browser outputs were invented by Codex; regenerate them from real runs.

@@ -1,0 +1,64 @@
+# Disposable LaTeX build files. Study PDFs and vector figure PDFs are trackable.
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.vrb
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lol
+*.loa
+*.loe
+*.listing
+_minted*/
+
+# Historical archives are local. See the source inventory for the PDF exclusions.
+/Archive/ChatGPT/Latex versions/**/*.zip
+/Archive/Backup before compression/
+/Sources/Books/Telecommunications_switching,_traffic_and_networks_by_J_E_Flood.pdf
+/Sources/Class Notes and Slides/ETE430_CT3_Final_Exam_Note.pdf
+
+# Editor and OS artifacts
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+.git-credentials
+.netrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+/.ssh/

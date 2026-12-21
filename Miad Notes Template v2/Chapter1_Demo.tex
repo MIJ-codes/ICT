@@ -1,0 +1,130 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% DEMO CHAPTER. It shows every pattern of the notes on a tiny topic (power in a resistor).
+% Copy its patterns for a real chapter, then delete this file, its \subfile line in Book.tex,
+% its block in style/words.tex, Figures/ch1/ and _tools/ch1_figs.py.
+% File name pattern: ChapterN_Short_Name.tex. Labels: chapter cN, sections cN-name.
+\ifSubfilesClassLoaded{\setcounter{chapter}{0}}{}
+\chapter{Power in a Resistor (Demo)}\label{c1}
+
+\section{Where Are We?}
+
+\begin{itemize}
+    \item \textbf{What we know:} a battery pushes a current round a loop. (In a real chapter, this line links back to the chapter before, with \texttt{\textbackslash partlink}.)
+    \item \textbf{The problem:} a part in the loop gets hot. How much power does it use?
+    \item \textbf{What this chapter covers:} the two words we need, one formula box, one derivation, worked examples and one past question. Then the checklist.
+\end{itemize}
+
+\section{Current, Resistance and Power}\label{c1-basics}
+\WMCPYQ{2024 Q1(a); 2022 Q2(b)}
+\WMCSuggestion
+
+\begin{definitionbox}[Resistance and power]
+\label{box:words}
+\begin{itemize}
+    \item \termdef{def:resistance}{Resistance}, $R$, is how strongly a part opposes the current. Its unit is the ohm ($\Omega$).
+    \item \termdef{def:power}{Power}, $P$, is how fast energy is used. Its unit is the watt (W).
+\end{itemize}
+\end{definitionbox}
+
+\FigMid[fig:circuit]{.62}{Figures/ch1/01_circuit.pdf}{One loop. Orange = battery, blue = the part, red = current, green = wire.}
+
+\begin{itemize}
+    \item \textbf{See it in \figref{fig:circuit}:} the orange battery gives a voltage $V$. The red current $I$ flows through the green wire and the blue part, which has a \miadlink{def:resistance}{resistance} $R$.
+    \item The larger $R$, the smaller the current (step 1 in the figure). This is Ohm's law, and the power formula grows from it:
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{formulabox}[Power]
+\label{box:power}\miadpreview{box:power}{V = IR. P = VI = I²R}%
+\symrow{\symdef{sym:V}{V}{voltage across the part}
+    \symdef{sym:I}{I}{current through it}
+    \sy{def:resistance}{R}{resistance of the part}
+    \sy{def:power}{P}{power used by the part}}
+\begin{enumerate}
+    \item \wordat{rule:ohm}\textbf{Ohm's law:} \ $\boxed{\symb{sym:V}{V}=\symb{sym:I}{I}\,\symb{def:resistance}{R}}$
+    \item \wordat{rule:power}\textbf{Power:} \ $\boxed{\symb{def:power}{P}=V\,I=I^2R}$
+\end{enumerate}
+\textbf{Steps:} (1) write every value in its base unit (V, A, $\Omega$); (2) pick the form that uses what is given; (3) multiply.
+\end{formulabox}
+
+\Needspace{6\baselineskip}
+\begin{derivationbox}[Why P = I²R]
+\label{box:pderiv}\miadpreview{box:pderiv}{P = VI, and V = IR, so P = I²R}
+\symrow{\sy{def:power}{P}{power} \sy{sym:V}{V}{voltage} \sy{sym:I}{I}{current} \sy{def:resistance}{R}{resistance}}
+\begin{enumerate}
+    \item \textbf{Start from the power formula:} $P=VI$.
+    \item \textbf{Put Ohm's law in it.} $V=IR$, so $P=(IR)\,I$.
+    \item \textbf{Collect the two $I$s:} \ $\boxed{P=I^2R}$
+\end{enumerate}
+\end{derivationbox}
+
+\begin{alertbox}[Common mistakes:]
+mA and k$\Omega$ must become A and $\Omega$ before multiplying (\miadlink{rule:power}{power formula}, step 1).
+\end{alertbox}
+
+\Needspace{6\baselineskip}
+\begin{examplebox}
+\label{ex:power1}\miadpreview{ex:power1}{2 A through 10 ohm: 20 V and 40 W, every step explained}%
+\textbf{Question:} A current of 2 A flows through a 10 $\Omega$ part. Find the voltage across it and the power it uses. (2024 Q1(a), 5 marks)
+
+\textbf{Given:} $I=2$ A, $R=10\ \Omega$.
+
+\textbf{Solution, every step explained:}
+\begin{enumerate}
+    \item \textbf{Voltage,} from \miadlink{rule:ohm}{Ohm's law}: \ $V=IR=2\times10=\boxed{20\text{ V}}$
+    \item \textbf{Power,} from the \miadlink{rule:power}{power formula}, with the 20 V of step 1: \ $P=VI=20\times2=\boxed{40\text{ W}}$
+    \item \textbf{Check} with the other form: $I^2R=2^2\times10=40$ W. The same.
+\end{enumerate}
+\end{examplebox}
+
+\Needspace{6\baselineskip}
+\begin{examplebox}
+\label{ex:power2}\miadpreview{ex:power2}{500 mA through 4 ohm: 1 W}%
+\textbf{Question:} Find the power used by a 4 $\Omega$ part carrying 500 mA. (2022 Q2(b), 3 marks)
+
+\textbf{Solution, as you write it in the exam:} $I=500\text{ mA}=0.5$ A, \ $P=I^2R=0.5^2\times4=\boxed{1\text{ W}}$
+\end{examplebox}
+
+\Needspace{6\baselineskip}
+\begin{questionanswerbox}
+\label{qa:hot}\miadpreview{qa:hot}{Why does a part with more current get much hotter?}%
+\textbf{Question:} Why does a part get much hotter when its current is doubled? (2023, 5 marks)
+
+\textbf{Answer:}
+\begin{itemize}
+    \item \textbf{What is there:} the power turns into heat, and $P=I^2R$ (\miadlink{box:pderiv}{derivation}).
+    \item \textbf{What happens:} the current is squared, so twice the current gives $2^2=4$ times the heat.
+    \item \textbf{Conclusion:} heat grows much faster than current, so parts are rated for a maximum current.
+\end{itemize}
+\end{questionanswerbox}
+
+\section{Comparing the Two Forms}\label{c1-compare}
+
+\Needspace{6\baselineskip}
+\begin{wmctable}[tab:forms]
+{Which form of the power formula to use.}
+{|L{4cm}|L{4cm}|L{7.6cm}|}
+{\tblcolhdcell{Form} & \tblcolhdcell{Needs} & \tblcolhdcell{Use it when}}
+\WMCplain $P=VI$ & $V$ and $I$ & both are given \\ \hline
+\WMCshade $P=I^2R$ & $I$ and \miadlink{def:resistance}{$R$} & the current and the part are given \\ \hline
+\end{wmctable}
+
+\section*{Checklist for This Chapter}
+\addcontentsline{toc}{section}{Checklist for This Chapter}
+\footnotesize
+\begin{itemize}
+    \item Not for memorising. \textbf{Marks} = what past papers gave it. A star (*) means never asked yet, so it is sized like a similar topic that was asked.
+    \item \textbf{Left out} (and why): list every topic of the sources that is not in the chapter.
+\end{itemize}
+
+\begin{wmctable}[]{}
+{|L{6.4cm}|L{5.4cm}|L{2.0cm}|L{1.8cm}|}
+{\tblcolhdcell{Topic} & \tblcolhdcell{Where it comes from} & \tblcolhdcell{Marks} & \tblcolhdcell{Coverage}}
+\WMCplain \miadlink{box:power}{Ohm's law and power} & Class; 2024, 2022 & 3--5 & Full \\ \hline
+\WMCshade \miadlink{qa:hot}{Why doubling the current heats more} & 2023 & 5 & Full \\ \hline
+\WMCplain \miadlink{c1-compare}{Which form to use} & Class & 3* & Short \\ \hline
+\end{wmctable}
+\normalsize
+
+\end{document}

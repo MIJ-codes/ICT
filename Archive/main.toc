@@ -1,0 +1,357 @@
+\contentsline {chapter}{\numberline {4}Introduction to Web Design and HTML}{9}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Core Concepts in Web Design}{9}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Basic Components of the Web}{9}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Basic Relationship}{10}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Website}{10}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Website Structure}{10}{subsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.1.1}Common Pages in a Website}{10}{subsubsection.4.2.1.1}%
+\contentsline {subsubsection}{\numberline {4.2.1.2}Types of Website Structure}{11}{subsubsection.4.2.1.2}%
+\contentsline {paragraph}{\numberline {4.2.1.2.1}Hierarchical Structure}{11}{paragraph.4.2.1.2.1}%
+\contentsline {paragraph}{\numberline {4.2.1.2.2}Linear Structure}{11}{paragraph.4.2.1.2.2}%
+\contentsline {paragraph}{\numberline {4.2.1.2.3}Network Structure}{12}{paragraph.4.2.1.2.3}%
+\contentsline {paragraph}{\numberline {4.2.1.2.4}Hybrid Structure}{12}{paragraph.4.2.1.2.4}%
+\contentsline {subsection}{\numberline {4.2.2}Elements of Webpage}{12}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Client-Server Model of a Website}{13}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Web Portal}{14}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Types of Website}{14}{subsection.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.2.5.1}Static Website}{14}{subsubsection.4.2.5.1}%
+\contentsline {paragraph}{\numberline {4.2.5.1.1}Advantages of Static Website}{14}{paragraph.4.2.5.1.1}%
+\contentsline {paragraph}{\numberline {4.2.5.1.2}Disadvantages of Static Website}{15}{paragraph.4.2.5.1.2}%
+\contentsline {subsubsection}{\numberline {4.2.5.2}Dynamic Website}{15}{subsubsection.4.2.5.2}%
+\contentsline {paragraph}{\numberline {4.2.5.2.1}Advantages of Dynamic Website}{15}{paragraph.4.2.5.2.1}%
+\contentsline {paragraph}{\numberline {4.2.5.2.2}Disadvantages of Dynamic Website}{15}{paragraph.4.2.5.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.5.3}Comparison between Static and Dynamic Website}{15}{subsubsection.4.2.5.3}%
+\contentsline {subsection}{\numberline {4.2.6}Types of Webpage Based on Location}{16}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.7}Website Classification by Purpose}{16}{subsection.4.2.7}%
+\contentsline {subsection}{\numberline {4.2.8}Advantages of Website}{17}{subsection.4.2.8}%
+\contentsline {section}{\numberline {4.3}Web Browser and Search Engine}{17}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Web Browser}{17}{subsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.1}Functions of Web Browser}{17}{subsubsection.4.3.1.1}%
+\contentsline {subsection}{\numberline {4.3.2}Web Browsing}{17}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}Methods of Web Browsing}{17}{subsubsection.4.3.2.1}%
+\contentsline {subsection}{\numberline {4.3.3}Search Engine}{18}{subsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.3.1}Functions of Search Engine}{18}{subsubsection.4.3.3.1}%
+\contentsline {subsection}{\numberline {4.3.4}Difference Between Browser and Search Engine}{18}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}IP Address}{19}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Purpose of IP Address}{19}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Types of IP Address}{19}{subsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.2.1}Network ID and Host ID}{19}{subsubsection.4.4.2.1}%
+\contentsline {section}{\numberline {4.5}Domain Name and Domain Name System (DNS)}{20}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Some Technical Terms}{20}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Domain Registration and ICANN}{20}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Types of Domain}{21}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Common Top Level Domains / Generic TLDs}{21}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Country Code Top Level Domains}{21}{subsection.4.5.5}%
+\contentsline {section}{\numberline {4.6}Web Hosting}{22}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Types of Web Hosting}{22}{subsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.1.1}Based on Platform or Operating System}{22}{subsubsection.4.6.1.1}%
+\contentsline {subsubsection}{\numberline {4.6.1.2}Based on Facilities}{22}{subsubsection.4.6.1.2}%
+\contentsline {subsubsection}{\numberline {4.6.1.3}Email Services with Hosting}{23}{subsubsection.4.6.1.3}%
+\contentsline {subsection}{\numberline {4.6.2}Difference between Domain Name and Web Hosting}{23}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}URL (Uniform Resource Locator)}{23}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Components of URL}{23}{subsection.4.7.1}%
+\contentsline {section}{\numberline {4.8}Protocol}{24}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Common Internet Protocols}{24}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}HTTP}{24}{subsection.4.8.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.1}Functions of HTTP}{25}{subsubsection.4.8.2.1}%
+\contentsline {subsection}{\numberline {4.8.3}FTP}{25}{subsection.4.8.3}%
+\contentsline {subsubsection}{\numberline {4.8.3.1}Functions of FTP}{25}{subsubsection.4.8.3.1}%
+\contentsline {subsubsection}{\numberline {4.8.3.2}Types of FTP Access}{25}{subsubsection.4.8.3.2}%
+\contentsline {section}{\numberline {4.9}Difference between IP Address, Domain Name, DNS and URL}{25}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Complete Website Working Process}{26}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}Designing a Website}{26}{subsection.4.10.1}%
+\contentsline {subsubsection}{\numberline {4.10.1.1}Steps for Better Website Design}{26}{subsubsection.4.10.1.1}%
+\contentsline {subsection}{\numberline {4.10.2}Publishing a Website}{26}{subsection.4.10.2}%
+\contentsline {subsection}{\numberline {4.10.3}Accessing a Website}{27}{subsection.4.10.3}%
+\contentsline {section}{\numberline {4.11}HTML Fundamentals}{27}{section.4.11}%
+\contentsline {subsection}{\numberline {4.11.1}Concept of HTML}{27}{subsection.4.11.1}%
+\contentsline {subsection}{\numberline {4.11.2}Markup Language vs Programming Language}{28}{subsection.4.11.2}%
+\contentsline {subsection}{\numberline {4.11.3}Short History of HTML}{28}{subsection.4.11.3}%
+\contentsline {subsection}{\numberline {4.11.4}Advantages of HTML}{28}{subsection.4.11.4}%
+\contentsline {subsection}{\numberline {4.11.5}Limitations of HTML}{28}{subsection.4.11.5}%
+\contentsline {section}{\numberline {4.12}HTML Tags, Elements and Attributes}{29}{section.4.12}%
+\contentsline {subsection}{\numberline {4.12.1}HTML Tag}{29}{subsection.4.12.1}%
+\contentsline {subsection}{\numberline {4.12.2}Classification of HTML Tags}{29}{subsection.4.12.2}%
+\contentsline {subsection}{\numberline {4.12.3}HTML Element}{29}{subsection.4.12.3}%
+\contentsline {subsection}{\numberline {4.12.4}Block-Level and Inline Elements}{30}{subsection.4.12.4}%
+\contentsline {subsection}{\numberline {4.12.5}HTML Attribute}{30}{subsection.4.12.5}%
+\contentsline {subsection}{\numberline {4.12.6}HTML Comments}{31}{subsection.4.12.6}%
+\contentsline {section}{\numberline {4.13}First HTML Document}{31}{section.4.13}%
+\contentsline {subsection}{\numberline {4.13.1}Basic Skeleton}{31}{subsection.4.13.1}%
+\contentsline {subsection}{\numberline {4.13.2}Creating and Running HTML Files}{32}{subsection.4.13.2}%
+\contentsline {subsection}{\numberline {4.13.3}Head Section}{32}{subsection.4.13.3}%
+\contentsline {subsection}{\numberline {4.13.4}Body Section}{33}{subsection.4.13.4}%
+\contentsline {subsubsection}{\numberline {4.13.4.1}Body Tag Attributes}{33}{subsubsection.4.13.4.1}%
+\contentsline {section}{\numberline {4.14}Headings, Paragraphs and Line Breaks}{33}{section.4.14}%
+\contentsline {subsection}{\numberline {4.14.1}Heading Elements}{34}{subsection.4.14.1}%
+\contentsline {subsection}{\numberline {4.14.2}Paragraph, Break, Horizontal Rule and Spacing}{35}{subsection.4.14.2}%
+\contentsline {subsubsection}{\numberline {4.14.2.1}Basic Paragraph and Line Break}{35}{subsubsection.4.14.2.1}%
+\contentsline {subsubsection}{\numberline {4.14.2.2}Horizontal Rule}{35}{subsubsection.4.14.2.2}%
+\contentsline {subsubsection}{\numberline {4.14.2.3}Old Horizontal Rule Attributes}{36}{subsubsection.4.14.2.3}%
+\contentsline {subsubsection}{\numberline {4.14.2.4}Whitespace Collapsing}{36}{subsubsection.4.14.2.4}%
+\contentsline {subsubsection}{\numberline {4.14.2.5}Non-breaking Space}{37}{subsubsection.4.14.2.5}%
+\contentsline {section}{\numberline {4.15}Text Formatting in HTML}{37}{section.4.15}%
+\contentsline {subsection}{\numberline {4.15.1}Visual vs Meaningful Formatting}{38}{subsection.4.15.1}%
+\contentsline {subsection}{\numberline {4.15.2}Formula and Correction Formatting}{39}{subsection.4.15.2}%
+\contentsline {subsection}{\numberline {4.15.3}Old Text Tags}{40}{subsection.4.15.3}%
+\contentsline {section}{\numberline {4.16}Font, Color, Style and Bangla Text}{40}{section.4.16}%
+\contentsline {subsection}{\numberline {4.16.1}Font Tag}{40}{subsection.4.16.1}%
+\contentsline {subsection}{\numberline {4.16.2}Color Values}{41}{subsection.4.16.2}%
+\contentsline {subsection}{\numberline {4.16.3}Style Attribute}{41}{subsection.4.16.3}%
+\contentsline {subsection}{\numberline {4.16.4}Bangla Text in HTML}{42}{subsection.4.16.4}%
+\contentsline {section}{\numberline {4.17}Marquee}{43}{section.4.17}%
+\contentsline {section}{\numberline {4.18}HTML Lists}{44}{section.4.18}%
+\contentsline {subsection}{\numberline {4.18.1}Ordered List}{45}{subsection.4.18.1}%
+\contentsline {subsubsection}{\numberline {4.18.1.1}Ordered List Variations}{45}{subsubsection.4.18.1.1}%
+\contentsline {subsection}{\numberline {4.18.2}Unordered List}{46}{subsection.4.18.2}%
+\contentsline {subsubsection}{\numberline {4.18.2.1}Unordered List Marker Variations}{47}{subsubsection.4.18.2.1}%
+\contentsline {subsection}{\numberline {4.18.3}Description List}{47}{subsection.4.18.3}%
+\contentsline {subsection}{\numberline {4.18.4}Nested List}{48}{subsection.4.18.4}%
+\contentsline {subsection}{\numberline {4.18.5}Old Exam-Style List Tags}{48}{subsection.4.18.5}%
+\contentsline {section}{\numberline {4.19}Hyperlinks in HTML}{49}{section.4.19}%
+\contentsline {subsection}{\numberline {4.19.1}Anchor Tag}{51}{subsection.4.19.1}%
+\contentsline {subsection}{\numberline {4.19.2}Internal and External Links}{51}{subsection.4.19.2}%
+\contentsline {subsection}{\numberline {4.19.3}Relative and Absolute Paths}{51}{subsection.4.19.3}%
+\contentsline {subsection}{\numberline {4.19.4}Advantages of Hyperlink}{51}{subsection.4.19.4}%
+\contentsline {subsection}{\numberline {4.19.5}Common Link Variations}{52}{subsection.4.19.5}%
+\contentsline {subsection}{\numberline {4.19.6}Target and Download Attributes}{53}{subsection.4.19.6}%
+\contentsline {subsection}{\numberline {4.19.7}Head Links: Link, Base and Basefont}{53}{subsection.4.19.7}%
+\contentsline {section}{\numberline {4.20}Images and Image Maps}{54}{section.4.20}%
+\contentsline {subsection}{\numberline {4.20.1}Adding Images}{54}{subsection.4.20.1}%
+\contentsline {subsection}{\numberline {4.20.2}Advantages and Disadvantages of Web Graphics}{55}{subsection.4.20.2}%
+\contentsline {subsection}{\numberline {4.20.3}Inline and External Images}{55}{subsection.4.20.3}%
+\contentsline {subsection}{\numberline {4.20.4}Image Syntax and Attributes}{56}{subsection.4.20.4}%
+\contentsline {subsection}{\numberline {4.20.5}Image Paths and Broken Images}{56}{subsection.4.20.5}%
+\contentsline {subsection}{\numberline {4.20.6}Old Image Spacing and Border Attributes}{57}{subsection.4.20.6}%
+\contentsline {subsection}{\numberline {4.20.7}Clickable Image}{57}{subsection.4.20.7}%
+\contentsline {subsection}{\numberline {4.20.8}Image Map}{58}{subsection.4.20.8}%
+\contentsline {section}{\numberline {4.21}Media and Frames}{59}{section.4.21}%
+\contentsline {subsection}{\numberline {4.21.1}Audio and Video}{60}{subsection.4.21.1}%
+\contentsline {subsection}{\numberline {4.21.2}Iframe}{61}{subsection.4.21.2}%
+\contentsline {subsection}{\numberline {4.21.3}Old Frame Tags}{61}{subsection.4.21.3}%
+\contentsline {section}{\numberline {4.22}HTML Tables}{62}{section.4.22}%
+\contentsline {subsection}{\numberline {4.22.1}Parts of a Table}{62}{subsection.4.22.1}%
+\contentsline {subsection}{\numberline {4.22.2}Basic Table}{64}{subsection.4.22.2}%
+\contentsline {subsection}{\numberline {4.22.3}Unequal Number of Cells}{64}{subsection.4.22.3}%
+\contentsline {subsection}{\numberline {4.22.4}Cellspacing and Cellpadding}{65}{subsection.4.22.4}%
+\contentsline {subsection}{\numberline {4.22.5}Colspan and Rowspan}{66}{subsection.4.22.5}%
+\contentsline {subsection}{\numberline {4.22.6}Table Background Color}{66}{subsection.4.22.6}%
+\contentsline {subsection}{\numberline {4.22.7}Table Alignment and Empty Cells}{67}{subsection.4.22.7}%
+\contentsline {subsection}{\numberline {4.22.8}Table Sections}{68}{subsection.4.22.8}%
+\contentsline {section}{\numberline {4.23}Containers, Semantic HTML and CSS}{68}{section.4.23}%
+\contentsline {subsection}{\numberline {4.23.1}Webpage Layout}{68}{subsection.4.23.1}%
+\contentsline {subsection}{\numberline {4.23.2}Methods of Creating Layout}{69}{subsection.4.23.2}%
+\contentsline {subsection}{\numberline {4.23.3}Div and Span}{70}{subsection.4.23.3}%
+\contentsline {subsection}{\numberline {4.23.4}Semantic Layout Tags}{71}{subsection.4.23.4}%
+\contentsline {subsection}{\numberline {4.23.5}CSS Basics}{71}{subsection.4.23.5}%
+\contentsline {section}{\numberline {4.24}HTML Forms}{72}{section.4.24}%
+\contentsline {subsection}{\numberline {4.24.1}Form Tags, Attributes and Values}{72}{subsection.4.24.1}%
+\contentsline {subsection}{\numberline {4.24.2}Basic Form Structure}{74}{subsection.4.24.2}%
+\contentsline {subsection}{\numberline {4.24.3}Text and Password Inputs}{74}{subsection.4.24.3}%
+\contentsline {subsection}{\numberline {4.24.4}Radio Buttons and Checkboxes}{75}{subsection.4.24.4}%
+\contentsline {subsection}{\numberline {4.24.5}Select, Option and Optgroup}{76}{subsection.4.24.5}%
+\contentsline {subsection}{\numberline {4.24.6}Textarea and Buttons}{76}{subsection.4.24.6}%
+\contentsline {subsection}{\numberline {4.24.7}Form Example}{77}{subsection.4.24.7}%
+\contentsline {section}{\numberline {4.25}Code, Quote, Direction, Script and Object Tags}{78}{section.4.25}%
+\contentsline {subsection}{\numberline {4.25.1}Code and Computer Output Tags}{80}{subsection.4.25.1}%
+\contentsline {subsection}{\numberline {4.25.2}Quote, Citation and Direction Tags}{80}{subsection.4.25.2}%
+\contentsline {subsection}{\numberline {4.25.3}Script, Noscript, Object and Applet}{81}{subsection.4.25.3}%
+\contentsline {section}{\numberline {4.26}Integrated Mini Project}{81}{section.4.26}%
+\contentsline {section}{\numberline {4.27}Quick Revision Checklist}{86}{section.4.27}%
+\contentsline {chapter}{\numberline {5}C Programming}{88}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Computer Foundation for Programming}{88}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Basic Computer Operation}{88}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Computer Memory}{88}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}How Computers Work with Binary}{88}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Why Programming Languages Are Needed}{88}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Program}{89}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Programming Language}{89}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Programming Languages by Generation}{89}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}1GL: Machine Language}{89}{subsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.1.1}Characteristics}{89}{subsubsection.5.4.1.1}%
+\contentsline {subsubsection}{\numberline {5.4.1.2}Advantages}{90}{subsubsection.5.4.1.2}%
+\contentsline {subsubsection}{\numberline {5.4.1.3}Disadvantages}{90}{subsubsection.5.4.1.3}%
+\contentsline {subsection}{\numberline {5.4.2}2GL: Assembly Language}{90}{subsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.2.1}Characteristics}{90}{subsubsection.5.4.2.1}%
+\contentsline {subsubsection}{\numberline {5.4.2.2}Advantages}{90}{subsubsection.5.4.2.2}%
+\contentsline {subsubsection}{\numberline {5.4.2.3}Disadvantages}{90}{subsubsection.5.4.2.3}%
+\contentsline {subsection}{\numberline {5.4.3}3GL: High-Level Languages}{90}{subsection.5.4.3}%
+\contentsline {subsubsection}{\numberline {5.4.3.1}Characteristics}{90}{subsubsection.5.4.3.1}%
+\contentsline {subsubsection}{\numberline {5.4.3.2}Types by Application}{91}{subsubsection.5.4.3.2}%
+\contentsline {subsubsection}{\numberline {5.4.3.3}Advantages}{91}{subsubsection.5.4.3.3}%
+\contentsline {subsubsection}{\numberline {5.4.3.4}Disadvantages}{91}{subsubsection.5.4.3.4}%
+\contentsline {subsubsection}{\numberline {5.4.3.5}Why C Is Also Called Mid-Level}{91}{subsubsection.5.4.3.5}%
+\contentsline {subsubsection}{\numberline {5.4.3.6}Important High-Level Languages}{91}{subsubsection.5.4.3.6}%
+\contentsline {subsection}{\numberline {5.4.4}4GL: Fourth Generation Languages}{92}{subsection.5.4.4}%
+\contentsline {subsubsection}{\numberline {5.4.4.1}Characteristics}{92}{subsubsection.5.4.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.4.2}Advantages}{92}{subsubsection.5.4.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.4.3}Disadvantages}{92}{subsubsection.5.4.4.3}%
+\contentsline {subsection}{\numberline {5.4.5}5GL: Fifth Generation Languages}{92}{subsection.5.4.5}%
+\contentsline {subsubsection}{\numberline {5.4.5.1}Characteristics}{92}{subsubsection.5.4.5.1}%
+\contentsline {subsubsection}{\numberline {5.4.5.2}Advantages}{93}{subsubsection.5.4.5.2}%
+\contentsline {subsubsection}{\numberline {5.4.5.3}Disadvantages}{93}{subsubsection.5.4.5.3}%
+\contentsline {subsection}{\numberline {5.4.6}Comparison of 1GL--5GL}{93}{subsection.5.4.6}%
+\contentsline {section}{\numberline {5.5}Translator Programs}{93}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Source Program and Object Program}{94}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Types of Translator Programs}{94}{subsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.2.1}Assembler}{94}{subsubsection.5.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.5.2.2}Compiler}{94}{subsubsection.5.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.5.2.3}Interpreter}{94}{subsubsection.5.5.2.3}%
+\contentsline {subsection}{\numberline {5.5.3}Assembler, Compiler and Interpreter Compared}{94}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Program Organisation and Program Development}{95}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Program Organisation}{95}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Characteristics of a Good Program}{95}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Stages of Program Development}{96}{subsection.5.6.3}%
+\contentsline {section}{\numberline {5.7}Algorithms}{97}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}Characteristics of a Good Algorithm}{97}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}Advantages and Limitations}{97}{subsection.5.7.2}%
+\contentsline {subsection}{\numberline {5.7.3}Algorithm Examples}{97}{subsection.5.7.3}%
+\contentsline {subsection}{\numberline {5.7.4}Algorithm Examples}{97}{subsection.5.7.4}%
+\contentsline {section}{\numberline {5.8}Flowcharts}{98}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}Rules for Drawing Flowcharts}{98}{subsection.5.8.1}%
+\contentsline {subsection}{\numberline {5.8.2}Types of Flowcharts}{98}{subsection.5.8.2}%
+\contentsline {subsubsection}{\numberline {5.8.2.1}System Flowchart}{98}{subsubsection.5.8.2.1}%
+\contentsline {subsubsection}{\numberline {5.8.2.2}Program Flowchart}{99}{subsubsection.5.8.2.2}%
+\contentsline {subsection}{\numberline {5.8.3}Flowchart Examples}{100}{subsection.5.8.3}%
+\contentsline {subsection}{\numberline {5.8.4}Basic Structures of a Flowchart}{100}{subsection.5.8.4}%
+\contentsline {subsection}{\numberline {5.8.5}Algorithm and Flowchart Compared}{100}{subsection.5.8.5}%
+\contentsline {section}{\numberline {5.9}Pseudocode}{101}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}Pseudocode Examples}{101}{subsection.5.9.1}%
+\contentsline {section}{\numberline {5.10}Program Design Models}{101}{section.5.10}%
+\contentsline {subsection}{\numberline {5.10.1}Waterfall Model}{101}{subsection.5.10.1}%
+\contentsline {subsection}{\numberline {5.10.2}Structured Programming}{102}{subsection.5.10.2}%
+\contentsline {subsubsection}{\numberline {5.10.2.1}Basic Structures of Structured Programming}{102}{subsubsection.5.10.2.1}%
+\contentsline {subsection}{\numberline {5.10.3}Object-Oriented Programming}{102}{subsection.5.10.3}%
+\contentsline {subsection}{\numberline {5.10.4}Visual Programming}{102}{subsection.5.10.4}%
+\contentsline {subsection}{\numberline {5.10.5}Event-Driven Programming}{102}{subsection.5.10.5}%
+\contentsline {section}{\numberline {5.11}Introduction to C Programming}{103}{section.5.11}%
+\contentsline {subsection}{\numberline {5.11.1}Characteristics of C}{103}{subsection.5.11.1}%
+\contentsline {subsection}{\numberline {5.11.2}Basic Structure of C Code}{103}{subsection.5.11.2}%
+\contentsline {subsection}{\numberline {5.11.3}Advantages and Limitations of C}{103}{subsection.5.11.3}%
+\contentsline {subsection}{\numberline {5.11.4}Uses of C}{104}{subsection.5.11.4}%
+\contentsline {subsection}{\numberline {5.11.5}Integrated Development Environment}{104}{subsection.5.11.5}%
+\contentsline {section}{\numberline {5.12}Preparing a C Program for Execution}{104}{section.5.12}%
+\contentsline {subsection}{\numberline {5.12.1}Compilation, Linking and Execution}{104}{subsection.5.12.1}%
+\contentsline {subsection}{\numberline {5.12.2}Compilation and Execution Flow}{105}{subsection.5.12.2}%
+\contentsline {subsection}{\numberline {5.12.3}Compiling and Running in Turbo C}{105}{subsection.5.12.3}%
+\contentsline {subsection}{\numberline {5.12.4}Writing and Running C Programs}{105}{subsection.5.12.4}%
+\contentsline {section}{\numberline {5.13}C Programming: Structure and Building Blocks}{106}{section.5.13}%
+\contentsline {subsection}{\numberline {5.13.1}Structure of a C Program}{106}{subsection.5.13.1}%
+\contentsline {subsubsection}{\numberline {5.13.1.1}Major Sections of a C Program}{106}{subsubsection.5.13.1.1}%
+\contentsline {subsection}{\numberline {5.13.2}Header Files and Library Functions}{107}{subsection.5.13.2}%
+\contentsline {subsubsection}{\numberline {5.13.2.1}Header Inclusion}{107}{subsubsection.5.13.2.1}%
+\contentsline {subsubsection}{\numberline {5.13.2.2}Common Header Files and Functions}{107}{subsubsection.5.13.2.2}%
+\contentsline {subsection}{\numberline {5.13.3}Data Types}{109}{subsection.5.13.3}%
+\contentsline {subsubsection}{\numberline {5.13.3.1}Classification of Data Types}{109}{subsubsection.5.13.3.1}%
+\contentsline {subsubsection}{\numberline {5.13.3.2}Basic Data Types}{109}{subsubsection.5.13.3.2}%
+\contentsline {subsubsection}{\numberline {5.13.3.3}Data-Type Modifiers}{109}{subsubsection.5.13.3.3}%
+\contentsline {subsubsection}{\numberline {5.13.3.4}Sizes and Ranges}{110}{subsubsection.5.13.3.4}%
+\contentsline {paragraph}{\numberline {5.13.3.4.1}Checking Sizes Using \texttt {sizeof}}{110}{paragraph.5.13.3.4.1}%
+\contentsline {subsection}{\numberline {5.13.4}Identifiers}{112}{subsection.5.13.4}%
+\contentsline {subsubsection}{\numberline {5.13.4.1}Rules for Naming Identifiers}{112}{subsubsection.5.13.4.1}%
+\contentsline {subsection}{\numberline {5.13.5}Variables}{112}{subsection.5.13.5}%
+\contentsline {subsubsection}{\numberline {5.13.5.1}Variable Declaration and Initialization}{112}{subsubsection.5.13.5.1}%
+\contentsline {subsubsection}{\numberline {5.13.5.2}Classification by Scope}{113}{subsubsection.5.13.5.2}%
+\contentsline {subsubsection}{\numberline {5.13.5.3}Classification by Data Type}{113}{subsubsection.5.13.5.3}%
+\contentsline {subsubsection}{\numberline {5.13.5.4}Classification by Storage Behaviour}{113}{subsubsection.5.13.5.4}%
+\contentsline {subsection}{\numberline {5.13.6}Constants}{114}{subsection.5.13.6}%
+\contentsline {subsubsection}{\numberline {5.13.6.1}Named Constants: \texttt {const} and \texttt {\#define}}{114}{subsubsection.5.13.6.1}%
+\contentsline {subsubsection}{\numberline {5.13.6.2}Types of Constants}{114}{subsubsection.5.13.6.2}%
+\contentsline {subsubsection}{\numberline {5.13.6.3}Common Escape Sequences}{115}{subsubsection.5.13.6.3}%
+\contentsline {subsubsection}{\numberline {5.13.6.4}Constant and Variable Compared}{115}{subsubsection.5.13.6.4}%
+\contentsline {subsection}{\numberline {5.13.7}Keywords}{116}{subsection.5.13.7}%
+\contentsline {subsection}{\numberline {5.13.8}Operators}{116}{subsection.5.13.8}%
+\contentsline {subsubsection}{\numberline {5.13.8.1}Classification by Number of Operands}{116}{subsubsection.5.13.8.1}%
+\contentsline {subsubsection}{\numberline {5.13.8.2}Arithmetic Operators}{117}{subsubsection.5.13.8.2}%
+\contentsline {subsubsection}{\numberline {5.13.8.3}Assignment Operators}{117}{subsubsection.5.13.8.3}%
+\contentsline {subsubsection}{\numberline {5.13.8.4}Relational Operators}{117}{subsubsection.5.13.8.4}%
+\contentsline {subsubsection}{\numberline {5.13.8.5}Logical Operators}{118}{subsubsection.5.13.8.5}%
+\contentsline {subsubsection}{\numberline {5.13.8.6}Increment and Decrement Operators}{118}{subsubsection.5.13.8.6}%
+\contentsline {subsubsection}{\numberline {5.13.8.7}Bitwise Operators}{118}{subsubsection.5.13.8.7}%
+\contentsline {subsubsection}{\numberline {5.13.8.8}Conditional Operator}{118}{subsubsection.5.13.8.8}%
+\contentsline {subsubsection}{\numberline {5.13.8.9}Special Operators}{119}{subsubsection.5.13.8.9}%
+\contentsline {subsection}{\numberline {5.13.9}Expressions}{119}{subsection.5.13.9}%
+\contentsline {subsubsection}{\numberline {5.13.9.1}Writing Mathematical Expressions in C}{119}{subsubsection.5.13.9.1}%
+\contentsline {subsubsection}{\numberline {5.13.9.2}Operator Precedence and Associativity}{119}{subsubsection.5.13.9.2}%
+\contentsline {subsubsection}{\numberline {5.13.9.3}Worked Expression Evaluations}{120}{subsubsection.5.13.9.3}%
+\contentsline {subsection}{\numberline {5.13.10}Output}{121}{subsection.5.13.10}%
+\contentsline {subsubsection}{\numberline {5.13.10.1}\texttt {printf()} — Formatted Output}{121}{subsubsection.5.13.10.1}%
+\contentsline {subsubsection}{\numberline {5.13.10.2}\texttt {putchar()} — Character Output}{121}{subsubsection.5.13.10.2}%
+\contentsline {subsubsection}{\numberline {5.13.10.3}\texttt {puts()} — String Output}{121}{subsubsection.5.13.10.3}%
+\contentsline {subsubsection}{\numberline {5.13.10.4}Output Format Specifiers}{121}{subsubsection.5.13.10.4}%
+\contentsline {subsubsection}{\numberline {5.13.10.5}Field Width and Precision}{122}{subsubsection.5.13.10.5}%
+\contentsline {subsection}{\numberline {5.13.11}Input}{122}{subsection.5.13.11}%
+\contentsline {subsubsection}{\numberline {5.13.11.1}\texttt {scanf()} — Formatted Input}{122}{subsubsection.5.13.11.1}%
+\contentsline {subsubsection}{\numberline {5.13.11.2}\texttt {getchar()} — Character Input}{123}{subsubsection.5.13.11.2}%
+\contentsline {paragraph}{\numberline {5.13.11.2.1}Character Input and Display}{123}{paragraph.5.13.11.2.1}%
+\contentsline {paragraph}{\numberline {5.13.11.2.2}Changing Letter Case with ASCII}{124}{paragraph.5.13.11.2.2}%
+\contentsline {subsubsection}{\numberline {5.13.11.3}\texttt {gets()} and \texttt {fgets()} — String Input}{126}{subsubsection.5.13.11.3}%
+\contentsline {paragraph}{\numberline {5.13.11.3.1}Using Input and Output in Programs}{127}{paragraph.5.13.11.3.1}%
+\contentsline {subsubsection}{\numberline {5.13.11.4}Decimal, Octal, and Hexadecimal Input and Output}{129}{subsubsection.5.13.11.4}%
+\contentsline {subsection}{\numberline {5.13.12}Control Statements}{132}{subsection.5.13.12}%
+\contentsline {subsubsection}{\numberline {5.13.12.1}Simple and Compound Statements}{132}{subsubsection.5.13.12.1}%
+\contentsline {subsubsection}{\numberline {5.13.12.2}Classification of Control Statements}{132}{subsubsection.5.13.12.2}%
+\contentsline {subsection}{\numberline {5.13.13}Conditional Control Statements}{132}{subsection.5.13.13}%
+\contentsline {subsubsection}{\numberline {5.13.13.1}The \texttt {if} Statement}{132}{subsubsection.5.13.13.1}%
+\contentsline {subsubsection}{\numberline {5.13.13.2}The \texttt {if-else} Statement}{137}{subsubsection.5.13.13.2}%
+\contentsline {paragraph}{\numberline {5.13.13.2.1}The Conditional Operator as a Short Alternative}{142}{paragraph.5.13.13.2.1}%
+\contentsline {subsubsection}{\numberline {5.13.13.3}The \texttt {else if} Ladder}{143}{subsubsection.5.13.13.3}%
+\contentsline {subsubsection}{\numberline {5.13.13.4}Nested \texttt {if-else}}{152}{subsubsection.5.13.13.4}%
+\contentsline {subsubsection}{\numberline {5.13.13.5}The \texttt {switch} Statement}{155}{subsubsection.5.13.13.5}%
+\contentsline {subsection}{\numberline {5.13.14}Loop Control Statements}{158}{subsection.5.13.14}%
+\contentsline {subsubsection}{\numberline {5.13.14.1}Loop Components and Types}{158}{subsubsection.5.13.14.1}%
+\contentsline {subsubsection}{\numberline {5.13.14.2}The \texttt {for} Statement}{158}{subsubsection.5.13.14.2}%
+\contentsline {subsubsection}{\numberline {5.13.14.3}The \texttt {while} Statement}{167}{subsubsection.5.13.14.3}%
+\contentsline {paragraph}{\numberline {5.13.14.3.1}GCD and LCM with a \texttt {while} Loop}{169}{paragraph.5.13.14.3.1}%
+\contentsline {subsubsection}{\numberline {5.13.14.4}The \texttt {do-while} Statement}{171}{subsubsection.5.13.14.4}%
+\contentsline {subsubsection}{\numberline {5.13.14.5}Comparison of Loop Statements}{174}{subsubsection.5.13.14.5}%
+\contentsline {subsubsection}{\numberline {5.13.14.6}Nested Loops}{177}{subsubsection.5.13.14.6}%
+\contentsline {subsubsection}{\numberline {5.13.14.7}Series and Loop Applications}{180}{subsubsection.5.13.14.7}%
+\contentsline {paragraph}{\numberline {5.13.14.7.1}Adding Natural Numbers}{180}{paragraph.5.13.14.7.1}%
+\contentsline {paragraph}{\numberline {5.13.14.7.2}Odd and Even Series}{183}{paragraph.5.13.14.7.2}%
+\contentsline {paragraph}{\numberline {5.13.14.7.3}Products, Factorials, and Squares}{188}{paragraph.5.13.14.7.3}%
+\contentsline {paragraph}{\numberline {5.13.14.7.4}Arithmetic and Formula-Based Series}{196}{paragraph.5.13.14.7.4}%
+\contentsline {subsubsection}{\numberline {5.13.14.8}Other Loop Applications}{203}{subsubsection.5.13.14.8}%
+\contentsline {paragraph}{\numberline {5.13.14.8.1}Fibonacci Numbers and Repeated Output}{204}{paragraph.5.13.14.8.1}%
+\contentsline {subsubsection}{\numberline {5.13.14.9}Infinite Loops}{205}{subsubsection.5.13.14.9}%
+\contentsline {subsection}{\numberline {5.13.15}Jump Control Statements}{206}{subsection.5.13.15}%
+\contentsline {subsubsection}{\numberline {5.13.15.1}The \texttt {break} Statement}{206}{subsubsection.5.13.15.1}%
+\contentsline {paragraph}{\numberline {5.13.15.1.1}Finding Common Factors and Multiples with \texttt {break}}{208}{paragraph.5.13.15.1.1}%
+\contentsline {paragraph}{\numberline {5.13.15.1.2}Testing Prime Numbers with \texttt {break}}{211}{paragraph.5.13.15.1.2}%
+\contentsline {subsubsection}{\numberline {5.13.15.2}The \texttt {continue} Statement}{214}{subsubsection.5.13.15.2}%
+\contentsline {subsubsection}{\numberline {5.13.15.3}The \texttt {goto} Statement}{220}{subsubsection.5.13.15.3}%
+\contentsline {paragraph}{\numberline {5.13.15.3.1}Using \texttt {goto} for Familiar Series}{220}{paragraph.5.13.15.3.1}%
+\contentsline {paragraph}{\numberline {5.13.15.3.2}Other Label-and-Jump Applications}{226}{paragraph.5.13.15.3.2}%
+\contentsline {subsection}{\numberline {5.13.16}Arrays}{231}{subsection.5.13.16}%
+\contentsline {subsubsection}{\numberline {5.13.16.1}One-Dimensional Array Declaration and Indexing}{231}{subsubsection.5.13.16.1}%
+\contentsline {paragraph}{\numberline {5.13.16.1.1}Variable and Array Compared}{231}{paragraph.5.13.16.1.1}%
+\contentsline {subsubsection}{\numberline {5.13.16.2}Giving Values to Array Elements}{231}{subsubsection.5.13.16.2}%
+\contentsline {paragraph}{\numberline {5.13.16.2.1}Initialisation at Declaration}{231}{paragraph.5.13.16.2.1}%
+\contentsline {paragraph}{\numberline {5.13.16.2.2}Assignment after Declaration}{232}{paragraph.5.13.16.2.2}%
+\contentsline {paragraph}{\numberline {5.13.16.2.3}Input during Program Execution}{232}{paragraph.5.13.16.2.3}%
+\contentsline {subsubsection}{\numberline {5.13.16.3}Processing a One-Dimensional Array}{233}{subsubsection.5.13.16.3}%
+\contentsline {paragraph}{\numberline {5.13.16.3.1}Summing Array Elements}{234}{paragraph.5.13.16.3.1}%
+\contentsline {paragraph}{\numberline {5.13.16.3.2}Input-Size Requirement}{235}{paragraph.5.13.16.3.2}%
+\contentsline {paragraph}{\numberline {5.13.16.3.3}Finding the Largest Element}{236}{paragraph.5.13.16.3.3}%
+\contentsline {paragraph}{\numberline {5.13.16.3.4}Reverse-Order Display}{237}{paragraph.5.13.16.3.4}%
+\contentsline {subsubsection}{\numberline {5.13.16.4}Advantages and Limitations}{239}{subsubsection.5.13.16.4}%
+\contentsline {subsubsection}{\numberline {5.13.16.5}Character Arrays and Strings}{239}{subsubsection.5.13.16.5}%
+\contentsline {paragraph}{\numberline {5.13.16.5.1}Reading Words and Complete Lines}{239}{paragraph.5.13.16.5.1}%
+\contentsline {paragraph}{\numberline {5.13.16.5.2}Reading a Complete Line with \texttt {fgets()}}{241}{paragraph.5.13.16.5.2}%
+\contentsline {paragraph}{\numberline {5.13.16.5.3}Selected String Library Functions}{242}{paragraph.5.13.16.5.3}%
+\contentsline {subsubsection}{\numberline {5.13.16.6}Two-Dimensional Arrays}{244}{subsubsection.5.13.16.6}%
+\contentsline {paragraph}{\numberline {5.13.16.6.1}Inputting and Displaying a Matrix}{245}{paragraph.5.13.16.6.1}%
+\contentsline {subsubsection}{\numberline {5.13.16.7}Three-Dimensional Arrays}{247}{subsubsection.5.13.16.7}%
+\contentsline {subsection}{\numberline {5.13.17}Functions}{249}{subsection.5.13.17}%
+\contentsline {subsubsection}{\numberline {5.13.17.1}Types and Advantages of Functions}{249}{subsubsection.5.13.17.1}%
+\contentsline {subsubsection}{\numberline {5.13.17.2}User-Defined Functions}{249}{subsubsection.5.13.17.2}%
+\contentsline {paragraph}{\numberline {5.13.17.2.1}Definition, Prototype, and Call}{249}{paragraph.5.13.17.2.1}%
+\contentsline {paragraph}{\numberline {5.13.17.2.2}Combining Functions and Named Constants}{252}{paragraph.5.13.17.2.2}%
+\contentsline {subsubsection}{\numberline {5.13.17.3}Recursive Functions}{254}{subsubsection.5.13.17.3}%
+\contentsline {section}{\numberline {5.14}C Programming Examples}{256}{section.5.14}%
+\contentsline {subsection}{\numberline {5.14.1}Area and Geometry Problems}{256}{subsection.5.14.1}%
+\contentsline {subsubsection}{\numberline {5.14.1.1}Basic Area Formulas}{256}{subsubsection.5.14.1.1}%
+\contentsline {subsubsection}{\numberline {5.14.1.2}Further Geometry Applications}{258}{subsubsection.5.14.1.2}%
+\contentsline {subsection}{\numberline {5.14.2}Unit Conversion Problems}{259}{subsection.5.14.2}%
+\contentsline {subsubsection}{\numberline {5.14.2.1}Temperature Conversion}{260}{subsubsection.5.14.2.1}%
+\contentsline {subsubsection}{\numberline {5.14.2.2}Length Conversion}{261}{subsubsection.5.14.2.2}%

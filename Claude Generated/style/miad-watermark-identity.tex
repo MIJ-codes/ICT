@@ -1,0 +1,66 @@
+% Shared wording for selectable marks and for the outlined artwork export.
+\newcommand{\miadwatermarkbankcount}{25}
+\ExplSyntaxOn
+\seq_new:N \l_miad_copy_initials_seq
+\clist_const:Nn \c_miad_copy_names_clist
+  {
+    \noteauthor,
+    \notewatermarkinitials,
+    { \seq_use:Nn \l_miad_copy_initials_seq {.}. },
+    { [\seq_use:Nn \l_miad_copy_initials_seq {][}] },
+    { \seq_use:Nn \l_miad_copy_initials_seq {-} },
+    { \seq_use:Nn \l_miad_copy_initials_seq {/} },
+    { \seq_use:Nn \l_miad_copy_initials_seq {:} },
+    { \seq_use:Nn \l_miad_copy_initials_seq {+} },
+    { \noteauthor~[\notewatermarkinitials] },
+    { Notes~by~\noteauthor }
+  }
+\clist_const:Nn \c_miad_copy_affiliations_clist
+  {
+    \noteaffil,
+    { \noteuniversity/\notedepartment/\notebatch },
+    { \noteuniversity-\notedepartment-\notebatch },
+    { \notedepartment~\notebatch~(\noteuniversity) },
+    { \noteuniversity~(\notedepartment~Batch~\notebatch) },
+    { Batch~\notebatch~/~\notedepartment~/~\noteuniversity },
+    { \noteuniversity :\notebatch :\notedepartment },
+    { \notedepartment-\notebatch @\noteuniversity },
+    { \noteuniversity~[\notedepartment~'\notebatch] },
+    { \notebatch~|~\notedepartment~|~\noteuniversity }
+  }
+
+
+% Traverse the 100 name/affiliation pairs without repeating a pair.
+\cs_new:Npn \miad_watermark_variant:n #1
+  { 1+\int_mod:nn {37*(#1-1)}{100} }
+
+\cs_new_protected:Npn \miad_watermark_initials:
+  {
+    \seq_clear:N \l_miad_copy_initials_seq
+    \exp_args:Ne \str_map_inline:nn {\notewatermarkinitials}
+      { \seq_put_right:Nn \l_miad_copy_initials_seq {##1} }
+  }
+
+\cs_new:Npn \miad_watermark_phrase:n #1
+  {
+    \clist_item:Nn \c_miad_copy_names_clist
+      { 1+\int_div_truncate:nn {\miad_watermark_variant:n{#1}-1}{10} }
+    \space-\space
+    \clist_item:Nn \c_miad_copy_affiliations_clist
+      { 1+\int_mod:nn {\miad_watermark_variant:n{#1}-1}{10} }
+  }
+
+% Each variant gets a separate page for cropping and conversion to outlines.
+\cs_new_protected:Npn \miadwatermarkbankpages
+  {
+    \miad_watermark_initials:
+    \int_step_inline:nn {\miadwatermarkbankcount}
+      {
+        \clearpage
+        \noindent\mbox{
+          \miadoutlinedmarkfont\color{watermarkcolor}
+          \miad_watermark_phrase:n {##1}
+        }\par
+      }
+  }
+\ExplSyntaxOff

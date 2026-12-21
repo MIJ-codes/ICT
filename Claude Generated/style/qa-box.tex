@@ -1,0 +1,44 @@
+% Q&A box, design B "Arrow" (chosen 16 Dec). It has the same parts as the Example header
+% (light label, shining seam, dark number, glowing ornament, shining clasp, fading line,
+% shaped right end) in pointed shapes. The Example box keeps the template design Q20.
+% Ornament: jewel, butterfly, necklace or blossom.
+\newcommand{\QAornament}{jewel}
+\newcommand{\QAart}[3]{% name, height, position
+ \MiadIconGlow{#3}\node[inner sep=0pt,outer sep=0pt] at #3{\includegraphics[height=#2]{\miadartpath #1.pdf}};}
+\newcommand{\QAlabel}{%
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (13pt,.5){\miadquestionanswerbadgefont\strut\TrialLabel\strut};}
+\newcommand{\QAnumber}[1]{%
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=#1]\MiadNumStart,.5){\miadquestionanswerbadgefont\strut\TrialNum\strut};}
+% Light band of the header. #1 = lower edge from (0,0) to the right side.
+\newcommand{\QAband}[1]{%
+ \MiadHeaderGround{\MTrialfamily}
+ \begin{scope}\clip #1--(1,1)--(0,1)--cycle;
+ \shade[top color=\MTrialfamily headtop,bottom color=\MTrialfamily headbottom] (0,0) rectangle (1,1);
+ \fill[\MTrialfamily headeredge] (1,0) rectangle ([xshift=-.42pt]1,1);
+ \ifMiadArtwork\MiadPlaceArt{header-glass}{\MTrialwidth}{\MTrialheight}\fi\end{scope}
+ \draw[\MTrialfamily headerline,line width=.6pt] #1;}
+\tikzset{QAdark/.style={left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright},
+ QAlight/.style={left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright},
+ QAseam/.style={left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid},
+ QAclasp/.style={top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid},
+ QAglint/.style={\MTrialfamily claspglint,opacity=.72,line width=.48pt},
+ QAfade/.style={left color=\MTrialfamily clasptop,right color=\MTrialfamily extensionright}}
+\MTrialart{QArrow}{%
+ \QAband{(0,0)--(.80,0)--([xshift=6pt].80,.20)--(.89,.20)--([xshift=6pt].89,.40)--(1,.40)}
+ \foreach \d/\o in {19/.75,26/.4}{\fill[\MTrialfamily extensionleft,opacity=\o] ([xshift=\d pt]\MiadNumEnd,0)--([xshift=\d pt+11pt]\MiadNumEnd,.5)--([xshift=\d pt]\MiadNumEnd,1)
+  --([xshift=\d pt+2.6pt]\MiadNumEnd,1)--([xshift=\d pt+13.6pt]\MiadNumEnd,.5)--([xshift=\d pt+2.6pt]\MiadNumEnd,0)--cycle;}
+ \shade[QAdark] (0,0)--([xshift=8pt]\MiadNumEnd,0)--([xshift=19pt]\MiadNumEnd,.5)--([xshift=8pt]\MiadNumEnd,1)--(0,1)--cycle;
+ \shade[QAclasp] ([xshift=8pt]\MiadNumEnd,0)--([xshift=19pt]\MiadNumEnd,.5)--([xshift=8pt]\MiadNumEnd,1)
+  --([xshift=15pt]\MiadNumEnd,1)--([xshift=26pt]\MiadNumEnd,.5)--([xshift=15pt]\MiadNumEnd,0)--cycle;
+ \draw[QAglint] ([xshift=13.8pt]\MiadNumEnd,.97)--([xshift=24.6pt]\MiadNumEnd,.5)--([xshift=13.8pt]\MiadNumEnd,.03);
+ \shade[QAlight] (0,0)--([xshift=-8pt]\MiadNumStart,0)--([xshift=3pt]\MiadNumStart,.5)--([xshift=-8pt]\MiadNumStart,1)--(0,1)--cycle;
+ \shade[QAseam] ([xshift=-8pt]\MiadNumStart,0)--([xshift=3pt]\MiadNumStart,.5)--([xshift=-8pt]\MiadNumStart,1)
+  --([xshift=-3pt]\MiadNumStart,1)--([xshift=8pt]\MiadNumStart,.5)--([xshift=-3pt]\MiadNumStart,0)--cycle;
+ \draw[QAglint] ([xshift=-7pt]\MiadNumStart,.97)--([xshift=4pt]\MiadNumStart,.5)--([xshift=-7pt]\MiadNumStart,.03);
+ \QAlabel\QAnumber{13pt}\QAart{qa-\QAornament}{16.4pt}{([xshift=3.6pt]\MiadNumEnd,.5)}
+ \shade[QAfade] ([xshift=44pt]\MiadNumEnd,.525)--([xshift=-12pt]1,.51)--([xshift=-12pt]1,.49)--([xshift=44pt]\MiadNumEnd,.475)--cycle;
+ \foreach \d/\r/\o in {47/3/1,58/2.2/.75,67/1.6/.5}{\fill[\MTrialfamily clasptop,opacity=\o] ([xshift=\d pt-\r pt]\MiadNumEnd,.5)--([xshift=\d pt,yshift=\r pt]\MiadNumEnd,.5)--([xshift=\d pt+\r pt]\MiadNumEnd,.5)--([xshift=\d pt,yshift=-\r pt]\MiadNumEnd,.5)--cycle;}
+ \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
+\tcbset{MTrialQArrow/.style={MTrialQ20}}
+\renewenvironment{questionanswerbox}[1][]{%
+ \TrialStart{QArrow}{questionanswer}{qacolor}{Q\&A}{#1}}{\end{tcolorbox}}

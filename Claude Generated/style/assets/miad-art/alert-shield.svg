@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="68" viewBox="0 0 60 68">
+<title>Alert — faceted protective shield</title>
+<defs><linearGradient id="rim" x1=".12" y1=".1" x2=".9" y2=".98"><stop stop-color="#fff" stop-opacity=".99"/><stop offset=".4" stop-color="#fff" stop-opacity=".83"/><stop offset=".72" stop-color="#fff" stop-opacity=".91"/><stop offset="1" stop-color="#fff" stop-opacity=".92"/></linearGradient></defs>
+<path d="M30 3C21 9 12 12 5 13L8 36Q12 55 30 64Q48 55 52 36L55 13C43 12 35 7 30 3Z" fill="#fff" fill-opacity=".13" stroke="url(#rim)" stroke-width="3.3"/>
+<path d="M30 7L11 16 14 38Q17 50 30 59Z" fill="#fff" opacity=".19"/>
+<path d="M30 7V59M11 16L30 21 49 16" fill="none" stroke="#fff" stroke-opacity=".61" stroke-width="1.7"/>
+<path d="M30 17L34 24 30 39 26 24Z" fill="#fff"/>
+<circle cx="30" cy="48" r="3.4" fill="#fff"/>
+</svg>

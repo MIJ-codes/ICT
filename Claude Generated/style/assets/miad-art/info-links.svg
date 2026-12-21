@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="88" viewBox="0 0 56 88">
+<title>Information — linked silver loops</title>
+<defs><linearGradient id="r" x2=".9" y2=".5"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".46" stop-color="#fff" stop-opacity=".36"/><stop offset=".8" stop-color="#fff" stop-opacity=".96"/></linearGradient></defs>
+<path d="M28 0V10" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="2.5"/>
+<path d="M28 11C46 11 47 38 32 49C18 59 7 37 14 20C17 13 22 11 28 11Z" fill="none" stroke="url(#r)" stroke-width="4.3"/>
+<path d="M26 39C43 32 51 53 43 70C35 88 15 87 12 68C10 53 15 44 26 39Z" fill="none" stroke="url(#r)" stroke-width="4.3"/>
+<path d="M17 19Q12 31 16 40M41 55Q43 67 34 76" fill="none" stroke="#fff" stroke-opacity=".83" stroke-width="1.7"/>
+<circle cx="28" cy="43" r="4.2" fill="#fff"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><title>Sculpted flame petal</title><defs><linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".47" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient><linearGradient id="rim" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".87"/></linearGradient></defs>
+<path d="M10 58C10 39 15 23 34 11L55 3C50 18 52 31 39 43C29 53 19 54 10 58Z" fill="url(#pearl)"/>
+<path d="M15 54C21 37 34 28 47 14C43 26 42 37 31 43C26 46 20 50 15 54Z" fill="#382038" opacity=".28"/>
+<path d="M10 58Q23 45 39 29Q52 16 55 3" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M14 59C23 54 34 52 41 45L48 34C46 47 35 58 14 59Z" fill="#fff" opacity=".91"/>
+</svg>

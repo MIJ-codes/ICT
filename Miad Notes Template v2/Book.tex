@@ -1,0 +1,24 @@
+% !TEX program = pdflatex
+% The whole book. Each chapter also compiles alone (open it and build).
+% Add one \subfile line per chapter, in reading order. A one-page map chapter can go first.
+\documentclass[11pt,a4paper,openany]{book}
+\input{style/note-settings}
+\input{style/preamble}
+\input{style/additions}
+\input{style/cover}
+
+% Keep subfile setup after hyperref. The preamble defines \mag for mathematics.
+\DeclareHookRule{begindocument}{subfiles}{after}{hyperref}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\tnscover
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\pagestyle{fancy}
+\miadcontents
+\clearpage
+
+\subfile{Chapter1_Demo.tex}
+
+\end{document}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="88" viewBox="0 0 56 88">
+<title>Information — slim suspended tassel</title>
+<defs><linearGradient id="r" x1=".1" x2=".9" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".45" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".94"/></linearGradient></defs>
+<path d="M28 0V14" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" fill="none"/>
+<path d="M28 12C40 12 44 26 28 40C12 26 16 12 28 12Z" stroke="url(#r)" stroke-width="3.2" fill="#fff" fill-opacity=".14"/>
+<circle cx="28" cy="23" r="4" fill="#fff" fill-opacity=".9"/>
+<path d="M28 38C26 50 10 60 13 81M28 38V85M28 38C30 50 46 60 43 81" stroke="url(#r)" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="13" cy="81" r="3.5" fill="#fff" fill-opacity=".8"/><circle cx="28" cy="84" r="3.5" fill="#fff"/><circle cx="43" cy="81" r="3.5" fill="#fff" fill-opacity=".8"/>
+</svg>

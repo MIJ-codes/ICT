@@ -1,0 +1,50 @@
+{
+  "latex-workshop.latex.autoBuild.run": "never",
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click",
+  "latex-workshop.synctex.synctexjs.enabled": true,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "xelatex",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "XeLaTeX (fast preview)",
+      "tools": [
+        "xelatex"
+      ]
+    },
+    {
+      "name": "XeLaTeX ×2",
+      "tools": [
+        "xelatex",
+        "xelatex"
+      ]
+    },
+    {
+      "name": "XeLaTeX (final build, two passes)",
+      "tools": [
+        "xelatex",
+        "xelatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "XeLaTeX (final build, two passes)",
+  "code-runner.cwd": "${workspaceFolder}",
+  "code-runner.fileDirectoryAsCwd": false,
+  "code-runner.executorMapByFileExtension": {
+    ".tex": "xelatex -synctex=1 -interaction=nonstopmode -halt-on-error main.tex && xelatex -synctex=1 -interaction=nonstopmode -halt-on-error main.tex"
+  },
+  "code-runner.executorMapByGlob": {
+    "Chapter5.tex": "xelatex -synctex=1 -interaction=nonstopmode -halt-on-error Chapter5-preview.tex"
+  }
+}

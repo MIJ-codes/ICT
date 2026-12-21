@@ -1,0 +1,82 @@
+% The cover (Miad's cover design). The art is SVG, drawn by _tools/cover_figs.py into
+% Figures/cover/cover_*.pdf; every text comes from style/note-settings.tex.
+% A course picture in the middle is optional: put it at Figures/cover/cover_hero.pdf.
+% Needs tikz, graphicx, hyperref and xcolor.
+% Every block sits at a fixed place on the page (\tnsat{y from the top}{...}), so the
+% page margins of the book do not move it.
+\usetikzlibrary{calc}
+\definecolor{tnsnavy}{HTML}{102A43}
+\definecolor{tnsteal}{HTML}{007C89}
+\definecolor{tnsorange}{HTML}{F76707}
+\definecolor{tnsmuted}{HTML}{607080}
+\definecolor{tnsgreen}{HTML}{2F9E44}
+\definecolor{tnsamber}{HTML}{D98E04}
+\definecolor{tnscyan}{HTML}{0A93B5}
+\definecolor{tnspurple}{HTML}{7048E8}
+\providecommand{\partlink}[2]{#2}% plain text when the cover is built alone
+% A chapter name on the cover: a teal link to the chapter's label.
+\newcommand{\coverchap}[2]{{\hypersetup{linkcolor=tnsteal}\color{tnsteal}\partlink{#1}{#2}}}
+\newcommand{\coverdot}{\(\bullet\)}
+% One row of the course information: label right-aligned, value left-aligned.
+\newcommand{\tnsrow}[2]{\makebox[0pt][r]{\color{tnsorange}\bfseries #1}\hspace{2.2mm}\makebox[62mm][l]{\color{tnsnavy}#2}\hspace{-26mm}\par\vspace{1.8mm}}
+% The cover gets no name footer; every later page keeps it (the book's footer box is emptied for one page).
+\newsavebox{\tnskeptfooter}
+\newcommand{\tnshidefooter}{\ifdefined\miadfooterimage
+  \global\setbox\tnskeptfooter=\copy\miadfooterimage \global\sbox\miadfooterimage{}%
+  \AddToHookNext{shipout/after}{\global\setbox\miadfooterimage=\copy\tnskeptfooter}\fi}
+
+\newcommand{\tnsat}[2]{\node[anchor=center,inner sep=0pt,align=center]
+  at ($(current page.north)+(0,-#1)$) {#2};}
+
+\newcommand{\tnscover}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\tnshidefooter
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{cover/cover_bg}};
+
+  % Block 1: Qur'an 3:139
+  \tnsat{15mm}{\href{https://quran.com/3:139/tafsirs/en-tafsir-maarif-ul-quran}{\includegraphics[width=128mm]{cover/cover_verse}}}
+  \tnsat{24mm}{\small\color{tnsnavy}\itshape Do not falter or grieve, for you will have the upper hand, if you are true believers.}
+  \tnsat{28.5mm}{\tiny\color{tnsmuted}[Al Imran -- 3:139]}
+  \tnsat{37mm}{\includegraphics[width=118mm]{cover/cover_divider}}
+
+  % Block 2: title
+  \tnsat{50.5mm}{\fontfamily{lmr}\fontsize{30}{36}\selectfont\bfseries\color{tnsnavy}\notetitleone}
+  \tnsat{63mm}{\fontfamily{lmr}\fontsize{30}{36}\selectfont\bfseries\color{tnsteal}\notetitletwo}
+  \tnsat{75.5mm}{\fontfamily{lmr}\fontsize{31}{37}\selectfont\bfseries\color{tnsorange}\notetitlethree}
+  \tnsat{88mm}{\includegraphics[width=140mm]{cover/cover_divider}}
+
+  % Block 3: the course picture (optional)
+  \IfFileExists{\miadmainroot Figures/cover/cover_hero.pdf}{\tnsat{134mm}{\includegraphics[width=122mm,height=80mm,keepaspectratio]{cover/cover_hero}}}{}
+
+  % Block 4: the chapters
+  \tnsat{180mm}{\large\bfseries\color{tnsnavy}Comprehensive Study Notes}
+  \tnsat{187mm}{\footnotesize\color{tnsmuted}\notecoverchaptersone}
+  \tnsat{192.5mm}{\footnotesize\color{tnsmuted}\notecoverchapterstwo}
+  \tnsat{201mm}{\includegraphics[width=118mm]{cover/cover_divider}}
+
+  % Block 5: course information
+  \fill[tnsnavy,opacity=.14,rounded corners=3pt] ($(current page.north)+(-76.5mm,-209.5mm)$) rectangle ($(current page.north)+(79.5mm,-257.5mm)$);
+  \draw[tnsteal,line width=1.6pt,fill=white,rounded corners=3pt] ($(current page.north)+(-78mm,-208mm)$) rectangle ($(current page.north)+(78mm,-256mm)$);
+  \tnsat{214.5mm}{\large\bfseries\color{tnsnavy}Course Information}
+  \node[anchor=north,inner sep=0pt] at ($(current page.north)+(0,-220.5mm)$) {%
+    \begin{minipage}{150mm}\centering\setlength{\parskip}{0pt}\linespread{1}\fontsize{10.95}{13.6}\selectfont
+      \tnsrow{Course Code:}{\notecourse}
+      \tnsrow{Course Title:}{\notesubject}
+      \tnsrow{Course Teacher:}{\noteteacher}
+      \tnsrow{Semester:}{\notesemester}
+      \tnsrow{Institution:}{\href{\noteinstitutionlink}{\color{tnsnavy}\noteuniversity}}
+    \end{minipage}};
+
+  % Block 6: footer
+  \tnsat{264mm}{\normalsize\color{tnsteal}\bfseries Prepared by: \mdseries\color{tnsnavy}\noteauthor\ --- \noteroll}
+  \tnsat{270mm}{\normalsize\color{tnsteal}\bfseries Prepared with: \mdseries\color{tnsnavy}\notepreparedwith}
+  \tnsat{276mm}{\small\color{tnsmuted}Date: \today}
+
+  % Block 7: bottom ornament (a speech wave that becomes digital pulses)
+  \tnsat{285.5mm}{\includegraphics[width=116mm]{cover/cover_bottom}}
+\end{tikzpicture}
+\end{titlepage}%
+}

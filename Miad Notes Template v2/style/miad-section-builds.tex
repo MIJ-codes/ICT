@@ -1,0 +1,91 @@
+
+% Standalone section builds share the master preamble. The flag is set in
+% a section's own preamble, which subfiles skips when it assembles chapters.
+\newif\ifmiadsectionpreview
+
+% Full builds also tolerate the checkpoints written on a previous run.
+\newcommand{\miadsectioncheckpoint}[2]{}
+
+\makeatletter
+\ExplSyntaxOn
+\clist_const:Nn \c_miad_section_counters_clist
+  {
+    equation,figure,table,lstlisting,footnote,
+    miaddefinition,miadformula,miadinfo,miadderivation,miadexample,
+    miadquestionanswer,miadalert,miadsummary,miadtheorem
+  }
+\tl_new:N \l_miad_section_id_tl
+\tl_new:N \l_miad_section_counters_tl
+\ior_new:N \l_miad_section_aux_ior
+
+% Save the counter positions immediately before each section is typeset.
+% The master and each chapter retain these values in their own auxiliary file.
+\cs_new_protected:Npn \miad_section_write:nn #1#2
+  {
+    \if@filesw
+      \tl_clear:N \l_miad_section_counters_tl
+      \clist_map_inline:Nn \c_miad_section_counters_clist
+        {
+          \cs_if_exist:cT {c@##1}
+            {
+              \tl_put_right:Nx \l_miad_section_counters_tl
+                {##1=\int_use:c{c@##1},}
+            }
+        }
+      \immediate\write\@auxout
+        {\string\miadsectioncheckpoint{#1.#2}{\l_miad_section_counters_tl}}
+    \fi
+  }
+
+% Read only labels and the matching counter checkpoint. Do not input a
+% chapter's contents, navigation annotations, or page destinations.
+\cs_new_protected:Npn \miad_section_cache_checkpoint:w \miadsectioncheckpoint #1#2#3 \q_stop
+  {
+    \str_if_eq:eeT {#1}{\l_miad_section_id_tl}
+      {\tl_set:Nn \l_miad_section_counters_tl {#2}}
+  }
+\cs_new_protected:Npn \miad_section_cache_label:w \newlabel #1#2#3 \q_stop
+  {\cs_gset:cpn {r@miadchapter:#1}{#2}}
+\cs_new_protected:Npn \miad_section_apply_counter:w #1=#2 \q_stop
+  {
+    \clist_if_in:NnT \c_miad_section_counters_clist {#1}
+      {
+        \regex_match:nnT {\A -? [0-9]+ \Z} {#2}
+          {\setcounter{#1}{#2}}
+      }
+  }
+\cs_new_protected:Npn \miad_section_read:n #1
+  {
+    \ior_open:Nn \l_miad_section_aux_ior {#1}
+    \ior_map_inline:Nn \l_miad_section_aux_ior
+      {
+        \tl_if_head_eq_meaning:nNT {##1}\miadsectioncheckpoint
+          {\miad_section_cache_checkpoint:w ##1\q_stop}
+        \tl_if_head_eq_meaning:nNT {##1}\newlabel
+          {\miad_section_cache_label:w ##1\q_stop}
+      }
+    \ior_close:N \l_miad_section_aux_ior
+    \exp_args:NV \clist_map_inline:nn \l_miad_section_counters_tl
+      {\miad_section_apply_counter:w ##1\q_stop}
+  }
+
+\NewDocumentCommand{\miadsectionstart}{mm}
+  {
+    \ifmiadsectionpreview
+      \setcounter{chapter}{#1}
+      \setcounter{section}{\int_eval:n{#2-1}}
+      \tl_set:Nn \l_miad_section_id_tl {#1.#2}
+      \tl_clear:N \l_miad_section_counters_tl
+      \file_if_exist:nTF {Chapter#1.aux}
+        {\miad_section_read:n {Chapter#1.aux}}
+        {
+          \file_if_exist:nT {\miadmainroot main.aux}
+            {\miad_section_read:n {\miadmainroot main.aux}}
+        }
+    \else
+      \miad_section_write:nn {#1}{#2}
+    \fi
+  }
+\ExplSyntaxOff
+\makeatother
+

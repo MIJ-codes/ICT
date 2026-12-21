@@ -1,0 +1,104 @@
+% ICT student notes: additions on top of Miad Notes Template v2.
+% C code colours, terminal output, algorithm and flowchart boxes, and the C program example.
+% Ported from the old Chapter 5 (Archive/Chapters/Chapter5.tex) and adapted to the template.
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+% ---- C code, VS Code-like colours on white ---------------------------------
+\definecolor{vscBlue}{HTML}{234FB6}
+\definecolor{vscPurple}{HTML}{8624AA}
+\definecolor{vscRed}{HTML}{BD3434}
+\definecolor{vscGreen}{HTML}{238344}
+\definecolor{vscOrange}{HTML}{A65B00}
+\definecolor{vscComment}{HTML}{5F6F7E}
+\lstdefinestyle{vscodeC}{
+    style=htmlide,
+    language=C,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{white},
+    keywordstyle=\color{vscBlue}\bfseries,
+    commentstyle=\color{vscComment}\itshape,
+    stringstyle=\color{vscGreen},
+    directivestyle=\color{vscBlue}\bfseries,
+    emph={int,float,double,char,void,long,short,unsigned,signed},
+    emphstyle=\color{vscPurple}\bfseries,
+    emph={[2]printf,scanf,getchar,putchar,puts,gets,fgets,strlen,strcspn,sqrt,pow,strcmp,strcpy,main},
+    emphstyle={[2]\color{vscRed}},
+    numbers=none,
+    xleftmargin=1mm, xrightmargin=1mm, framexleftmargin=1mm, framexrightmargin=1mm,
+    breaklines=true, breakatwhitespace=true,
+    columns=fullflexible, keepspaces=true
+}
+
+% ---- Terminal: the real output of the compiled program --------------------
+% \begin{terminaloutput}{Program.exe} ... \end{terminaloutput}
+\newtcolorbox{terminaloutput}[1]{%
+    enhanced, breakable,
+    colback=white, colframe=black!45,
+    colbacktitle=black!10, coltitle=black,
+    boxrule=0.5pt, arc=1pt,
+    left=6pt, right=5pt, top=3pt, bottom=4pt,
+    fonttitle=\bfseries\small, title={Output},
+    before skip=3pt, after skip=4pt,
+    before upper={\ttfamily\small\color{black}\obeylines\obeyspaces}
+}
+
+% ---- Algorithm and flowchart boxes (inside a C program example) -----------
+\newtcolorbox{algorithmbox}{
+    enhanced, breakable,
+    colback=white, colframe=examplecolor!70,
+    colbacktitle=examplecolor!8, coltitle=black,
+    fonttitle=\bfseries\small,
+    boxrule=0.5pt, arc=0pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt,
+    before skip=2pt, after skip=4pt,
+    title={Algorithm}
+}
+\newtcolorbox{flowchartbox}{
+    enhanced,
+    colback=white, colframe=headerline!60,
+    colbacktitle=headerline!8, coltitle=black,
+    fonttitle=\bfseries\small,
+    boxrule=0.5pt, arc=1pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    before skip=2pt, after skip=4pt,
+    title={Flowchart}
+}
+% Numbered steps of an algorithm.
+\newenvironment{steps}{\begin{enumerate}[nosep,leftmargin=*,label=\textbf{Step \arabic*:}]}{\end{enumerate}}
+
+% ---- Flowchart drawing styles (TikZ). One size for every flowchart. -------
+\tikzset{
+    fc/.style={font=\footnotesize, align=center, minimum height=7mm, draw, thick},
+    fcterm/.style={fc, ellipse, minimum width=18mm, fill=green!6},
+    fcproc/.style={fc, rectangle, minimum width=26mm, fill=blue!4},
+    fcio/.style={fc, trapezium, trapezium left angle=70, trapezium right angle=110,
+                 trapezium stretches body, minimum width=26mm, fill=orange!8},
+    fcdec/.style={fc, diamond, aspect=2.2, inner sep=1pt, fill=yellow!10},
+    fcarrow/.style={-{Stealth[length=2.2mm]}, thick},
+    fclabel/.style={font=\scriptsize, inner sep=1pt}
+}
+
+% Flowchart reference symbols (used in the symbol tables).
+\newcommand{\fcTerminal}{\tikz[baseline=(n.base)]\node (n) [draw, ellipse, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcProcess}{\tikz[baseline=(n.base)]\node (n) [draw, rectangle, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcInputOutput}{\tikz[baseline=(n.base)]\node (n) [draw, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcDecision}{\tikz[baseline=(n.base)]\node (n) [draw, diamond, aspect=1.5, minimum width=1.2cm, minimum height=7mm] {};}
+\newcommand{\fcConnector}{\tikz[baseline=(n.base)]\node (n) [draw, circle, minimum size=5mm] {};}
+\newcommand{\fcFlowline}{\tikz[baseline=-0.5ex]{\draw[->, >=stealth, thick] (0,0) -- (1.6,0);}}
+\newcommand{\fcDocument}{\tikz[baseline=-0.5ex]{\draw (0,0.12) -- (0,0.55) -- (1.6,0.55) -- (1.6,0.12) .. controls (1.20,0.02) and (0.40,0.22) .. (0,0.12);}}
+\newcommand{\fcStorage}{\tikz[baseline=-0.5ex]{\draw (0,0.12) -- (0,0.53) arc (180:360:0.8 and 0.14) -- (1.6,0.12) arc (0:180:0.8 and 0.14); \draw (0,0.53) arc (180:360:0.8 and 0.14);}}
+\newcommand{\fcPunchCard}{\tikz[baseline=-0.5ex]{\draw (0,0) -- (0,0.55) -- (1.25,0.55) -- (1.6,0.25) -- (1.6,0) -- cycle;}}
+\newcommand{\fcMagneticTape}{\tikz[baseline=-0.5ex]{\draw (0.38,0.3) circle (0.30); \draw (0.68,0.3) -- (1.55,0.3);}}
+\newcommand{\fcManualInput}{\tikz[baseline=-0.5ex]{\draw (0,0.10) -- (1.6,0) -- (1.6,0.50) -- (0,0.40) -- cycle;}}
+\newcommand{\fcManualOperation}{\tikz[baseline=-0.5ex]{\draw (0,0.55) -- (1.6,0.55) -- (1.32,0) -- (0.28,0) -- cycle;}}
+\newcommand{\fcOnlineStorage}{\tikz[baseline=-0.5ex]{\draw (0.30,0) -- (1.25,0) arc (-90:90:0.25 and 0.28) -- (0.30,0.56) arc (90:270:0.25 and 0.28) -- cycle;}}
+\newcommand{\fcVisualDisplay}{\tikz[baseline=-0.5ex]{\draw (0.28,0) -- (1.32,0) -- (1.6,0.28) -- (1.32,0.56) -- (0.28,0.56) -- (0,0.28) -- cycle;}}
+\newcommand{\fcMerge}{\tikz[baseline=-0.5ex]{\draw (0,0.50) -- (1.6,0.50) -- (0.8,0) -- cycle;}}
+\newcommand{\fcCollate}{\tikz[baseline=-0.5ex]{\draw (0,0) -- (1.6,0) -- (0.8,0.56) -- cycle; \draw (0,0.56) -- (1.6,0.56) -- (0.8,0) -- cycle;}}
+\newcommand{\fcPredefinedProcess}{\tikz[baseline=(n.base)]\node (n) [draw, rectangle, double, double distance=1.5pt, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcLoop}{\tikz[baseline=(n.base)]\node (n) [draw, regular polygon, regular polygon sides=6, minimum width=1.5cm, minimum height=6mm] {};}
+\newcommand{\fcAnnotation}{\tikz[baseline=-0.5ex]{\draw[densely dotted] (0,0.28) -- (0.65,0.28); \draw (0.65,0) -- (0.65,0.56) -- (1.6,0.56);}}
+
+% ---- Small helpers ---------------------------------------------------------
+\providecommand{\Note}{\note}

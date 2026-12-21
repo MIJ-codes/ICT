@@ -1,0 +1,26 @@
+% !TEX program = pdflatex
+% ICT student notes: the whole book. Each chapter also compiles alone (open it and build).
+% Phone/iPad book only: plain PDF links, no hover text.
+\documentclass[11pt,a4paper,openany]{book}
+\def\miadplainlinks{}
+\input{style/note-settings}
+\input{style/preamble}
+\input{style/additions}
+\input{style/ict}
+\input{style/cover}
+
+% Keep subfile setup after hyperref.
+\DeclareHookRule{begindocument}{subfiles}{after}{hyperref}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\tnscover
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\pagestyle{fancy}
+\miadcontents
+\clearpage
+
+\subfile{Chapter1_Demo.tex}
+
+\end{document}
