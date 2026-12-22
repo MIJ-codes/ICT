@@ -6,10 +6,92 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 
 | Chapter | File | Status |
 | --- | --- | --- |
-| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt 2026-12-21 (75 pages, old 79: textbook mistakes flagged, 13 table practices, 4-page mini project, icon figures); waits for Miad's review |
-| 5 C Programming | `Chapter5_C_Programming.tex` | to rebuild from `../Archive/Chapters/Chapter5.tex` |
-| 6 Database | `Chapter6_Database.tex` | waits for Miad's approval of 4 and 5 |
+| 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt (69 pages): vector browser outputs, drawn SVG pictures, HTML syntax boxes |
+| 5 C Programming | `Chapter5_C_Programming.tex` | rebuilt (85 pages): real gcc outputs, split program boxes |
+| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); next: a 3-4 page sample of the new boxes |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |
+
+## Chapter 6 plan (Miad approved 2026-12-22)
+
+Sources (in `../Sources/`, never pushed): `ICT C6.pdf` = the new English-version textbook chapter (SQLite +
+DB Browser, 25 lessons, pp. 587-647; MCQ pages 631-641 are not in the scan), the spine and most important;
+`HSC_ICT_Book_By_Mahbubur_Rahman.pdf` database chapter = PDF pages 335-389 (Bangla, older MS Access syllabus:
+practical pp. 368-384). The textbook's own board questions still ask Access-era things (Memo, OLE, Currency,
+Lookup Wizard, AutoNumber, indexing vs sorting, validation rule), so both are needed.
+
+Miad's direction: read top to bottom, every idea prepares the next; **emphasise SQL syntax and how a statement
+is built clause by clause**, more than whole programs. No reference section (Ch4/Ch5 have none): each Access
+item sits where its topic is (data-types table with an Access column; validation rule/required beside the
+constraints; indexing and sorting in their own place). Query practice: yes. Sample first, then the chapter.
+
+One running example, `school.db`: the textbook's Student table (9001 Aminul, 6005 Saiful, 10012 Mostafa,
+3015 Fatema, 6054 Sayeda) and its Result table; theory, keys, relation figures, SQL all use the same rows.
+
+Order:
+1. Why a database: college story, 5 problems with paper, what a DBMS does (store/retrieve/update/delete);
+   data vs information; memory and files (short).
+2. The table: one labelled figure (header/body; field = column = attribute; record = row = entity; value;
+   entity set). NULL vs 0 vs ''.
+3. Data types: SQLite (TEXT, INTEGER, REAL, BLOB, NULL) + Access column (Memo, Currency, OLE, Date 8 bytes,
+   Text 255, AutoNumber, Yes/No, Hyperlink, Lookup Wizard).
+4. Keys and constraints: key field, primary, composite, foreign, unique/alternate; PK vs FK table;
+   NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT (+ Access validation rule, required, input mask,
+   field size, default value) - these feed CREATE TABLE later.
+5. Relations: conditions, 1:1, 1:M, M:1, M:M with junction table, degree, E-R diagram (Mahbubur).
+6. DBMS and RDBMS: functions, characteristics (ACID), uses, types (client-server, distributed, web-enabled),
+   relational vs NoSQL, software list; Access objects (table, query, form, report, macro, module) briefly.
+7. SQL: history (Codd 1970, SEQUEL, IBM 1974, commercial 1979), working figure, declarative vs general
+   languages, DDL/DML/DCL/TCL tree.
+8. SQL pieces: operators (arithmetic, comparison, logical, BETWEEN, IN, LIKE % _, IS NULL, concatenation),
+   expression, literal.
+9. Tools: SQLite + DB Browser: install as ~6 steps, menus as one table, create-table dialog (NN/PK/AI/U)
+   as a drawn vector figure.
+10. DDL built up: CREATE DATABASE/USE -> CREATE TABLE in steps (column, type, constraint, composite PK, FK)
+    -> CREATE TABLE AS SELECT -> ALTER (ADD, MODIFY, DROP, RENAME) -> DROP -> TRUNCATE.
+11. DML built up: INSERT (one row, column list, many rows); SELECT one clause at a time: * -> columns ->
+    expressions -> WHERE (=, AND/OR/NOT, BETWEEN, IN, LIKE, IS NULL) -> ORDER BY -> SUM/AVG/COUNT/MAX/MIN ->
+    GROUP BY -> HAVING -> full clause order; UPDATE, DELETE; JOIN (WHERE a.ID = b.ID, and INNER JOIN ON).
+12. Sorting and indexing: ideas, CREATE INDEX, difference table, pros/cons (Mahbubur).
+13. Security: CIA goals, components, importance; GRANT/REVOKE, COMMIT/ROLLBACK/SAVEPOINT syntax.
+14. Encryption: plaintext, ciphertext, key, algorithm; Caesar worked (ADNAN JAAMI -> DGQDQ MDDPL, shift 3;
+    AZAD -> BABE, shift 1); symmetric vs asymmetric figures + table; DES, 3DES, AES, IDEA, RSA, ECC.
+15. Corporate and government databases: features, need, Bangladesh examples, data warehouse/lake.
+16. Query practice: the textbook CQ tables (patient, employee, product/inventory, student/result, routine)
+    as SQL exercises, each with its real result.
+Estimate 35-45 pages.
+
+Boxes (new ones belong to the template family, style/ictboxes.tex):
+- SQL syntax box (slate, like the C/HTML syntax boxes): general form left (placeholders italic, coloured),
+  one short line per clause right.
+- Syntax build-up box (new, slate variant): one statement grows in steps (SELECT -> + WHERE -> + ORDER BY ...),
+  each step the full statement with only the new clause highlighted, plus one line on what it changes.
+- Query box = the amber Program box: question -> [SQL | Result]; INSERT/UPDATE/DELETE show table before ->
+  table after.
+- Data table: how a database table looks (shaded header, row numbers, key tags PK/FK in the header, like DB
+  Browser's grid); wmctable stays for notes tables.
+- Relation figures: SVG table cards with key icons and 1 / many line ends.
+
+Pipeline: `_tools/sql/NAME.sql` + `_tools/sql6.py`: run in real SQLite (Python sqlite3 3.43), write code and the
+real result grid to `Figures/ch6/gen/`. Syntax SQLite lacks (CREATE DATABASE, USE, MODIFY, TRUNCATE,
+`RENAME a TO b`, GRANT) is shown in the syntax box marked MySQL/Oracle, with the SQLite form run beside it.
+
+Textbook mistakes found (flag with \bookwrong / bookmistakes; confirm each with a real SQLite run first):
+1. CREATE DATABASE and USE do not exist in SQLite (a database is a file; DB Browser: New Database).
+2. Students_Information CREATE TABLE: comma before `)` (error); column `Group` is a reserved word (quote it);
+   `Number`, `Text(20)` are Access types.
+3. `RENAME Students_info TO Students` is not SQL: `ALTER TABLE ... RENAME TO ...` (MySQL: RENAME TABLE).
+4. `ALTER TABLE ... MODIFY` is not in SQLite; `memo(50)` is an Access type.
+5. "ADD command is used for adding new records": ADD adds a field (column).
+6. CREATE TABLE new (column list) AS SELECT: refused by SQLite.
+7. INSERT fills columns Section and Class_start_date that the table lacks; uses double quotes right after
+   saying strings take single quotes.
+8. Result table gives student 3015 roll 1; the Student table says roll 2.
+9. Operators: `\` "Unrivaled Share" = integer division; "Mod Reminder" = remainder; IS "used to set Null
+   value" = tests for NULL; `++` is not an SQL operator; "in SQL the concatenation operator is &": & is Access,
+   standard SQL/SQLite use ||.
+10. DML said to do "indexing and sorting": indexing is DDL (CREATE INDEX).
+11. "After a relation the primary key cannot be changed": overstated (ON UPDATE CASCADE).
+12. A loose sentence about a "128-bit block cipher" sits under RSA/ECC: it describes AES.
 
 ## Chapter 4 work list (done 2026-12-21; kept for the review)
 

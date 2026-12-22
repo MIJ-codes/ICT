@@ -113,9 +113,9 @@
  \begin{tikzpicture}
   \useasboundingbox (0,0) rectangle (#1,15pt);
   \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
-  \codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}{syntaxcolortitletext}{#3}
+  \codehead{partcolortabletleft}{partcolortabletright}{partcolorheadtop}{partcolorheadbottom}{partcolortitletext}{#3}
   % the rules lie outside the strip, as the rules of the listing frame under it do
-  \draw[htmlcodeframecolor, line width=.6pt] (-.3pt,-.3pt)--(-.3pt,15.3pt)--([xshift=.3pt]#1,15.3pt)--([xshift=.3pt]#1,-.3pt);
+  \draw[partcolorframe, line width=.6pt] (-.3pt,-.3pt)--(-.3pt,15.3pt)--([xshift=.3pt]#1,15.3pt)--([xshift=.3pt]#1,-.3pt);
  \end{tikzpicture}}
 % =====================================================================================
 % Syntax box: the Theorem / Summary family with its own slate plaque.

@@ -130,3 +130,14 @@
 \definecolor{syntaxcolorbreakleft}{HTML}{406793} % Left trim stop where the box continues.
 \definecolor{syntaxcolorbreakright}{HTML}{D1DDEB} % Right trim stop where the box continues.
 \definecolor{syntaxcolorbreakmid}{HTML}{C2D2E4} % Middle trim stop where the box continues.
+
+% Parts inside a Program box (Algorithm, Flowchart, code, Output, browser): the Program box's amber, so they read
+% as parts of the program and never look like a Syntax box (slate). Light fills only: printing must not cost ink.
+\colorlet{partcolortabletleft}{programcolortabletleft}   % dark tablet behind the part's name
+\colorlet{partcolortabletright}{programcolortabletright}
+\colorlet{partcolorheadtop}{programcolorheadtop}         % header strip
+\colorlet{partcolorheadbottom}{programcolorheadbottom}
+\colorlet{partcolortitletext}{programcolortitletext}     % file name in the strip
+\definecolor{partcolorframe}{HTML}{9C6B45}               % frame of every part
+\definecolor{partcolorcodebg}{HTML}{FFFBF6}              % behind code
+\definecolor{partcoloroutbg}{HTML}{FAF7F3}               % behind a program's output (light: no black terminal)

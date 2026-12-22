@@ -30,7 +30,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   `\htmlblocktitle` (swirly arrow) titles. Program box (amber, like Example), syntax box (slate, like Theorem),
   framed code / output / browser boxes with one slim slate header.
 - **One program box for every language** (HTML, C, later SQL): the amber Program box holds framed parts, each
-  with the same slim header, the header exactly as wide as its body (`style/ictgrid.tex`): Algorithm, Flowchart,
+  with the same slim amber header (part colours `partcolor*` in style/ictcolors.tex: amber so they never look like
+  the slate Syntax box; light fills only, the C output is light too, not a black terminal, to save ink), the header exactly as wide as its body (`style/ictgrid.tex`): Algorithm, Flowchart,
   code, Output (terminal for C, browser window for HTML). Two parts side by side have the same width; parts in
   one row get the same height. The Example box is not used for code.
 - **Box headers:** the title is in the header line (Program, Example, Q&A, Syntax), not a line in the body;
@@ -115,7 +116,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
    After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
-6. Chapter 6 (Database) is written only after Miad approves the new Chapters 4 and 5.
+6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); sample of the new boxes first, then the chapter.
 
 ## Lessons (one line each, with the date)
 

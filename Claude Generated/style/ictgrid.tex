@@ -22,11 +22,11 @@
 % ---- the frame of every part: slate frame, header strip as wide as the body ------------------------------
 % #1 label in the dark tablet, #2 file name after it (may be empty)
 \tcbset{ictpart/.style 2 args={enhanced, unbreakable, sharp corners, boxrule=0.6pt, boxsep=0pt,
-  colframe=htmlcodeframecolor, title={\footnotesize\strut}, toptitle=2.5pt, bottomtitle=2.5pt, titlerule=0pt,
+  colframe=partcolorframe, title={\footnotesize\strut}, toptitle=2.5pt, bottomtitle=2.5pt, titlerule=0pt,
   opacitybacktitle=0, before skip=0pt, after skip=0pt, left=7pt, right=7pt, top=6pt, bottom=6pt,
   code={\sbox{\codelab}{\color{white}\footnotesize\bfseries #1}\codelabw=\dimexpr\wd\codelab+12pt\relax},
-  overlay={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}%
-   {syntaxcolortitletext}{#2}}}}
+  overlay={\codehead{partcolortabletleft}{partcolortabletright}{partcolorheadtop}{partcolorheadbottom}%
+   {partcolortitletext}{#2}}}}
 
 \newcommand{\partalg}[3]{%
  \begin{tcolorbox}[ictpart={Algorithm}{}, width=#1, colback=white, #2]
@@ -37,22 +37,21 @@
   \centering\adjustbox{max width=\linewidth}{#3}\par
  \end{tcolorbox}}
 \newcommand{\partcode}[6]{%
- \begin{tcolorbox}[ictpart={#3}{#6}, width=#1, colback=htmlcodebackgroundcolor, left=0pt, right=3pt, top=3pt, bottom=3pt, #2]
+ \begin{tcolorbox}[ictpart={#3}{#6}, width=#1, colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt, #2]
   \lstinputlisting[style=#5, frame=none, backgroundcolor={}, xleftmargin=6mm, framexleftmargin=0pt, xrightmargin=0pt,
    aboveskip=0pt, belowskip=0pt]{#4}%
  \end{tcolorbox}}
 \newcommand{\partout}[3]{%
- \begin{tcolorbox}[ictpart={Output}{}, width=#1, colback=c5termbg, colframe=black!80, #2,
-   overlay={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{black!62}{black!80}{white}{}}]
+ \begin{tcolorbox}[ictpart={Output}{}, width=#1, colback=partcoloroutbg, #2]
   \lstinputlisting[style=c5out]{#3}%
  \end{tcolorbox}}
 \newcommand{\partweb}[4]{%
  \begin{tcolorbox}[ictpart={}{}, width=#1, colback=white, #2,
    overlay={%
-   \shade[top color=syntaxcolorheadtop,bottom color=syntaxcolorheadbottom] (title.south west) rectangle (title.north east);
-   \node[anchor=west,inner sep=0pt,text=syntaxcolortitletext] at ([xshift=7pt]title.west)
+   \shade[top color=partcolorheadtop,bottom color=partcolorheadbottom] (title.south west) rectangle (title.north east);
+   \node[anchor=west,inner sep=0pt,text=partcolortitletext] at ([xshift=7pt]title.west)
     {\footnotesize$\leftarrow\;\rightarrow\;\circlearrowright$};
-   \draw[fill=white,draw=syntaxcolortitletext!40,rounded corners=4pt,line width=.4pt]
+   \draw[fill=white,draw=partcolortitletext!40,rounded corners=4pt,line width=.4pt]
     ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
    \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #3};}]
   \begingroup\edef\ictx{\endgroup\noexpand\includegraphics[width=\noexpand\linewidth,\ictwebgopt]}\ictx{#4}%
@@ -63,8 +62,8 @@
 % The listing frame has no top rule and starts right under the strip (no line skip in between).
 \newcommand{\partcodeflow}[4]{%
  \par\noindent\ictpw=\linewidth\codestrip{\ictpw}{#1}{#4}\par\nopagebreak\nointerlineskip
- \lstinputlisting[style=#3, frame=lrb, framerule=0.6pt, framesep=0pt, rulecolor=\color{htmlcodeframecolor},
-  backgroundcolor=\color{htmlcodebackgroundcolor}, xleftmargin=6mm, framexleftmargin=6mm,
+ \lstinputlisting[style=#3, frame=lrb, framerule=0.6pt, framesep=0pt, rulecolor=\color{partcolorframe},
+  backgroundcolor=\color{partcolorcodebg}, xleftmargin=6mm, framexleftmargin=6mm,
   xrightmargin=3pt, framexrightmargin=3pt, framextopmargin=3pt, framexbottommargin=3pt,
   aboveskip=0pt, belowskip=0pt]{#2}\par}
 
@@ -191,7 +190,7 @@
 \newcommand{\ictpiecebox}[6]{%
  \begin{tcolorbox}[ictpart={#3}{#4}, width=#1, #6, #2]\copy#5\end{tcolorbox}}
 \tcbset{ictalgpiece/.style={colback=white},
- ictcodepiece/.style={colback=htmlcodebackgroundcolor, left=0pt, right=3pt, top=3pt, bottom=3pt}}
+ ictcodepiece/.style={colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt}}
 \newcommand{\ictsplitprog}[3]{%
  \ictcol=\dimexpr(\linewidth-\ictcolgap)/2\relax
  \splittopskip=\ht\strutbox \vbadness=10000 \vfuzz=\maxdimen
