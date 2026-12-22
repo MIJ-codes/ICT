@@ -7,8 +7,9 @@
 %   \begin{sqlsyntax}[code width]{statement}{\item note ...} code \end{sqlsyntax}   general form | notes
 %   \begin{sqlsyntaxonly}{statement} code \end{sqlsyntaxonly}
 %       in a syntax box @name@ is a placeholder (italic) and [ ... ] an optional part (grey brackets)
-%   \sqlex{q_NAME}{title}{question}     one command in the amber Command box: [SQL | Result] or SQL, Result;
-%                                       a command that changes a table: SQL, then [Before | After] or one under the other
+%   \sqlex{q_NAME}{title}{question}     one command in the amber Command box: [SQL | Result] (halves, or the code as
+%                                       wide as it needs and the table the rest) or SQL, Result; a command that changes
+%                                       a table: SQL, then [Before | After] (one size smaller if needed) or one under the other
 %   \sqlsteps{b_NAME}{title}{question}  one statement grown step by step in one Command box: every step is
 %                                       numbered, says what is new, and has its SQL (new part marked) and real Result
 %
@@ -115,7 +116,9 @@
 % sizes
 \newdimen\dbrowh \newdimen\dbrowd \newdimen\dbpad \newdimen\dbrule \newdimen\dbpitch
 \newcount\dbn \newcount\dbi \newcount\dbrows
-\newcommand{\dbsize}{\sffamily\small\dbrowh=1.08em\relax\dbrowd=.48em\relax\dbpad=5pt\relax\dbrule=.5pt\relax
+\newif\ifdbcompact   % Before | After side by side: one size smaller, closer columns (Miad chose this, 2026-12-22)
+\newcommand{\dbsize}{\sffamily\ifdbcompact\footnotesize\dbpad=3pt\relax\else\small\dbpad=5pt\relax\fi
+ \dbrowh=1.08em\relax\dbrowd=.48em\relax\dbrule=.5pt\relax
  \dbpitch=\dimexpr\dbrowh+\dbrowd+\dbrule\relax}
 % column widths: \dbw0 (row numbers) ... \dbw16; alignments \dbA1 ...
 \@tempcnta=0
@@ -163,9 +166,9 @@
  \medskip}
 
 % \dbrelation{Parent}{Child}: rel_Parent_Child.tex (sql6.py) calls \dbrelfig. The two tables side by side, the
-% table's name above each; every child row has a line to its parent row, both in the same colour.
+% table's name above each; each parent row has one line to a bracket over its child rows, all in one colour.
 \newbox\dbP \newbox\dbC \newdimen\dbgap \newdimen\dbwp
-\newdimen\dbxa \newdimen\dbxm \newdimen\dbxb \newdimen\dbxc \newdimen\dbya \newdimen\dbyb
+\newdimen\dbxa \newdimen\dbxm \newdimen\dbxb \newdimen\dbxc \newdimen\dbya \newdimen\dbyb \newdimen\dbyt \newdimen\dbym \newdimen\dbxj \newdimen\dbxk
 \newcommand{\dbrelation}[2]{\par\medskip\begin{center}\input{Figures/ch6/gen/rel_#1_#2.tex}\end{center}\medskip}
 \newcommand{\dbrelfig}[5]{\begingroup\dbsize
  \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}%
@@ -174,14 +177,19 @@
  \dbgap=\dimexpr\linewidth-\wd\dbP-\wd\dbC\relax
  \ifdim\dbgap>3.2cm \dbgap=3.2cm\fi
  \dbxa=\dimexpr\dbwp+2pt\relax \dbxm=\dimexpr\dbwp+.5\dbgap\relax \dbxb=\dimexpr\dbwp+\dbgap-2pt\relax
- \dbxc=\dimexpr\dbwp+\dbgap\relax
+ \dbxc=\dimexpr\dbwp+\dbgap\relax \dbxj=\dimexpr\dbxc-7pt\relax \dbxk=\dimexpr\dbxc-2pt\relax
  % the middle of row ##1 (the header is row 0): below the top rule and ##1 rows
  \def\dbrowy##1##2{##2=-\dimexpr\dbrule+##1\dbpitch+(\dbrowh+\dbrowd)/2\relax}%
- \def\dblink##1##2##3{\dbrowy{##1}\dbya\dbrowy{##2}\dbyb
-  \draw[dbline##3, line width=1.1pt] (\the\dbxa,\the\dbya)
-   .. controls (\the\dbxm,\the\dbya) and (\the\dbxm,\the\dbyb) .. (\the\dbxb,\the\dbyb);
-  \fill[dbline##3] (\the\dbxa,\the\dbya) circle (2pt);
-  \fill[dbline##3] (\the\dbxb,\the\dbyb) circle (2pt);}%
+ % \dbgroup{parent row}{first child row}{last child row}{colour}: one line from the parent row to a bracket
+ % that holds all its child rows (they stand together: sql6.py sorts them in parent order)
+ \def\dbgroup##1##2##3##4{\dbrowy{##1}\dbya
+  \dbyt=-\dimexpr\dbrule+##2\dbpitch-1pt\relax \dbyb=-\dimexpr\dbrule+##3\dbpitch+\dbrowh+\dbrowd-1pt\relax
+  \dbym=\dimexpr(\dbyt+\dbyb)/2\relax
+  \draw[dbline##4, line width=1.1pt, line cap=round, line join=round]
+   (\the\dbxk,\the\dbyt)--(\the\dbxj,\the\dbyt)--(\the\dbxj,\the\dbyb)--(\the\dbxk,\the\dbyb);
+  \draw[dbline##4, line width=1.1pt] (\the\dbxa,\the\dbya)
+   .. controls (\the\dbxm,\the\dbya) and (\the\dbxm,\the\dbym) .. (\the\dbxj,\the\dbym);
+  \fill[dbline##4] (\the\dbxa,\the\dbya) circle (2.2pt);}%
  \begin{tikzpicture}
   \node[anchor=north west,inner sep=0pt] at (0,0) {\copy\dbP};
   \node[anchor=north west,inner sep=0pt] at (\the\dbxc,0) {\copy\dbC};
@@ -226,6 +234,20 @@
 \newcommand{\sqlfitshalf}[1]{\setbox\z@\dbgridbox{#1}%
  \ifdim\wd\z@<\dimexpr\ictcol-10pt\relax\sqlhalftrue\else\sqlhalffalse\fi}
 
+% two parts side by side with different widths: #1 the first part's width, #2 #3 the parts (as for \ictrow);
+% the second part gets the rest of the line; the shorter part is stretched to the same height
+\newdimen\sqlwA \newdimen\sqlwB
+\newcommand{\sqlrowflex}[3]{%
+ \sqlwA=#1\relax \sqlwB=\dimexpr\linewidth-\ictcolgap-\sqlwA\relax
+ \sbox{\ictPa}{#2{\sqlwA}{}}\sbox{\ictPb}{#3{\sqlwB}{}}%
+ \ictHa=\icth{\ictPa}\ictHb=\icth{\ictPb}\ictHc=\ictHa \ifdim\ictHb>\ictHc \ictHc=\ictHb\fi
+ \par\noindent
+ \begin{minipage}[t]{\sqlwA}\vspace{0pt}\ifdim\ictHa<\ictHc #2{\sqlwA}{height=\ictHc}\else\usebox{\ictPa}\fi\par\end{minipage}\hfill
+ \begin{minipage}[t]{\sqlwB}\vspace{0pt}\ifdim\ictHb<\ictHc #3{\sqlwB}{height=\ictHc}\else\usebox{\ictPb}\fi\par\end{minipage}\par\kern0pt}
+% the width a code part needs: its widest line, the frame and padding, and a little room
+\newcommand{\sqlcodewidth}[1]{\setbox\z@\vbox{\let\sqlL\sqlLplain\input{Figures/ch6/gen/#1_code.tex}}%
+ \sqlwA=\dimexpr\wd\z@+16pt\relax}
+
 % ---- planning: where the page will end ----------------------------------------------------------------
 % A box is typeset before it is split into pages, so the page cannot be measured inside it. Before the box
 % starts, \sqly = the room left on this page for its contents; every block is measured and \sqlspend takes its
@@ -269,10 +291,20 @@
  \ifnum#1>0 \ictmeasure{\ictB}{\ictW}{\sqlsteptitle{#1}{#2}\vspace{3pt}}\sqlspend{\icth{\ictB}}\fi
  \sqlfitshalf{Figures/ch6/gen/#3_res.tex}%
  \def\sqllay{stack}%
+ % [SQL | Result] in two halves; or, when the code is short and the table wide, the code as wide as it needs
+ % and the table the rest (as a tall flowchart takes the height in a C program box, a wide table takes the width)
  \ifsqlhalf\ifnum#5<40
   \ictmeasure{\ictC}{\ictW}{\ictrow\sqlpC\sqlpD}%
   \ifdim\icth{\ictC}<\sqly \def\sqllay{pair}\sqlspend{\icth{\ictC}}\fi
  \fi\fi
+ \ifx\sqllay\sqlstackword
+  \sqlcodewidth{#3}\setbox\z@\dbgridbox{Figures/ch6/gen/#3_res.tex}%
+  \ifdim\dimexpr\wd\z@+12pt+\sqlwA+\ictcolgap\relax<\ictW
+   \ictmeasure{\ictC}{\ictW}{\sqlrowflex{\sqlwA}\sqlpC\sqlpD}%
+   \ifdim\icth{\ictC}<\sqly \def\sqllay{flex}\sqlspend{\icth{\ictC}}%
+    \expandafter\edef\csname sqlw\number#1\endcsname{\the\sqlwA}\fi
+  \fi
+ \fi
  \ifx\sqllay\sqlstackword
   \ictmeasure{\ictC}{\ictW}{\sqlcodeflow{#3}\vspace{\ictpartgap}\sqlgridflow{Result}{#4}{Figures/ch6/gen/#3_res.tex}}%
   \sqlspend{\icth{\ictC}}\fi
@@ -283,7 +315,12 @@
  \expandafter\ifx\csname sqllay\number#1\endcsname\sqlstackword
   \sqlcodeflow{#3}\penalty\z@\vspace{\ictpartgap}%
   \sqlgridflow{Result}{#4}{Figures/ch6/gen/#3_res.tex}%
- \else\nointerlineskip\ictrow\sqlpC\sqlpD\par\penalty\z@\fi}
+ \else\nointerlineskip
+  \expandafter\ifx\csname sqllay\number#1\endcsname\sqlflexword
+   \sqlrowflex{\csname sqlw\number#1\endcsname}\sqlpC\sqlpD
+  \else\ictrow\sqlpC\sqlpD\fi
+  \par\penalty\z@\fi}
+\def\sqlflexword{flex}
 
 \newcommand{\sqlQ}{}\newcommand{\sqlT}{}
 \newcommand{\sqlex}[3]{\renewcommand{\sqlT}{#2}\renewcommand{\sqlQ}{#3}\input{Figures/ch6/gen/#1.tex}}
@@ -307,13 +344,18 @@
   \def\sqlpA##1##2{\sqlgridhalf{##1}{##2}{Before}{#5}{Figures/ch6/gen/#2_before.tex}}%
   \def\sqlpB##1##2{\sqlgridhalf{##1}{##2}{After}{#3}{Figures/ch6/gen/#2_after.tex}}%
   \ictmeasure{\ictB}{\ictW}{\sqlcodeflow{#2}\vspace{\ictpartgap}}\sqlspend{\icth{\ictB}}%
-  \sqlfitshalf{Figures/ch6/gen/#2_after.tex}%
-  \ifsqlhalf\ictmeasure{\ictC}{\ictW}{\ictrow\sqlpA\sqlpB}\ifdim\icth{\ictC}<\sqly\else\sqlhalffalse\fi\fi
+  % Before | After side by side (students compare them): at the normal size if they fit, else one size smaller;
+  % one under the other only when even that does not fit
+  \global\dbcompactfalse\sqlfitshalf{Figures/ch6/gen/#2_after.tex}%
+  \ifsqlhalf\else\global\dbcompacttrue\sqlfitshalf{Figures/ch6/gen/#2_after.tex}\fi
+  % (the pair is kept even when the page has no room left for it: it then starts the next page; comparing
+  % the two tables matters more here than the space)
+  \ifsqlhalf\else\global\dbcompactfalse\fi
   \begin{commandbox}[\sqlT]%
   \sqlQ\par\nopagebreak\medskip
   \sqlcodeflow{#2}\penalty\z@\vspace{\ictpartgap}%
   \ifsqlhalf\nointerlineskip\ictrow\sqlpA\sqlpB\par
   \else\sqlgridflow{Before}{#5}{Figures/ch6/gen/#2_before.tex}\penalty\z@\vspace{\ictpartgap}%
    \sqlgridflow{After}{#3}{Figures/ch6/gen/#2_after.tex}\fi
-  \end{commandbox}}}
+  \end{commandbox}\global\dbcompactfalse}}
 \makeatother

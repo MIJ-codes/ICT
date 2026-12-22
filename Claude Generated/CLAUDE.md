@@ -34,6 +34,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   the slate Syntax box; light fills only, the C output is light too, not a black terminal, to save ink), the header exactly as wide as its body (`style/ictgrid.tex`): Algorithm, Flowchart,
   code, Output (terminal for C, browser window for HTML). Two parts side by side have the same width; parts in
   one row get the same height. The Example box is not used for code.
+- **Alert box across a page break:** every part has its shield, centred at the tip of its ribbon's arrow
+  (`alertbox` redefined in style/ictboxes.tex; the template draws it only on the first part, near the top).
 - **Box headers:** the title is in the header line (Program, Example, Q&A, Syntax), not a line in the body;
   the Program number is centred in its tablet.
 - **Textbook mistakes:** `\bookwrong{says}{correct}`; several in one place go into one box
@@ -114,16 +116,20 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   example (Student, Result, textbook rows); each example `_tools/sql/q_NAME.sql` starts from it, fresh
   (`-- @show: Table` = the command changes that table: Before and After grids). `python _tools/sql6.py [names]`
   writes everything to `Figures/ch6/gen/`. Styles: `style/ictsql.tex`. Sample: `Sample_Ch6_Boxes.tex`.
-- Miad (2026-12-22): **everything breaks across pages, no blank space**; tables at full size (side by side only
-  when they fit at that size, else one under the other); students must see every change inside the table.
+- Miad (2026-12-22): **everything breaks across pages, no blank space**; tables at full size; students must see
+  every change inside the table. Before | After always side by side (one size smaller when needed, Miad chose it).
 - `\dbtable{Student}`: a table, DB Browser look (grey row numbers, PK/FK tags, numbers right, text left), slate header.
 - Relations: `\dbrelation{Student}{Result}`: the **real tables** side by side, each parent row and its child rows
-  in one colour with a line between (made from the foreign key). Miad rejected table cards (no data in them).
+  in one colour; the child rows are sorted in parent order so one line and one bracket join each parent to its
+  rows and no lines cross (made from the foreign key). Miad rejected table cards and crossing lines.
 - `\begin{sqlsyntax}[code width]{statement}{\item notes} code \end{sqlsyntax}` (or `sqlsyntaxonly`):
   the same syntax box as Ch4/Ch5; `@name@` = placeholder, `[ ]` = optional. Only general forms go in it.
 - **Command box** (the amber Program box, the word "Command": the textbook's word for any SQL statement, DDL or DML):
-  `\sqlex{q_NAME}{title}{question}`: [SQL | Result] when code lines are under 40 characters, the grid fits half and
-  the page has room; else SQL, then Result, full width. A change: SQL, then [Before | After] or one under the other
+  `\sqlex{q_NAME}{title}{question}`: [SQL | Result] in halves when code lines are under 40 characters and the grid
+  fits half; else, when a short code and a wide table fit, the code as wide as it needs and the table the rest
+  (`\sqlrowflex`: width flexes as heights do in a C box); else SQL, then Result, full width. A pair only where the
+  page has room. A change: SQL, then [Before | After] side by side (normal size, else one size smaller,
+  `\dbcompacttrue`); one under the other only if even that is too wide
   (new row green with +, changed cell bold on yellow, deleted row red with a cross).
   `\sqlsteps{b_NAME}{title}{question}`: one statement built step by step in ONE Command box (`-- @step: note`,
   then the whole statement, `[[...]]` = the new part, highlighted); every step has its own real Result.

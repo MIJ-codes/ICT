@@ -14,7 +14,8 @@
 #   NAME_res.tex, or NAME_before.tex + NAME_after.tex (\dbgrid tables),
 #   b_NAME.tex (\sqlstepdo lines; every step has its own b_NAME_sN_code.tex and _res.tex),
 #   tab_TABLE.tex (every table of school.db as it starts, for \dbtable),
-#   rel_PARENT_CHILD.tex (both tables side by side, each parent row and its child rows in one colour).
+#   rel_PARENT_CHILD.tex (both tables side by side, the child rows in parent order, each parent row and its
+#   child rows in one colour, joined by one line and a bracket).
 import sqlite3, re, os, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -227,9 +228,16 @@ def tables():
                 if any(c[ci] == r[pi] for c in crows):
                     colour_of[r[pi]] = LINKS[len(colour_of) % len(LINKS)]
                 pst.append(colour_of.get(r[pi], ''))
+            # the child rows in the order of their parent rows (stable): each parent's rows stand together, so
+            # one bracket covers them and no two lines cross
+            pos = {r[pi]: k for k, r in enumerate(prows)}
+            crows = sorted(crows, key=lambda c: pos.get(c[ci], len(prows)))
             cst = [colour_of.get(c[ci], '') for c in crows]
-            links = ''.join(f'\\dblink{{{pi_ + 1}}}{{{j + 1}}}{{{colour_of[c[ci]]}}}'
-                            for j, c in enumerate(crows) for pi_, r in enumerate(prows) if r[pi] == c[ci])
+            links = ''
+            for k, r in enumerate(prows):
+                js = [j for j, c in enumerate(crows) if c[ci] == r[pi]]
+                if js:
+                    links += f'\\dbgroup{{{k + 1}}}{{{js[0] + 1}}}{{{js[-1] + 1}}}{{{colour_of[r[pi]]}}}'
             write(f'rel_{parent}_{child}.tex',
                   f'\\dbrelfig{{{parent}}}{{{child}}}{{%\n' + grid(pcols, prows, ppk, pfk, pst) + '}{%\n'
                   + grid(ccols, crows, pk, fk, cst) + '}{' + links + '}\n')

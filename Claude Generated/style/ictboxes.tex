@@ -197,6 +197,20 @@
  before upper={\global\ictsynx=0pt}}
 
 % =====================================================================================
+% Alert box across a page break: the template draws the shield only on the first part, near its top. Here every
+% part has its shield, in the middle of its own ribbon, at the tip of the ribbon's arrow (frame.west), as in an
+% unbroken box. (The template's own file is left as it is.)
+% =====================================================================================
+\renewenvironment{alertbox}[1][]{%
+ \MSColours{warningcolor}\def\MiadPlainTopic{#1}%
+ \begin{tcolorbox}[enhanced,breakable,pad at break*=10pt,sharp corners,frame hidden,
+ notitle,boxrule=0pt,boxsep=0pt,width=\linewidth,independentboxfill=warningcolor,
+ MGsurface=warningcolor,coltext=warningcolorbody,miadalertlayout,
+ before upper={\miadboxanchor{miadalert}{\MiadPlainTopic}\ifstrempty{#1}{}{\textcolor{warningcolorleadtext}{\miadalertleadstyle{#1}}\enspace}},
+ overlay={\MSAlertRail\MSPin{alert-shield}{14pt}{([xshift=13pt]frame.west)}\MiadTopEdge{warningcolor}\MSAlertEnd}]%
+}{\end{tcolorbox}}
+
+% =====================================================================================
 % Textbook mistakes: one alert box for all mistakes of one place.
 % =====================================================================================
 \newenvironment{bookmistakes}{\begin{alertbox}[Textbook mistake:]\begin{itemize}}{\end{itemize}\end{alertbox}}
