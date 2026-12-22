@@ -27,9 +27,22 @@ constraints; indexing and sorting in their own place). Query practice: yes. Samp
 One running example, `school.db`: the textbook's Student table (9001 Aminul, 6005 Saiful, 10012 Mostafa,
 3015 Fatema, 6054 Sayeda) and its Result table; theory, keys, relation figures, SQL all use the same rows.
 
+Third source (2026-12-22): `../Sources/ICT C6 Slide.pdf`, a teacher's 55-slide class presentation (Bangla/English,
+scanned). Lecture support only: it may add emphasis or an example, never remove a textbook topic (CLAUDE.md rule).
+It adds: data hierarchy (bit > character > field > record > file > database, levels 0-5; pyramid figure); types of
+data tree (Numeric: integer, floating point; Boolean: true, false; Non-numeric: character, string, object); data vs
+information 6-row table and the marked table example; "data" = plural of Latin datum, data + base; Elmasri &
+Navathe definitions of database and DBMS; uses of databases (education, telecom, banking, airlines, statistics,
+HR); 10 DBMS functions; query types (Select, Parameter, Crosstab, Unmatched, Action: Append, Update, Delete,
+Make-table); query languages QUEL, QBE, SQL; relation conditions (common field, a primary key, same name/type/size);
+Teacher/Course/Class_Routine tables for 1:1, 1:M, M:1, M:M (also in the textbook, pp. 596-597); encryption
+methods Caesar, DES, IDEA. The slide repeats the textbook's SQL mistakes (RENAME, MODIFY, Access types, double
+quotes) and adds its own typos (SELTCT, ORDERED BY): those are not copied anywhere.
+
 Order:
 1. Why a database: college story, 5 problems with paper, what a DBMS does (store/retrieve/update/delete);
-   data vs information; memory and files (short).
+   data (datum) vs information (table + marked example), types of data tree, data hierarchy pyramid;
+   memory and files (short); database definition, uses of databases.
 2. The table: one labelled figure (header/body; field = column = attribute; record = row = entity; value;
    entity set). NULL vs 0 vs ''.
 3. Data types: SQLite (TEXT, INTEGER, REAL, BLOB, NULL) + Access column (Memo, Currency, OLE, Date 8 bytes,
