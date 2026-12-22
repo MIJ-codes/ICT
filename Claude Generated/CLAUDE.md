@@ -108,6 +108,24 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   (code | short notes; `a|b` in a syntax box means a or b) or `htmlsyntaxonly`. One before each tag's examples.
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
 
+## SQL (Chapter 6)
+
+- Every table and result is a **real SQLite run** (Python sqlite3 3.43): `_tools/sql/school.sql` is the running
+  example (Student, Result, textbook rows); each example `_tools/sql/q_NAME.sql` starts from it, fresh
+  (`-- @show: Table` = the statement changes that table: Before and After grids). `python _tools/sql6.py [names]`
+  writes code, grids and `tab_TABLE.tex` (every table as it starts) to `Figures/ch6/gen/`. Styles: `style/ictsql.tex`.
+- `\dbtable{Student}`: a table, DB Browser look (grey row numbers, PK/FK tags, numbers right, text left), slate header.
+- `\begin{sqlsyntax}[code width]{statement}{\item notes} code \end{sqlsyntax}` (or `sqlsyntaxonly`):
+  `@name@` = placeholder, `[ ]` = optional.
+- `\sqlbuild{b_NAME}{title}`: build-up box (slate, plaque "Build-up"): `-- @step: note` then the whole statement,
+  `[[...]]` = the new part (highlighted); each step shows the real row count.
+- `\sqlex{q_NAME}{title}{question}`: Query box (the amber Program box, the word "Query"): [SQL | Result] when the
+  code lines are under 40 characters and the grid fits half (compact size if needed), else stacked; a change shows
+  the SQL, then [Before | After] (new row green, changed cell bold on yellow, deleted row red with a cross).
+  A box whose first block does not fit the room left moves to the next page (`\sqlmove`; `\ictneed` cannot move a
+  box whose first part is a breakable listing).
+- Relation figures: `_tools/ch6_figs.py` (table cards, key icons, 1 / many line ends). Sample: `Sample_Ch6_Boxes.tex`.
+
 ## Behaviour
 
 1. Do the work; short replies; real page counts; never say "verified" without checking.
@@ -116,7 +134,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
    After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
-6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); sample of the new boxes first, then the chapter.
+6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); box sample `Sample_Ch6_Boxes.tex` made 2026-12-22,
+   waiting for Miad's approval; then the chapter.
 
 ## Lessons (one line each, with the date)
 
@@ -141,5 +160,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-22: never `\newlength` for a measuring register: after `\len=<value>` TeX looks on for `plus` and expands
   an `\ifdim` on the next line before storing the value (it tested the previous box's value; the HTML cut and
   several layout choices were decided wrongly). Use `\newdimen` (style/ictboxes.tex, ictgrid.tex, ict.tex).
+- 2026-12-22: `\ictneed` moves only a box whose first block is unbreakable; a box that starts with a breakable
+  listing starts on the page anyway (SQL boxes use `\sqlmove`). listings `moredelim`/`literate` break inside
+  tcolorbox `listing options`: put them in an `\lstdefinestyle`.
 - 2026-12-22: a breakable box whose first row does not fit moves whole: a split's first piece leaves 20pt to
   spare (a two-line title makes the header taller).

@@ -1,0 +1,58 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Sample for Miad: the new boxes of Chapter 6 (for approval). Every table and result is a real SQLite run
+% (_tools/sql6.py, _tools/sql/*.sql); the relation figure is _tools/ch6_figs.py.
+\setcounter{chapter}{6}\setcounter{figure}{0}
+\section*{Sample: the new boxes of Chapter 6}
+
+\subsection*{1. A database table (new: data table, like DB Browser's grid)}
+\begin{itemize}
+\item \textbf{Table:} rows and columns. \textbf{Field} = column, \textbf{record} = row.
+\item Grey numbers at the left are row numbers (DB Browser shows them); they are not data.
+\item \dbpk\ = primary key: no two rows have the same value. Numbers stand right, text left.
+\end{itemize}
+\dbtable{Student}
+
+\subsection*{2. Two tables in a relation (new: table cards)}
+\begin{itemize}
+\item \texttt{Result.ID} is a \textbf{foreign key}: every value in it must be an \texttt{ID} in \texttt{Student}.
+\item One student (one \texttt{ID}) can have many marks: a \textbf{one-to-many} (1\,:\,M) relation.
+\end{itemize}
+\FigMid{.86}{Figures/ch6/01_student_result.pdf}{Student and Result: one student, many results.}
+
+\subsection*{3. The general form (SQL syntax box)}
+\begin{sqlsyntax}[.48]{SELECT}{%
+\item \texttt{SELECT}: the columns; \texttt{*} = all.
+\item \texttt{FROM}: the table.
+\item \texttt{WHERE}: which rows (a condition).
+\item \texttt{ORDER BY}: the order; \texttt{ASC} small to big (default), \texttt{DESC} big to small.
+\item \texttt{[ ]} = may be left out. The clauses always come in this order.}
+SELECT @column1@, @column2@, ...
+FROM @table@
+[WHERE @condition@]
+[ORDER BY @column@ [ASC|DESC]];
+\end{sqlsyntax}
+
+\subsection*{4. One clause at a time (new: build-up box)}
+\sqlbuild{b_select}{SELECT, built clause by clause}
+
+\subsection*{5. A query and its real result (Query box = the amber Program box)}
+\sqlex{q_class6}{Two conditions with AND}{Show the students of class 6 whose ID is above 6050.}
+
+\sqlex{q_join}{Reading two tables (join)}{Show each student's ID, roll and name with every subject and mark.}
+
+\subsection*{6. A statement that changes a table: Before and After}
+\sqlex{q_update_dob}{Change one value (UPDATE)}{Fatema's date of birth is wrong: make it 18/01/2012.}
+
+\sqlex{q_insert}{Add one record (INSERT)}{Add the student Tahmina Mridul: ID 9007, roll 5, class 9, born 21/12/2005.}
+
+\subsection*{7. Textbook mistakes, checked in SQLite first}
+\begin{bookmistakes}
+\mistake{the \texttt{Result} table gives student 3015 roll 1 and student 6054 roll 12 (Chemistry).}
+ {\texttt{Student} gives 3015 roll 2 and 6054 roll 8. The join above shows the \texttt{Student} roll
+ (\texttt{Student.Roll}), so its rolls are right.}
+\mistake{``In SQL the concatenation operator is \texttt{\&}.''}
+ {\texttt{\&} joins text in MS Access only. Standard SQL and SQLite use \texttt{||}:
+ \texttt{\textquotesingle Fatema\textquotesingle{} || \textquotesingle{} Raka\textquotesingle} gives \texttt{Fatema Raka}; in SQLite \texttt{\textquotesingle Fatema\textquotesingle{} \& \textquotesingle Raka\textquotesingle} gives \texttt{0}.}
+\end{bookmistakes}
+\end{document}

@@ -8,7 +8,7 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 | --- | --- | --- |
 | 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt (69 pages): vector browser outputs, drawn SVG pictures, HTML syntax boxes |
 | 5 C Programming | `Chapter5_C_Programming.tex` | rebuilt (85 pages): real gcc outputs, split program boxes |
-| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); next: a 3-4 page sample of the new boxes |
+| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); box sample `Sample_Ch6_Boxes.pdf` (4 pages) made, waiting for approval |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |
 
 ## Chapter 6 plan (Miad approved 2026-12-22)
@@ -85,7 +85,9 @@ Textbook mistakes found (flag with \bookwrong / bookmistakes; confirm each with 
 6. CREATE TABLE new (column list) AS SELECT: refused by SQLite.
 7. INSERT fills columns Section and Class_start_date that the table lacks; uses double quotes right after
    saying strings take single quotes.
-8. Result table gives student 3015 roll 1; the Student table says roll 2.
+   (9's & vs ||: confirmed in SQLite, q_concat: 'Fatema' & 'Raka' gives 0.)
+8. Result table gives student 3015 roll 1 and 6054 roll 12 (Chemistry); the Student table says 2 and 8
+   (confirmed in SQLite, q_rollcheck).
 9. Operators: `\` "Unrivaled Share" = integer division; "Mod Reminder" = remainder; IS "used to set Null
    value" = tests for NULL; `++` is not an SQL operator; "in SQL the concatenation operator is &": & is Access,
    standard SQL/SQLite use ||.

@@ -1,0 +1,3 @@
+SELECT *
+FROM Student
+WHERE Class = 6 AND ID > 6050;

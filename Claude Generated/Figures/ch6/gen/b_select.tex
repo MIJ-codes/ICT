@@ -1,0 +1,4 @@
+\sqlstep{1}{\sqlkw{SELECT}\ *\\\sqlkw{FROM}\ {Student};}{Every column (*) of every row.}{5 rows}
+\sqlstep{2}{\sqlkw{SELECT}\ \sqlnew{{Name},\ {Class},\ {Roll}}\\\sqlkw{FROM}\ {Student};}{Only the columns named, in that order.}{5 rows}
+\sqlstep{3}{\sqlkw{SELECT}\ {Name},\ {Class},\ {Roll}\\\sqlkw{FROM}\ {Student}\\\sqlnew{\sqlkw{WHERE}\ {Class}\ =\ 6};}{Only the rows where the condition is true.}{2 rows}
+\sqlstep{4}{\sqlkw{SELECT}\ {Name},\ {Class},\ {Roll}\\\sqlkw{FROM}\ {Student}\\\sqlkw{WHERE}\ {Class}\ =\ 6\\\sqlnew{\sqlkw{ORDER}\ \sqlkw{BY}\ {Roll}};}{The rows are sorted by Roll (ASC, small to big, is the default).}{2 rows}

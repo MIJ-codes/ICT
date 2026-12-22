@@ -1,0 +1,193 @@
+% ICT notes, Chapter 6 (Database): SQL code, database tables, SQL syntax and build-up boxes, query boxes.
+% Loaded by style/ict.tex after style/ictboxes.tex. Everything shown is made by _tools/sql6.py from a real
+% SQLite run (Figures/ch6/gen/).
+%
+%   \dbtable{Table}                  a table of school.db as it starts (tab_Table.tex), framed, slate header
+%   \begin{dbgrid}{rlr..} ...        the grid itself (written by sql6.py): \dbhead, \dbrow{n}{state}{cells}
+%   \begin{sqlsyntax}[code width]{statement}{\item note ...} code \end{sqlsyntax}   general form | notes
+%   \begin{sqlsyntaxonly}{statement} code \end{sqlsyntaxonly}
+%       in a syntax box @name@ is a placeholder (italic) and [ ... ] an optional part (grey brackets)
+%   \sqlbuild{b_NAME}{title}         one statement grown step by step (slate, "Build-up")
+%   \sqlex{q_NAME}{title}{question}  the amber box: question, [SQL | Result] or SQL, then [Before | After]
+
+% ---- SQL code: the same colours as the C code ---------------------------------------------------
+\definecolor{sqlph}{HTML}{A65B00}          % placeholder in a syntax box
+\lstdefinestyle{sqlide}{
+    style=vscodeC, language=SQL,
+    deletekeywords={integer,text,real,blob,numeric,sum,avg,count,max,min,upper,lower,length,round},
+    morekeywords={replace,truncate,database,use,savepoint,rename,to,column,limit},
+    emph={INTEGER,TEXT,REAL,BLOB,NUMERIC}, emphstyle=\color{vscPurple}\bfseries,
+    emph={[2]SUM,AVG,COUNT,MAX,MIN,UPPER,LOWER,LENGTH,ROUND}, emphstyle={[2]\color{vscRed}},
+    morestring=[b]', commentstyle=\color{vscComment}\itshape, upquote=true}
+% the same colours for code typeset by sql6.py (build-up steps)
+\newcommand{\sqlkw}[1]{{\color{vscBlue}\bfseries#1}}
+\newcommand{\sqlty}[1]{{\color{vscPurple}\bfseries#1}}
+\newcommand{\sqlfn}[1]{{\color{vscRed}#1}}
+\newcommand{\sqlstr}[1]{{\color{vscGreen}#1}}
+
+% ---- the database table grid (like DB Browser's Browse Data tab) --------------------------------------
+% Grey row numbers at the left, a shaded header with PK / FK tags, numbers right and text left (as DB Browser
+% shows them), NULL in grey italics. A changed table marks rows: new (green), upd (yellow, the changed cell
+% bold), del (red, with a cross).
+\definecolor{dbrule}{HTML}{BFC9D3}
+\definecolor{dbheadbg}{HTML}{E6ECF2}
+\definecolor{dbheadtext}{HTML}{273E59}
+\definecolor{dbrnbg}{HTML}{F1F3F5}
+\definecolor{dbrntext}{HTML}{8492A0}
+\definecolor{dbnewbg}{HTML}{E3F5EA}
+\definecolor{dbupdbg}{HTML}{FFF6D6}
+\definecolor{dbchgtext}{HTML}{8A4B00}
+\definecolor{dbdelbg}{HTML}{FBE4E6}
+\definecolor{dbdeltext}{HTML}{B4232F}
+\definecolor{dbpkbg}{HTML}{B7790C}
+\definecolor{dbfkbg}{HTML}{3F6FA8}
+\newcommand{\dbtag}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,font=\sffamily\bfseries\tiny,
+  inner xsep=1.6pt,inner ysep=1.1pt,rounded corners=1.3pt](t){#2};\,}
+\newcommand{\dbpk}{\dbtag{dbpkbg}{PK}}
+\newcommand{\dbfk}{\dbtag{dbfkbg}{FK}}
+\newcommand{\dbnull}{{\color{dbrntext}\itshape NULL}}
+\newcommand{\dbh}[1]{{\color{dbheadtext}\bfseries#1}}
+\newcommand{\dbchg}[1]{{\color{dbchgtext}\bfseries#1}}
+\newcommand{\dbrn}{\color{dbrntext}\footnotesize}
+\newcommand{\dbstatenew}{\rowcolor{dbnewbg}}
+\newcommand{\dbstateupd}{\rowcolor{dbupdbg}}
+\newcommand{\dbstatedel}{\rowcolor{dbdelbg}}
+\newcommand{\dbstate}{}
+% #1 row number, #2 state (empty, new, upd, del), #3 cells; the row number cell keeps its grey
+\newcommand{\dbrow}[3]{\csname dbstate#2\endcsname
+  \cellcolor{dbrnbg}\dbmark{#2}#1 & #3 \\ \hline}
+\newcommand{\dbmark}[1]{\ifstrequal{#1}{del}{{\color{dbdeltext}\bfseries\texttimes}\,}{}}
+\newcommand{\dbhead}[1]{\rowcolor{dbheadbg}\cellcolor{dbheadbg} & #1 \\ \hline}
+\newcommand{\dbnorows}[1]{\multicolumn{\numexpr#1+1}{|c|}{\dbrn (no rows)}\\ \hline}
+% the column types: sql6.py gives one letter per column (r or l); the tabular above needs them one by one
+\makeatletter
+\newif\ifdbcompact   % a grid in half a query box: one size smaller, closer columns
+\newenvironment{dbgrid}[1]{%
+  \begingroup\sffamily\ifdbcompact\footnotesize\setlength{\tabcolsep}{3pt}\else\small\setlength{\tabcolsep}{5pt}\fi\renewcommand{\arraystretch}{1.18}%
+  \arrayrulecolor{dbrule}\setlength{\arrayrulewidth}{.5pt}%
+  \def\dbspec{}\@tfor\dbc:=#1\do{\edef\dbspec{\dbspec\dbc|}}%
+  \edef\dbx{\noexpand\begin{tabular}{|>{\noexpand\dbrn}r|\dbspec}}\dbx\hline}%
+  {\end{tabular}\endgroup}
+\makeatother
+
+% \dbtable{Table}: a table of the database, outside a query box. A framed part like the query box's parts,
+% but with the slate header of the syntax family: a table is part of the database, not of one query.
+\newcommand{\dbtable}[2][school.db]{%
+  \par\medskip\begin{center}%
+  \setbox0\hbox{\input{Figures/ch6/gen/tab_#2.tex}}%
+  \begin{tcolorbox}[enhanced, unbreakable, sharp corners, boxrule=0.6pt, boxsep=0pt, colframe=syntaxcolorrail,
+    colback=white, title={\footnotesize\strut}, toptitle=2.5pt, bottomtitle=2.5pt, titlerule=0pt,
+    opacitybacktitle=0, before skip=0pt, after skip=0pt, left=6pt, right=6pt, top=6pt, bottom=6pt,
+    width=\dimexpr\wd0+12pt+1.2pt\relax,
+    code={\sbox{\codelab}{\color{white}\footnotesize\bfseries Table}\codelabw=\dimexpr\wd\codelab+12pt\relax},
+    overlay={\codehead{syntaxcolortabletleft}{syntaxcolortabletright}{syntaxcolorheadtop}{syntaxcolorheadbottom}%
+     {syntaxcolortitletext}{#2 \textrm{\color{dbrntext}(#1)}}}]
+   \noindent\box0
+  \end{tcolorbox}\end{center}\par\medskip}
+
+% ---- SQL syntax box: the slate syntax box, general form | notes ----------------------------------------
+\lstdefinestyle{sqlsyn}{style=sqlide, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt,
+   moredelim=[is][\itshape\mdseries\color{sqlph}]{@}{@},
+   literate={[}{{{\color{dbrntext}[}}}1 {]}{{{\color{dbrntext}]}}}1}
+\tcbset{sqlsynlisting/.style={listing options={style=sqlsyn, xleftmargin=\ictsynx}}}
+\newtcblisting{sqlsyntax}[3][.5]{code={\MXprepare{#2}}, syntaxbase, sqlsynlisting, listing side comment,
+ lefthand width=#1\linewidth, sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\raggedright\small\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=0pt,parsep=0pt]#3\end{itemize}}}
+\newtcblisting{sqlsyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, sqlsynlisting, listing only,
+ before upper={\global\ictsynx=0pt}}
+
+% ---- Build-up box: the syntax box's slate variant. One statement grows clause by clause; each step is the
+% whole statement, the new part marked like a highlighter pen, with one line on what it changes. ----------
+\definecolor{sqlnewbg}{HTML}{FFE98A}
+\newcommand{\sqlnew}[1]{\setlength{\fboxsep}{1pt}\colorbox{sqlnewbg}{\strut#1}}
+\newcommand{\sqlstepnum}[1]{\tikz[baseline=(n.base)]\node[circle,fill=syntaxcolortabletleft,text=white,
+  font=\sffamily\bfseries\small,inner sep=0pt,minimum size=1.35em](n){#1};}
+\newcommand{\sqlrowspill}[1]{\tikz[baseline=(n.base)]\node[draw=syntaxcolorrail!60,fill=white,
+  text=syntaxcolortitletext,font=\sffamily\footnotesize,inner xsep=3pt,inner ysep=1.2pt,rounded corners=4pt](n){#1};}
+\newif\ifsqlfirststep
+% #1 number, #2 code lines (\\ between), #3 what it changes, #4 rows returned (real)
+\newcommand{\sqlstep}[4]{%
+ \ifsqlfirststep\global\sqlfirststepfalse\else
+  \par\vspace{4pt}{\color{syntaxcolorrail!35}\hrule height .5pt}\vspace{5pt}\fi
+ \par\noindent
+ \begin{minipage}[c]{1.9em}\sqlstepnum{#1}\end{minipage}%
+ \begin{minipage}[c]{\dimexpr.56\linewidth-1.9em\relax}%
+  \begin{tcolorbox}[enhanced, sharp corners, boxrule=.5pt, colframe=syntaxcolorrail!45, colback=white,
+    left=6pt, right=4pt, top=3pt, bottom=3pt, before skip=0pt, after skip=0pt,
+    borderline west={2pt}{0pt}{syntaxcolorrail}]
+   \raggedright\linespread{1.05}\ttfamily\small #2%
+  \end{tcolorbox}%
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.4\linewidth}\raggedright\small #3\par\vspace{2pt}\sqlrowspills{#4}\end{minipage}\par}
+\newcommand{\sqlrowspills}[1]{\sqlrowspill{$\to$ #1}}
+\newcommand{\sqlbuild}[2]{%
+ \begin{tcolorbox}[code={\MXprepare[Build-up]{#2}}, syntaxbase]
+  \global\sqlfirststeptrue
+  \input{Figures/ch6/gen/#1.tex}%
+ \end{tcolorbox}}
+
+% ---- Query box: the amber Program box, the word "Query" in its tablet (the same counter) ----------------
+\newenvironment{querybox}[1][]{\TrialStart{P1}{program}{programcolor}{Query}{#1}}{\end{tcolorbox}}
+% a grid part: #1 width, #2 options, #3 label, #4 grid file, #5 name shown; the grid centred in its frame
+\newcommand{\partgrid}[5]{%
+ \begin{tcolorbox}[ictpart={#3}{#5}, width=#1, colback=white, left=4pt, right=4pt, top=6pt, bottom=6pt,
+   valign=center, #2]
+  \centering\adjustbox{max width=\linewidth}{\input{#4}}\par
+ \end{tcolorbox}}
+% does the grid fit half a query box? (#1 grid file)
+\newif\ifsqlhalf
+% first at the normal size, then compact (then every grid of this box is compact)
+\newcommand{\sqlfitshalf}[1]{\global\dbcompactfalse\setbox0\hbox{\input{#1}}%
+ \ifdim\wd0<\dimexpr\ictcol-10pt\relax\sqlhalftrue\else
+  \global\dbcompacttrue\setbox0\hbox{\input{#1}}
+  \ifdim\wd0<\dimexpr\ictcol-10pt\relax\sqlhalftrue\else\sqlhalffalse\global\dbcompactfalse\fi\fi}
+% \sqlmove{height}: the box's first block must fit where it starts. A first part that can break (a full-width
+% listing) would start here anyway (\ictneed moves only an unbreakable first row), so when the room measured by
+% \ictroom is too small the page ends here. Not right after a heading (it would stay alone): there the box
+% starts and breaks.
+\makeatletter
+\newcommand{\sqlmove}[1]{\ifdim#1>\ictR\relax\if@nobreak\else\ifdim\ictR<\textheight\vfil\penalty-\@M\fi\fi\fi}
+\makeatother
+% written by sql6.py: #1 select|change, #2 name, #3 rows note, #4 longest code line, #5 table changed
+\newcommand{\sqlQ}{}\newcommand{\sqlT}{}
+\newcommand{\sqlex}[3]{\renewcommand{\sqlT}{#2}\renewcommand{\sqlQ}{#3}\input{Figures/ch6/gen/#1.tex}}
+\newif\ifsqlpair
+\newcommand{\sqlbox}[5]{%
+ \def\ictpartC##1##2{\partcode{##1}{##2}{SQL}{Figures/ch6/gen/#2.sql}{sqlide}{school.db}}%
+ \ictroom
+ \ictW=\dimexpr\linewidth-22pt\relax
+ \ictcol=\dimexpr(\ictW-\ictcolgap)/2\relax
+ \ictmeasure{\ictA}{\ictW}{\sqlQ\par\medskip}%
+ \ifstrequal{#1}{select}{%
+  % [SQL | Result] when the code lines are short and the grid fits half; else both full width
+  \def\ictpartD##1##2{\partgrid{##1}{##2}{Result}{Figures/ch6/gen/#2_res.tex}{#3}}%
+  \sqlfitshalf{Figures/ch6/gen/#2_res.tex}%
+  \sqlpairfalse\ifsqlhalf\ifnum#4<40 \sqlpairtrue\fi\fi
+  \ifsqlpair\else\global\dbcompactfalse\fi   % a full-width grid keeps the normal size
+  \ifsqlpair\ictmeasure{\ictB}{\ictW}{\ictrow\ictpartC\ictpartD}%
+  \else\ictmeasure{\ictB}{\ictW}{\partcodeflow{SQL}{Figures/ch6/gen/#2.sql}{sqlide}{school.db}%
+   \vspace{\ictpartgap}\noindent\ictpartD{\linewidth}{}}\fi
+  \sqlmove{\dimexpr\icth{\ictA}+\icth{\ictB}+75pt\relax}%
+  \begin{querybox}[\sqlT]%
+  \sqlQ\par\nopagebreak\medskip
+  \ifsqlpair\ictrow\ictpartC\ictpartD
+  \else\partcodeflow{SQL}{Figures/ch6/gen/#2.sql}{sqlide}{school.db}\par\nopagebreak\vspace{\ictpartgap}%
+   \noindent\ictpartD{\linewidth}{}\par\fi
+  \end{querybox}\global\dbcompactfalse}{%
+  % the SQL full width, then [Before | After] (each full width when a grid is too wide for half)
+  \def\ictpartA##1##2{\partgrid{##1}{##2}{Before}{Figures/ch6/gen/#2_before.tex}{#5}}%
+  \def\ictpartB##1##2{\partgrid{##1}{##2}{After}{Figures/ch6/gen/#2_after.tex}{#3}}%
+  \sqlfitshalf{Figures/ch6/gen/#2_after.tex}%
+  \ictmeasure{\ictB}{\ictW}{\partcodeflow{SQL}{Figures/ch6/gen/#2.sql}{sqlide}{school.db}}%
+  \ifsqlhalf\ictmeasure{\ictC}{\ictW}{\ictrow\ictpartA\ictpartB}%
+  \else\ictmeasure{\ictC}{\ictW}{\noindent\ictpartA{\linewidth}{}}\fi
+  \sqlmove{\dimexpr\icth{\ictA}+\icth{\ictB}+\ictpartgap+\icth{\ictC}+75pt\relax}%
+  \begin{querybox}[\sqlT]%
+  \sqlQ\par\nopagebreak\medskip
+  \partcodeflow{SQL}{Figures/ch6/gen/#2.sql}{sqlide}{school.db}\par\nopagebreak\vspace{\ictpartgap}%
+  \ifsqlhalf\nointerlineskip\ictrow\ictpartA\ictpartB   % no line skip: the gap is \ictpartgap only
+  \else\noindent\ictpartA{\linewidth}{}\par\penalty0\vspace{\ictpartgap}%
+   \noindent\ictpartB{\linewidth}{}\par\fi
+  \end{querybox}\global\dbcompactfalse}}

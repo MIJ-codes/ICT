@@ -148,12 +148,12 @@
 \newcommand{\MXrail}{\fill[syntaxcolorrail] (frame.north west) rectangle ([xshift=1.1pt]frame.south west);}
 \newcommand{\MXbottom}{\shade[left color=syntaxcolorbottomleft,right color=syntaxcolorbottomright]
   (frame.south west) rectangle ([yshift=.62pt]frame.south east);}
-% #1 the statement's name: set the plaque width, the title box and the title space
-\newcommand{\MXprepare}[1]{%
- \sbox{\synlab}{\color{syntaxcolornumbertext}\normalfont\bfseries\large\strut Syntax}%
+% [#1] the word on the plaque (Syntax; Build-up in Chapter 6), #2 the statement's name: set the plaque width, the title box and the title space
+\newcommand{\MXprepare}[2][Syntax]{%
+ \sbox{\synlab}{\color{syntaxcolornumbertext}\normalfont\bfseries\large\strut #1}%
  \global\synP=\dimexpr27pt+\wd\synlab+6pt\relax
  \global\MSleft=\dimexpr\synP+22pt\relax
- \MiadSetTitle{\linewidth-\MSleft-13pt}{syntaxcolortitletext}{#1}{\miadsyntaxtitlefont}}
+ \MiadSetTitle{\linewidth-\MSleft-13pt}{syntaxcolortitletext}{#2}{\miadsyntaxtitlefont}}
 \tcbset{syntaxbase/.style={enhanced, unbreakable, sharp corners, frame hidden, boxrule=0pt, boxsep=0pt,
   titlerule=0pt, width=\linewidth, independentboxfill=syntaxcolor, MGsurface=syntaxcolor,
   coltext=syntaxcolorbody, left=14pt, right=12pt, top=7pt, bottom=8pt,
