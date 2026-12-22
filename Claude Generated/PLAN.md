@@ -19,6 +19,10 @@ DB Browser, 25 lessons, pp. 587-647; MCQ pages 631-641 are not in the scan), the
 practical pp. 368-384). The textbook's own board questions still ask Access-era things (Memo, OLE, Currency,
 Lookup Wizard, AutoNumber, indexing vs sorting, validation rule), so both are needed.
 
+Source rank (Miad, 2026-12-22): ICT C6 is THE book his class follows. Mahbubur is very old: nothing comes
+from it on its own authority. It may only give a short answer where ICT C6's own Remember boxes or board
+questions ask what the ICT C6 text never explains, and each such item is listed for Miad (coverage file).
+
 Miad's direction: read top to bottom, every idea prepares the next; **emphasise SQL syntax and how a statement
 is built clause by clause**, more than whole programs. No reference section (Ch4/Ch5 have none): each Access
 item sits where its topic is (data-types table with an Access column; validation rule/required beside the
@@ -50,9 +54,8 @@ Order:
 4. Keys and constraints: key field, primary, composite, foreign, unique/alternate; PK vs FK table;
    NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT (+ Access validation rule, required, input mask,
    field size, default value) - these feed CREATE TABLE later.
-5. Relations: conditions, 1:1, 1:M, M:1, M:M with junction table, degree, E-R diagram (Mahbubur).
-6. DBMS and RDBMS: functions, characteristics (ACID), uses, types (client-server, distributed, web-enabled),
-   relational vs NoSQL, software list; Access objects (table, query, form, report, macro, module) briefly.
+5. Relations: conditions, 1:1, 1:M, M:1, M:M with junction table, degree.
+6. DBMS and RDBMS: functions, characteristics (ACID), uses, relational vs NoSQL, software list.
 7. SQL: history (Codd 1970, SEQUEL, IBM 1974, commercial 1979), working figure, declarative vs general
    languages, DDL/DML/DCL/TCL tree.
 8. SQL pieces: operators (arithmetic, comparison, logical, BETWEEN, IN, LIKE % _, IS NULL, concatenation),
@@ -64,10 +67,10 @@ Order:
 11. DML built up: INSERT (one row, column list, many rows); SELECT one clause at a time: * -> columns ->
     expressions -> WHERE (=, AND/OR/NOT, BETWEEN, IN, LIKE, IS NULL) -> ORDER BY -> SUM/AVG/COUNT/MAX/MIN ->
     GROUP BY -> HAVING -> full clause order; UPDATE, DELETE; JOIN (WHERE a.ID = b.ID, and INNER JOIN ON).
-12. Sorting and indexing: ideas, CREATE INDEX, difference table, pros/cons (Mahbubur).
+12. Sorting and indexing: ORDER BY vs CREATE INDEX, difference table (asked by ICT C6's own questions).
 13. Security: CIA goals, components, importance; GRANT/REVOKE, COMMIT/ROLLBACK/SAVEPOINT syntax.
 14. Encryption: plaintext, ciphertext, key, algorithm; Caesar worked (ADNAN JAAMI -> DGQDQ MDDPL, shift 3;
-    AZAD -> BABE, shift 1); symmetric vs asymmetric figures + table; DES, 3DES, AES, IDEA, RSA, ECC.
+    AZAD -> BABE, shift 1); symmetric vs asymmetric figures + table; AES, DES, RSA, ECC (textbook) + IDEA (slide).
 15. Corporate and government databases: features, need, Bangladesh examples, data warehouse/lake.
 16. Query practice: the textbook CQ tables (patient, employee, product/inventory, student/result, routine)
     as SQL exercises, each with its real result.
