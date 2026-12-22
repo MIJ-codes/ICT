@@ -103,6 +103,26 @@ Textbook mistakes found (flag with \bookwrong / bookmistakes; confirm each with 
 10. DML said to do "indexing and sorting": indexing is DDL (CREATE INDEX).
 11. "After a relation the primary key cannot be changed": overstated (ON UPDATE CASCADE).
 12. A loose sentence about a "128-bit block cipher" sits under RSA/ECC: it describes AES.
+13. UPDATE example (p617): "the name should be Polash instead of Anis", then SET name = "Anis" WHERE name =
+    "Polash": reversed (and double quotes).
+14. TRUNCATE TABLE (p618 Know That): SQLite has no TRUNCATE (syntax error, confirmed); `DELETE FROM t;` without
+    WHERE empties the table (SQLite does it the fast way itself).
+15. `Group` unquoted in every SELECT of pp.619-621 (GROUP BY Group): syntax error in SQLite (confirmed); write
+    "Group" in double quotes or name the column Grp/StudentGroup.
+16. ALTER TABLE ... ADD (col1 type, col2 type): SQLite takes one column per ADD, no brackets (confirmed);
+    MODIFY "changes the field name": MODIFY (MySQL/Oracle) changes type/size, never the name; the MODIFY and
+    DROP examples use localaddress, which was never added (Fathersname was).
+17. Operator table additions to 9: `^` power and `!` are not SQLite operators (unrecognized token, confirmed);
+    `+` does not join strings ('Fatema' + ' Raka' gives 0, confirmed); `Mod` and `\` are Access: SQLite uses %
+    for remainder and / gives an integer result for two integers (7/2 = 3).
+Checked and NOT mistakes (no box): `ALTER TABLE t DROP col` works in SQLite 3.35+ (COLUMN optional); a PRIMARY
+KEY column NOT NULL is right for standard SQL (SQLite quirk: a non-INTEGER PK accepts NULL: a one-line note
+only); double-quoted strings run in SQLite only as a fallback (a column name is meant): mention once with 7.
+Other sources: Mahbubur calls the other attributes of a composite key "alternate keys" (wrong: an alternate key
+is a candidate key not chosen as PK) and counts four relation types (textbook three); Mahbubur's Caesar
+alphabet row shifts back 3 while its example shifts forward 3. The slide's typos (SELTCT, ORDERED BY) and its
+"common field names must be the same" (textbook: need not) are not copied. Logs: _tools/ch6_textbook_log.md,
+_tools/ch6_mahbubur_log.md (every page, every Remember, every board question).
 
 ## Chapter 4 work list (done 2026-12-21; kept for the review)
 
