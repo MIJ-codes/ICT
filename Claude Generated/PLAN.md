@@ -8,7 +8,7 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 | --- | --- | --- |
 | 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt (69 pages): vector browser outputs, drawn SVG pictures, HTML syntax boxes |
 | 5 C Programming | `Chapter5_C_Programming.tex` | rebuilt (85 pages): real gcc outputs, split program boxes |
-| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); box sample `Sample_Ch6_Boxes.pdf` (4 pages) made, waiting for approval |
+| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); box sample `Sample_Ch6_Boxes.pdf` v2 (5 pages) after Miad's review, waiting for approval |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |
 
 ## Chapter 6 plan (Miad approved 2026-12-22)
@@ -60,16 +60,12 @@ Order:
     as SQL exercises, each with its real result.
 Estimate 35-45 pages.
 
-Boxes (new ones belong to the template family, style/ictboxes.tex):
-- SQL syntax box (slate, like the C/HTML syntax boxes): general form left (placeholders italic, coloured),
-  one short line per clause right.
-- Syntax build-up box (new, slate variant): one statement grows in steps (SELECT -> + WHERE -> + ORDER BY ...),
-  each step the full statement with only the new clause highlighted, plus one line on what it changes.
-- Query box = the amber Program box: question -> [SQL | Result]; INSERT/UPDATE/DELETE show table before ->
-  table after.
-- Data table: how a database table looks (shaded header, row numbers, key tags PK/FK in the header, like DB
-  Browser's grid); wmctable stays for notes tables.
-- Relation figures: SVG table cards with key icons and 1 / many line ends.
+Boxes (Miad reviewed the first sample 2026-12-22; see CLAUDE.md "SQL"):
+- SQL syntax box = the slate syntax box of Ch4/Ch5, general forms only.
+- Command box = the amber Program box with the word "Command": one command, or one statement built step by step
+  (every step its SQL with the new part marked and its real Result). No build-up box.
+- Data tables: DB Browser look, full size, breakable; Before/After for INSERT/UPDATE/DELETE.
+- Relation figures: the real tables side by side, rows coloured and linked (no table cards).
 
 Pipeline: `_tools/sql/NAME.sql` + `_tools/sql6.py`: run in real SQLite (Python sqlite3 3.43), write code and the
 real result grid to `Figures/ch6/gen/`. Syntax SQLite lacks (CREATE DATABASE, USE, MODIFY, TRUNCATE,

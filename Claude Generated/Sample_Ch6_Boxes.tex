@@ -1,11 +1,11 @@
 \documentclass[Book.tex]{subfiles}
 \begin{document}
-% Sample for Miad: the new boxes of Chapter 6 (for approval). Every table and result is a real SQLite run
-% (_tools/sql6.py, _tools/sql/*.sql); the relation figure is _tools/ch6_figs.py.
+% Sample for Miad: the new boxes of Chapter 6 (for approval, v2). Every table and result is a real SQLite run
+% (_tools/sql6.py, _tools/sql/*.sql).
 \setcounter{chapter}{6}\setcounter{figure}{0}
-\section*{Sample: the new boxes of Chapter 6}
+\section*{Sample: the new boxes of Chapter 6 (v2)}
 
-\subsection*{1. A database table (new: data table, like DB Browser's grid)}
+\subsection*{1. A database table}
 \begin{itemize}
 \item \textbf{Table:} rows and columns. \textbf{Field} = column, \textbf{record} = row.
 \item Grey numbers at the left are row numbers (DB Browser shows them); they are not data.
@@ -13,14 +13,15 @@
 \end{itemize}
 \dbtable{Student}
 
-\subsection*{2. Two tables in a relation (new: table cards)}
+\subsection*{2. Two tables in a relation (v2: the real tables)}
 \begin{itemize}
-\item \texttt{Result.ID} is a \textbf{foreign key}: every value in it must be an \texttt{ID} in \texttt{Student}.
-\item One student (one \texttt{ID}) can have many marks: a \textbf{one-to-many} (1\,:\,M) relation.
+\item \texttt{Result} keeps the marks. Its \texttt{ID} \dbfk\ (\textbf{foreign key}) says whose mark it is: it must be an \texttt{ID} of \texttt{Student}.
+\item Follow the colours: student 9001 has \textbf{2} rows in \texttt{Result}, 6054 has \textbf{2}, 3015 and 10012 have 1, 6005 has none.
+\item \textbf{One} student, \textbf{many} results: a \textbf{one-to-many (1\,:\,M)} relation. (``Many'' means any number: 0, 1, 2, \dots)
 \end{itemize}
-\FigMid{.86}{Figures/ch6/01_student_result.pdf}{Student and Result: one student, many results.}
+\dbrelation{Student}{Result}
 
-\subsection*{3. The general form (SQL syntax box)}
+\subsection*{3. The general form (SQL syntax box: unchanged)}
 \begin{sqlsyntax}[.48]{SELECT}{%
 \item \texttt{SELECT}: the columns; \texttt{*} = all.
 \item \texttt{FROM}: the table.
@@ -33,15 +34,15 @@ FROM @table@
 [ORDER BY @column@ [ASC|DESC]];
 \end{sqlsyntax}
 
-\subsection*{4. One clause at a time (new: build-up box)}
-\sqlbuild{b_select}{SELECT, built clause by clause}
+\subsection*{4. One statement, step by step (v2: in the Command box, a real Result at every step)}
+\sqlsteps{b_select}{SELECT, one clause at a time}{Start with the whole table; add one clause in each step and see what it changes (the new part is marked).}
 
-\subsection*{5. A query and its real result (Query box = the amber Program box)}
+\subsection*{5. One command and its real result}
 \sqlex{q_class6}{Two conditions with AND}{Show the students of class 6 whose ID is above 6050.}
 
 \sqlex{q_join}{Reading two tables (join)}{Show each student's ID, roll and name with every subject and mark.}
 
-\subsection*{6. A statement that changes a table: Before and After}
+\subsection*{6. A command that changes a table: Before and After}
 \sqlex{q_update_dob}{Change one value (UPDATE)}{Fatema's date of birth is wrong: make it 18/01/2012.}
 
 \sqlex{q_insert}{Add one record (INSERT)}{Add the student Tahmina Mridul: ID 9007, roll 5, class 9, born 21/12/2005.}

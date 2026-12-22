@@ -112,19 +112,27 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 
 - Every table and result is a **real SQLite run** (Python sqlite3 3.43): `_tools/sql/school.sql` is the running
   example (Student, Result, textbook rows); each example `_tools/sql/q_NAME.sql` starts from it, fresh
-  (`-- @show: Table` = the statement changes that table: Before and After grids). `python _tools/sql6.py [names]`
-  writes code, grids and `tab_TABLE.tex` (every table as it starts) to `Figures/ch6/gen/`. Styles: `style/ictsql.tex`.
+  (`-- @show: Table` = the command changes that table: Before and After grids). `python _tools/sql6.py [names]`
+  writes everything to `Figures/ch6/gen/`. Styles: `style/ictsql.tex`. Sample: `Sample_Ch6_Boxes.tex`.
+- Miad (2026-12-22): **everything breaks across pages, no blank space**; tables at full size (side by side only
+  when they fit at that size, else one under the other); students must see every change inside the table.
 - `\dbtable{Student}`: a table, DB Browser look (grey row numbers, PK/FK tags, numbers right, text left), slate header.
+- Relations: `\dbrelation{Student}{Result}`: the **real tables** side by side, each parent row and its child rows
+  in one colour with a line between (made from the foreign key). Miad rejected table cards (no data in them).
 - `\begin{sqlsyntax}[code width]{statement}{\item notes} code \end{sqlsyntax}` (or `sqlsyntaxonly`):
-  `@name@` = placeholder, `[ ]` = optional.
-- `\sqlbuild{b_NAME}{title}`: build-up box (slate, plaque "Build-up"): `-- @step: note` then the whole statement,
-  `[[...]]` = the new part (highlighted); each step shows the real row count.
-- `\sqlex{q_NAME}{title}{question}`: Query box (the amber Program box, the word "Query"): [SQL | Result] when the
-  code lines are under 40 characters and the grid fits half (compact size if needed), else stacked; a change shows
-  the SQL, then [Before | After] (new row green, changed cell bold on yellow, deleted row red with a cross).
-  A box whose first block does not fit the room left moves to the next page (`\sqlmove`; `\ictneed` cannot move a
-  box whose first part is a breakable listing).
-- Relation figures: `_tools/ch6_figs.py` (table cards, key icons, 1 / many line ends). Sample: `Sample_Ch6_Boxes.tex`.
+  the same syntax box as Ch4/Ch5; `@name@` = placeholder, `[ ]` = optional. Only general forms go in it.
+- **Command box** (the amber Program box, the word "Command": the textbook's word for any SQL statement, DDL or DML):
+  `\sqlex{q_NAME}{title}{question}`: [SQL | Result] when code lines are under 40 characters, the grid fits half and
+  the page has room; else SQL, then Result, full width. A change: SQL, then [Before | After] or one under the other
+  (new row green with +, changed cell bold on yellow, deleted row red with a cross).
+  `\sqlsteps{b_NAME}{title}{question}`: one statement built step by step in ONE Command box (`-- @step: note`,
+  then the whole statement, `[[...]]` = the new part, highlighted); every step has its own real Result.
+  There is no separate build-up box (Miad: examples never go in a slate box).
+- Breaking: full-width parts are not boxes but framed lines (`\flowpart`, `\flowline`): code breaks between lines,
+  a grid between rows (never after the header or first row, nor before the last). Grids are built row by row
+  (`\dbgrid`: measure columns, then one `\hbox` a row), not tabular. Side-by-side pairs cannot break, so the
+  layout is planned before the box (`\sqly`, `\sqlspend`): a pair only where it fits. A box with under 3 cm left
+  starts on the next page, its heading with it (`\sqlneed`).
 
 ## Behaviour
 
@@ -134,8 +142,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
    After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
-6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); box sample `Sample_Ch6_Boxes.tex` made 2026-12-22,
-   waiting for Miad's approval; then the chapter.
+6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); box sample `Sample_Ch6_Boxes.tex` v2 (after
+   Miad's review 2026-12-22) waiting for approval; then the chapter.
 
 ## Lessons (one line each, with the date)
 
@@ -160,8 +168,11 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-22: never `\newlength` for a measuring register: after `\len=<value>` TeX looks on for `plus` and expands
   an `\ifdim` on the next line before storing the value (it tested the previous box's value; the HTML cut and
   several layout choices were decided wrongly). Use `\newdimen` (style/ictboxes.tex, ictgrid.tex, ict.tex).
-- 2026-12-22: `\ictneed` moves only a box whose first block is unbreakable; a box that starts with a breakable
-  listing starts on the page anyway (SQL boxes use `\sqlmove`). listings `moredelim`/`literate` break inside
-  tcolorbox `listing options`: put them in an `\lstdefinestyle`.
+- 2026-12-22: right after a heading the page builder still counts a page that is already full (no break allowed
+  yet): the room comes out negative and a breakable box then breaks the page itself, after the heading. Make TeX
+  end that page first with a 9999 penalty under extra height (`\sqlneed`), but never as a plain measuring
+  penalty: on a page that is not full TeX takes the 9999 place itself (before the heading the page is underfull).
+- 2026-12-22: listings `moredelim`/`literate` break inside tcolorbox `listing options`: put them in an
+  `\lstdefinestyle`. TikZ coordinates cannot take `\dimexpr`: compute into a `\newdimen`, use `\the`.
 - 2026-12-22: a breakable box whose first row does not fit moves whole: a split's first piece leaves 20pt to
   spare (a two-line title makes the header taller).
