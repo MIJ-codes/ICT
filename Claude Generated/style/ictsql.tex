@@ -169,7 +169,8 @@
 % table's name above each; each parent row has one line to a bracket over its child rows, all in one colour.
 \newbox\dbP \newbox\dbC \newdimen\dbgap \newdimen\dbwp
 \newdimen\dbxa \newdimen\dbxm \newdimen\dbxb \newdimen\dbxc \newdimen\dbya \newdimen\dbyb \newdimen\dbyt \newdimen\dbym \newdimen\dbxj \newdimen\dbxk
-\newcommand{\dbrelation}[3][school]{\par\medskip\begin{center}\input{Figures/ch6/gen/rel_#1_#2_#3.tex}\end{center}\medskip}
+% No center environment: its own space above and below came on top of the \medskip (a gap of about 30pt before a heading).
+\newcommand{\dbrelation}[3][school]{\par\medskip{\centering\input{Figures/ch6/gen/rel_#1_#2_#3.tex}\par}\medskip}
 \def\dbrelkind{many}% the child side of a relation figure: many (1:M), or one (1:1, sql6.py sets it)
 \newcommand{\dbrelfig}[5]{\begingroup\dbsize
  \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}%
