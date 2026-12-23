@@ -1,0 +1,63 @@
+\documentclass[Book.tex]{subfiles}
+\begin{document}
+% Sample for Miad (2026-12-23): four ways to mark the board questions (CQs) of Section 6.15, instead of a
+% subsection heading for each CQ. Each option shows the same two CQs (CQ10, then the start of CQ9), so the
+% start of the second one shows how one question ends and the next begins.
+\setcounter{chapter}{6}\setcounter{section}{14}
+\providecommand{\sq}[1]{\textquotesingle#1\textquotesingle}
+\definecolor{cqslate}{HTML}{273E59}
+\definecolor{cqgrey}{HTML}{6B7785}
+
+% Option A: a numbered list. Each CQ is one item (its label line); the boxes stay full width under it.
+\newcounter{cqn}
+\newcommand{\cqitem}[2]{\Needspace{6\baselineskip}\stepcounter{cqn}\begin{enumerate}[label=\arabic{cqn}.,topsep=8pt]\item \textbf{#1}\quad{\color{cqgrey}(\texttt{#2})}\end{enumerate}\nopagebreak}
+% Option B: a slim slate tag, the same family as the "Table" strip of every table.
+\newcommand{\cqtag}[3]{\par\Needspace{6\baselineskip}\medskip\noindent\tikz[baseline=(t.base)]\node[fill=cqslate,text=white,rounded corners=2pt,
+  inner xsep=6pt,inner ysep=3pt,font=\bfseries\small](t){#1};\enspace{\small\color{cqslate}\textbf{#3}}\enspace
+  {\small\color{cqgrey}\texttt{#2}}\par\nopagebreak\smallskip}
+% Option C: a divider line with the label in the middle.
+\newcommand{\cqrule}[2]{\par\Needspace{6\baselineskip}\bigskip\noindent{\color{cqslate}\leaders\hrule height .6pt\hfill\enspace
+  \textbf{#1}\enspace{\color{cqgrey}\small\texttt{#2}}\enspace\leaders\hrule height .6pt\hfill}\par\nopagebreak\smallskip}
+
+\section*{How to mark the board questions: four options}
+Each option shows CQ10, then the start of CQ9. Today every CQ is a numbered subsection (6.15.1 \dots).
+
+% ---------------------------------------------------------------------------------------------------------
+\subsection*{Option A: a numbered list}
+\cqitem{CQ10: patients}{hospital.db}
+\dbtable[hospital]{patient}
+\sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
+\sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
+\cqitem{CQ9: a coaching centre}{coaching.db}
+\dbtable[coaching]{student}
+
+\newpage
+% ---------------------------------------------------------------------------------------------------------
+\subsection*{Option B: a slim tag (my pick)}
+\cqtag{CQ10}{hospital.db}{Patients}
+\dbtable[hospital]{patient}
+\sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
+\sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
+\cqtag{CQ9}{coaching.db}{A coaching centre}
+\dbtable[coaching]{student}
+
+\newpage
+% ---------------------------------------------------------------------------------------------------------
+\subsection*{Option C: a divider line}
+\cqrule{CQ10: patients}{hospital.db}
+\dbtable[hospital]{patient}
+\sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
+\sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
+\cqrule{CQ9: a coaching centre}{coaching.db}
+\dbtable[coaching]{student}
+
+\newpage
+% ---------------------------------------------------------------------------------------------------------
+\subsection*{Option D: today, a numbered subsection (for comparison)}
+\subsection{CQ10: patients (\texttt{hospital.db})}
+\dbtable[hospital]{patient}
+\sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
+\sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
+\subsection{CQ9: a coaching centre (\texttt{coaching.db})}
+\dbtable[coaching]{student}
+\end{document}
