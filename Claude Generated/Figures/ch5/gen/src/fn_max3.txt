@@ -1,0 +1,2 @@
+Enter three numbers: @[25 40 12]@
+Maximum = 40

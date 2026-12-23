@@ -1,0 +1,33 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=1.90cm] at (0.00,-1.36) {Input n};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5p, minimum width=2.62cm] at (0.00,-2.40) {sum = 0, i = 1};
+\draw[c5ln] (0.00,-2.72) -- (0.00,-3.12);
+\fill[c5dot] (0.00,-3.12) circle (1.6pt);
+\draw[c5ar] (0.00,-3.12) -- (0.00,-3.52);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-4.07) {i $\le$ n};
+\draw[c5ar] (0.00,-4.62) -- (0.00,-5.02);
+\node[c5lab, anchor=north west] at (0.08,-4.67) {Yes};
+\node[c5p, minimum width=4.01cm] at (0.00,-5.34) {sum = sum + i * (i + 1)};
+\draw[c5ar] (0.00,-5.66) -- (0.00,-6.06);
+\node[c5p, minimum width=2.40cm] at (0.00,-6.38) {i = i + 1};
+\draw[c5ar] (0.00,-6.70) -- (0.00,-7.00) -- (-2.51,-7.00) -- (-2.51,-3.12) -- (0.00,-3.12);
+\draw[c5ar] (1.30,-4.07) -- (2.51,-4.07) -- (2.51,-7.40) -- (0.00,-7.40);
+\node[c5lab, anchor=south west] at (1.35,-4.04) {No};
+\fill[c5dot] (0.00,-7.40) circle (1.6pt);
+\draw[c5ar] (0.00,-7.40) -- (0.00,-7.80);
+\node[c5io, minimum width=1.90cm] at (0.00,-8.12) {Print sum};
+\draw[c5ar] (0.00,-8.44) -- (0.00,-8.84);
+\node[c5t, minimum width=2.00cm] at (0.00,-9.16) {Stop};
+\end{tikzpicture}
+\end{document}

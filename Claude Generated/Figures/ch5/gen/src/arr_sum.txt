@@ -1,0 +1,6 @@
+How many numbers: @[3]@
+Number 1: @[8]@
+Number 2: @[6]@
+Number 3: @[10]@
+Sum = 24
+Average = 8.00

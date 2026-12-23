@@ -222,7 +222,38 @@ def variable():
     Tn(460, 248, 'name = age      value = 17      type = int (4 bytes)      address = &age', 15, BL)
     save('ch5/10_variable', W, H)
 
-ALL = [computer, memory, generations, translators, dev_steps, ipo, waterfall, c_build, c_structure, variable]
+def array1d():
+    W, H = 900, 250
+    Tb(30, 36, 'int roll[5] = {6, 3, 4, 5, 9};', 20, IN, 'start')
+    Tn(430, 36, 'five int boxes side by side, one name: roll', 15, IN, 'start')
+    vals = [6, 3, 4, 5, 9]
+    for i in range(5):
+        x = 120 + i * 135
+        card(x, 80, 125, 80, LB_ if i == 2 else 'white', BL if i == 2 else LG, 8)
+        TT(x + 62, 132, str(vals[i]), 26, BL if i == 2 else IN)
+        TT(x + 62, 190, f'roll[{i}]', 17, BL if i == 2 else IN)
+        Tn(x + 62, 214, f'index {i}', 14, IN)
+    Tn(450, 242, 'the index starts at 0: the last box is roll[4]; there is no roll[5]', 15, BL)
+    save('ch5/11_array1d', W, H)
+
+def array2d():
+    W, H = 900, 330
+    Tb(30, 36, 'int marks[3][4];', 20, IN, 'start')
+    Tn(250, 36, '3 rows x 4 columns = 12 boxes', 15, IN, 'start')
+    for j in range(4):
+        TT(250 + j * 150 + 70, 78, f'column {j}', 15, IN)
+    for i in range(3):
+        TT(170, 120 + i * 70 + 8, f'row {i}', 15, IN, 'end')
+        for j in range(4):
+            x, y = 250 + j * 150, 90 + i * 70
+            hit = (i, j) == (1, 2)
+            card(x, y, 140, 60, LB_ if hit else 'white', BL if hit else LG, 8)
+            TT(x + 70, y + 37, f'[{i}][{j}]', 17, BL if hit else IN)
+    Tn(450, 322, 'marks[1][2]: row 1, column 2 (the first number is always the row)', 15, BL)
+    save('ch5/12_array2d', W, H)
+
+ALL = [computer, memory, generations, translators, dev_steps, ipo, waterfall, c_build, c_structure, variable,
+       array1d, array2d]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for fn in ALL:

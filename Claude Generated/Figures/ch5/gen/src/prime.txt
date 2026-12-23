@@ -1,0 +1,5 @@
+Enter a number: @[13]@
+13 is prime
+
+Enter a number: @[15]@
+15 is not prime

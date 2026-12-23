@@ -194,3 +194,6 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-22: a breakable box whose first row does not fit moves whole: a split's first piece leaves 20pt to
   spare (a two-line title makes the header taller).
 - 2026-12-23: `\setlist[itemize,1]{..}` REPLACES the template's list settings (black dots, no colour): use `\setlist*` to add.
+- 2026-12-23: `\ictneed` had `\@M` in all three places, so it never acted: a heading stayed alone at a page foot. It now
+  takes the heading along (penalty 9999) only right after a heading (`\ifictafterhead`, set by `\ictroom`); acting everywhere sent
+  boxes that used to break across a page to the next page (Chapter 4 grew 2 pages of blank space).

@@ -1,0 +1,20 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=2.05cm] at (0.00,-1.36) {Input a, b};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5c, minimum width=2.93cm] at (0.00,-2.40) {sum = add(a, b)};
+\draw[c5ar] (0.00,-2.72) -- (0.00,-3.12);
+\node[c5io, minimum width=1.90cm] at (0.00,-3.44) {Print sum};
+\draw[c5ar] (0.00,-3.76) -- (0.00,-4.16);
+\node[c5t, minimum width=2.00cm] at (0.00,-4.48) {Stop};
+\end{tikzpicture}
+\end{document}

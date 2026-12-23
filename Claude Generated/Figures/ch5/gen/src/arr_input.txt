@@ -1,0 +1,12 @@
+Enter marks for 5 students:
+@[78]@
+@[98]@
+@[57]@
+@[86]@
+@[86]@
+Marks of 5 students:
+78
+98
+57
+86
+86

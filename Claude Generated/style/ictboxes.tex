@@ -73,11 +73,16 @@
 % The page builder runs after a penalty: without it the box just before is not yet on the page and the
 % room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
 \makeatletter
-\newcommand{\ictroom}{\par\if@nobreak\penalty\@M\else\penalty\z@\fi
+\newif\ifictafterhead   % \ictroom was met right after a heading (no break allowed there)
+\newcommand{\ictroom}{\par\if@nobreak\penalty\@M\global\ictafterheadtrue\else\penalty\z@\global\ictafterheadfalse\fi
  \ifdim\pagegoal=\maxdimen\ictR=\textheight\else\ictR=\dimexpr\pagegoal-\pagetotal\relax\fi}
-% \ictneed{height}: the next block needs this much; if it is not there, the page ends here, or before the
-% heading just above (it moves to the next page with the block, never stays alone at the foot of a page)
-\newcommand{\ictneed}[1]{\par\penalty\@M\vskip#1\relax\penalty\@M\vskip-#1\relax\penalty\@M}
+% \ictneed{height}: the next block needs this much. Right after a heading, when the block does not fit (\ictR,
+% measured just before by \ictroom), the page ends before the heading, which goes along with the block: the page
+% builder meets a place it may break (penalty 9999) with the height added, finds the page too full and ends it at
+% the last good place before (as \sqlneed). Elsewhere it does nothing: a box that starts low on the page breaks
+% across it (no blank space). (Before 2026-12-23 it never acted: a heading could stay alone at the foot of a page.)
+\newcommand{\ictneed}[1]{\par\ifictafterhead\ifdim#1>\ictR
+  \penalty\@M\vskip#1\relax\penalty9999 \vskip-#1\relax\penalty\@M\fi\fi}
 \makeatother
 \newcommand{\icth}[1]{\dimexpr\ht#1+\dp#1\relax}
 % #1 width, #2 material: typeset to measure it

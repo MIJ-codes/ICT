@@ -1,0 +1,2 @@
+Enter three numbers: @[15 5 10]@
+GCD = 5

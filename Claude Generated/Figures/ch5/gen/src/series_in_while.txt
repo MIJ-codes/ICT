@@ -1,0 +1,4 @@
+First term: @[2]@
+Difference: @[2]@
+Last term: @[10]@
+2 4 6 8 10 

@@ -1,0 +1,11 @@
+% made by _tools/c5.py from _tools/c/lcm3.c: do not edit
+\cflowbox{full}{
+    \item Start.
+    \item Input a, b, c.
+    \item Set x = the largest of a, b, c.
+    \item If x $\le$ a * b * c, go to Step 5; otherwise go to Step 8.
+    \item If x \% a == 0 and x \% b == 0 and x \% c == 0, go to Step 6; otherwise go to Step 7.
+    \item Set lcm = x. Go to Step 8.
+    \item Set x = x + 1. Go to Step 4.
+    \item Print lcm.
+    \item Stop.}{\includegraphics[scale=1.00]{Figures/ch5/gen/charts/lcm3.pdf}}

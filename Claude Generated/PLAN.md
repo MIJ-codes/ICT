@@ -139,6 +139,17 @@ _tools/ch6_mahbubur_log.md (every page, every Remember, every board question).
 
 ## Chapter 5 work list
 
+Done 2026-12-23 (after the 2026 test papers, Miad: "do everything"): the note had stopped at goto; textbook
+pp. 531-562 were missing. Added 5.16 Series in four statements (the textbook's series structures, converting one
+loop into another, sum 1..n / 1+3+5 / factorial in for, while, do-while, if-goto; squares, n(n+1), a series from
+input; Fibonacci, prime, GCD and LCM of three), 5.17 Arrays (1D, 2D, 3D; figures 11, 12), 5.18 Functions (library and
+user-defined, parts, recursion); token. Left out as repeats of a program kept: oct_dec_hex, hex_dec_oct (dec_oct_hex
+kept, %o/%x input noted), upper_lower (lower_upper kept, +32 noted), inch_cm (feet_m kept), pattern_row (one line
+noted under pattern_num); their sources stay in _tools/c. Not made into programs (repeats): textbook Examples 3, 5, 6
+(2+4+..+n, 1+3+..+100, 2+4+..+100: one line under Program "1+3+5"), GCD of two in three loops (gcd kept), the 3D array
+program (theory kept), class works p547, individual works (two functions; Fibonacci with an array).
+
+
 - Shorten theory (pp. 88–132 of the old book) to bullets/tables.
 - All 124 programs: compile and run, real outputs; trace algorithms and flowcharts; fix the ~13 broken algorithms.
 - Share algorithm+flowchart where for/while are identical; remove the one exact duplicate (Sum 1..n with for, twice).

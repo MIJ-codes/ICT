@@ -1,0 +1,2 @@
+Enter the last term: @[9]@
+Sum = 25

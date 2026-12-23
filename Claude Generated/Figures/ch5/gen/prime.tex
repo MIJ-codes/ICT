@@ -1,0 +1,13 @@
+% made by _tools/c5.py from _tools/c/prime.c: do not edit
+\cprogbox{half}{
+    \item Start.
+    \item Input n.
+    \item Set p = 1, i = 2.
+    \item If i $\le$ n - 1, go to Step 5; otherwise go to Step 8.
+    \item If n \% i == 0, go to Step 6; otherwise go to Step 7.
+    \item Set p = 0. Go to Step 8.
+    \item Set i = i + 1. Go to Step 4.
+    \item If p == 1, go to Step 9; otherwise go to Step 10.
+    \item Print \textquotedbl{}prime\textquotedbl{}. Go to Step 11.
+    \item Print \textquotedbl{}not prime\textquotedbl{}.
+    \item Stop.}{\includegraphics[scale=1.00]{Figures/ch5/gen/charts/prime.pdf}}{half}{C code}{Figures/ch5/gen/src/prime.c}{\detokenize{prime.c}}{Figures/ch5/gen/src/prime.txt}{}

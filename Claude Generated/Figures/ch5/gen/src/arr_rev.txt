@@ -1,0 +1,6 @@
+Number 1: @[10]@
+Number 2: @[20]@
+Number 3: @[30]@
+Number 4: @[40]@
+Number 5: @[50]@
+In reverse order: 50 40 30 20 10 

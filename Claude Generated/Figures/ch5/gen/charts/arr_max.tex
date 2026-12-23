@@ -1,0 +1,56 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=1.90cm] at (0.00,-1.36) {Input n};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5p, minimum width=2.40cm] at (0.00,-2.40) {i = 0};
+\draw[c5ln] (0.00,-2.72) -- (0.00,-3.12);
+\fill[c5dot] (0.00,-3.12) circle (1.6pt);
+\draw[c5ar] (0.00,-3.12) -- (0.00,-3.52);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-4.07) {i < n};
+\draw[c5ar] (0.00,-4.62) -- (0.00,-5.02);
+\node[c5lab, anchor=north west] at (0.08,-4.67) {Yes};
+\node[c5io, minimum width=2.05cm] at (0.00,-5.34) {Input a[i]};
+\draw[c5ar] (0.00,-5.66) -- (0.00,-6.06);
+\node[c5p, minimum width=2.40cm] at (0.00,-6.38) {i = i + 1};
+\draw[c5ar] (0.00,-6.70) -- (0.00,-7.00) -- (-1.80,-7.00) -- (-1.80,-3.12) -- (0.00,-3.12);
+\draw[c5ar] (1.30,-4.07) -- (2.25,-4.07) -- (2.25,-7.40) -- (0.00,-7.40);
+\node[c5lab, anchor=south west] at (1.35,-4.04) {No};
+\fill[c5dot] (0.00,-7.40) circle (1.6pt);
+\draw[c5ar] (0.00,-7.40) -- (0.00,-7.80);
+\node[c5p, minimum width=3.08cm] at (0.00,-8.12) {max = a[0], i = 1};
+\draw[c5ln] (0.00,-8.44) -- (0.00,-8.84);
+\fill[c5dot] (0.00,-8.84) circle (1.6pt);
+\draw[c5ar] (0.00,-8.84) -- (0.00,-9.24);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-9.79) {i < n};
+\draw[c5ar] (0.00,-10.34) -- (0.00,-10.74);
+\node[c5lab, anchor=north west] at (0.08,-10.39) {Yes};
+\node[c5d, aspect=2.68, minimum width=2.95cm, minimum height=1.10cm] at (0.00,-11.29) {a[i] > max};
+\node[c5lab, anchor=south west] at (1.52,-11.26) {Yes};
+\draw[c5ar] (1.47,-11.29) -- (3.22,-11.29) -- (3.22,-11.79);
+\node[c5p, minimum width=2.40cm] at (3.22,-12.11) {max = a[i]};
+\draw[c5ln] (3.22,-12.43) -- (3.22,-12.73) -- (4.92,-12.73);
+\draw[c5ln] (0.00,-11.84) -- (0.00,-13.13);
+\node[c5lab, anchor=north west] at (0.08,-11.89) {No};
+\draw[c5ar] (4.92,-12.73) -- (4.92,-13.13) -- (0.00,-13.13);
+\fill[c5dot] (0.00,-13.13) circle (1.6pt);
+\draw[c5ar] (0.00,-13.13) -- (0.00,-13.53);
+\node[c5p, minimum width=2.40cm] at (0.00,-13.85) {i = i + 1};
+\draw[c5ar] (0.00,-14.17) -- (0.00,-14.47) -- (-1.97,-14.47) -- (-1.97,-8.84) -- (0.00,-8.84);
+\draw[c5ar] (1.30,-9.79) -- (5.42,-9.79) -- (5.42,-14.87) -- (0.00,-14.87);
+\node[c5lab, anchor=south west] at (1.35,-9.76) {No};
+\fill[c5dot] (0.00,-14.87) circle (1.6pt);
+\draw[c5ar] (0.00,-14.87) -- (0.00,-15.27);
+\node[c5io, minimum width=1.90cm] at (0.00,-15.59) {Print max};
+\draw[c5ar] (0.00,-15.91) -- (0.00,-16.31);
+\node[c5t, minimum width=2.00cm] at (0.00,-16.63) {Stop};
+\end{tikzpicture}
+\end{document}

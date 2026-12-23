@@ -1,0 +1,50 @@
+% made by _tools/c5.py: do not edit
+\documentclass[11pt, border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, shadows}
+\input{style/c5chart.tex}
+\begin{document}
+\begin{tikzpicture}[c5chart]
+\node[c5t, minimum width=2.00cm] at (0.00,-0.32) {Start};
+\draw[c5ar] (0.00,-0.64) -- (0.00,-1.04);
+\node[c5io, minimum width=1.90cm] at (0.00,-1.36) {Input n};
+\draw[c5ar] (0.00,-1.68) -- (0.00,-2.08);
+\node[c5p, minimum width=2.40cm] at (0.00,-2.40) {p = 1, i = 2};
+\draw[c5ln] (0.00,-2.72) -- (0.00,-3.12);
+\fill[c5dot] (0.00,-3.12) circle (1.6pt);
+\draw[c5ar] (0.00,-3.12) -- (0.00,-3.52);
+\node[c5d, aspect=2.48, minimum width=2.72cm, minimum height=1.10cm] at (0.00,-4.07) {i $\le$ n - 1};
+\draw[c5ar] (0.00,-4.62) -- (0.00,-5.02);
+\node[c5lab, anchor=north west] at (0.08,-4.67) {Yes};
+\node[c5d, aspect=2.68, minimum width=2.95cm, minimum height=1.10cm] at (0.00,-5.57) {n \% i == 0};
+\node[c5lab, anchor=south west] at (1.52,-5.54) {Yes};
+\draw[c5ar] (1.47,-5.57) -- (3.22,-5.57) -- (3.22,-6.07);
+\node[c5p, minimum width=2.40cm] at (3.22,-6.39) {p = 0};
+\draw[c5ln] (3.22,-6.71) -- (3.22,-7.01) -- (5.42,-7.01);
+\draw[c5ln] (0.00,-6.12) -- (0.00,-7.41);
+\node[c5lab, anchor=north west] at (0.08,-6.17) {No};
+\draw[c5ar] (0.00,-7.41) -- (0.00,-7.81);
+\node[c5p, minimum width=2.40cm] at (0.00,-8.13) {i = i + 1};
+\draw[c5ar] (0.00,-8.45) -- (0.00,-8.75) -- (-1.97,-8.75) -- (-1.97,-3.12) -- (0.00,-3.12);
+\draw[c5ar] (1.36,-4.07) -- (5.42,-4.07) -- (5.42,-9.15) -- (0.00,-9.15);
+\node[c5lab, anchor=south west] at (1.41,-4.04) {No};
+\fill[c5dot] (5.42,-7.01) circle (1.6pt);
+\fill[c5dot] (0.00,-9.15) circle (1.6pt);
+\draw[c5ar] (0.00,-9.15) -- (0.00,-9.55);
+\node[c5d, aspect=2.36, minimum width=2.60cm, minimum height=1.10cm] at (0.00,-10.10) {p == 1};
+\node[c5lab, anchor=south west] at (1.35,-10.07) {Yes};
+\draw[c5ar] (1.30,-10.10) -- (3.88,-10.10) -- (3.88,-10.60);
+\node[c5io, minimum width=2.52cm] at (3.88,-10.92) {Print \textquotedbl{}prime\textquotedbl{}};
+\draw[c5ln] (3.88,-11.24) -- (3.88,-11.54) -- (5.88,-11.54);
+\draw[c5ar] (0.00,-10.65) -- (0.00,-11.05);
+\node[c5lab, anchor=north west] at (0.08,-10.70) {No};
+\node[c5io, minimum width=3.13cm] at (0.00,-11.37) {Print \textquotedbl{}not prime\textquotedbl{}};
+\draw[c5ln] (0.00,-11.69) -- (0.00,-12.09);
+\draw[c5ar] (5.88,-11.54) -- (5.88,-12.09) -- (0.00,-12.09);
+\fill[c5dot] (0.00,-12.09) circle (1.6pt);
+\draw[c5ar] (0.00,-12.09) -- (0.00,-12.49);
+\node[c5t, minimum width=2.00cm] at (0.00,-12.81) {Stop};
+\end{tikzpicture}
+\end{document}

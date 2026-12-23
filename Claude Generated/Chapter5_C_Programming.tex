@@ -528,6 +528,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \begin{itemize}
     \item C99 added 5 more (\texttt{\_Bool}, \texttt{\_Complex}, \texttt{\_Imaginary}, \texttt{inline}, \texttt{restrict}); C11 added 7 more.
     \item \texttt{printf}, \texttt{scanf}, \texttt{main} are \textbf{not} keywords: they are names of functions.
+    \item \termdef{def:c5-token}{Token}: the smallest unit of a C program that the compiler understands. Six kinds: \textbf{keywords} (\texttt{int}), \textbf{identifiers} (\texttt{sum}), \textbf{constants} (\texttt{10}), \textbf{strings} (\texttt{"Hello"}), \textbf{operators} (\texttt{+}) and \textbf{special symbols} (\texttt{\{ \} ; ,}).
 \end{itemize}
 
 % =====================================================================
@@ -638,7 +639,10 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \end{wmctable}
 
 % =====================================================================
+\Needspace{6\baselineskip}
 \section{Input and Output}\label{c5-io}
+
+C has no input or output statements of its own: input and output are done by \textbf{library functions} of \texttt{stdio.h}, so a program that uses them starts with \texttt{\#include <stdio.h>}.
 
 \begin{wmctable}[tab:c5-iofuncs]
 {Input and output functions (all in \texttt{stdio.h}).}
@@ -721,15 +725,9 @@ struct & switch & typedef & union & unsigned & void & volatile & while
     \item \textbf{ASCII codes}: \texttt{'A'} = 65, \dots, \texttt{'Z'} = 90;\quad \texttt{'a'} = 97, \dots, \texttt{'z'} = 122;\quad \texttt{'0'} = 48. A small letter is always 32 more than its capital letter. A \texttt{char} is stored as this number, so we can add and subtract.
 \end{itemize}
 
-\cprogx{lower_upper}{Small letter to capital letter}{Read a small letter and print its capital letter.}
+\cprogx{lower_upper}{Small letter to capital letter}{Read a small letter and print its capital letter. The other way, capital to small, adds 32 instead.}
 
-\cprogx{upper_lower}{Capital letter to small letter}{Read a capital letter and print its small letter.}
-
-\cprogx{dec_oct_hex}{Decimal to octal and hexadecimal}{Read a decimal number; print it in octal and hexadecimal. Only the format specifier changes.}
-
-\cprogx{oct_dec_hex}{Octal to decimal and hexadecimal}{Read an octal number with \texttt{\%o}; print it in decimal and hexadecimal.}
-
-\cprogx{hex_dec_oct}{Hexadecimal to decimal and octal}{Read a hexadecimal number with \texttt{\%x}; print it in decimal and octal.}
+\cprogx{dec_oct_hex}{Decimal to octal and hexadecimal}{Read a decimal number; print it in octal and hexadecimal. Only the format specifier changes; an octal or hexadecimal number is read the same way, with \texttt{\%o} or \texttt{\%x} in \texttt{scanf}.}
 
 \subsection{Formula programs}\label{c5-formulas}
 
@@ -755,7 +753,6 @@ All of these have the same shape: \textbf{input $\to$ one formula $\to$ output}.
 
 \cprogx{feet_m}{Feet to metres}{1 metre = 3.28 feet, so metre = feet $\div$ 3.28.}
 
-\cprogx{inch_cm}{Inches to centimetres}{1 inch = 2.54 centimetres.}
 
 % =====================================================================
 \section{Conditional Control Statements}\label{c5-control}
@@ -1024,7 +1021,9 @@ for (initial value; condition; update)          // outer loop: rows
 
 \cprogx{pattern_num}{Number triangle: 1 / 1 2 / 1 2 3 / \dots}{Read the number of lines \texttt{n}; line \texttt{i} prints the numbers 1 to \texttt{i}.}
 
-\cprogx{pattern_row}{Number triangle: 1 / 2 2 / 3 3 3 / \dots}{Only one thing changes from the program above: print \texttt{i} (the line number) instead of \texttt{j}.}
+\begin{itemize}
+    \item For the triangle 1 / 2 2 / 3 3 3 / \dots\ only one thing changes: print \texttt{i} (the line number) instead of \texttt{j}.
+\end{itemize}
 
 % ---------------------------------------------------------------------
 \subsection{The while loop}\label{c5-while}
@@ -1177,5 +1176,273 @@ label:               // a name and a colon, before a statement
 \cprogx{count1_10_goto}{Print 1 to 10 using goto}{\texttt{if} + \texttt{goto} make a loop that tests at the bottom, so its flowchart is the same as a \texttt{do...while} loop's.}
 
 \cprogx{fact_goto}{Factorial, asking again for a negative number}{Read a number; if it is negative, say so and \texttt{goto} the input again. Then $\text{fact} = 1 \times 2 \times \dots \times x$. A \texttt{long} is used: factorials grow fast.}
+
+% =====================================================================
+\section{Series: One Program in Four Statements}\label{c5-series}
+
+\begin{itemize}
+    \item A series has a \textbf{first term} (\texttt{a}), a \textbf{difference} between terms (\texttt{d}) and a \textbf{last term} (\texttt{n}). For a new series only these three change; the program stays the same.
+    \item Any series can be written with all \textbf{four} statements: \texttt{for}, \texttt{while}, \texttt{do...while} and \texttt{if}--\texttt{goto}. The loop's three parts, the start (\texttt{i = a}), the test (\texttt{i <= n}) and the step (\texttt{i = i + d}), only move to other places.
+    \item To \textbf{print} a series instead of adding it: \texttt{printf("\%d ", i);} in place of \texttt{sum = sum + i;} (and no \texttt{sum = 0;}).
+\end{itemize}
+
+\begin{csyntaxonly}{adding a series: for and while}
+sum = 0;                              sum = 0;
+for (i = a; i <= n; i = i + d)        i = a;
+{                                     while (i <= n)
+    sum = sum + i;                    {
+}                                         sum = sum + i;
+                                          i = i + d;
+                                      }
+\end{csyntaxonly}
+
+\begin{csyntaxonly}{adding a series: do...while and if-goto}
+sum = 0;                              sum = 0;
+i = a;                                i = a;
+do                                    again:
+{                                         sum = sum + i;
+    sum = sum + i;                        i = i + d;
+    i = i + d;                        if (i <= n)
+} while (i <= n);                     {
+                                          goto again;
+                                      }
+\end{csyntaxonly}
+
+\Needspace{6\baselineskip}
+\subsection{Converting one loop into another}\label{c5-convert}
+Asked often: ``write the program again using \texttt{while} (\texttt{do...while}, \texttt{goto})''. Only the start, the test and the step move:
+\begin{enumerate}
+    \item \textbf{for $\to$ while}: write the start above the loop; keep the test in \texttt{while ( )}; write the step as the last line of the body.
+    \item \textbf{while $\to$ do...while}: write \texttt{do} above the body; move the test under it: \texttt{\} while (test);} with a semicolon.
+    \item \textbf{do...while $\to$ if-goto}: write a label (\texttt{again:}) where \texttt{do} was; write \texttt{if (test) \{ goto again; \}} where \texttt{while (test);} was.
+    \item \textbf{while $\to$ for}: put the start, the test and the step together: \texttt{for (start; test; step)}.
+\end{enumerate}
+\begin{itemize}
+    \item The output is the same, except when the test is false at the very start: \texttt{for} and \texttt{while} then run the body \textbf{0} times, \texttt{do...while} and \texttt{if}--\texttt{goto} \textbf{once} (\miadlink{c5-loops}{Section~\ref*{c5-loops}}). With \texttt{n = 0}, the \texttt{for} sum prints \texttt{Sum = 0}, the \texttt{do...while} sum \texttt{Sum = 1}.
+    \item \texttt{for} and \texttt{while} have one flowchart (test at the top); \texttt{do...while} and \texttt{if}--\texttt{goto} have another (test at the bottom).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{The textbook's series in four statements}\label{c5-series4}
+
+\cprogx{sum_n_do}{Sum of the series $1 + 2 + 3 + \dots + n$ (do...while and if-goto)}{The sum of \miadlink{c5-for}{Section~\ref*{c5-for}} (\texttt{for} and \texttt{while}) with the two statements that test at the bottom: one algorithm and flowchart, two codes.}
+
+\cprogx{odd_for}{Sum of the series $1 + 3 + 5 + \dots + n$ (for and while)}{First term 1, difference 2. For $2 + 4 + 6 + \dots + n$ only the start changes: \texttt{i = 2}. For $\dots + 100$, write 100 in place of \texttt{n} (no input).}
+
+\cprogx{odd_do}{Sum of the series $1 + 3 + 5 + \dots + n$ (do...while and if-goto)}{The same sum, tested at the bottom.}
+
+\cprogx{fact_for}{Factorial (for and while)}{$n! = 1 \times 2 \times 3 \times \dots \times n$ (5! = 120). A product starts at 1, not at 0.}
+
+\cprogx{fact_do}{Factorial (do...while and if-goto)}{The same product, tested at the bottom.}
+
+\Needspace{6\baselineskip}
+\subsection{More series}
+
+\cprogx{sq_for}{Sum of the squares $1^2 + 2^2 + 3^2 + \dots + n^2$}{The term is \texttt{i * i}; everything else is the sum of $1 + 2 + \dots + n$.}
+
+\cprogx{nn1_for}{Sum of the series $1\cdot2 + 2\cdot3 + 3\cdot4 + \dots + n(n+1)$}{The term is \texttt{i * (i + 1)}. The sum for $n = 100$ is too big for an \texttt{int} on old 16-bit compilers, so \texttt{sum} is a \texttt{long}.}
+
+\cprogx{series_in_for}{A series from its first term, difference and last term}{The user types the first term, the difference and the last term; the program prints the series.}
+
+\Needspace{6\baselineskip}
+\subsection{More loop programs}
+
+\cprogx{fibo}{The Fibonacci series}{Print the first \texttt{n} Fibonacci numbers: 0, 1, and then each number is the sum of the two before it: 0 1 1 2 3 5 8 13 \dots}
+
+\cprogx{prime}{Prime number or not}{A prime number has no divisor except 1 and itself. Try every \texttt{i} from 2 to \texttt{n - 1}; the first divisor found ends the loop (\texttt{break}). (For $n \ge 2$: 1 is not a prime number.)}
+
+\bookwrong{the prime program sets \texttt{s = n \% i} only inside the loop and then tests \texttt{if (s != 0)} after it.}{for \texttt{n = 2} the loop never runs, so \texttt{s} has no value when it is tested (the answer is a matter of chance). Give the answer a value before the loop, as \texttt{p = 1} above.}
+
+\cprogx{gcd3}{GCD of three numbers}{Start at the smallest of the three and go down; the first number that divides all three is the GCD. The smallest is found with the conditional operator.}
+
+\cprogx{lcm3}{LCM of three numbers}{Start at the largest of the three and go up; the first number that all three divide is the LCM.}
+
+% =====================================================================
+\section{Arrays}\label{c5-arrays}
+
+\begin{definitionbox}[Array]
+\termdef{def:c5-array}{Array}: a collection of data of the \textbf{same type}, kept side by side in memory under \textbf{one name}. Each value is an \textbf{element}; its position is its \textbf{index}, which starts at \textbf{0}.
+\end{definitionbox}
+
+\FigMid[fig:c5-array1d]{.86}{Figures/ch5/11_array1d.pdf}{A one-dimensional array: one name, five elements, indexes 0 to 4.}
+
+\begin{itemize}
+    \item One variable holds one value. For many values of the same kind (the marks of 100 students) an array needs only one name, and a loop can go through all of them.
+    \item An array is a \textbf{derived} data type, declared before use like a variable: in \texttt{int roll[5];} \texttt{int} is the type, \texttt{roll} the name and \texttt{5} the size.
+    \item \textbf{Characteristics:} all elements are of the same type; it is a \textbf{linear (simple) data structure}; one name for all; the elements are stored in order.
+\end{itemize}
+
+\begin{wmctable}[tab:c5-arrayadv]
+{Advantages and disadvantages of an array.}
+{|L{7.9cm}|L{7.9cm}|}
+{\tblcolhdcell{Advantages} & \tblcolhdcell{Disadvantages}}
+\WMCplain many values of one kind under one name & only one type of data in one array \\ \hline
+\WMCshade the program becomes short, simple and less complex & the size is fixed: a size much bigger than the data wastes memory; a smaller one has no room \\ \hline
+\WMCplain a loop can read, print and process every element & to insert or delete an element, the others must be moved \\ \tablastrule
+\end{wmctable}
+
+\begin{wmctable}[tab:c5-vararray]
+{Variable and array.}
+{|L{7.9cm}|L{7.9cm}|}
+{\tblcolhdcell{Variable} & \tblcolhdcell{Array}}
+\WMCplain holds \textbf{one} value at a time & holds \textbf{many} values at the same time \\ \hline
+\WMCshade no index (subscript) & declared, given values and used with an index in \texttt{[ ]} \\ \hline
+\WMCplain \texttt{int roll;} & \texttt{int roll[5];} \\ \tablastrule
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Types:} \textbf{one-dimensional} (one row or one column), \textbf{two-dimensional} (rows and columns, a matrix), \textbf{three-dimensional} (several 2D arrays).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{One-dimensional array}\label{c5-array1d}
+
+\begin{csyntaxonly}{one-dimensional array}
+data_type array_name[size];                    // declare
+data_type array_name[size] = {v1, v2, ...};    // values at declaration
+array_name[index] = value;                     // a value after declaration
+scanf("%d", &array_name[index]);               // a value while it runs
+\end{csyntaxonly}
+
+\begin{itemize}
+    \item \textbf{Three ways to give values:} at declaration (\texttt{int age[5] = \{43, 67, 89, 92, 100\};}), after declaration (\texttt{age[0] = 20;}), or while the program runs (\texttt{scanf}).
+    \item With values at declaration the size may be left out: \texttt{int age[] = \{43, 67, 89, 92, 100\};} makes 5 elements.
+    \item Every value must be of the array's type: \texttt{int} values in an \texttt{int} array, \texttt{float} in a \texttt{float} array.
+    \item Many values are put in and printed with a \textbf{loop}: \texttt{for (i = 0; i < 5; i++)} goes through the indexes 0 to 4.
+\end{itemize}
+
+\cprogx{arr_show}{Values given at declaration}{Store five rolls in an array and print them all with a loop.}
+
+\cprogx{arr_input}{Values given while the program runs}{Input the marks of five students into an array, then print them.}
+
+\cprogx{arr_sum}{Sum and average of n numbers}{Input how many numbers, then the numbers; add them while they are read. The array has room for 100; only \texttt{n} places are used.}
+
+\cprogx{arr_max}{The largest number}{Take the first element as the largest; any bigger element replaces it.}
+
+\cprogx{arr_rev}{Numbers in reverse order}{Input five numbers and print them from the last to the first: the loop runs from index 4 down to 0.}
+
+\begin{itemize}
+    \item A \textbf{string} is an array of \texttt{char} that ends with the mark \texttt{'\textbackslash 0'}: \texttt{char name[20];} (\miadlink{c5-io-programs}{Section~\ref*{c5-io-programs}}).
+\end{itemize}
+
+\bookwrong{\texttt{char Name[6] = "RAHMAN";}}{\texttt{"RAHMAN"} has 6 letters and needs a 7th place for the end mark \texttt{'\textbackslash 0'}. With size 6 there is no end mark, so \texttt{printf("\%s", Name)} prints rubbish after the name. Write \texttt{char Name[7] = "RAHMAN";} or \texttt{char Name[] = "RAHMAN";}.}
+
+\cprogx{str_count}{Count the characters of a string}{Read a line and count its characters with a loop that stops at the end mark (\texttt{strlen()} does the same, \miadlink{c5-io-programs}{Section~\ref*{c5-io-programs}}).}
+
+\Needspace{6\baselineskip}
+\subsection{Two-dimensional array}\label{c5-array2d}
+
+\begin{itemize}
+    \item The data is in \textbf{rows and columns} (a \textbf{matrix}). The first index is the row, the second the column.
+    \item Number of elements = rows $\times$ columns: \texttt{int roll[20][15];} holds $20 \times 15 = 300$ values.
+    \item Used for matrices and tables: the marks of several students in five subjects.
+\end{itemize}
+
+\begin{csyntaxonly}{two-dimensional array}
+data_type array_name[rows][columns];
+array_name[row][column] = value;
+\end{csyntaxonly}
+
+\FigMid[fig:c5-array2d]{.86}{Figures/ch5/12_array2d.pdf}{A two-dimensional array: \texttt{marks[3][4]}, 3 rows and 4 columns.}
+
+\cprogx{arr2d}{Numbers in rows and columns}{Store 12 numbers in 3 rows and 4 columns, and print them as a table. One \texttt{\{ \}} holds one row; a nested loop goes through the rows (outer) and the columns (inner).}
+
+\Needspace{6\baselineskip}
+\subsection{Three-dimensional array}\label{c5-array3d}
+
+\begin{itemize}
+    \item An \textbf{array of two-dimensional arrays}: several tables (slices) of rows and columns, like a cube of data.
+    \item \texttt{data\_type array\_name[slices][rows][columns];}\quad \texttt{int a[2][2][3];} holds 2 slices of 2 rows $\times$ 3 columns $= 12$ values. \texttt{a[0][0][0]} is the first element, \texttt{a[1][1][2]} the last.
+    \item Three indexes, so three nested loops go through it (slice, row, column).
+    \item \textbf{Board facts:} homogeneous (same-type) data is stored in an \textbf{array}; data in a single row or column is a \textbf{one-dimensional} array; \texttt{mark[5][6]} is a \textbf{two-dimensional} array; length, width and height (a volume) need a \textbf{three-dimensional} array.
+\end{itemize}
+
+% =====================================================================
+\section{Functions}\label{c5-functions}
+
+\begin{definitionbox}[Function]
+\termdef{def:c5-function}{Function}: a named block of statements that does \textbf{one task}. The name is followed by brackets \texttt{( )}; the values inside them are the \textbf{arguments (parameters)}. When a function is \textbf{called}, \texttt{main()} waits, the function runs, then control goes back to \texttt{main()}.
+\end{definitionbox}
+
+\begin{itemize}
+    \item Every C program is a group of one or more functions. A function is known by the \texttt{( )} after its name.
+    \item \textbf{Why functions:} the program becomes \textbf{shorter} (less memory); one function is written once and used many times, with different data; a big program is divided into small modules that are easy to read, \textbf{debug} and correct; the user can make his own functions.
+    \item Calling a function takes a little time, so very small programs are written without functions.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Library and user-defined functions}\label{c5-fkinds}
+
+\begin{wmctable}[tab:c5-fkinds]
+{Library and user-defined functions.}
+{|L{2.8cm}|L{6.5cm}|L{6.5cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Library (built-in)} & \tblcolhdcell{User-defined}}
+\WMCplain Made by & the makers of the C compiler & the programmer \\ \hline
+\WMCshade Kept in & header files (\texttt{.h}), added with \texttt{\#include} & the program itself, above or below \texttt{main()} (never inside it) \\ \hline
+\WMCplain Examples & \texttt{printf()}, \texttt{scanf()}, \texttt{getch()}, \texttt{abs()}, \texttt{sqrt()}, \texttt{sin()}, \texttt{cos()}, \texttt{tan()}, \texttt{clock()}, \texttt{time()} & \texttt{add()}, \texttt{max()}, \texttt{factorial()} \\ \hline
+\WMCshade Name & fixed & any valid identifier \\ \tablastrule
+\end{wmctable}
+
+\begin{itemize}
+    \item Library functions for input: \texttt{scanf()}, \texttt{gets()}, \texttt{getchar()}, \texttt{getch()}; for output: \texttt{printf()}, \texttt{puts()}, \texttt{putchar()}, \texttt{putch()}.
+    \item \texttt{main()} is also a user-defined function. Every program has exactly \textbf{one} \texttt{main()}; the program starts running there, and \texttt{main()} calls the other functions.
+\end{itemize}
+
+\begin{formulabox}[Rules for naming a user-defined function]
+\begin{enumerate}
+    \item The first character must be a letter (not a digit).
+    \item No special character (only letters, digits and \texttt{\_}).
+    \item Not the name of a library function.
+    \item The name ends with \texttt{( )}.
+    \item A name that says what it does: \texttt{add()}, \texttt{max()}.
+\end{enumerate}
+\end{formulabox}
+
+\Needspace{6\baselineskip}
+\subsection{The parts of a user-defined function}\label{c5-fparts}
+
+\begin{csyntaxonly}{user-defined function}
+return_type name(parameter list);       // prototype
+
+int main()
+{
+    variable = name(values);            // call
+    return 0;
+}
+
+return_type name(parameter list)        // definition: the header
+{
+    statement(s);                       // the body
+    return value;                       // return
+}
+\end{csyntaxonly}
+
+\begin{itemize}
+    \item \textbf{Four elements:}
+    \begin{itemize}
+        \item \textbf{Definition} (the function body): the header and the statements that do the work.
+        \item \textbf{Prototype}: the header with a \texttt{;}, at the top, so the compiler knows the name and the types before \texttt{main()} uses it.
+        \item \textbf{Call}: the name with the values, \texttt{sum = add(a, b);}.
+        \item \textbf{Return}: \texttt{return value;} sends the answer back. A \texttt{void} function returns nothing.
+    \end{itemize}
+    \item \textbf{The header has three parts:} the \textbf{return type} (\texttt{int}), the \textbf{name} (\texttt{add}) and the \textbf{parameter list} (\texttt{int x, int y}).
+    \item \textbf{Formal parameters}: in the definition (\texttt{x}, \texttt{y}). \textbf{Actual parameters}: in the call (\texttt{a}, \texttt{b}); their values are copied into the formal ones.
+\end{itemize}
+
+\cprogx{fn_add}{Sum of two numbers with a function}{The function \texttt{add()} is defined below \texttt{main()}, declared by its prototype above it, and called from \texttt{main()}.}
+
+\cprogx{fn_max3}{The largest of three numbers with a function}{\texttt{max()} gives the larger of two numbers. Called twice, it gives the largest of three.}
+
+\Needspace{6\baselineskip}
+\subsection{Recursive function}\label{c5-recursion}
+
+\begin{itemize}
+    \item A \termdef{def:c5-recursion}{recursive function} \textbf{calls itself} (a recursive call). It must have a \textbf{terminating condition}, where it stops calling itself; without one the calls never end.
+    \item \textbf{Advantages:} the program is simpler and needs fewer variables; problems with a recursive formula (factorial, a series) are easy to write.
+    \item \textbf{Disadvantages:} it takes more time to run, because of the many calls.
+    \item \textbf{Board facts:} \texttt{printf()} and \texttt{scanf()} are library functions; \texttt{getch} is a function; a function shortens a program; the value inside a function's \texttt{( )} is its argument (parameter).
+\end{itemize}
+
+\cprogx{fn_fact}{Factorial with a recursive function}{$n! = n \times (n-1)!$ and $1! = 1$: \texttt{factorial(n)} calls \texttt{factorial(n - 1)} until \texttt{n} is 1.}
 
 \end{document}

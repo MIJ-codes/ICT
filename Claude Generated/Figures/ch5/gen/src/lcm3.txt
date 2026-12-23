@@ -1,0 +1,2 @@
+Enter three numbers: @[3 9 12]@
+LCM = 36
