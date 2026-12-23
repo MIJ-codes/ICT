@@ -374,3 +374,12 @@
    \sqlgridflow{After}{#3}{Figures/ch6/gen/#2_after.tex}\fi
   \end{commandbox}\global\dbcompactfalse}}
 \makeatother
+
+% Board questions of a practice section (Miad chose this look, 2026-12-23, Sample_CQ option A): each CQ is one
+% item of a numbered list (the template's list number), its boxes full width under it. The label stays on the page
+% of its table. \cqitem[note under the label]{CQ10: patients}{hospital.db}; an empty database name is left out.
+\newcounter{cqn}[section]
+\newcommand{\cqitem}[3][]{\par\Needspace{6\baselineskip}\stepcounter{cqn}%
+ \begin{enumerate}[label=\arabic{cqn}.,topsep=8pt]\item \textbf{#2}%
+ \if\relax\detokenize{#3}\relax\else\quad{\color{dbrntext}(\texttt{#3})}\fi
+ \if\relax\detokenize{#1}\relax\else\\#1\fi\end{enumerate}\nopagebreak}

@@ -226,7 +226,7 @@ A \textbf{constraint} is a rule that keeps the data correct. It is given when th
 \end{wmctable}
 \begin{itemize}
     \item A \textbf{validation rule} (Access) = a \texttt{CHECK}: ``tuition fee only from 1000 to 2000'' is \texttt{CHECK (TuitionFees BETWEEN 1000 AND 2000)}. The message shown when it fails is the \emph{validation text}.
-    \item Access also has \textbf{Field Size} (\texttt{TEXT(20)}) and \textbf{Input Mask} (the shape of the value, e.g. a date \texttt{00/00/0000}).
+    \item Access also has \textbf{Field Size} (\texttt{TEXT(20)}) and \textbf{Input Mask} (the shape of the value: a date is typed as \texttt{00/00/0000}).
     \item In DB Browser these are ticks: \textbf{NN} (not null), \textbf{PK}, \textbf{AI} (auto increment: the value goes up by 1 by itself), \textbf{U} (unique), and the Default and Check columns (\figref{fig:c6-edit}).
 \end{itemize}
 
@@ -962,44 +962,35 @@ Each letter is replaced by the letter a fixed number of places later. The key is
 
 The tables of the textbook's creative questions, as real databases. Try each command first, then compare.
 
-\Needspace{6\baselineskip}
-\subsection{CQ10: patients (\texttt{hospital.db})}
+\cqitem{CQ10: patients}{hospital.db}
 \dbtable[hospital]{patient}
 \sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
 \sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
 
-\Needspace{6\baselineskip}
-\subsection{CQ8 and CQ13: results (\texttt{exam.db})}
-One student, many results (1\,:\,M):
+\cqitem[One student, many results (1\,:\,M):]{CQ8 and CQ13: results}{exam.db}
 \dbrelation[exam]{student_info}{result}
 \sqlex{p_cq8_sort}{Sort the marks}{Show the marks from the highest to the lowest (\texttt{ASC} for the other way).}
 \sqlex{p_cq8_join}{One student's result from two tables}{Show the name and every result of roll 1.}
 
-\Needspace{6\baselineskip}
-\subsection{CQ9: a coaching centre (\texttt{coaching.db})}
+\cqitem{CQ9: a coaching centre}{coaching.db}
 \dbtable[coaching]{student}
 \sqlex{p_cq9_not}{NOT}{Show the students who are not (class nine and morning section).}
 \sqlex{p_cq9_in}{IN}{Show the students of class 8, 9 or 10.}
 \sqlex{p_cq9_delete}{Delete a record}{Delete Bazlur.}
 \sqlex{p_cq9_drop}{Delete the table}{Write the command that deletes the whole table.}
 
-\Needspace{6\baselineskip}
-\subsection{CQ12: a shop (\texttt{shop.db})}
-The same product code is the PK of both tables (1\,:\,1):
+\cqitem[The same product code is the PK of both tables (1\,:\,1):]{CQ12: a shop}{shop.db}
 \dbrelation[shop]{Product}{Inventory}
 \sqlex{p_cq12_join}{Join with a condition}{Show the code and name of the products whose quantity is less than 10.}
 
-\Needspace{6\baselineskip}
-\subsection{CQ14 and CQ15: an office (\texttt{office.db})}
-CQ14 uses the \texttt{Staff} table:
+\cqitem[CQ14 uses the \texttt{Staff} table:]{CQ14 and CQ15: an office}{office.db}
 \dbtable[office]{Staff}
 \sqlex{p_cq14_sylhet}{Condition and order}{Show the name, district and salary of the staff from Sylhet, sorted by name.}
 CQ15 uses the \texttt{Employee} table:
 \dbtable[office]{Employee}
 \sqlex{p_cq15_salary}{BETWEEN and ORDER BY}{Show the designation of those whose salary is from 30,000 to 55,000, sorted by name.}
 
-\Needspace{6\baselineskip}
-\subsection{CQ11 and CQ2: making tables}
+\cqitem{CQ11 and CQ2: making tables}{}
 \sqlex{p_cq11_create}{CREATE TABLE}{Make the table patient\_covid19 (name, age, address, mobile, blood group, test result).}
 \sqlex{p_cq11_insert}{INSERT two rows}{Add two patients.}
 \sqlex{p_cq2_create}{Types for salary, date and photo}{Make the table with ID, Salary, J-date and Photo.}
