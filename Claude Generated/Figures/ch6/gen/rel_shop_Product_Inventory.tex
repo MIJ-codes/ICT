@@ -1,0 +1,15 @@
+{\def\dbrelkind{one}\dbrelfig{Product}{Inventory}{%
+\dbgrid{ll}{3}{%
+\dbH{{\dbpk{}Product\_code}{Product\_Name}}%
+\dbR{1}{c1}{{01}{Book}}%
+\dbR{2}{c2}{{02}{Pencil}}%
+\dbR{3}{c3}{{03}{Eraser}}%
+}
+}{%
+\dbgrid{lr}{3}{%
+\dbH{{\dbpk{}\dbfk{}Product\_code}{Quantity}}%
+\dbR{1}{c1}{{01}{10}}%
+\dbR{2}{c2}{{02}{3}}%
+\dbR{3}{c3}{{03}{3}}%
+}
+}{\dbgroup{1}{1}{1}{c1}\dbgroup{2}{2}{2}{c2}\dbgroup{3}{3}{3}{c3}}}

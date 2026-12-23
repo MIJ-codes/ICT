@@ -4,7 +4,14 @@
 # _tools/sql/school.sql  the running example (school.db): Student and Result. Every example starts from it, fresh.
 # _tools/sql/q_NAME.sql  one command for \sqlex{q_NAME}{title}{question}. Directive lines (not shown):
 #     -- @show: Table      the command changes this table: Before and After grids instead of a Result grid
-#     -- @setup: file      start from _tools/sql/file.sql instead of school.sql
+#     -- @setup: file      start from _tools/sql/db_file.sql (another database) instead of school.sql
+#     -- @structure: Table the command changes the table's columns: Before and After structure grids
+#                          (column, type, NOT NULL, PK, UNIQUE, FK); a new table: its structure only
+#     -- @tables           the command adds, renames or drops a table: the list of tables, Before and After
+#     -- @error            the command must fail: the box shows SQLite's real error message
+#     -- @label: word      the header of the result part (default Result)
+#     -- @indexes: yes     the command makes or drops an index: the list of indexes, Before and After
+#     -- @pre: SQL         run before the command, not shown (several lines allowed)
 # _tools/sql/b_NAME.sql  one statement grown step by step, \sqlsteps{b_NAME}{title}{question}: each step is
 #     -- @step: one line on what it changes, then the whole statement; [[ ... ]] marks the new part (one line).
 #
@@ -13,8 +20,8 @@
 #   NAME.tex (\sqlbox{select|change}{NAME}{note}{longest line}{table}),
 #   NAME_res.tex, or NAME_before.tex + NAME_after.tex (\dbgrid tables),
 #   b_NAME.tex (\sqlstepdo lines; every step has its own b_NAME_sN_code.tex and _res.tex),
-#   tab_TABLE.tex (every table of school.db as it starts, for \dbtable),
-#   rel_PARENT_CHILD.tex (both tables side by side, the child rows in parent order, each parent row and its
+#   tab_DB_TABLE.tex (every table of school.db and of every db_DB.sql as it starts, for \dbtable[DB]{TABLE}),
+#   rel_DB_PARENT_CHILD.tex (both tables side by side, the child rows in parent order, each parent row and its
 #   child rows in one colour, joined by one line and a bracket).
 import sqlite3, re, os, sys, glob
 
@@ -45,7 +52,9 @@ def read(name):
     meta, code = {}, []
     for line in text.splitlines():
         m = re.match(r'--\s*@(\w+):\s*(.*)$', line)
-        if m and m.group(1) != 'step':
+        if m and m.group(1) == 'pre':      # several @pre lines: run in order, not shown
+            meta['pre'] = meta.get('pre', '') + m.group(2).strip() + '\n'
+        elif m and m.group(1) != 'step':
             meta[m.group(1)] = m.group(2).strip()
         else:
             code.append(line)
@@ -54,8 +63,11 @@ def read(name):
 
 def fresh(meta):
     con = sqlite3.connect(':memory:')
-    _, setup = read(meta.get('setup', 'school'))
+    con.execute('PRAGMA foreign_keys = ON')   # as in DB Browser for SQLite: a foreign key is checked
+    db = meta.get('setup', 'school')
+    _, setup = read(db if db == 'school' else 'db_' + db)
     con.executescript(setup)
+    con.executescript(meta.get('pre', ''))
     return con
 
 
@@ -107,6 +119,59 @@ def grid(cols, rows, pk=(), fk=(), states=None, changed=None):
     return '\n'.join(out) + '\n'
 
 
+def structure(con, t):
+    """The table's columns as DB Browser's Edit Table dialog shows them: one row per column."""
+    info = con.execute(f'PRAGMA table_info("{t}")').fetchall()
+    if not info:
+        return None
+    fk = {r[3]: f'{r[2]}({r[4]})' for r in con.execute(f'PRAGMA foreign_key_list("{t}")')}
+    uq = set()
+    for idx in con.execute(f'PRAGMA index_list("{t}")'):
+        if idx[2] and idx[3] == 'u':
+            cs = [r[2] for r in con.execute(f'PRAGMA index_info("{idx[1]}")')]
+            if len(cs) == 1:
+                uq.add(cs[0])
+    npk = sum(1 for r in info if r[5])
+    rows = []
+    for cid, name, typ, nn, dflt, pk in info:
+        rows.append((name, typ or '', 'yes' if nn else '', ('yes' if npk == 1 else f'yes ({pk})') if pk else '',
+                     'yes' if name in uq else '', fk.get(name, ''), '' if dflt is None else str(dflt)))
+    return rows
+
+SCOLS = ['Column', 'Type', 'NOT NULL', 'PK', 'UNIQUE', 'FK', 'DEFAULT']
+
+
+def trim(cols, rowsets):
+    """Leave out the structure columns that are empty in every grid shown."""
+    keep = [j for j in range(len(cols)) if j < 2 or any(r[j] for rows in rowsets for r in rows)]
+    return [cols[j] for j in keep], [[tuple(r[j] for j in keep) for r in rows] for rows in rowsets]
+
+
+def diff(before, after, key=0):
+    """States and changed cells of two row lists matched on column key (structure, table lists)."""
+    bk = {r[key]: r for r in before}; ak = {r[key]: r for r in after}
+    bst, ast, bch, ach = [], [], {}, {}
+    for i, r in enumerate(before):
+        if r[key] not in ak: bst.append('del')
+        elif ak[r[key]] != r: bst.append('upd'); bch[i] = {j for j in range(len(r)) if ak[r[key]][j] != r[j]}
+        else: bst.append('')
+    for i, r in enumerate(after):
+        if r[key] not in bk: ast.append('new')
+        elif bk[r[key]] != r: ast.append('upd'); ach[i] = {j for j in range(len(r)) if bk[r[key]][j] != r[j]}
+        else: ast.append('')
+    return bst, ast, bch, ach
+
+
+def indexlist(con):
+    return [(i, t, ', '.join(r[2] for r in con.execute(f'PRAGMA index_info("{i}")')))
+            for i, t in con.execute("SELECT name, tbl_name FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL")]
+
+
+def tablelist(con):
+    return [(t, con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0])
+            for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY rowid")]
+
+
 def rows_word(n):
     return f'{n} row' + ('' if n == 1 else 's')
 
@@ -152,6 +217,59 @@ def query(name):
     write(name + '.sql', code + '\n')
     write(name + '_code.tex', code_tex(code))
     con = fresh(meta)
+    db = meta.get('db', meta.get('setup', 'school') + '.db')   # @db: name shown (a new database)
+    label = meta.get('label', 'Result')
+    pre = f'\\def\\sqldb{{{tex(db)}}}\\def\\sqlreslabel{{{label}}}'
+    if 'error' in meta:
+        try:
+            run(con, code)
+        except sqlite3.Error as e:
+            msg = 'Error: ' + str(e)
+        else:
+            raise SystemExit(name + ': expected an error, the command ran')
+        write(name + '_msg.tex', tex(msg) + '\n')
+        write(name + '.tex', pre + f'\\sqlbox{{error}}{{{name}}}{{the command fails}}{{{width(code)}}}{{}}\n')
+        print(name, '->', msg)
+        return
+    if 'structure' in meta or 'tables' in meta or 'indexes' in meta:
+        t = meta.get('structure')
+        if t:
+            get, cols = (lambda: structure(con, t)), SCOLS
+        elif 'tables' in meta:
+            get, cols = (lambda: tablelist(con)), ['Table', 'Rows']
+        else:
+            get, cols = (lambda: indexlist(con)), ['Index', 'Table', 'Column']
+        before = get()
+        run(con, code)
+        after = get()
+        if after is None:          # ALTER TABLE ... RENAME: follow the new name
+            m = re.search(r'RENAME\s+TO\s+"?(\w+)', code, re.I); t = m.group(1); after = structure(con, t)
+        if before is None:         # a new table: its structure only
+            if t: cols, (after,) = trim(cols, [after])
+            write(name + '_res.tex', grid(cols, after))
+            write(name + '.tex', pre.replace(label + '}', (label if 'label' in meta else 'Structure') + '}')
+                  + f'\\sqlbox{{select}}{{{name}}}{{table {tex(t)}}}{{{width(code)}}}{{}}\n')
+            print(name, '-> new table', t, after)
+            return
+        if t: cols, (before, after) = trim(cols, [before, after])
+        bst, ast, bch, ach = diff(before, after)
+        write(name + '_before.tex', grid(cols, before, states=bst, changed=bch))
+        write(name + '_after.tex', grid(cols, after, states=ast, changed=ach))
+        note = ('structure of ' + tex(t)) if t else ('tables of ' if 'tables' in meta else 'indexes of ') + tex(db)
+        write(name + '.tex', pre + f'\\sqlbox{{change}}{{{name}}}{{{note}}}{{{width(code)}}}{{{note}}}\n')
+        print(name, '->', note, before, '=>', after)
+        return
+    if 'show' in meta and not con.execute('SELECT 1 FROM sqlite_master WHERE name = ?', (meta['show'],)).fetchone():
+        t = meta['show']           # the command makes this table (CREATE TABLE ... AS SELECT): show the new table
+        run(con, code)
+        cur = con.execute(f'SELECT * FROM "{t}"')
+        cols, rows = [d[0] for d in cur.description], cur.fetchall()
+        write(name + '_res.tex', grid(cols, rows))
+        lab = meta.get('label', 'New table')
+        write(name + '.tex', pre.replace('{' + label + '}', '{' + tex(lab) + '}')
+              + f'\\sqlbox{{select}}{{{name}}}{{{tex(t)}: {rows_word(len(rows))}}}{{{width(code)}}}{{}}\n')
+        print(name, '-> new table', t, cols, rows)
+        return
     if 'show' in meta:
         t = meta['show']
         pk, fk = keys(con, t)
@@ -179,13 +297,13 @@ def query(name):
         write(name + '_after.tex', grid(cols, list(after.values()), pk, fk, ast, ach))
         verb = {'INSERT': 'added', 'UPDATE': 'changed', 'DELETE': 'deleted'}.get(code.split()[0].upper(), 'changed')
         note = rows_word(n) + ' ' + verb
-        write(name + '.tex', f'\\sqlbox{{change}}{{{name}}}{{{note}}}{{{width(code)}}}{{{t}}}\n')
+        write(name + '.tex', pre + f'\\sqlbox{{change}}{{{name}}}{{{note}}}{{{width(code)}}}{{{tex(t)}}}\n')
         print(name, '->', note, ast)
     else:
         cols, rows = run(con, code)
         write(name + '_res.tex', grid(cols, rows))
         note = rows_word(len(rows))
-        write(name + '.tex', f'\\sqlbox{{select}}{{{name}}}{{{note}}}{{{width(code)}}}{{}}\n')
+        write(name + '.tex', pre + f'\\sqlbox{{select}}{{{name}}}{{{note}}}{{{width(code)}}}{{}}\n')
         print(name, '->', note, cols)
         for r in rows:
             print('   ', r)
@@ -193,12 +311,14 @@ def query(name):
 
 def build(name):
     text = open(os.path.join(SRC, name + '.sql'), encoding='utf-8').read()
-    steps = re.split(r'^--\s*@step:\s*(.*)$', text, flags=re.M)[1:]
-    out = []
+    parts = re.split(r'^--\s*@step:\s*(.*)$', text, flags=re.M)
+    meta = dict(re.findall(r'^--\s*@(\w+):\s*(.*)$', parts[0], flags=re.M))
+    steps = parts[1:]
+    out = [f'\\def\\sqldb{{{tex(meta.get("setup", "school"))}.db}}\\def\\sqlreslabel{{Result}}%']
     for k in range(0, len(steps), 2):
         note, code = steps[k].strip(), steps[k + 1].strip('\n')
         stem = f'{name}_s{k // 2 + 1}'
-        cols, rows = run(fresh({}), code.replace('[[', '').replace(']]', ''))
+        cols, rows = run(fresh(meta), code.replace('[[', '').replace(']]', ''))
         write(stem + '_code.tex', code_tex(code))
         write(stem + '_res.tex', grid(cols, rows))
         out.append(f'\\sqlstepdo{{{k // 2 + 1}}}{{{tex(note)}}}{{{stem}}}{{{rows_word(len(rows))}}}{{{width(code)}}}')
@@ -206,15 +326,15 @@ def build(name):
     write(name + '.tex', '\n'.join(out) + '\n')
 
 
-def tables():
-    con = fresh({})
+def tables(db='school'):
+    con = fresh({'setup': db})
     names = [t for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")]
     for t in names:
         pk, fk = keys(con, t)
-        cur = con.execute(f'SELECT * FROM {t}')
+        cur = con.execute(f'SELECT * FROM "{t}"')
         cols = [d[0] for d in cur.description]
-        write(f'tab_{t}.tex', grid(cols, cur.fetchall(), pk, fk))
-        print('table', t, 'pk', sorted(pk), 'fk', fk)
+        write(f'tab_{db}_{t}.tex', grid(cols, cur.fetchall(), pk, fk))
+        print(db, 'table', t, 'pk', sorted(pk), 'fk', fk)
     # every foreign key: the parent and child tables side by side, one colour for each parent row that has children
     for child in names:
         pk, fk = keys(con, child)
@@ -238,17 +358,19 @@ def tables():
                 js = [j for j, c in enumerate(crows) if c[ci] == r[pi]]
                 if js:
                     links += f'\\dbgroup{{{k + 1}}}{{{js[0] + 1}}}{{{js[-1] + 1}}}{{{colour_of[r[pi]]}}}'
-            write(f'rel_{parent}_{child}.tex',
-                  f'\\dbrelfig{{{parent}}}{{{child}}}{{%\n' + grid(pcols, prows, ppk, pfk, pst) + '}{%\n'
-                  + grid(ccols, crows, pk, fk, cst) + '}{' + links + '}\n')
+            one = pk == {col}      # the foreign key is the whole primary key of the child: 1 : 1
+            write(f'rel_{db}_{parent}_{child}.tex', ('{\\def\\dbrelkind{one}' if one else '{') +
+                  f'\\dbrelfig{{{tex(parent)}}}{{{tex(child)}}}{{%\n' + grid(pcols, prows, ppk, pfk, pst) + '}{%\n'
+                  + grid(ccols, crows, pk, fk, cst) + '}{' + links + '}}\n')
             print('relation', parent, '->', child, colour_of)
 
 
 if __name__ == '__main__':
     print('SQLite', sqlite3.sqlite_version)
     names = sys.argv[1:] or sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(SRC + '/*.sql'))
-    tables()
+    for db in ['school'] + sorted(os.path.basename(f)[3:-4] for f in glob.glob(SRC + '/db_*.sql')):
+        tables(db)
     for n in names:
-        if n == 'school':
+        if n == 'school' or n.startswith('db_'):
             continue
         (build if n.startswith('b_') else query)(n)

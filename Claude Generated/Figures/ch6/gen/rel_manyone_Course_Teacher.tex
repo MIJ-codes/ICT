@@ -1,0 +1,17 @@
+{\dbrelfig{Course}{Teacher}{%
+\dbgrid{llr}{4}{%
+\dbH{{\dbpk{}Course\_ID}{Course\_Title}{Credit}}%
+\dbR{1}{c1}{{C0001}{Physics}{3}}%
+\dbR{2}{c2}{{C0002}{Mathematics}{3}}%
+\dbR{3}{}{{C0003}{English}{3}}%
+\dbR{4}{c3}{{C0004}{Biology}{3}}%
+}
+}{%
+\dbgrid{lll}{4}{%
+\dbH{{\dbpk{}Teacher\_ID}{Teacher\_Name}{\dbfk{}Course\_ID}}%
+\dbR{1}{c1}{{T0001}{Shakil}{C0001}}%
+\dbR{2}{c1}{{T0003}{Razzak}{C0001}}%
+\dbR{3}{c2}{{T0002}{Tanvir}{C0002}}%
+\dbR{4}{c3}{{T0004}{Badhan}{C0004}}%
+}
+}{\dbgroup{1}{1}{2}{c1}\dbgroup{2}{3}{3}{c2}\dbgroup{4}{4}{4}{c3}}}

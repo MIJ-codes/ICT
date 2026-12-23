@@ -1,0 +1,17 @@
+{\dbrelfig{Teacher}{Class\_Routine}{%
+\dbgrid{ll}{4}{%
+\dbH{{\dbpk{}Teacher\_ID}{Teacher\_Name}}%
+\dbR{1}{c1}{{T0001}{Towhid}}%
+\dbR{2}{c2}{{T0002}{Anis}}%
+\dbR{3}{}{{T0003}{Polash}}%
+\dbR{4}{c3}{{T0004}{Rokon}}%
+}
+}{%
+\dbgrid{llll}{4}{%
+\dbH{{\dbfk{}Teacher\_ID}{\dbfk{}Course\_ID}{Day}{Time}}%
+\dbR{1}{c1}{{T0001}{C0002}{Sun}{10.00-11.00}}%
+\dbR{2}{c1}{{T0001}{C0004}{Mon}{11.00-12.00}}%
+\dbR{3}{c2}{{T0002}{C0001}{Sun}{11.00-12.00}}%
+\dbR{4}{c3}{{T0004}{C0001}{Mon}{10.00-11.00}}%
+}
+}{\dbgroup{1}{1}{2}{c1}\dbgroup{2}{3}{3}{c2}\dbgroup{4}{4}{4}{c3}}}

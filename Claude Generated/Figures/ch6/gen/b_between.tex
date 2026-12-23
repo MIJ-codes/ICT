@@ -1,0 +1,4 @@
+\def\sqldb{college.db}\def\sqlreslabel{Result}%
+\sqlstepdo{1}{Fees from 8000 to 13000, written with two comparisons.}{b_between_s1}{4 rows}{28}
+\sqlstepdo{2}{The same rows with BETWEEN (both ends are included).}{b_between_s2}{4 rows}{42}
+\sqlstepdo{3}{NOT BETWEEN gives every other row.}{b_between_s3}{2 rows}{46}

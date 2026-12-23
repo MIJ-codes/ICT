@@ -1,0 +1,6 @@
+\sqlL{1}{\sqlkw{SELECT}\ {Product.Product\_code},}%
+\sqlL{2}{\ \ \ \ \ \ \ {Product\_Name},\ {Quantity}}%
+\sqlL{3}{\sqlkw{FROM}\ {Product},\ {Inventory}}%
+\sqlL{4}{\sqlkw{WHERE}\ {Product.Product\_code}\ =}%
+\sqlL{5}{\ \ \ \ \ \ {Inventory.Product\_code}}%
+\sqlL{6}{\ \ \sqlkw{AND}\ {Quantity}\ <\ 10;}%

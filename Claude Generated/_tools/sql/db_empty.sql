@@ -1,0 +1,1 @@
+-- A new, empty database (DB Browser: File > New Database)

@@ -1,0 +1,5 @@
+\def\sqldb{college.db}\def\sqlreslabel{Result}%
+\sqlstepdo{1}{One row per group, with the total fees of the group.}{b_group_s1}{3 rows}{33}
+\sqlstepdo{2}{HAVING keeps only some groups (it tests the groups, WHERE tests the rows).}{b_group_s2}{2 rows}{33}
+\sqlstepdo{3}{The average fee of each group; keep groups whose average is above 10000.}{b_group_s3}{2 rows}{33}
+\sqlstepdo{4}{All clauses: WHERE first picks rows, then GROUP BY, HAVING, ORDER BY.}{b_group_s4}{2 rows}{33}

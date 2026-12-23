@@ -139,6 +139,13 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   (`\dbgrid`: measure columns, then one `\hbox` a row), not tabular. Side-by-side pairs cannot break, so the
   layout is planned before the box (`\sqly`, `\sqlspend`): a pair only where it fits. A box with under 3 cm left
   starts on the next page, its heading with it (`\sqlneed`).
+- Databases: `school.sql` and `_tools/sql/db_NAME.sql` (= NAME.db); `\dbtable[NAME]{Table}`, `\dbrelation[NAME]{P}{C}`
+  (a 1:1 link is labelled one/one). Example headers: `-- @setup: NAME`, `-- @db: x.db` (name shown for a new
+  database), `-- @pre: SQL` (run first, not shown), `-- @show: T` (rows Before/After; a table the command makes
+  is shown new), `-- @structure: T` (columns Before/After, DB Browser's Edit Table look), `-- @tables: yes`,
+  `-- @indexes: yes`, `-- @error: yes` (must fail: SQLite's real message in a Message part), `-- @label: word`.
+  Foreign keys are checked (`PRAGMA foreign_keys = ON`, as DB Browser). A lead sentence before a Command box
+  goes into its question (a lone lead line is left at the page end when the box moves).
 
 ## Behaviour
 
@@ -148,8 +155,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
    After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
-6. Chapter 6 (Database): plan approved 2026-12-22 (PLAN.md); box sample `Sample_Ch6_Boxes.tex` v2 (after
-   Miad's review 2026-12-22) waiting for approval; then the chapter.
+6. Chapter 6 (Database): boxes approved 2026-12-22; chapter written 2026-12-23 (49 pages), waiting for Miad's
+   review. `Ch6_Coverage.md` maps every textbook heading, Remember fact and board question to the notes.
 
 ## Lessons (one line each, with the date)
 

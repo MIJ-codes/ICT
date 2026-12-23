@@ -1,0 +1,205 @@
+% =====================================================================
+\section{Sorting and Indexing}\label{c6-index}
+
+\begin{itemize}
+    \item \textbf{Sorting}: putting the rows in order of a column (A to Z, small to big): \texttt{ORDER BY} (\secref{c6-select}). Purpose: the data is easy to read, compare and report (merit list, names in order).
+    \item \textbf{Indexing}: a separate, small, sorted list of one column's values, each with the place of its row, like the index at the back of a book. The table itself is not moved. Purpose: \textbf{fast search}.
+    \item An index \textbf{updates itself}: every INSERT, UPDATE or DELETE changes the index too, so it is always right.
+    \item In DB Browser: Edit $\to$ \textbf{Create Index}. In SQL: \texttt{CREATE INDEX} (DDL).
+\end{itemize}
+
+\FigMid[fig:c6-index]{.86}{Figures/ch6/12_index.pdf}{An index on Name: the names in order, each with its row. The table keeps its own order.}
+
+\begin{sqlsyntaxonly}{CREATE INDEX, DROP INDEX}
+CREATE [UNIQUE] INDEX @index_name@
+ON @table@ (@column@, ...);
+DROP INDEX @index_name@;
+\end{sqlsyntaxonly}
+\sqlex{q_index}{Make an index}{Make an index on the Name column of Student.}
+
+\begin{wmctable}[tab:c6-sortindex]
+{Sorting and indexing.}
+{|L{3.0cm}|L{6.4cm}|L{6.4cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Sorting} & \tblcolhdcell{Indexing}}
+\WMCplain What & puts the rows of a result in order & a separate sorted list pointing to the rows \\ \hline
+\WMCshade Table & a sorted copy is shown; the stored order is not used again & the table stays as it is \\ \hline
+\WMCplain Extra space & none kept & the index file takes space \\ \hline
+\WMCshade New data & must be sorted again & the index updates itself \\ \hline
+\WMCplain Speed & slow for a big table, every time & searching is very fast \\ \hline
+\WMCshade Columns & any order, at any time & made beforehand for chosen columns \\ \hline
+\WMCplain SQL & \texttt{ORDER BY} (DML) & \texttt{CREATE INDEX} (DDL) \\ \tablastrule
+\end{wmctable}
+Indexing is \textbf{more useful than sorting} for a big table that is searched often: it is made once, stays right by itself, and keeps the table unchanged.
+
+% =====================================================================
+\section{Database Security}\label{c6-security}
+
+\begin{definitionbox}[Database security]
+\termdef{def:c6-security}{Database security}: protecting a database from unauthorised access, misuse, change, destruction and theft.
+\end{definitionbox}
+
+\begin{itemize}
+    \item \textbf{Goals (CIA):} \textbf{C}onfidentiality (only the right people see the data), \textbf{I}ntegrity (the data is correct and not changed wrongly), \textbf{A}vailability (it is there when needed).
+    \item \textbf{Data corruption}: data becomes wrong, unreadable or lost, through a power cut during a write, a disk fault, a virus, a program bug or a human mistake. Backups and integrity checks guard against it.
+\end{itemize}
+
+\textbf{Parts of database security (methods of data protection):}
+\begin{itemize}
+    \item \textbf{Access control}: each user gets only the rights needed (a user may \texttt{SELECT} but not \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}).
+    \item \textbf{Authentication}: proving who the user is: password, fingerprint or face (biometrics), multi-factor authentication (MFA).
+    \item \textbf{Encryption}: data is kept and sent in a secret form (\secref{c6-encryption}).
+    \item \textbf{Auditing and monitoring}: a record of who did what, and when.
+    \item \textbf{Backup and recovery}: copies, so data can be brought back after a loss.
+    \item \textbf{Network security}: a \textbf{firewall} and an intrusion detection system (IDS) keep outsiders away.
+    \item \textbf{Data masking}: hiding part of a value (\texttt{01711-XXXXXX}); keeping no more data than needed.
+\end{itemize}
+\textbf{Why it matters:} it protects sensitive information, follows the law, keeps the business running, and keeps the customers' trust.
+
+\FigMid[fig:c6-firewall]{.86}{Figures/ch6/11_firewall.pdf}{A bank's DBMS behind two firewalls (CQ6). The DMZ (demilitarised zone) holds the servers that the Internet may reach; the database stays inside.}
+
+\subsection{GRANT, REVOKE and transactions}
+SQLite (one file, one user) has no users, so \texttt{GRANT} and \texttt{REVOKE} are MySQL, Oracle and SQL Server commands:
+\begin{sqlsyntaxonly}{DCL: GRANT, REVOKE (MySQL, Oracle)}
+GRANT @privilege@, ... ON @table@ TO @user@;
+REVOKE @privilege@, ... ON @table@ FROM @user@;
+\end{sqlsyntaxonly}
+\begin{itemize}
+    \item Example: \texttt{GRANT SELECT ON Student TO rana;} lets the user \texttt{rana} read Student; \texttt{REVOKE SELECT ON Student FROM rana;} takes it back (\textbf{cancels the privilege}).
+\end{itemize}
+\begin{sqlsyntaxonly}{TCL: transactions (SQLite too)}
+BEGIN;
+  @commands@ ...
+  SAVEPOINT @name@;
+  @commands@ ...
+  ROLLBACK TO @name@;
+COMMIT;
+\end{sqlsyntaxonly}
+\begin{itemize}
+    \item \texttt{COMMIT} saves every change since \texttt{BEGIN}; \texttt{ROLLBACK} undoes them all; \texttt{ROLLBACK TO} undoes back to the savepoint.
+    \item A bank transfer is one transaction: take from one account, add to the other; both or neither (atomicity).
+\end{itemize}
+
+% =====================================================================
+\section{Encryption}\label{c6-encryption}
+
+\begin{definitionbox}[Encryption]
+\begin{itemize}
+    \item \termdef{def:c6-encrypt}{Encryption}: changing readable data into an unreadable form before it is stored or sent, so that only the right person can read it.
+    \item \textbf{Decryption}: changing it back to the original.
+    \item \textbf{Cryptography}: the science of encryption and decryption (mathematics, computer science, statistics).
+\end{itemize}
+\end{definitionbox}
+
+\begin{itemize}
+    \item \textbf{History:} Julius Caesar wrote his letters in a secret alphabet; mathematicians broke and made codes in both World Wars.
+    \item \textbf{Four parts:}
+    \begin{itemize}
+        \item \textbf{Plaintext}: the readable message before encryption;
+        \item \textbf{Ciphertext}: the unreadable message after it;
+        \item \textbf{Encryption algorithm}: the method (formula) used both ways;
+        \item \textbf{Key}: the secret value the algorithm uses.
+    \end{itemize}
+    \item \textbf{Purpose:} anyone who catches the data cannot read it without the key. It gives confidentiality and protects integrity, so it is a main tool of data security.
+    \item A \textbf{parity bit} is \textbf{not} part of encryption: it only detects errors in sending (Chapter 3).
+\end{itemize}
+
+\textbf{Caesar cipher}: each letter is replaced by the letter a fixed number of places later. The key is the shift:
+\FigMid[fig:c6-caesar]{.86}{Figures/ch6/08_caesar.pdf}{Caesar cipher with key 3. To decrypt, shift 3 back. With key 1, AZAD becomes BABE.}
+
+\subsection{Symmetric and asymmetric encryption}
+\FigMid[fig:c6-sym]{.86}{Figures/ch6/09_symmetric.pdf}{Symmetric encryption: one secret key encrypts and decrypts.}
+\FigMid[fig:c6-asym]{.86}{Figures/ch6/10_asymmetric.pdf}{Asymmetric encryption: the receiver's public key encrypts; only the receiver's private key decrypts.}
+
+\begin{wmctable}[tab:c6-sym]
+{Symmetric and asymmetric encryption.}
+{|L{2.6cm}|L{6.6cm}|L{6.6cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Symmetric (secret key)} & \tblcolhdcell{Asymmetric (public key)}}
+\WMCplain Keys & one shared secret key & a pair: public key (anyone) and private key (only the receiver) \\ \hline
+\WMCshade Advantage & fast, efficient for much data & no secret key has to be sent: less risk \\ \hline
+\WMCplain Disadvantage & the key must reach the receiver safely & slower \\ \hline
+\WMCshade Examples & AES, DES, IDEA & RSA, ECC \\ \tablastrule
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{DES} (Data Encryption Standard): an older symmetric method, a 56-bit key; no longer safe.
+    \item \textbf{AES} (Advanced Encryption Standard): today's symmetric standard; blocks of \textbf{128 bits}, keys of 128, 192 or 256 bits; very safe.
+    \item \textbf{IDEA} (International Data Encryption Algorithm): symmetric, a 128-bit key.
+    \item \textbf{RSA} (Rivest, Shamir, Adleman): asymmetric, based on large prime numbers.
+    \item \textbf{ECC} (Elliptic Curve Cryptography): asymmetric, as safe as RSA with much shorter keys.
+\end{itemize}
+\begin{bookmistakes}
+\mistake{a sentence about ``a method that uses a block cipher of 128 bits, very safe'' stands under RSA and ECC.}
+ {the 128-bit block cipher is \textbf{AES}, a symmetric method. RSA and ECC are asymmetric and are not block ciphers of 128 bits.}
+\end{bookmistakes}
+
+% =====================================================================
+\section{Corporate and Government Databases}\label{c6-corporate}
+
+\begin{definitionbox}[Corporate database]
+\termdef{def:c6-corp}{Corporate database}: one centrally managed, integrated database that all the departments of a large organisation (sales, marketing, HR, accounts, production) use to collect, store, manage and analyse data.
+\end{definitionbox}
+
+\begin{itemize}
+    \item \textbf{Objectives:} all data in one place; departments linked; accurate, consistent, secure data; better decisions.
+    \item \textbf{Features:} very large (terabytes, petabytes); complex structure; integrated (customer data shared by sales and service); available 24/7; security (access control, encryption, auditing); scalable; fast; data integrity; backup and recovery.
+    \item \textbf{Technologies:}
+    \begin{itemize}
+        \item RDBMS: Oracle, SQL Server, IBM Db2, PostgreSQL, MySQL; NoSQL: MongoDB, Cassandra;
+        \item \textbf{data warehouse}: past data gathered for analysis (Amazon Redshift, Google BigQuery, Snowflake);
+        \item \textbf{data lake}: raw data of every format kept as it is.
+    \end{itemize}
+    \item \textbf{Why needed:} decisions; efficient work; customer relations; an edge over competitors (analytics); control and following the law.
+    \item Banks and other large financial institutions use corporate (central) databases.
+\end{itemize}
+
+\subsection{Government databases}
+\begin{itemize}
+    \item \textbf{Sectors:} citizen information, revenue, health, education, law enforcement, social welfare.
+    \item \textbf{Why:}
+    \begin{itemize}
+        \item efficiency: passport, tax filing, birth and death registration online;
+        \item transparency and accountability: a record of who used the data, where project money went;
+        \item better services: NID, electricity bills, admissions (\texttt{services.portal.gov.bd});
+        \item informed decisions: census, health data;
+        \item data integrity (PK, FK) and security (authentication, access control, encryption);
+        \item departments share information.
+    \end{itemize}
+    \item \textbf{Challenges:} few skilled people; infrastructure (hardware, network, power); data rules and standards; old systems that must be moved over; cyber attacks; money.
+    \item \textbf{Bangladesh examples:} NID (the citizen database), passport, land records, health care, educational institutions, tax and revenue, public grievances (National Information Portal).
+\end{itemize}
+
+% =====================================================================
+\section{Query Practice (Board Questions)}\label{c6-practice}
+
+The tables of the textbook's creative questions, as real databases. Try each command first, then compare.
+
+\textbf{CQ10} (\texttt{hospital.db}):
+\dbtable[hospital]{patient}
+\sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
+\sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
+
+\textbf{CQ8 and CQ13} (\texttt{exam.db}): one student, many results (1\,:\,M):
+\dbrelation[exam]{student_info}{result}
+\sqlex{p_cq8_sort}{Sort the marks}{Show the marks from the highest to the lowest (\texttt{ASC} for the other way).}
+\sqlex{p_cq8_join}{One student's result from two tables}{Show the name and every result of roll 1.}
+
+\textbf{CQ9} (\texttt{coaching.db}):
+\dbtable[coaching]{student}
+\sqlex{p_cq9_not}{NOT}{Show the students who are not (class nine and morning section).}
+\sqlex{p_cq9_in}{IN}{Show the students of class 8, 9 or 10.}
+\sqlex{p_cq9_delete}{Delete a record}{Delete Bazlur.}
+\sqlex{p_cq9_drop}{Delete the table}{Write the command that deletes the whole table.}
+
+\textbf{CQ12} (\texttt{shop.db}): the same product code is the PK of both tables (1\,:\,1):
+\dbrelation[shop]{Product}{Inventory}
+\sqlex{p_cq12_join}{Join with a condition}{Show the code and name of the products whose quantity is less than 10.}
+
+\textbf{CQ14 and CQ15} (\texttt{office.db}):
+\sqlex{p_cq14_sylhet}{Condition and order}{Show the name, district and salary of the staff from Sylhet, sorted by name.}
+\dbtable[office]{Employee}
+\sqlex{p_cq15_salary}{BETWEEN and ORDER BY}{Show the designation of those whose salary is from 30,000 to 55,000, sorted by name.}
+
+\textbf{CQ11 and CQ2}: making tables.
+\sqlex{p_cq11_create}{CREATE TABLE}{Make the table patient\_covid19 (name, age, address, mobile, blood group, test result).}
+\sqlex{p_cq11_insert}{INSERT two rows}{Add two patients.}
+\sqlex{p_cq2_create}{Types for salary, date and photo}{Make the table with ID, Salary, J-date and Photo.}

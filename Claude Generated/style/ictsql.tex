@@ -159,17 +159,18 @@
 
 % \dbtable{Table}: a table of the database, outside a Command box: the slate header of the syntax family
 % (a table is part of the database, not of one command). It can break between rows.
-\newcommand{\dbtable}[2][school.db]{%
- \par\medskip\setbox\tw@\dbgridbox{Figures/ch6/gen/tab_#2.tex}%
- \flowpart{\dimexpr\wd\tw@+14pt\relax}{syn}{Table}{#2 \textrm{\color{dbrntext}(#1)}}{white}{c}%
-  {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#2.tex}}%
+\newcommand{\dbtable}[2][school]{%
+ \par\medskip\setbox\tw@\dbgridbox{Figures/ch6/gen/tab_#1_#2.tex}%
+ \flowpart{\dimexpr\wd\tw@+14pt\relax}{syn}{Table}{\detokenize{#2} \textrm{\color{dbrntext}(#1.db)}}{white}{c}%
+  {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#1_#2.tex}}%
  \medskip}
 
 % \dbrelation{Parent}{Child}: rel_Parent_Child.tex (sql6.py) calls \dbrelfig. The two tables side by side, the
 % table's name above each; each parent row has one line to a bracket over its child rows, all in one colour.
 \newbox\dbP \newbox\dbC \newdimen\dbgap \newdimen\dbwp
 \newdimen\dbxa \newdimen\dbxm \newdimen\dbxb \newdimen\dbxc \newdimen\dbya \newdimen\dbyb \newdimen\dbyt \newdimen\dbym \newdimen\dbxj \newdimen\dbxk
-\newcommand{\dbrelation}[2]{\par\medskip\begin{center}\input{Figures/ch6/gen/rel_#1_#2.tex}\end{center}\medskip}
+\newcommand{\dbrelation}[3][school]{\par\medskip\begin{center}\input{Figures/ch6/gen/rel_#1_#2_#3.tex}\end{center}\medskip}
+\def\dbrelkind{many}% the child side of a relation figure: many (1:M), or one (1:1, sql6.py sets it)
 \newcommand{\dbrelfig}[5]{\begingroup\dbsize
  \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}%
  \setbox\dbC\vbox{\offinterlineskip\let\dbput\dbputplain#4}%
@@ -194,7 +195,7 @@
   \node[anchor=north west,inner sep=0pt] at (0,0) {\copy\dbP};
   \node[anchor=north west,inner sep=0pt] at (\the\dbxc,0) {\copy\dbC};
   \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (0,5pt) {\normalsize\bfseries #1\ \textmd{\small(one)}};
-  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (\the\dbxc,5pt) {\normalsize\bfseries #2\ \textmd{\small(many)}};
+  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (\the\dbxc,5pt) {\normalsize\bfseries #2\ \textmd{\small(\dbrelkind)}};
   #5
  \end{tikzpicture}\endgroup}
 
@@ -218,11 +219,13 @@
 % the parts: full width (they break) and half width (boxes, for two side by side)
 \def\sqlLflow#1#2{\ifnum#1>1 \penalty\ifnum#1=2 \@M\else\z@\fi\fi\flowline{\sqlLbox{#1}{#2}}}
 \def\sqlLplain#1#2{\sqlLbox{#1}{#2}}
-\newcommand{\sqlcodeflow}[1]{\flowpart{\linewidth}{part}{SQL}{school.db}{partcolorcodebg}{l}%
+% \sqldb: the database of the command (sql6.py sets it in NAME.tex); \sqlreslabel: the result part's header
+\newcommand{\sqldb}{school.db}\newcommand{\sqlreslabel}{Result}
+\newcommand{\sqlcodeflow}[1]{\flowpart{\linewidth}{part}{SQL}{\sqldb}{partcolorcodebg}{l}%
  {\let\sqlL\sqlLflow\input{Figures/ch6/gen/#1_code.tex}}}
 \newcommand{\sqlgridflow}[3]{\flowpart{\linewidth}{part}{#1}{#2}{white}{c}{\let\dbput\dbputflow\input{#3}}}
 \newcommand{\sqlcodehalf}[3]{%
- \begin{tcolorbox}[ictpart={SQL}{school.db}, width=#1, colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt, #2]
+ \begin{tcolorbox}[ictpart={SQL}{\sqldb}, width=#1, colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt, #2]
   {\offinterlineskip\let\sqlL\sqlLplain\input{Figures/ch6/gen/#3_code.tex}}%
  \end{tcolorbox}}
 \newcommand{\sqlgridhalf}[5]{%
@@ -284,7 +287,7 @@
 % #4 rows note, #5 longest code line. Plan: choose [SQL | Result] or SQL, Result; Put: typeset it.
 \def\sqlsetparts#1#2{%
  \def\sqlpC##1##2{\sqlcodehalf{##1}{##2}{#1}}%
- \def\sqlpD##1##2{\sqlgridhalf{##1}{##2}{Result}{#2}{Figures/ch6/gen/#1_res.tex}}}
+ \def\sqlpD##1##2{\sqlgridhalf{##1}{##2}{\sqlreslabel}{#2}{Figures/ch6/gen/#1_res.tex}}}
 \def\sqlstackword{stack}
 \def\sqlstepplan#1#2#3#4#5{\sqlsetparts{#3}{#4}%
  \ifnum#1>1 \sqlspend{20pt}\fi
@@ -306,7 +309,7 @@
   \fi
  \fi
  \ifx\sqllay\sqlstackword
-  \ictmeasure{\ictC}{\ictW}{\sqlcodeflow{#3}\vspace{\ictpartgap}\sqlgridflow{Result}{#4}{Figures/ch6/gen/#3_res.tex}}%
+  \ictmeasure{\ictC}{\ictW}{\sqlcodeflow{#3}\vspace{\ictpartgap}\sqlgridflow{\sqlreslabel}{#4}{Figures/ch6/gen/#3_res.tex}}%
   \sqlspend{\icth{\ictC}}\fi
  \expandafter\let\csname sqllay\number#1\endcsname\sqllay}
 \def\sqlstepput#1#2#3#4#5{\sqlsetparts{#3}{#4}%
@@ -314,7 +317,7 @@
  \ifnum#1>0 \sqlsteptitle{#1}{#2}\nopagebreak\vspace{3pt}\fi
  \expandafter\ifx\csname sqllay\number#1\endcsname\sqlstackword
   \sqlcodeflow{#3}\penalty\z@\vspace{\ictpartgap}%
-  \sqlgridflow{Result}{#4}{Figures/ch6/gen/#3_res.tex}%
+  \sqlgridflow{\sqlreslabel}{#4}{Figures/ch6/gen/#3_res.tex}%
  \else\nointerlineskip
   \expandafter\ifx\csname sqllay\number#1\endcsname\sqlflexword
    \sqlrowflex{\csname sqlw\number#1\endcsname}\sqlpC\sqlpD
@@ -332,7 +335,18 @@
  \let\sqlstepdo\sqlstepput\input{Figures/ch6/gen/#1.tex}%
  \end{commandbox}}
 % written by sql6.py: #1 select|change, #2 name, #3 rows note, #4 longest code line, #5 table changed
+% a command that must fail: the SQL, then SQLite's real error message (red, in a Message part)
+\definecolor{sqlerrtext}{HTML}{B3261E}
+\newcommand{\sqlerrbox}[2]{%
+ \sqlstart
+ \begin{commandbox}[\sqlT]%
+ \sqlQ\par\nopagebreak\medskip
+ \sqlcodeflow{#1}\penalty\@M\vspace{\ictpartgap}%
+ \flowpart{\linewidth}{part}{Message}{#2}{white}{l}{\flowline{\hskip6pt\strut{\ttfamily\small\color{sqlerrtext}\input{Figures/ch6/gen/#1_msg.tex}\unskip}\hskip6pt}}%
+ \end{commandbox}}
 \newcommand{\sqlbox}[5]{%
+ \ifstrequal{#1}{error}{\sqlerrbox{#2}{#3}}{\sqlboxsc{#1}{#2}{#3}{#4}{#5}}}
+\newcommand{\sqlboxsc}[5]{%
  \sqlstart
  \ifstrequal{#1}{select}{%
   \sqlstepplan{0}{}{#2}{#3}{#4}%

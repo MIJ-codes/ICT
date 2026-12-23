@@ -1,0 +1,311 @@
+% =====================================================================
+\section{SQLite and DB Browser}\label{c6-tools}
+
+\begin{itemize}
+    \item \textbf{SQLite}: a free, open-source RDBMS, the most popular one for learning. It is small and needs no server: a whole database is \textbf{one file} (\texttt{school.db}). It is inside web browsers, phones, operating systems and apps. Command-line program: \texttt{sqlite.org/download.html}.
+    \item \textbf{DB Browser for SQLite}: a free, open-source program with windows and menus (a GUI) for SQLite databases: \texttt{sqlitebrowser.org/dl}.
+\end{itemize}
+
+\textbf{Installing DB Browser (Windows):}
+\begin{enumerate}
+    \item Open \texttt{sqlitebrowser.org/dl} in a browser; download the latest Windows \textbf{standard installer} (32- or 64-bit, as your Windows).
+    \item Double-click the installer; at the security warning click \textbf{Run}.
+    \item Welcome: \textbf{Next}. Licence agreement: tick \emph{I accept}, \textbf{Next}.
+    \item Shortcuts: tick \textbf{Desktop} and \textbf{Program Menu} for DB Browser (SQLite), \textbf{Next}.
+    \item Custom setup: change nothing, \textbf{Next}; then \textbf{Install}; at the end \textbf{Finish}.
+    \item Open it from the \textbf{DB Browser (SQLite)} icon on the desktop.
+\end{enumerate}
+
+\begin{wmctable}[tab:c6-menus]
+{The menus of DB Browser for SQLite.}
+{|L{2.0cm}|L{13.8cm}|}
+{\tblcolhdcell{Menu} & \tblcolhdcell{Main items}}
+\WMCplain File & \textbf{New Database}, New In-Memory Database, \textbf{Open Database}, Attach, Close Database, Open/Save Project, \textbf{Write Changes} (save, Ctrl+S), Save All (Ctrl+Shift+S) \\ \hline
+\WMCshade Edit & Create Table, Modify Table, Delete Table, Create Index \\ \hline
+\WMCplain View & the tabs: \textbf{Database Structure}, \textbf{Browse Data} (see the rows), \textbf{Edit Database Cell} (change one value), \textbf{Execute SQL} (type and run SQL), DB Schema \\ \hline
+\WMCshade Tools & Compact Database, Load Extension, Integrity Check, Foreign-Key Check \\ \hline
+\WMCplain Help & What's This?, Website, Wiki \\ \tablastrule
+\end{wmctable}
+Board facts: a database is created or opened from the \textbf{File} menu; the first click is \textbf{New Database}.
+
+\textbf{Making a database and a table without typing SQL:}
+\begin{enumerate}
+    \item File $\to$ \textbf{New Database}; choose a folder, type the name \texttt{school}, Save (\texttt{school.db}; the file types are \texttt{.db}, \texttt{.sqlite}, \texttt{.sqlite3}, \texttt{.db3}).
+    \item The \textbf{Edit table definition} window opens (later: Database Structure $\to$ \textbf{Create Table}). Type the table name, press \textbf{Add} for each column, give its name and type, tick its rules. DB Browser writes the SQL itself.
+    \item To change a table later: select it, \textbf{Modify Table}: double-click a column name to rename it, \textbf{Add} for a new column.
+    \item To add rows: \textbf{Browse Data} tab, choose the table, press \textbf{Insert a new record}: a row of NULLs appears; type the values. Then \textbf{Write Changes}.
+\end{enumerate}
+\FigMid[fig:c6-edit]{.86}{Figures/ch6/07_edit_table.pdf}{DB Browser's Edit table definition window for the Student table (drawn). NN = not null, PK = primary key, AI = auto increment, U = unique.}
+
+% =====================================================================
+\section{DDL: Making and Changing Tables}\label{c6-ddl}
+
+\subsection{The database}
+\begin{sqlsyntaxonly}{CREATE DATABASE, USE (MySQL, SQL Server; not SQLite)}
+CREATE DATABASE @database_name@;
+USE @database_name@;
+\end{sqlsyntaxonly}
+\begin{itemize}
+    \item \texttt{CREATE DATABASE SchoolDB;} makes an empty database; \texttt{USE SchoolDB;} chooses it for the commands that follow.
+    \item In SQLite a database is a file: it is made with \textbf{File $\to$ New Database} (or by opening a file that does not exist yet).
+\end{itemize}
+\begin{bookmistakes}
+\mistake{the textbook teaches \texttt{CREATE DATABASE SchoolDB;} and \texttt{USE SchoolDB;} for SQLite.}
+ {SQLite has neither command (both give a syntax error). They belong to MySQL and SQL Server. In SQLite the database is a file made with \textbf{New Database}.}
+\end{bookmistakes}
+
+\subsection{CREATE TABLE}\label{c6-create}
+\begin{sqlsyntax}[.55]{CREATE TABLE}{%
+\item one line per column: name, type, then its rules (\secref{c6-constraints});
+\item a comma \textbf{between} columns, none after the last;
+\item a key of several columns goes at the end: \texttt{PRIMARY KEY (a, b)};
+\item \texttt{REFERENCES} makes a foreign key.}
+CREATE TABLE @table_name@ (
+    @column1@ @type@[(@size@)] [@rules@],
+    @column2@ @type@[(@size@)] [@rules@],
+    ...
+    [PRIMARY KEY (@column@, ...)]
+);
+\end{sqlsyntax}
+
+The SQL that DB Browser wrote for the \texttt{Student} table (\figref{fig:c6-edit}); the result is the new table's structure, as DB Browser lists it:
+\sqlex{q_create_student}{A table with a primary key}{Make the table Student: ID (the primary key) and Name must be given; Roll, Class and DOB may be empty.}
+
+The \texttt{Result} table: a \textbf{composite} primary key and a \textbf{foreign key}. The textbook writes no foreign key (it only says the tables are related through ID); \texttt{REFERENCES Student (ID)} makes SQLite check every mark's student:
+\sqlex{q_create_result}{A composite key and a foreign key}{Make the table Result: each row is one mark of one student; ID + Roll + Subject together are the key, and ID must be a student of the Student table.}
+
+The textbook's second table, with a size for each text column. \texttt{Group} is an SQL word (\texttt{GROUP BY}), so as a column name it is written in double quotes:
+\sqlex{q_create_info}{Column sizes}{Make the table Students\_Information for a college.}
+
+The same table exactly as the textbook prints it:
+\sqlex{q_create_book}{The textbook's CREATE TABLE}{Run the textbook's command in SQLite.}
+\begin{bookmistakes}
+\mistake{\texttt{CREATE TABLE Students\_Information (ID Number primary key, \dots, Group Text(10), Tution\_Fees Number, );}}
+ {three errors: \texttt{Group} is a reserved word (SQLite stops there: ``near "Group": syntax error''); the comma before \texttt{)} is a second syntax error; \texttt{Number} and \texttt{Text(20)} are MS Access types (SQLite: \texttt{INTEGER}, \texttt{TEXT(20)}). Write \texttt{"Group"} in double quotes in every command, as above, and no comma after the last column.}
+\end{bookmistakes}
+
+Rules in action (CQ7: class roll is the key, the name is required, the fourth subject only from a list, the fee only from 1000 to 2000):
+\sqlex{q_create_check}{NOT NULL, DEFAULT and CHECK}{Make the table Homework with the four rules.}
+\sqlex{q_check_fail}{A CHECK refuses a value}{Add a student whose fee is 2500.}
+
+\subsection{A table from another table}
+\begin{sqlsyntaxonly}{CREATE TABLE ... AS SELECT}
+CREATE TABLE @new_table@ AS
+SELECT @column1@, @column2@, ...
+FROM @old_table@;
+\end{sqlsyntaxonly}
+\sqlex{q_create_as}{Copy some columns into a new table}{Make the table student\_info with the ID, name, group and fees of Students\_Information.}
+\begin{bookmistakes}
+\mistake{\texttt{CREATE TABLE newtablename (newcol1, newcol2, \dots) AS SELECT oldcol1, \dots}}
+ {SQLite refuses a column list before \texttt{AS}. The new table takes the names of the columns chosen in \texttt{SELECT}, as above. (The new table has no primary key: \texttt{AS SELECT} copies only names and values.)}
+\end{bookmistakes}
+
+\subsection{ALTER TABLE: change the structure}\label{c6-alter}
+\begin{sqlsyntax}[.55]{ALTER TABLE}{%
+\item \texttt{RENAME TO}: a new name for the table;
+\item \texttt{ADD}: a new column (one per command; its values start as NULL);
+\item \texttt{RENAME COLUMN}: a new name for a column;
+\item \texttt{DROP COLUMN}: removes a column with all its values.}
+ALTER TABLE @table@ RENAME TO @new_name@;
+ALTER TABLE @table@ ADD @column@ @type@;
+ALTER TABLE @table@
+  RENAME COLUMN @old@ TO @new@;
+ALTER TABLE @table@ DROP COLUMN @column@;
+\end{sqlsyntax}
+
+\sqlex{q_rename_table}{Rename a table}{Rename student\_info to Students.}
+\begin{bookmistakes}
+\mistake{\texttt{RENAME Students\_info TO Students;} (also printed without spaces, \texttt{RENAME Students\_infoToStudents;})}
+ {there is no \texttt{RENAME} command in SQLite. Write \texttt{ALTER TABLE student\_info RENAME TO Students;} (MySQL also has \texttt{RENAME TABLE a TO b;}).}
+\end{bookmistakes}
+
+\sqlex{q_add_column}{Add a column}{Add the column Fathersname to Students.}
+\sqlex{q_rename_column}{Rename a column}{Rename the column Fathersname to Father.}
+\sqlex{q_drop_column}{Remove a column}{Remove the column Fathersname (with all its values).}
+
+\begin{sqlsyntaxonly}{ALTER TABLE ... MODIFY (MySQL, Oracle; not SQLite)}
+ALTER TABLE @table@ MODIFY @column@ @new_type@(@size@);
+\end{sqlsyntaxonly}
+\begin{itemize}
+    \item \texttt{MODIFY} changes a column's \textbf{type or size}, never its name. SQLite has no \texttt{MODIFY}: DB Browser's \textbf{Modify Table} window changes the type (it rebuilds the table).
+\end{itemize}
+\begin{bookmistakes}
+\mistake{``The \texttt{ADD} command is used for adding new records.''}
+ {\texttt{ALTER TABLE \dots\ ADD} adds a new \textbf{field} (column). A record (row) is added with \texttt{INSERT}.}
+\mistake{\texttt{ALTER TABLE TableName ADD (NewColumnName1 DataType(size), NewColumnName2 DataType(size));}}
+ {SQLite takes \textbf{one} column per \texttt{ADD} and no brackets (syntax error). Add two columns with two commands.}
+\mistake{\texttt{MODIFY} is ``for changing the field name or field size''; \texttt{ALTER TABLE Students\_Information MODIFY localaddress memo (50);}}
+ {\texttt{MODIFY} (MySQL, Oracle) changes the type and size only; a name is changed with \texttt{RENAME COLUMN}. SQLite has no \texttt{MODIFY}, \texttt{memo} is an Access type, and the column \texttt{localaddress} was never added (the example before it added \texttt{Fathersname}).}
+\end{bookmistakes}
+
+\subsection{DROP TABLE and TRUNCATE}
+\begin{sqlsyntaxonly}{DROP TABLE}
+DROP TABLE @table_name@;
+\end{sqlsyntaxonly}
+\sqlex{q_drop_table}{Delete a table}{Delete the table Students: its structure and all its rows.}
+
+\begin{itemize}
+    \item \textbf{DROP} deletes the table itself. \textbf{TRUNCATE} (MySQL, Oracle) deletes \textbf{all the rows} but keeps the table; it is DDL, faster than \texttt{DELETE}, and takes no \texttt{WHERE}.
+    \item SQLite has no \texttt{TRUNCATE}: \texttt{DELETE FROM table;} with no \texttt{WHERE} does the same job (and SQLite does it the fast way by itself, \secref{c6-delete}).
+\end{itemize}
+\sqlex{q_truncate}{TRUNCATE in SQLite}{Run the textbook's \texttt{TRUNCATE TABLE}.}
+\begin{bookmistakes}
+\mistake{\texttt{TRUNCATE TABLE Students\_Information;} is taught with the SQLite commands.}
+ {SQLite has no \texttt{TRUNCATE} (``near "TRUNCATE": syntax error''). Use \texttt{DELETE FROM Students\_Information;}.}
+\end{bookmistakes}
+
+% =====================================================================
+\section{DML: Working with Records}\label{c6-dml}
+
+DML commands work on the \textbf{rows}: \texttt{INSERT} adds, \texttt{UPDATE} changes, \texttt{DELETE} removes, \texttt{SELECT} reads. They never change the structure.
+\begin{bookmistakes}
+\mistake{DML is used for ``indexing and sorting''.}
+ {sorting is done by \texttt{SELECT \dots\ ORDER BY} (DML), but an \textbf{index} is made with \texttt{CREATE INDEX}, a DDL command (\secref{c6-index}).}
+\end{bookmistakes}
+
+\subsection{INSERT: add records}\label{c6-insert}
+\begin{sqlsyntax}[.55]{INSERT}{%
+\item values in the same order as the columns;
+\item text and dates in single quotes, numbers without;
+\item a column left out of the list gets NULL (or its DEFAULT);
+\item without a column list, give every column in table order;
+\item several rows: brackets with a comma between.}
+INSERT INTO @table@ (@col1@, @col2@, ...)
+VALUES (@value1@, @value2@, ...);
+
+INSERT INTO @table@ (@col1@, @col2@, ...)
+VALUES (@value1@, @value2@, ...),
+       (@value1@, @value2@, ...);
+\end{sqlsyntax}
+
+\sqlex{q_insert}{Add one record}{Add the student Tahmina Mridul: ID 9007, roll 5, class 9, born 21/12/2005.}
+\sqlex{q_insert_many}{Add several records in one command}{Add two marks of student 6005: Math 71 and English 80.}
+\sqlex{q_insert_null}{Columns left out become NULL}{Add the student Nadia Islam (ID 10013); nothing else is known yet.}
+
+The rules of the table are checked at every INSERT. Three refused commands:
+\sqlex{q_insert_dup}{The primary key may not repeat}{Add another student with ID 9001.}
+\sqlex{q_insert_notnull}{NOT NULL: a value must be given}{Add a student without a name.}
+\sqlex{q_insert_fk}{The foreign key must exist in the parent}{Add a mark for the student 7777 (there is no such student).}
+
+\begin{bookmistakes}
+\mistake{\texttt{INSERT into Students\_Information (ID, Name, \dots, Section, Tuition\_Fees, Class\_start\_date) values (3, \sq{Real}, \dots, "Dinajpur", " Science", 13000, "01/07/2013");}}
+ {the table has no columns \texttt{Section} and \texttt{Class\_start\_date} (and the fee column was made as \texttt{Tution\_Fees}), so SQLite refuses it. The text values are in double quotes right after the rule ``text in single quotes''; SQLite accepts \texttt{"Dinajpur"} only as a fallback (double quotes mean a \textbf{name}). Write the table's own columns and \texttt{\sq{Dinajpur}}.}
+\end{bookmistakes}
+
+\subsection{UPDATE: change values}\label{c6-update}
+\begin{sqlsyntax}[.55]{UPDATE}{%
+\item \texttt{SET}: the new values (an expression may use the old value);
+\item \texttt{WHERE}: which rows;
+\item no \texttt{WHERE}: \textbf{every} row is changed.}
+UPDATE @table@
+SET @col1@ = @expression@,
+    @col2@ = @expression@
+[WHERE @condition@];
+\end{sqlsyntax}
+\sqlex{q_update_dob}{Change one value}{Fatema's date of birth is wrong: make it 18/01/2012.}
+\sqlex{q_update_fees}{A new value from the old one}{Every science student's fee goes up by 500.}
+\begin{bookmistakes}
+\mistake{``The name should be Polash instead of Anis'': \texttt{UPDATE \dots\ SET name = "Anis" WHERE name = "Polash";}}
+ {this does the opposite (it changes Polash to Anis). The new value goes after \texttt{SET}, the old one after \texttt{WHERE}: \texttt{SET Name = \sq{Polash} WHERE Name = \sq{Anis}}, in single quotes.}
+\end{bookmistakes}
+
+\subsection{DELETE: remove records}\label{c6-delete}
+\begin{sqlsyntax}[.55]{DELETE}{%
+\item \texttt{WHERE}: which rows are deleted;
+\item no \texttt{WHERE}: \textbf{all} rows; the table stays (empty).}
+DELETE FROM @table@
+[WHERE @condition@];
+\end{sqlsyntax}
+\sqlex{q_delete}{Delete one record}{Delete the student with ID 6005 of class 6.}
+\sqlex{q_delete_all}{Delete every record}{Empty the table Result.}
+\sqlex{q_delete_parent}{A parent row with children}{Delete student 9001, who still has marks in Result.}
+
+\subsection{SELECT: read records}\label{c6-select}
+\begin{itemize}
+    \item \textbf{Retrieving} = bringing data out of a table. \texttt{SELECT} picks \textbf{some columns} (projection) and \textbf{some rows} (restriction).
+    \item \texttt{SELECT *} shows every column; name the columns to see only those, with commas between.
+\end{itemize}
+\begin{sqlsyntax}[.48]{SELECT}{%
+\item \texttt{SELECT}: the columns or expressions; \texttt{*} = all;
+\item \texttt{FROM}: the table(s);
+\item \texttt{WHERE}: which rows (conditions joined by \texttt{AND}, \texttt{OR});
+\item \texttt{GROUP BY}: one row per group; \texttt{HAVING}: which groups;
+\item \texttt{ORDER BY}: \texttt{ASC} small to big (default), \texttt{DESC} big to small;
+\item the clauses always come in this order.}
+SELECT @column1@, @column2@, ...
+FROM @table1@ [, @table2@ ...]
+[WHERE @condition@]
+[GROUP BY @column@]
+[HAVING @condition@]
+[ORDER BY @column@ [ASC|DESC], ...];
+\end{sqlsyntax}
+
+\sqlsteps{b_select}{SELECT, one clause at a time}{Start with the whole table; add one clause in each step and see what it changes (the new part is marked).}
+
+Several conditions, with \texttt{AND} (both true), \texttt{OR} (either true) and \texttt{<>} (not equal):
+\sqlex{q_class6}{Two conditions with AND}{Show the students of class 6 whose ID is above 6050.}
+\sqlex{q_not_equal}{Not equal}{Show the students who are not in class 9 and whose roll is above 10.}
+\sqlex{q_or}{Either condition with OR}{Show the students of class 9 or class 10.}
+\sqlex{q_orderdesc}{Sorting by two columns}{Show the students, the highest class first; in the same class, by roll.}
+
+The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Information} (rows 3--5) with three more students, so that every group has more than one row:
+\dbtable[college]{Students_Information}
+
+\sqlex{q_expr}{A calculated column}{Show each student's monthly fee and the fee for a whole year.}
+\sqlsteps{b_between}{A range: BETWEEN}{Find the students whose fee is from 8000 to 13000.}
+\sqlsteps{b_in}{A list: IN}{Find the students of some districts, then everyone except two names.}
+\sqlsteps{b_like}{A pattern: LIKE}{Find names by their letters: \texttt{\%} stands for any letters (or none), \texttt{\_} for exactly one.}
+
+\texttt{IS NULL} finds the empty values (after Nadia Islam was added, \secref{c6-insert}; \texttt{Class = NULL} would find nothing):
+\sqlex{q_isnull}{Finding NULL}{Which students have no class yet?}
+
+\subsection{Summary functions and groups}\label{c6-group}
+\begin{wmctable}[tab:c6-agg]
+{Summary (aggregate) functions: many rows give one value.}
+{|L{3.0cm}|L{12.8cm}|}
+{\tblcolhdcell{Function} & \tblcolhdcell{Gives}}
+\WMCplain \texttt{COUNT(*)} & the number of rows (\texttt{COUNT(col)}: rows where the column is not NULL) \\ \hline
+\WMCshade \texttt{SUM(col)} & the total \\ \hline
+\WMCplain \texttt{AVG(col)} & the average \\ \hline
+\WMCshade \texttt{MAX(col)}, \texttt{MIN(col)} & the biggest, the smallest \\ \tablastrule
+\end{wmctable}
+\sqlex{q_aggregate}{Summary of all the marks}{How many marks are there, their total and average, the highest and the lowest?}
+
+\begin{itemize}
+    \item \texttt{GROUP BY} puts rows with the same value together and gives \textbf{one row per group}; a summary function then works on each group.
+    \item \texttt{WHERE} chooses \textbf{rows} (before grouping); \texttt{HAVING} chooses \textbf{groups} (after grouping) and may use a summary function.
+\end{itemize}
+\sqlsteps{b_group}{GROUP BY and HAVING}{Total and average fees of each group, then only some groups, then every clause together.}
+\begin{bookmistakes}
+\mistake{\texttt{SELECT Group, SUM(Tution\_Fees) FROM Students\_Information GROUP BY Group;} and every query after it.}
+ {\texttt{Group} written without quotes is the word \texttt{GROUP} of \texttt{GROUP BY}: SQLite gives a syntax error. Write \texttt{"Group"} (or name the column \texttt{Grp}).}
+\end{bookmistakes}
+
+\subsection{Join: reading two tables}\label{c6-join}
+\begin{itemize}
+    \item A \textbf{join} reads rows of two or more tables together, matched by the common field. It is how a relation is used.
+    \item Write \texttt{table.column} when the name is in both tables (\texttt{Student.ID}).
+\end{itemize}
+\begin{sqlsyntax}[.55]{Join}{%
+\item the textbook's form: both tables after \texttt{FROM}, the match in \texttt{WHERE};
+\item the same with \texttt{INNER JOIN \dots\ ON};
+\item a row without a match is left out.}
+SELECT @columns@
+FROM @table1@, @table2@
+WHERE @table1@.@key@ = @table2@.@key@;
+
+SELECT @columns@
+FROM @table1@ INNER JOIN @table2@
+     ON @table1@.@key@ = @table2@.@key@;
+\end{sqlsyntax}
+\sqlex{q_join}{Reading two tables (join)}{Show each student's ID, roll and name with every subject and mark.}
+\sqlex{q_join_on}{INNER JOIN with a condition}{Show the names with the subjects where the mark is 75 or more.}
+
+The two \texttt{Roll} columns of \texttt{school.db} do not always agree (the textbook's own rows):
+\sqlex{q_rollcheck}{Do the rolls agree?}{Show the rows where the roll in Result differs from the roll in Student.}
+\begin{bookmistakes}
+\mistake{the \texttt{Result} rows give student 3015 roll 1 and student 6054 roll 12 (Chemistry).}
+ {\texttt{Student} gives 3015 roll 2 and 6054 roll 8. The join above shows \texttt{Student.Roll}, so its rolls are right. (Keeping the roll twice is redundancy: this is the kind of mismatch a relation should avoid.)}
+\end{bookmistakes}
+
+\input{Chapter6_part3.tex}

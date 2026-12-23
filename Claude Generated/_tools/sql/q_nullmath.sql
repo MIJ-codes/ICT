@@ -1,0 +1,2 @@
+SELECT 5 + NULL, NULL = NULL,
+       NULL IS NULL, 0 = 0;

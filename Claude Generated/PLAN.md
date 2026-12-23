@@ -8,7 +8,7 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 | --- | --- | --- |
 | 4 Web Design and HTML | `Chapter4_Web_Design_HTML.tex` | rebuilt (69 pages): vector browser outputs, drawn SVG pictures, HTML syntax boxes |
 | 5 C Programming | `Chapter5_C_Programming.tex` | rebuilt (85 pages): real gcc outputs, split program boxes |
-| 6 Database | `Chapter6_Database.tex` | plan approved 2026-12-22 (below); box sample `Sample_Ch6_Boxes.pdf` v2 (5 pages) after Miad's review, waiting for approval |
+| 6 Database | `Chapter6_Database.tex` | written 2026-12-23 (49 pages): 57 real SQLite Command boxes, 11 figures, all 17 textbook mistakes; coverage `Ch6_Coverage.md`; waiting for Miad's review |
 | Cover | `style/cover.tex` | on hold: Miad will redo the cover later |
 
 ## Chapter 6 plan (Miad approved 2026-12-22)

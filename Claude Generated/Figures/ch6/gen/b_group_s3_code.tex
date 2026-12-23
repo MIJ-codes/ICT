@@ -1,0 +1,4 @@
+\sqlL{1}{\sqlkw{SELECT}\ "\sqlkw{Group}",\ \sqlnew{\sqlfn{AVG}({Tuition\_Fees})}}%
+\sqlL{2}{\sqlkw{FROM}\ {Students\_Information}}%
+\sqlL{3}{\sqlkw{GROUP}\ \sqlkw{BY}\ "\sqlkw{Group}"}%
+\sqlL{4}{\sqlnew{\sqlkw{HAVING}\ \sqlfn{AVG}({Tuition\_Fees})\ >\ 10000};}%

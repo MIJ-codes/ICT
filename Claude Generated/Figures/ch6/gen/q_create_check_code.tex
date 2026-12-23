@@ -1,0 +1,9 @@
+\sqlL{1}{\sqlkw{CREATE}\ \sqlkw{TABLE}\ {Homework}\ (}%
+\sqlL{2}{\ \ \ \ {Classroll}\ \ \ \ \sqlty{INTEGER}\ \sqlkw{PRIMARY}\ \sqlkw{KEY},}%
+\sqlL{3}{\ \ \ \ {Name}\ \ \ \ \ \ \ \ \ \sqlty{TEXT}\ \sqlkw{NOT}\ \sqlkw{NULL},}%
+\sqlL{4}{\ \ \ \ {FourthSubject}\ \sqlty{TEXT}\ \sqlkw{DEFAULT}\ \sqlstr{\textquotesingle{}Computer\textquotesingle{}}}%
+\sqlL{5}{\ \ \ \ \ \ \sqlkw{CHECK}\ ({FourthSubject}\ \sqlkw{IN}}%
+\sqlL{6}{\ \ \ \ \ \ (\sqlstr{\textquotesingle{}Computer\textquotesingle{}},\ \sqlstr{\textquotesingle{}Mathematics\textquotesingle{}},\ \sqlstr{\textquotesingle{}Biology\textquotesingle{}})),}%
+\sqlL{7}{\ \ \ \ {TuitionFees}\ \ \sqlty{INTEGER}}%
+\sqlL{8}{\ \ \ \ \ \ \sqlkw{CHECK}\ ({TuitionFees}\ \sqlkw{BETWEEN}\ 1000\ \sqlkw{AND}\ 2000)}%
+\sqlL{9}{);}%

@@ -1,0 +1,5 @@
+\sqlL{1}{\sqlkw{SELECT}\ "\sqlkw{Group}",\ \sqlfn{SUM}({Tuition\_Fees})}%
+\sqlL{2}{\sqlkw{FROM}\ {Students\_Information}}%
+\sqlL{3}{\sqlkw{GROUP}\ \sqlkw{BY}\ "\sqlkw{Group}"}%
+\sqlL{4}{\sqlnew{\sqlkw{HAVING}\ "\sqlkw{Group}"\ =\ \sqlstr{\textquotesingle{}Humanities\textquotesingle{}}}}%
+\sqlL{5}{\ \ \ \sqlnew{\sqlkw{OR}\ "\sqlkw{Group}"\ =\ \sqlstr{\textquotesingle{}Science\textquotesingle{}}};}%

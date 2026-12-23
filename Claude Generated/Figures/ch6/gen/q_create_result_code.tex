@@ -1,0 +1,8 @@
+\sqlL{1}{\sqlkw{CREATE}\ \sqlkw{TABLE}\ {Result}\ (}%
+\sqlL{2}{\ \ \ \ {ID}\ \ \ \ \ \ \sqlty{INTEGER}\ \sqlkw{NOT}\ \sqlkw{NULL}}%
+\sqlL{3}{\ \ \ \ \ \ \ \ \ \ \ \ \sqlkw{REFERENCES}\ {Student}\ ({ID}),}%
+\sqlL{4}{\ \ \ \ {Roll}\ \ \ \ \sqlty{INTEGER}\ \sqlkw{NOT}\ \sqlkw{NULL},}%
+\sqlL{5}{\ \ \ \ {Subject}\ \sqlty{TEXT}\ \sqlkw{NOT}\ \sqlkw{NULL},}%
+\sqlL{6}{\ \ \ \ {Marks}\ \ \ \sqlty{REAL},}%
+\sqlL{7}{\ \ \ \ \sqlkw{PRIMARY}\ \sqlkw{KEY}\ ({ID},\ {Roll},\ {Subject})}%
+\sqlL{8}{);}%

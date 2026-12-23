@@ -1,0 +1,6 @@
+\sqlL{1}{\sqlkw{SELECT}\ "\sqlkw{Group}",\ \sqlfn{AVG}({Tuition\_Fees})}%
+\sqlL{2}{\sqlkw{FROM}\ {Students\_Information}}%
+\sqlL{3}{\sqlnew{\sqlkw{WHERE}\ {District}\ <>\ \sqlstr{\textquotesingle{}Rangpur\textquotesingle{}}}}%
+\sqlL{4}{\sqlkw{GROUP}\ \sqlkw{BY}\ "\sqlkw{Group}"}%
+\sqlL{5}{\sqlkw{HAVING}\ \sqlfn{AVG}({Tuition\_Fees})\ >\ 10000}%
+\sqlL{6}{\sqlnew{\sqlkw{ORDER}\ \sqlkw{BY}\ "\sqlkw{Group}"\ \sqlkw{DESC}};}%
