@@ -197,3 +197,5 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-23: `\ictneed` had `\@M` in all three places, so it never acted: a heading stayed alone at a page foot. It now
   takes the heading along (penalty 9999) only right after a heading (`\ifictafterhead`, set by `\ictroom`); acting everywhere sent
   boxes that used to break across a page to the next page (Chapter 4 grew 2 pages of blank space).
+- 2026-12-23: T1 fonts joined `--` into a dash and `<<` `>>` into guillemets inside `\texttt` (a-- printed a-, <!-- printed <!-):
+  `\DisableLigatures{encoding = T1, family = tt*}` (microtype, style/ict.tex). Listings were never affected. Check code words in the PDF, not the source.

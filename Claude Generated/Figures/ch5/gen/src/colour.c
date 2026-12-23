@@ -4,7 +4,7 @@ int main()
 {
     char ch;
 
-    printf("Enter R, W or B: ");
+    printf("Enter r, w or b: ");
     scanf("%c", &ch);
 
     switch (ch)

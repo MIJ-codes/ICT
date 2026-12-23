@@ -1,8 +1,8 @@
-Enter R, W or B: @[r]@
+Enter r, w or b: @[r]@
 You chose Red.
 
-Enter R, W or B: @[b]@
+Enter r, w or b: @[b]@
 You chose Black.
 
-Enter R, W or B: @[g]@
+Enter r, w or b: @[g]@
 Wrong choice!

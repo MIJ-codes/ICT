@@ -4,6 +4,11 @@
 
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
 
+% Code words in the text (\texttt) must show every character as typed: T1 fonts join -- into a dash and << >>
+% into guillemets, so a-- printed as a-, <!-- as <!-, << as a French quote. Only that is switched off.
+\usepackage[protrusion=false,expansion=false]{microtype}
+\DisableLigatures{encoding = T1, family = tt*}
+
 % ---- C code, VS Code-like colours on white ---------------------------------
 \definecolor{vscBlue}{HTML}{234FB6}
 \definecolor{vscPurple}{HTML}{8624AA}

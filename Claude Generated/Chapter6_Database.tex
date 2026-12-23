@@ -881,7 +881,7 @@ DROP INDEX @index_name@;
 {|L{3.0cm}|L{6.4cm}|L{6.4cm}|}
 {\tblcolhdcell{Point} & \tblcolhdcell{Sorting} & \tblcolhdcell{Indexing}}
 \WMCplain What & puts the rows of a result in order & a separate sorted list pointing to the rows \\ \hline
-\WMCshade Table & a new, sorted copy of the whole file is made: the records get new serial numbers & the table stays as it is \\ \hline
+\WMCshade Table & sorting a file (the textbook's sense) makes a new, sorted copy of the whole file: the records get new serial numbers. \texttt{ORDER BY} only shows the result in order & the table stays as it is \\ \hline
 \WMCplain Memory & \textbf{more}: the sorted copy holds every column of every record & \textbf{less}: the index holds only one column and the place of each row \\ \hline
 \WMCshade New data & must be sorted again & the index updates itself \\ \hline
 \WMCplain Speed & slow for a big table, every time & searching is very fast \\ \hline

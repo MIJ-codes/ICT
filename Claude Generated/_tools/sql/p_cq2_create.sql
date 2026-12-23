@@ -1,4 +1,4 @@
--- @db: office.db
+-- @db: staff.db
 -- @setup: empty
 -- @structure: Staff
 CREATE TABLE Staff (

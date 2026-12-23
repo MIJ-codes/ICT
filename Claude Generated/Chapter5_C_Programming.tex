@@ -589,7 +589,7 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \subsection{Writing mathematics in C}\label{c5-expressions}
 
 \begin{wmctable}[tab:c5-math]
-{Mathematical expressions in C (\texttt{sqrt}, \texttt{pow}, \texttt{abs} need \texttt{math.h}).}
+{Mathematical expressions in C (\texttt{sqrt} and \texttt{pow} need \texttt{math.h}; \texttt{abs} is in \texttt{stdlib.h}, \texttt{fabs} for a \texttt{float} in \texttt{math.h}).}
 {|L{5cm}|L{10.6cm}|}
 {\tblcolhdcell{Mathematics} & \tblcolhdcell{C}}
 \WMCplain $y = a + \dfrac{b}{c} + d$ & \texttt{y = a + b / c + d} \\ \hline
@@ -814,7 +814,9 @@ else
 
 \bookwrong{the odd test is \texttt{if (a \% 2 == 1)}.}{for a negative odd number the remainder is $-1$, not 1 (gcc: \texttt{-7 \% 2} = \texttt{-1}), so $-7$ is called neither even nor odd. Test \texttt{n \% 2 == 0} and use \texttt{else} for odd, as above.}
 
-\paragraph{The conditional operator \texttt{?:}} A short \texttt{if...else} that gives a value.
+\subsubsection{The conditional operator \texttt{?:}}
+
+A short \texttt{if...else} that gives a value.
 
 \begin{csyntaxonly}{conditional (ternary) operator}
 variable = (condition) ? value_if_true : value_if_false;
