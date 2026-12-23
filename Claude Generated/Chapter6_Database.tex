@@ -109,6 +109,17 @@ In a \textbf{relational database} all data is kept in \textbf{tables}. This chap
     \item Popular relational databases: Oracle, SQL Server, MySQL, PostgreSQL, MS Access, Visual FoxPro, SQLite. \textbf{Free and open source:} MySQL, PostgreSQL, SQLite.
 \end{itemize}
 
+\begin{wmctable}[tab:c6-fieldrecord]
+{Field and record.}
+{|L{3.0cm}|L{6.4cm}|L{6.4cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Field} & \tblcolhdcell{Record}}
+\WMCplain In the table & a column & a row \\ \hline
+\WMCshade Holds & one kind of fact about every object (every student's \texttt{Name}) & every fact about one object (one student) \\ \hline
+\WMCplain Made of & characters & fields \\ \hline
+\WMCshade Has & a name and a data type & one value in each field \\ \hline
+\WMCplain Example & \texttt{Name}: Md.\ Aminul Islam, Md.\ Saiful Islam, \dots & 9001, Md.\ Aminul Islam, 1, 9, 02/04/2005 \\ \tablastrule
+\end{wmctable}
+
 \Needspace{6\baselineskip}
 The same table as DB Browser shows it (the grey numbers at the left are row numbers, not data; numbers stand right, text left):
 \dbtable{Student}
@@ -158,6 +169,51 @@ Board questions still ask the data types of \textbf{MS Access} (the older textbo
 \WMCshade OLE Object & a picture, sound or file (photo, signature) & \texttt{BLOB} \\ \hline
 \WMCplain Hyperlink & a web or file address (\texttt{www.abc.com}) & \texttt{TEXT} \\ \hline
 \WMCshade Lookup Wizard & a list to choose from, so only \textbf{fixed values} can be entered (4th subject: Computer, Mathematics, Biology) & \texttt{CHECK (\dots\ IN \dots)} \\ \tablastrule
+\end{wmctable}
+
+\Needspace{6\baselineskip}
+\subsection{Choosing the data type of a field}\label{c6-choosetype}
+The most asked part (c) of a database question: ``write the data types of the fields''. Look at the \textbf{values} in the column and ask: is it a number used in calculation, text, a date, money, a picture?
+
+\begin{wmctable}[tab:c6-choosetype]
+{The usual fields and their data types.}
+{|L{4.4cm}|L{2.6cm}|L{2.0cm}|L{6.8cm}|}
+{\tblcolhdcell{Field} & \tblcolhdcell{Access} & \tblcolhdcell{SQLite} & \tblcolhdcell{Why}}
+\WMCplain Roll, ID (digits only), Class, Mark, Age, Quantity & Number & \texttt{INTEGER} & whole numbers; can be compared, sorted, added \\ \hline
+\WMCshade GPA, CGPA, a mark like 78.5, height & Number (Double) & \texttt{REAL} & has a fraction (4.75) \\ \hline
+\WMCplain Name, Subject, Department, District, Designation, Grade (A+), Remarks (paid, due) & Text & \texttt{TEXT} & letters and signs; up to 255 characters \\ \hline
+\WMCshade ID with letters (T0001), a code with a leading 0 (01), mobile number, NID number & Text & \texttt{TEXT} & not used in calculation; a Number field would drop the letters or the leading 0 \\ \hline
+\WMCplain Address, comment, description & Memo (Text if short) & \texttt{TEXT} & long text \\ \hline
+\WMCshade Fee, salary, price, amount, bill & Currency & \texttt{REAL} & money \\ \hline
+\WMCplain Date of birth, joining date, date of admission & Date/Time & \texttt{TEXT} & a date (\texttt{dd/mm/yyyy}) \\ \hline
+\WMCshade Photo, signature, a sound & OLE Object & \texttt{BLOB} & a picture or a file \\ \hline
+\WMCplain Email, website & Hyperlink & \texttt{TEXT} & an address to click \\ \hline
+\WMCshade Paid?, Present?, Married? (only two answers) & Yes/No & \texttt{INTEGER} (1/0) & only true or false \\ \hline
+\WMCplain Serial number that grows by itself & AutoNumber & \texttt{INTEGER} (AI) & the DBMS gives the next number \\ \tablastrule
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Why GPA is a number, not text:} a text value cannot be added or averaged (no average GPA of a class), and text is compared letter by letter, so a text mark \texttt{9} comes after \texttt{85}.
+    \item The \textbf{common field} of two related tables has the \textbf{same type} in both (\secref{c6-relations}).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{A board question: the data types of given tables}\label{c6-typesq}
+Rangpur Cadet College, test 2026 (Address left out, DOB and GPA added): \emph{write the data types of the fields of the two tables.}
+\dbtable[given]{Student_Information}
+\dbtable[given]{Result}
+
+\begin{wmctable}[tab:c6-typesans]
+{The answer: each field, its type and the reason.}
+{|L{3.2cm}|L{2.6cm}|L{3.2cm}|L{6.8cm}|}
+{\tblcolhdcell{Field} & \tblcolhdcell{Value} & \tblcolhdcell{Data type} & \tblcolhdcell{Why}}
+\WMCplain Roll (both tables) & 101 & Number (\texttt{INTEGER}) & a whole number; the key; the same type in both tables, because it links them \\ \hline
+\WMCshade Name & Shahid & Text (\texttt{TEXT}) & letters \\ \hline
+\WMCplain Department, Subject & Science & Text (\texttt{TEXT}) & letters \\ \hline
+\WMCshade DOB & 12/03/2007 & Date/Time & a date \\ \hline
+\WMCplain GPA & 4.75 & Number (Double) (\texttt{REAL}) & a number with a fraction \\ \hline
+\WMCshade Mark & 85 & Number (\texttt{INTEGER}) & a whole number; can be added and averaged \\ \hline
+\WMCplain Grade & A+ & Text (\texttt{TEXT}) & a letter and a sign \\ \tablastrule
 \end{wmctable}
 
 % =====================================================================
@@ -280,6 +336,35 @@ A teacher teaches many courses \textbf{and} a course has many teachers. Two tabl
 \begin{itemize}
     \item Board facts: one record linked to many = \textbf{1\,:\,M}; FK linked to PK = \textbf{M\,:\,1}; M\,:\,M uses a \textbf{junction table}.
     \item \textbf{When do two tables need the same PK field?} In a 1\,:\,1 relation (the PK of one is the PK of the other).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Finding the relation between two given tables}\label{c6-findrel}
+The most asked part (d): ``Is a relation possible between the two tables? Which type?'' Four steps:
+\begin{enumerate}
+    \item \textbf{Find the common field}: the column whose values are in both tables (the names may differ).
+    \item \textbf{Check its data type}: the same type and size in both tables (condition 1).
+    \item \textbf{Check the key}: it is the primary key of at least one table, where every value appears once (condition 2). Both hold: a relation is possible.
+    \item \textbf{Count the repeats} of the common field's values in the other table:
+    \begin{itemize}
+        \item every value once in both tables: \textbf{1\,:\,1};
+        \item a value repeats in one table: \textbf{1\,:\,M} from the table where it is the PK (\textbf{M\,:\,1} read from the other side);
+        \item values repeat in both tables: \textbf{M\,:\,M}, only through a junction table.
+    \end{itemize}
+\end{enumerate}
+\begin{itemize}
+    \item \textbf{No common field:} no relation is possible. To make one, add the primary key of one table to the other table (it becomes a foreign key there).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+The answer for the two tables of \secref{c6-typesq}:
+\dbrelation[given]{Student_Information}{Result}
+\begin{itemize}
+    \item \textbf{Common field:} \texttt{Roll}, a Number (\texttt{INTEGER}) in both tables: condition 1 holds.
+    \item \texttt{Roll} is the \textbf{primary key} of \texttt{Student\_Information} (every roll once): condition 2 holds. So a relation \textbf{is possible}.
+    \item In \texttt{Result}, roll 102 appears \textbf{twice} (Accounting and Bangla): one student has many results. So the relation is \textbf{1\,:\,M} (\texttt{Student\_Information} to \texttt{Result}); read from \texttt{Result}, M\,:\,1. In \texttt{Result} the key is \texttt{Roll + Subject} (composite), because \texttt{Roll} alone repeats.
+    \item Roll 104 has no result yet: allowed, ``many'' can be 0.
+    \item If every roll were in \texttt{Result} only once (a fees table: 101, 1250, Paid), the relation would be \textbf{1\,:\,1}.
 \end{itemize}
 
 % =====================================================================
@@ -421,6 +506,16 @@ The textbook lists ten:
     \item Kinds of query (Access names): \textbf{select} query (reads), \textbf{parameter} query (asks a value when it runs), \textbf{crosstab} query (a summary grid), \textbf{action} queries that change data: append, update, delete, make-table.
 \end{itemize}
 
+\begin{wmctable}[tab:c6-ddldml]
+{DDL and DML.}
+{|L{3.0cm}|L{6.4cm}|L{6.4cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{DDL} & \tblcolhdcell{DML}}
+\WMCplain Works on & the \textbf{structure}: database, table, columns, index & the \textbf{data}: the records \\ \hline
+\WMCshade Commands & \texttt{CREATE}, \texttt{ALTER}, \texttt{DROP}, \texttt{TRUNCATE} & \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE} \\ \hline
+\WMCplain Used & when the database is designed or changed & every day, while the database is used \\ \hline
+\WMCshade Example & \texttt{ALTER TABLE Student ADD Section TEXT;} & \texttt{UPDATE Student SET Section = \sq{A};} \\ \tablastrule
+\end{wmctable}
+
 \Needspace{6\baselineskip}
 \subsection{Operators}\label{c6-operators}
 In \texttt{avg = (a + b) / 2}: \texttt{avg}, \texttt{a}, \texttt{b} are \textbf{operands} (they hold data); \texttt{=}, \texttt{+}, \texttt{/} are \textbf{operators}; \texttt{2} is a \textbf{literal} (a constant value); the whole is an \textbf{expression}.
@@ -429,7 +524,7 @@ In \texttt{avg = (a + b) / 2}: \texttt{avg}, \texttt{a}, \texttt{b} are \textbf{
 {SQL operators (SQLite).}
 {|L{2.8cm}|L{6.2cm}|L{6.8cm}|}
 {\tblcolhdcell{Kind} & \tblcolhdcell{Operators} & \tblcolhdcell{Example}}
-\WMCplain Arithmetic & \texttt{+ - * /}, \texttt{\%} (remainder), \texttt{( )} & \texttt{Tuition\_Fees * 12} \\ \hline
+\WMCplain Arithmetic & \texttt{+ - * /}, \texttt{\%} (remainder), \texttt{( )}; two whole numbers give a whole number (\texttt{7 / 2} = 3, \texttt{7.0 / 2} = 3.5) & \texttt{Tuition\_Fees * 12} \\ \hline
 \WMCshade Comparison & \texttt{= <> < <= > >=} (\texttt{<>} = not equal, also \texttt{!=}) & \texttt{Class <> 9} \\ \hline
 \WMCplain Logical & \texttt{AND}, \texttt{OR}, \texttt{NOT}, \texttt{( )} & \texttt{Class = 6 AND ID > 6050} \\ \hline
 \WMCshade Range, list & \texttt{BETWEEN \dots\ AND \dots}, \texttt{IN ( \dots )} & \texttt{Class IN (8, 9, 10)} \\ \hline
@@ -443,17 +538,9 @@ In \texttt{avg = (a + b) / 2}: \texttt{avg}, \texttt{a}, \texttt{b} are \textbf{
     \item MS Access writes some of these differently: \texttt{*} and \texttt{?} in \texttt{LIKE} (SQL: \texttt{\%} and \texttt{\_}), \texttt{Mod} for remainder, \texttt{\textbackslash} for whole-number division, \texttt{\^{}} for power, \texttt{\&} to join text.
 \end{itemize}
 
-\Needspace{6\baselineskip}
-Arithmetic in SQLite. Two whole numbers give a whole number (\texttt{7 / 2} = 3); write \texttt{7.0} for the fraction:
-\sqlex{q_arith}{Arithmetic operators}{Work out 7 and 2 with every arithmetic operator.}
-
-\sqlex{q_nullmath}{NULL in a calculation}{What do arithmetic and comparison give with NULL? (In the result, 1 = true, 0 = false.)}
-
-\sqlex{q_concat}{Joining text}{Join \texttt{Fatema} and \texttt{Raka} with \texttt{\&} and with \texttt{||}.}
-
 \begin{bookmistakes}
 \mistake{``In SQL the concatenation operator is \texttt{\&}'' (also \texttt{+}).}
- {\texttt{\&} joins text in MS Access only. SQL and SQLite use \texttt{||}. Above, \texttt{\sq{Fatema} \& \sq{Raka}} gives \texttt{0}; \texttt{\sq{Fatema} + \sq{ Raka}} also gives \texttt{0} (\texttt{+} only adds numbers).}
+ {\texttt{\&} joins text in MS Access only. SQL and SQLite use \texttt{||}. In SQLite \texttt{\sq{Fatema} \& \sq{Raka}} gives \texttt{0}; \texttt{\sq{Fatema} + \sq{ Raka}} also gives \texttt{0} (\texttt{+} only adds numbers).}
 \mistake{the arithmetic table lists \texttt{\textbackslash} ``Unrivaled Share'', \texttt{\^{}} exponent and \texttt{Mod} ``Reminder''.}
  {these are MS Access operators: \texttt{\textbackslash} is \textbf{whole-number division}, \texttt{Mod} gives the \textbf{remainder}. SQLite has none of the three (\texttt{2\^{}3}: ``unrecognized token''): it uses \texttt{\%} for the remainder, and \texttt{/} between two whole numbers already divides without the fraction.}
 \mistake{the operator list has \texttt{++} and \texttt{-{}-}, and \texttt{!} as a logical operator.}
@@ -537,14 +624,12 @@ The \texttt{Result} table: a \textbf{composite} primary key and a \textbf{foreig
 
 \sqlex{q_create_info}{Column sizes}{The textbook's second table: make Students\_Information for a college, with a size for each text column. \texttt{Group} is an SQL word (\texttt{GROUP BY}), so as a column name it is written in double quotes.}
 
-\sqlex{q_create_book}{The textbook's CREATE TABLE}{Run the same table exactly as the textbook prints it.}
 \begin{bookmistakes}
 \mistake{\texttt{CREATE TABLE Students\_Information (ID Number primary key, \dots, Group Text(10), Tution\_Fees Number, );}}
  {three errors: \texttt{Group} is a reserved word (SQLite stops there: ``near "Group": syntax error''); the comma before \texttt{)} is a second syntax error; \texttt{Number} and \texttt{Text(20)} are MS Access types (SQLite: \texttt{INTEGER}, \texttt{TEXT(20)}). Write \texttt{"Group"} in double quotes in every command, as above, and no comma after the last column.}
 \end{bookmistakes}
 
 \sqlex{q_create_check}{NOT NULL, DEFAULT and CHECK}{CQ7: make the table Homework. The class roll is the key, the name is required, the fourth subject only from a list, the fee only from 1000 to 2000.}
-\sqlex{q_check_fail}{A CHECK refuses a value}{Add a student whose fee is 2500.}
 
 \Needspace{6\baselineskip}
 \subsection{A table from another table}
@@ -646,7 +731,6 @@ VALUES (@value1@, @value2@, ...),
 \sqlex{q_insert_null}{Columns left out become NULL}{Add the student Nadia Islam (ID 10013); nothing else is known yet.}
 
 \sqlex{q_insert_dup}{The primary key may not repeat}{The rules of a table are checked at every INSERT. Add another student with ID 9001.}
-\sqlex{q_insert_notnull}{NOT NULL: a value must be given}{Add a student without a name.}
 \sqlex{q_insert_fk}{The foreign key must exist in the parent}{Add a mark for the student 7777 (there is no such student).}
 
 \begin{bookmistakes}
@@ -667,6 +751,7 @@ SET @col1@ = @expression@,
 \end{sqlsyntax}
 \sqlex{q_update_dob}{Change one value}{Fatema's date of birth is wrong: make it 18/01/2012.}
 \sqlex{q_update_fees}{A new value from the old one}{Every science student's fee goes up by 500.}
+\sqlex{q_update_newcol}{Fill a new column}{A new column starts empty: after \texttt{ALTER TABLE Student ADD Section TEXT;} (\secref{c6-alter}) every \texttt{Section} is NULL. Put the class 6 students in section A.}
 \begin{bookmistakes}
 \mistake{``The name should be Polash instead of Anis'': \texttt{UPDATE \dots\ SET name = "Anis" WHERE name = "Polash";}}
  {this does the opposite (it changes Polash to Anis). The new value goes after \texttt{SET}, the old one after \texttt{WHERE}: \texttt{SET Name = \sq{Polash} WHERE Name = \sq{Anis}}, in single quotes.}
@@ -682,7 +767,6 @@ DELETE FROM @table@
 \end{sqlsyntax}
 \sqlex{q_delete}{Delete one record}{Delete the student with ID 6005 of class 6.}
 \sqlex{q_delete_all}{Delete every record}{Empty the table Result.}
-\sqlex{q_delete_parent}{A parent row with children}{Delete student 9001, who still has marks in Result.}
 
 \Needspace{6\baselineskip}
 \subsection{SELECT: read records}\label{c6-select}
@@ -722,10 +806,6 @@ The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Info
 \sqlsteps{b_like}{A pattern: LIKE}{Find names by their letters: \texttt{\%} stands for any letters (or none), \texttt{\_} for exactly one.}
 
 \Needspace{6\baselineskip}
-\texttt{IS NULL} finds the empty values (after Nadia Islam was added, \secref{c6-insert}; \texttt{Class = NULL} would find nothing):
-\sqlex{q_isnull}{Finding NULL}{Which students have no class yet?}
-
-\Needspace{6\baselineskip}
 \subsection{Summary functions and groups}\label{c6-group}
 \begin{wmctable}[tab:c6-agg]
 {Summary (aggregate) functions: many rows give one value.}
@@ -743,6 +823,7 @@ The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Info
     \item \texttt{WHERE} chooses \textbf{rows} (before grouping); \texttt{HAVING} chooses \textbf{groups} (after grouping) and may use a summary function.
 \end{itemize}
 \sqlsteps{b_group}{GROUP BY and HAVING}{Total and average fees of each group, then only some groups, then every clause together.}
+\sqlex{q_group_max}{The highest in each group}{Show the highest fee of each group (the same pattern gives the highest salary of each department).}
 \begin{bookmistakes}
 \mistake{\texttt{SELECT Group, SUM(Tution\_Fees) FROM Students\_Information GROUP BY Group;} and every query after it.}
  {\texttt{Group} written without quotes is the word \texttt{GROUP} of \texttt{GROUP BY}: SQLite gives a syntax error. Write \texttt{"Group"} (or name the column \texttt{Grp}).}
@@ -769,7 +850,6 @@ FROM @table1@ INNER JOIN @table2@
 \sqlex{q_join}{Reading two tables (join)}{Show each student's ID, roll and name with every subject and mark.}
 \sqlex{q_join_on}{INNER JOIN with a condition}{Show the names with the subjects where the mark is 75 or more.}
 
-\sqlex{q_rollcheck}{Do the rolls agree?}{\texttt{school.db} keeps the roll in both tables. Show the rows where the roll in Result differs from the roll in Student.}
 \begin{bookmistakes}
 \mistake{the \texttt{Result} rows give student 3015 roll 1 and student 6054 roll 12 (Chemistry).}
  {\texttt{Student} gives 3015 roll 2 and 6054 roll 8. The join above shows \texttt{Student.Roll}, so its rolls are right. (Keeping the roll twice is redundancy: this is the kind of mismatch a relation should avoid.)}
@@ -783,6 +863,7 @@ FROM @table1@ INNER JOIN @table2@
     \item \textbf{Sorting}: putting the rows in order of a column (A to Z, small to big): \texttt{ORDER BY} (\secref{c6-select}). Purpose: the data is easy to read, compare and report (merit list, names in order).
     \item \textbf{Indexing}: a separate, small, sorted list of one column's values, each with the place of its row, like the index at the back of a book. The table itself is not moved. Purpose: \textbf{fast search}.
     \item An index \textbf{updates itself}: every INSERT, UPDATE or DELETE changes the index too, so it is always right.
+    \item \textbf{The cost of an index:} it takes extra space, and every INSERT, UPDATE and DELETE must change the index as well as the table, so adding and changing records becomes \textbf{slower}. Make an index only on a column that is searched often.
     \item In DB Browser: Edit $\to$ \textbf{Create Index}. In SQL: \texttt{CREATE INDEX} (DDL).
 \end{itemize}
 
@@ -800,8 +881,8 @@ DROP INDEX @index_name@;
 {|L{3.0cm}|L{6.4cm}|L{6.4cm}|}
 {\tblcolhdcell{Point} & \tblcolhdcell{Sorting} & \tblcolhdcell{Indexing}}
 \WMCplain What & puts the rows of a result in order & a separate sorted list pointing to the rows \\ \hline
-\WMCshade Table & a sorted copy is shown; the stored order is not used again & the table stays as it is \\ \hline
-\WMCplain Extra space & none kept & the index file takes space \\ \hline
+\WMCshade Table & a new, sorted copy of the whole file is made: the records get new serial numbers & the table stays as it is \\ \hline
+\WMCplain Memory & \textbf{more}: the sorted copy holds every column of every record & \textbf{less}: the index holds only one column and the place of each row \\ \hline
 \WMCshade New data & must be sorted again & the index updates itself \\ \hline
 \WMCplain Speed & slow for a big table, every time & searching is very fast \\ \hline
 \WMCshade Columns & any order, at any time & made beforehand for chosen columns \\ \hline

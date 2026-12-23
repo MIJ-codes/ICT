@@ -18,25 +18,25 @@ many with Before/After grids. Theory is about 16 pages.
 | 6.2 Database: meaning, purposes, relational vs NoSQL | 6.1.3 | NoSQL as a table |
 | 6.3 Relational Database: header/body, attribute, record, value, entity set, popular RDBs | 6.2 | figure 6.3 |
 | 6.3.1 Null Value (4 features), Know That: constraints | 6.2.1, 6.4.2 | |
-| 6.3.2 NOT NULL | 6.2.1, 6.4.2 | real refusal: Command 6.21 |
-| 6.4 Key Field; primary, composite, foreign; Know That: unique key | 6.4.1 | real refusals: Commands 6.20, 6.22, 6.27 |
+| 6.3.2 NOT NULL | 6.2.1, 6.4.2 | NOT NULL rule in CREATE TABLE: Commands 6.1, 6.4 (the refusal run is left out, part 7) |
+| 6.4 Key Field; primary, composite, foreign; Know That: unique key | 6.4.1 | real refusals: Commands 6.15-6.16 |
 | 6.5 Database Relation: importance, conditions; Know That Q1, Q2 | 6.5 | |
 | 6.6 Types of relation: 1:1, 1:M, M:1, M:M with junction table | 6.5.1 | the textbook's own teacher/course tables, as relation figures |
 | Know That: degree of relationship | 6.5 | |
-| 6.7 SQL: history, working figure; Know That: SQL vs general languages | 6.7 | figure 6.4, table 6.8 |
+| 6.7 SQL: history, working figure; Know That: SQL vs general languages | 6.7 | figure 6.4, table 6.11 |
 | 6.8 Main functions of SQL: DDL, DML, DCL, TCL | 6.7.1 | figure 6.5 |
-| 6.9 Operator, operand, expression; operator tables; literal; necessity of SQL | 6.7, 6.7.2 | real runs: Commands 6.1-6.3 |
+| 6.9 Operator, operand, expression; operator tables; literal; necessity of SQL | 6.7, 6.7.2 | operator table 6.13 (the three runs are left out, part 7) |
 | 6.10 Creating Database; 6.10.1 SQLite; download, install steps 1-12 | 6.8 | download sites kept; install steps left out (part 7) |
-| DB Browser menus (File, Edit, View, Tools, Help) | 6.8 | table 6.10 |
+| DB Browser menus (File, Edit, View, Tools, Help) | 6.8 | table 6.14 |
 | 6.11 CREATE DATABASE, USE | 6.9.1 | marked "not SQLite" (mistake) |
 | 6.12 Use of Query: New Database, Create Table dialog, NN/PK/AI/U | 6.8 | drawn dialog: figure 6.6 |
-| 6.13 Data types (TEXT, INTEGER, REAL, BLOB) | 6.3 | table 6.3 |
+| 6.13 Data types (TEXT, INTEGER, REAL, BLOB) | 6.3 | table 6.4 |
 | 6.14 Modifying a table (GUI); 6.14.1 rename/add column | 6.8, 6.9.4 | GUI steps and the SQL forms |
 | 6.14.2 Inserting data and reading it (INSERT syntax, 5 INSERTs, Browse Data) | 6.10.1, 6.2 | the 5 rows are the Student table |
 | 6.15 Alternative ways to add rows (Insert a new record button) | 6.8 | |
-| SELECT * / columns / WHERE / AND, OR | 6.10.4 | Commands 6.28-6.31 |
-| Change in the data table: INSERT, DELETE, UPDATE (9007, 6005, 3015) | 6.10.1-6.10.3 | Commands 6.17, 6.25, 6.23 |
-| Join Table: CREATE TABLE Result, its INSERT, the join | 6.9.2, 6.10.6 | Commands 6.5, 6.40 |
+| SELECT * / columns / WHERE / AND, OR | 6.10.4 | Commands 6.22-6.26 |
+| Change in the data table: INSERT, DELETE, UPDATE (9007, 6005, 3015) | 6.10.1-6.10.3 | Commands 6.12, 6.20, 6.17 |
+| Join Table: CREATE TABLE Result, its INSERT, the join | 6.9.2, 6.10.6 | Commands 6.2, 6.34 |
 | 6.16 CREATE TABLE; CREATE TABLE AS SELECT; RENAME; ALTER ADD/MODIFY/DROP; DROP TABLE | 6.9.2-6.9.5 | |
 | 6.17 DML | 6.10 | |
 | 6.18 INSERT, UPDATE, DELETE; Know That: TRUNCATE | 6.10.1-6.10.3, 6.9.5 | |
@@ -77,7 +77,7 @@ many with Before/After grids. Theory is about 16 pages.
 | --- | --- |
 | 1 NULL vs NOT NULL | 6.2.1 |
 | 2 why PK and FK are not the same | 6.4.1 |
-| 3 advantages and disadvantages of DBMS | 6.6 table 6.7 (gap answer) |
+| 3 advantages and disadvantages of DBMS | 6.6 table 6.10 (gap answer) |
 | 4 why the right data type | 6.3 |
 | 5 database for many tables (relational) | 6.1.3, 6.2 |
 | 6 why a query | 6.7 |
@@ -94,21 +94,21 @@ many with Before/After grids. Theory is about 16 pages.
 | CQ | Notes |
 | --- | --- |
 | 1 composite key; encryption; data types; 1:1 relation | 6.4.1, 6.13, 6.3, 6.5.1 |
-| 2 database; why indexing; Currency/Date/OLE; SQL to create | 6.1.3, 6.11, 6.3; Command 6.57 |
+| 2 database; why indexing; Currency/Date/OLE; SQL to create | 6.1.3, 6.11, 6.3; Command 6.50 |
 | 3 cipher text; `SELECT Roll, Name FROM Students`; data types; 1:M | 6.13, 6.10.4, 6.3, 6.5.1 (teacher/routine = the 1:M figure) |
 | 4 query language; secrecy; join; 1:1 | 6.7, 6.12, 6.10.6, 6.5.1 |
 | 5 database; index updates itself; data types; relation | 6.1.3, 6.11, 6.3, 6.5 |
 | 6 relationship; firewall; corporate database; encryption | 6.5, 6.12 figure 6.8, 6.14, 6.13 |
-| 7 query; PK in relations; create the table; the rules (required, Lookup, validation) | Commands 6.8-6.9 (the CQ7 table, run), 6.4.2 |
-| 8 / 13 database categories; DML; sort; join for roll 1; relation type | 6.1.3, 6.10; Commands 6.46-6.47; relation figure (1:M) |
-| 9 delete a table; auto increment; NOT; IN, delete Bazlur | Commands 6.48-6.51; 6.4.2 |
-| 10 declarative; SQL vs general; update Anika; O+ | 6.7; Commands 6.44-6.45 |
-| 11 NULL; DDL; create table; insert two patients | 6.2.1, 6.7.1; Commands 6.55-6.56 |
-| 12 FK; plain vs cipher; keys; join quantity < 10 | 6.4.1, 6.13; relation figure; Command 6.52 |
-| 14 composite PK; adding records; relation; Sylhet sorted | 6.4.1, 6.10.1; Command 6.53 |
-| 15 data; types; fields/records/values; salary 30-55k by name | 6.1.1, 6.3, 6.2; Command 6.54 |
+| 7 query; PK in relations; create the table; the rules (required, Lookup, validation) | Command 6.4 (the CQ7 table, run), 6.4.2 |
+| 8 / 13 database categories; DML; sort; join for roll 1; relation type | 6.1.3, 6.10; Commands 6.39-6.40; relation figure (1:M) |
+| 9 delete a table; auto increment; NOT; IN, delete Bazlur | Commands 6.41-6.44; 6.4.2 |
+| 10 declarative; SQL vs general; update Anika; O+ | 6.7; Commands 6.37-6.38 |
+| 11 NULL; DDL; create table; insert two patients | 6.2.1, 6.7.1; Commands 6.48-6.49 |
+| 12 FK; plain vs cipher; keys; join quantity < 10 | 6.4.1, 6.13; relation figure; Command 6.45 |
+| 14 composite PK; adding records; relation; Sylhet sorted | 6.4.1, 6.10.1; Command 6.46 |
+| 15 data; types; fields/records/values; salary 30-55k by name | 6.1.1, 6.3, 6.2; Command 6.47 |
 | 16 SQL; PK vs FK; data types; relation of two files | 6.7, 6.4.1, 6.3, 6.5 |
-| E1 attribute; indexing vs sorting; which PK | 6.2, 6.11 table 6.12, 6.4.1 |
+| E1 attribute; indexing vs sorting; which PK | 6.2, 6.11 table 6.16, 6.4.1 |
 | E2 encrypt; relation (1:1) | 6.13, 6.5.1 |
 | E3 corporate database; DOB/Signature/Website types | 6.14; 6.3 (Date, OLE/BLOB, Hyperlink) |
 
@@ -121,7 +121,7 @@ type, TEXT/INTEGER/BLOB, corporate database, CRM full form (6.6), cipher text, e
 corruption (6.12, gap answer), plain text.
 
 Comprehension: 1 memory (6.1.2); 2 NOT NULL vs NULL (6.2.1); 3 database administrator (6.6, gap answer);
-4 NID database (6.14.1); 5 data vs information (6.1.1, table 6.1); 6 field vs record (6.2); 7 DBMS functions
+4 NID database (6.14.1); 5 data vs information (6.1.1, table 6.1); 6 field vs record (6.2, table 6.3); 7 DBMS functions
 (6.6); 8 DBMS components (6.6, gap answer); 9 image type (6.3); 10 Lookup Wizard (6.3); 11 Memo (6.3); 12 right
 data type (6.3); 13 Boolean (6.1.1 figure, 6.3); 14 Currency (6.3); 15 `SELECT Roll, Name FROM Student`
 (6.10.4); 16 SQL as the database tool (6.7); 17 query function (6.7); 18 SQL is a collection of statements
@@ -136,8 +136,8 @@ ICT C6's own questions ask these, but its text never explains them. Each is answ
 (general textbook knowledge; Mahbubur's older book was only a pointer to what is asked):
 
 1. MS Access data types (Memo, OLE Object, Currency, Lookup Wizard, Hyperlink, Yes/No, AutoNumber, Text 255,
-   Date 8 bytes): table 6.4.
-2. Sorting and indexing, the difference table: 6.11.
+   Date 8 bytes): table 6.5.
+2. Sorting and indexing, the difference table: 6.11. Its memory row (sorting makes a whole sorted copy, so it needs more memory than an index) and "an index slows INSERT/UPDATE/DELETE" follow Mahbubur's p349 and the test papers' answers (2026-12-23), because CQ E1 and the 2026 tests ask it.
 3. Database administrator: 6.6.
 4. DBMS components (5) and disadvantages: 6.6.
 5. Data corruption: 6.12.
@@ -151,6 +151,14 @@ From the class slide (only additions): data hierarchy pyramid, kinds of data tre
 "datum", uses of databases, DBMS functions list, query types (select, parameter, crosstab, action), QUEL/QBE,
 IDEA.
 
+## 6b. Added from the 2026 test papers (Miad, 2026-12-23)
+
+The 2026 college test papers (Sources/Hsc Ict Test Paper 2026) ask, in almost every college, two given tables:
+(c) the data types of the fields, (d) which relation is possible. Added: table 6.3 field vs record; 6.3.1 the usual
+fields and their types (table 6.6); 6.3.2 a test question answered (table 6.7, given.db); 6.5.2 the four steps to
+find the relation, answered on the same tables; table 6.12 DDL vs DML; Command 6.19 (fill a new column with UPDATE);
+Command 6.33 (MAX per group).
+
 ## 7. Left out, with reasons
 
 | Item | Reason |
@@ -161,6 +169,7 @@ IDEA.
 | Lesson plan, individual and group work prompts | classroom tasks, not notes; the group-work answer (Student-Result = 1:M) is in 6.5 |
 | MCQs pp. 631-641 | not in the scan |
 | Mahbubur-only topics: E-R diagrams, DBMS types (hierarchical, network), Access forms/reports/objects, Access practical steps, 3DES details, Office password steps | older syllabus, not in ICT C6 (your instruction) |
+| Runs of the operators (7 and 2, NULL arithmetic, joining text), the run of the textbook's broken CREATE TABLE, the CHECK, NOT NULL and parent-row refusals, IS NULL query, the roll-mismatch query | Miad, 2026-12-23 (test-paper review): not asked in any 2026 test or board CQ; the facts stay in tables 6.13 and 6.9 and the mistake boxes |
 | The second spelling "Tution_Fees", "TahminaMrridul", "FatemaRaka" | written correctly once; the mismatches are minor typos |
 
 ## 8. Textbook mistakes in the notes (each tested in SQLite)
