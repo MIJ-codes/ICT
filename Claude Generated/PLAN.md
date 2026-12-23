@@ -136,6 +136,12 @@ _tools/ch6_mahbubur_log.md (every page, every Remember, every board question).
 - Real browser screenshots for every example.
 - New figures: Internet vs WWW, how a page is fetched (URL→DNS→IP→HTTP), IP split, domain tree,
   static vs dynamic flow, FTP, domain vs hosting, HTML tree, relative-path folder tree, colspan/rowspan grid, block vs inline.
+- After the 2026 test papers (2026-12-23): website structures get the textbook's advantages/disadvantages
+  (tab:c4-structadv), how to tell a structure from a figure, which to choose and the board facts (structures and
+  tables with rowspan/colspan are the most asked). Tables section opens with what a table is and the board weight.
+  Left out: the semantic-tags example (43_semantic, the same picture as the div layout; its html stays in html/),
+  the frameset bullets that repeated its syntax box. Marquee, image map, media and frames keep one example each
+  (no Remember box asks more). Forms and the mini project stay (textbook Remember boxes).
 
 ## Chapter 5 work list
 

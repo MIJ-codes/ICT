@@ -141,6 +141,22 @@
 \WMCshade Hybrid (mixed) & a tree, with linear chains inside & big sites: Google, news sites \\ \tablastrule
 \end{wmctable}
 
+\begin{wmctable}[tab:c4-structadv]
+{Advantages and disadvantages of the website structures.}
+{|L{2.6cm}|L{6.6cm}|L{6.6cm}|}
+{\tblcolhdcell{Structure} & \tblcolhdcell{Advantages} & \tblcolhdcell{Disadvantages}}
+\WMCplain Hierarchical & clear order: every topic is found from the home page; a new page goes under its topic & depends on the home page: to go to another branch you go back up; a tree alone is not very attractive \\ \hline
+\WMCshade Linear & simple; the pages are read in a fixed order, step by step & a later page is reached only through all the pages before it; not for many pages \\ \hline
+\WMCplain Network & from any page you go directly to any other page, and to the home page & very many links: complex, hard to manage; takes a large space on the disk \\ \hline
+\WMCshade Hybrid & the good points of all: the order of a tree with quick links & more planning and work to design \\ \tablastrule
+\end{wmctable}
+
+\begin{itemize}
+    \item \textbf{Tell the structure from a figure} by its links: one chain of pages $\to$ linear; a tree under the home page $\to$ hierarchical; every page linked to every page $\to$ network; a tree with chains or extra links $\to$ hybrid.
+    \item \textbf{Which is better:} it depends on the site. Few pages read in order (a tutorial, an e-book) $\to$ linear; many pages in topics (a college site) $\to$ hierarchical; pages that refer to one another (an encyclopedia) $\to$ network; a big site $\to$ hybrid. Give the reason from the table.
+    \item \textbf{Board facts:} the hierarchical structure is home-page dependent; in the network structure one can go directly to the home page from any page; the page shown first is the home page.
+\end{itemize}
+
 % =====================================================================
 \section{How the Web Works}\label{c4-works}
 
@@ -950,19 +966,20 @@ first line<br>next line
 \htmlex[stack]{28_iframe}{An inline frame}{}
 
 \begin{itemize}
-    \item \tg{frameset} (old, not in HTML5, exam only): splits the whole window into frames, each showing one page.
-    \begin{itemize}
-        \item It \textbf{replaces} \tg{body}. \texttt{cols="30\%,70\%"} splits left--right; \texttt{rows="20\%,80\%"} splits top--bottom; \texttt{*} = the rest.
-        \item \tg{frame src="page.html" name="..."}: one frame. A link with \texttt{target="name"} opens in that frame.
-    \end{itemize}
+    \item \tg{frameset} (old, not in HTML5, exam only): splits the whole window into frames, each \tg{frame} showing one page (syntax above).
 \end{itemize}
 
 \htmlex[pair]{29_frameset}{Frames}{}
 
 % =====================================================================
+\Needspace{6\baselineskip}
 \section{Tables}\label{c4-tables}
 
-\Needspace{6\baselineskip}
+\begin{itemize}
+    \item A \textbf{table} shows data in rows and columns. It is written \textbf{row by row}; a cell can be made wider (\texttt{colspan}) or taller (\texttt{rowspan}): the most asked HTML question.
+    \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
+\end{itemize}
+
 \begin{wmctable}[tab:c4-tabletags]
 {Table tags.}
 {|L{2.6cm}|L{13.2cm}|}
@@ -974,11 +991,6 @@ first line<br>next line
 \WMCplain \tg{td} & table data cell: normal, left \\ \hline
 \WMCshade \tg{thead}, \tg{tbody}, \tg{tfoot} & group the header rows, the body rows and the footer rows \\ \tablastrule
 \end{wmctable}
-
-\begin{itemize}
-    \item A table is written \textbf{row by row}: each \tg{tr} holds its cells from left to right.
-    \item \textbf{Column headers:} \tg{th} in the first row. \textbf{Row headers:} a \tg{th} at the start of each row (\miadlink{c4-rowheader}{example}).
-\end{itemize}
 
 \begin{htmlsyntax}[.62]{table}{\item Row by row: each \tg{tr} holds its cells from left to right.
 \item \tg{th}: header cell; \tg{td}: data cell.
@@ -1151,10 +1163,9 @@ first line<br>next line
     \item \textbf{Semantic tags} (HTML5): blocks with meaningful names. They look like plain blocks, but tell browsers and search engines what each part is:
     \begin{itemize}
         \item \tg{header}, \tg{nav}, \tg{main}, \tg{article}, \tg{section}, \tg{aside}, \tg{footer}.
+        \item The layout above can be written with them: \tg{header} for the top \tg{div}, \tg{nav} for the menu, \tg{main} for the content, \tg{footer} for the bottom.
     \end{itemize}
 \end{itemize}
-
-\htmlex[stack]{43_semantic}{Layout with semantic tags}{}
 
 \subsection{CSS}\label{c4-css}
 
