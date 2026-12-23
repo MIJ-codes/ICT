@@ -203,9 +203,9 @@ def f06_sql_kinds():
 
 def f07_edit_table():
     """DB Browser's Edit Table Definition dialog (drawn): the Student table."""
-    W, H = 900, 360
-    shadow(20, 14, 860, 330, 10)
-    rect(20, 14, 860, 330, 'white', '#9aa6b2', 10, 1.6)
+    W, H = 900, 410
+    shadow(20, 14, 860, 382, 10)
+    rect(20, 14, 860, 382, 'white', '#9aa6b2', 10, 1.6)
     o.append(f'<path d="M20 50 V24 A10 10 0 0 1 30 14 H870 A10 10 0 0 1 880 24 V50 Z" fill="#e9edf1"/>')
     Tb(450, 38, 'Edit table definition', 16, IN)
     Tn(40, 78, 'Table:', 15, IN, 'start'); rect(100, 60, 200, 26, 'white', '#9aa6b2', 3, 1.2); Tn(110, 79, 'Student', 15, IN, 'start')
@@ -230,8 +230,8 @@ def f07_edit_table():
     rect(40, ys, 820, 64, '#f8f9fa', '#c5ced6', 3, 1)
     TT(52, ys + 22, 'CREATE TABLE "Student" ("ID" INTEGER NOT NULL, "Name" TEXT NOT NULL,', 13, SLd, 'start', 'normal')
     TT(52, ys + 44, '  "Roll" INTEGER, "Class" INTEGER, "DOB" TEXT, PRIMARY KEY("ID"));', 13, SLd, 'start', 'normal')
-    rect(690, 312, 80, 24, '#f4f6f8', '#9aa6b2', 3, 1.2); Tn(730, 329, 'OK', 14)
-    rect(780, 312, 80, 24, '#f4f6f8', '#9aa6b2', 3, 1.2); Tn(820, 329, 'Cancel', 14)
+    rect(690, ys + 76, 80, 26, '#f4f6f8', '#9aa6b2', 3, 1.2); Tn(730, ys + 94, 'OK', 14)
+    rect(780, ys + 76, 80, 26, '#f4f6f8', '#9aa6b2', 3, 1.2); Tn(820, ys + 94, 'Cancel', 14)
     save('ch6/07_edit_table', W, H)
 
 def f08_caesar():

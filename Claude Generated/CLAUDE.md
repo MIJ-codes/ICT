@@ -24,6 +24,10 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - **Board-exam coverage stays complete**, including old HTML tags marked "exam/reference only".
 - **Not used in student notes:** "Where Are We?" sections, the end-of-chapter "Checklist / covered topics" table,
   `\WMCPYQ` / `\WMCSuggestion` (unless Miad gives board questions), summary boxes that repeat.
+- **Headings are real headings** (Miad, 2026-12-23): a block with its own title ("Functions of a DBMS", "CQ10") is a
+  `\subsection`/`\subsubsection`, never a `\noindent\textbf{..}` lead-in (bold is for important words, so it got lost).
+  A short bold label belongs inside a bullet (`\item \textbf{Why:} ...`).
+- **Lists stand 1em in from the text** (`style/ict.tex`, first level), so a number or bullet is not lost among paragraphs.
 - `alertbox[Common mistakes:]` for real common mistakes only.
 - **Boxes** (Miad approved the look, 2026-12-21; `style/ictboxes.tex`): new boxes belong to the template family, built on
   `style/miad-boxes.tex`, colours from `style/ictcolors.tex` (template colours with a new hue). No window bars, no
@@ -142,7 +146,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Databases: `school.sql` and `_tools/sql/db_NAME.sql` (= NAME.db); `\dbtable[NAME]{Table}`, `\dbrelation[NAME]{P}{C}`
   (a 1:1 link is labelled one/one). Example headers: `-- @setup: NAME`, `-- @db: x.db` (name shown for a new
   database), `-- @pre: SQL` (run first, not shown), `-- @show: T` (rows Before/After; a table the command makes
-  is shown new), `-- @structure: T` (columns Before/After, DB Browser's Edit Table look), `-- @tables: yes`,
+  is shown new), `-- @structure: T` (columns Before/After: the column name with its PK/FK tag as in a data grid, Type, NOT NULL, UNIQUE, References, DEFAULT), `-- @tables: yes`,
   `-- @indexes: yes`, `-- @error: yes` (must fail: SQLite's real message in a Message part), `-- @label: word`.
   Foreign keys are checked (`PRAGMA foreign_keys = ON`, as DB Browser). A lead sentence before a Command box
   goes into its question (a lone lead line is left at the page end when the box moves).

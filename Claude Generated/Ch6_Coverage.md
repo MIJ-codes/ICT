@@ -60,7 +60,7 @@ many with Before/After grids. Theory is about 16 pages.
 | PK of citizen database = NID [GST 20-21]; PK can be mobile no. [D.B.17; R.B.16] | 6.4.1 |
 | field to relate files = key field; key relating tables = foreign key | 6.4.1 |
 | 1:M [Ctg.B.17]; FK to PK = M:1 [Dj.B.17]; M:M junction [Ctg.B.19] | 6.5.1 |
-| SQL full form [D.U.24-25; B.B.17; R.B.16]; commercial 1979; 4 types; ALTER; INSERT [D.B.19]; SELECT is DML [Ctg.B.C.B.19]; Revoke cancels | 6.7, 6.7.1, 6.12.1 |
+| SQL full form [D.U.24-25; B.B.17; R.B.16]; commercial 1979; 4 types; ALTER; INSERT [D.B.19]; SELECT is DML [Ctg.B.C.B.19]; Revoke cancels | 6.7, 6.7.1, 6.12.2 |
 | concatenation operator; operator; arithmetic | 6.7.2 (with the mistake box) |
 | SQLite most popular open-source; File menu | 6.8 |
 | first click New Database; auto increment | 6.8, 6.4.2 |

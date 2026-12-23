@@ -250,19 +250,23 @@ The relation in \texttt{school.db}: every \texttt{Result} row belongs to one stu
 The textbook's teacher and course tables (pp. 596--597), as real tables. The textbook counts \textbf{three} types: 1\,:\,1, 1\,:\,M (or M\,:\,1), M\,:\,M.
 
 \Needspace{6\baselineskip}
-\noindent\textbf{1. One to one (1\,:\,1)}: one record of a table is linked to \textbf{one} record of the other. The PK of one is linked to the PK of the other (each teacher teaches one course, each course has one teacher):
+\subsubsection{One to one (1\,:\,1)}
+One record of a table is linked to \textbf{one} record of the other. The PK of one is linked to the PK of the other (each teacher teaches one course, each course has one teacher):
 \dbrelation[one]{Teacher}{Course}
 
 \Needspace{6\baselineskip}
-\noindent\textbf{2. One to many (1\,:\,M)}: one record is linked to \textbf{many} records of the other table: PK $\to$ FK. Shakil (T0001) teaches two courses; Tanvir teaches none (``many'' means any number: 0, 1, 2, \dots):
+\subsubsection{One to many (1\,:\,M)}
+One record is linked to \textbf{many} records of the other table: PK $\to$ FK. Shakil (T0001) teaches two courses; Tanvir teaches none (``many'' means any number: 0, 1, 2, \dots):
 \dbrelation[onemany]{Teacher}{Course}
 
 \Needspace{6\baselineskip}
-\noindent\textbf{Many to one (M\,:\,1)}: the same link read from the other side: \textbf{many} records point to \textbf{one}, FK $\to$ PK. Shakil and Razzak both teach Physics:
+\subsubsection{Many to one (M\,:\,1)}
+The same link read from the other side: \textbf{many} records point to \textbf{one}, FK $\to$ PK. Shakil and Razzak both teach Physics:
 \dbrelation[manyone]{Course}{Teacher}
 
 \Needspace{6\baselineskip}
-\noindent\textbf{3. Many to many (M\,:\,M)}: a teacher teaches many courses \textbf{and} a course has many teachers. Two tables cannot hold this: a third table, the \textbf{junction table} (here \texttt{Class\_Routine}), holds both primary keys as foreign keys. So M\,:\,M needs at least \textbf{3 tables} and is \textbf{two 1\,:\,M} relations:
+\subsubsection{Many to many (M\,:\,M)}
+A teacher teaches many courses \textbf{and} a course has many teachers. Two tables cannot hold this: a third table, the \textbf{junction table} (here \texttt{Class\_Routine}), holds both primary keys as foreign keys. So M\,:\,M needs at least \textbf{3 tables} and is \textbf{two 1\,:\,M} relations:
 \dbrelation[manymany]{Teacher}{Class_Routine}
 \dbrelation[manymany]{Course}{Class_Routine}
 
@@ -282,8 +286,7 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
 \end{itemize}
 \end{definitionbox}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Functions of a DBMS:}\par
+\subsection{Functions of a DBMS}
 \noindent\begin{minipage}[t]{.48\linewidth}
 \begin{itemize}
     \item create the database and its tables
@@ -303,8 +306,8 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
 \end{itemize}
 \end{minipage}\par
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Components of a DBMS} (five):
+\subsection{Components of a DBMS}
+A DBMS has five components:
 \begin{itemize}
     \item \textbf{Hardware}: computers, servers, storage.
     \item \textbf{Software}: the DBMS itself, the operating system.
@@ -313,8 +316,8 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
     \item \textbf{Users}: the database administrator, programmers, end users.
 \end{itemize}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Database administrator (DBA)}: the person with the \textbf{highest authority} over a database. Jobs:
+\subsection{Database administrator (DBA)}
+The DBA is the person with the \textbf{highest authority} over a database. Jobs:
 \begin{itemize}
     \item designs the database and its structure;
     \item decides \textbf{who may see or change what} (gives and takes back permissions);
@@ -322,6 +325,7 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
     \item keeps it fast and up to date.
 \end{itemize}
 
+\subsection{Advantages and disadvantages of a DBMS}
 \begin{wmctable}[tab:c6-dbmsadv]
 {Advantages and disadvantages of a DBMS.}
 {|L{8.0cm}|L{7.8cm}|}
@@ -333,8 +337,8 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
 \WMCplain data integrity (constraints) & a mistake or attack harms all the data at once \\ \tablastrule
 \end{wmctable}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Characteristics of an RDBMS} (textbook, ten):
+\subsection{Characteristics of an RDBMS}
+The textbook lists ten:
 \begin{enumerate}
     \item table-based structure;
     \item a fixed \textbf{schema}: names, types and sizes are set before data is stored;
@@ -354,8 +358,7 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
     \item backup and recovery.
 \end{enumerate}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Uses of RDBMS:}
+\subsection{Uses of RDBMS}
 \begin{itemize}
     \item business data (shop stock); \textbf{ERP} (SAP, Oracle ERP, Microsoft Dynamics);
     \item e-commerce (Amazon, Daraz: customers, products, orders in linked tables);
@@ -363,9 +366,8 @@ The textbook's teacher and course tables (pp. 596--597), as real tables. The tex
     \item banks (every deposit and withdrawal); education (admission, results);
     \item hospitals (electronic medical records: diagnoses, prescriptions);
     \item government (Bangladesh NID database, online passport).
+    \item \textbf{Why RDBMS is popular:} data integrity, ACID, SQL, structured data, wide support.
 \end{itemize}
-\Needspace{6\baselineskip}
-\noindent\textbf{Why RDBMS is popular:} data integrity, ACID, SQL, structured data, wide support.
 
 % =====================================================================
 \Needspace{6\baselineskip}
@@ -454,8 +456,7 @@ Arithmetic in SQLite. Two whole numbers give a whole number (\texttt{7 / 2} = 3)
     \item \textbf{DB Browser for SQLite}: a free, open-source program with windows and menus (a GUI) for SQLite databases: \texttt{sqlitebrowser.org/dl}.
 \end{itemize}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Installing DB Browser (Windows):}
+\subsection{Installing DB Browser (Windows)}
 \begin{enumerate}
     \item Open \texttt{sqlitebrowser.org/dl} in a browser; download the latest Windows \textbf{standard installer} (32- or 64-bit, as your Windows).
     \item Double-click the installer; at the security warning click \textbf{Run}.
@@ -477,8 +478,7 @@ Arithmetic in SQLite. Two whole numbers give a whole number (\texttt{7 / 2} = 3)
 \end{wmctable}
 Board facts: a database is created or opened from the \textbf{File} menu; the first click is \textbf{New Database}.
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Making a database and a table without typing SQL:}
+\subsection{A database and a table without typing SQL}
 \begin{enumerate}
     \item File $\to$ \textbf{New Database}; choose a folder, type the name \texttt{school}, Save (\texttt{school.db}; the file types are \texttt{.db}, \texttt{.sqlite}, \texttt{.sqlite3}, \texttt{.db3}).
     \item The \textbf{Edit table definition} window opens (later: Database Structure $\to$ \textbf{Create Table}). Type the table name, press \textbf{Add} for each column, give its name and type, tick its rules. DB Browser writes the SQL itself.
@@ -805,8 +805,8 @@ Indexing is \textbf{more useful than sorting} for a big table that is searched o
     \item \textbf{Data corruption}: data becomes wrong, unreadable or lost, through a power cut during a write, a disk fault, a virus, a program bug or a human mistake. Backups and integrity checks guard against it.
 \end{itemize}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Parts of database security (methods of data protection):}
+\subsection{Parts of database security}
+The methods of data protection:
 \begin{itemize}
     \item \textbf{Access control}: each user gets only the rights needed (a user may \texttt{SELECT} but not \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}).
     \item \textbf{Authentication}: proving who the user is: password, fingerprint or face (biometrics), multi-factor authentication (MFA).
@@ -816,8 +816,7 @@ Indexing is \textbf{more useful than sorting} for a big table that is searched o
     \item \textbf{Network security}: a \textbf{firewall} and an intrusion detection system (IDS) keep outsiders away.
     \item \textbf{Data masking}: hiding part of a value (\texttt{01711-XXXXXX}); keeping no more data than needed.
 \end{itemize}
-\Needspace{6\baselineskip}
-\noindent\textbf{Why it matters:} it protects sensitive information, follows the law, keeps the business running, and keeps the customers' trust.
+\textbf{Why it matters:} it protects sensitive information, follows the law, keeps the business running, and keeps the customers' trust.
 
 \FigMid[fig:c6-firewall]{.86}{Figures/ch6/11_firewall.pdf}{A bank's DBMS behind two firewalls (CQ6). The DMZ (demilitarised zone) holds the servers that the Internet may reach; the database stays inside.}
 
@@ -868,8 +867,8 @@ COMMIT;
     \item A \textbf{parity bit} is \textbf{not} part of encryption: it only detects errors in sending (Chapter 3).
 \end{itemize}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{Caesar cipher}: each letter is replaced by the letter a fixed number of places later. The key is the shift:
+\subsection{Caesar cipher}
+Each letter is replaced by the letter a fixed number of places later. The key is the shift:
 \FigMid[fig:c6-caesar]{.86}{Figures/ch6/08_caesar.pdf}{Caesar cipher with key 3. To decrypt, shift 3 back. With key 1, AZAD becomes BABE.}
 
 \subsection{Symmetric and asymmetric encryption}
@@ -941,39 +940,38 @@ COMMIT;
 
 The tables of the textbook's creative questions, as real databases. Try each command first, then compare.
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ10} (\texttt{hospital.db}):
+\subsection{CQ10: patients (\texttt{hospital.db})}
 \dbtable[hospital]{patient}
 \sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
 \sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ8 and CQ13} (\texttt{exam.db}): one student, many results (1\,:\,M):
+\subsection{CQ8 and CQ13: results (\texttt{exam.db})}
+One student, many results (1\,:\,M):
 \dbrelation[exam]{student_info}{result}
 \sqlex{p_cq8_sort}{Sort the marks}{Show the marks from the highest to the lowest (\texttt{ASC} for the other way).}
 \sqlex{p_cq8_join}{One student's result from two tables}{Show the name and every result of roll 1.}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ9} (\texttt{coaching.db}):
+\subsection{CQ9: a coaching centre (\texttt{coaching.db})}
 \dbtable[coaching]{student}
 \sqlex{p_cq9_not}{NOT}{Show the students who are not (class nine and morning section).}
 \sqlex{p_cq9_in}{IN}{Show the students of class 8, 9 or 10.}
 \sqlex{p_cq9_delete}{Delete a record}{Delete Bazlur.}
 \sqlex{p_cq9_drop}{Delete the table}{Write the command that deletes the whole table.}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ12} (\texttt{shop.db}): the same product code is the PK of both tables (1\,:\,1):
+\subsection{CQ12: a shop (\texttt{shop.db})}
+The same product code is the PK of both tables (1\,:\,1):
 \dbrelation[shop]{Product}{Inventory}
 \sqlex{p_cq12_join}{Join with a condition}{Show the code and name of the products whose quantity is less than 10.}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ14 and CQ15} (\texttt{office.db}):
+\subsection{CQ14 and CQ15: an office (\texttt{office.db})}
+CQ14 uses the \texttt{Staff} table:
+\dbtable[office]{Staff}
 \sqlex{p_cq14_sylhet}{Condition and order}{Show the name, district and salary of the staff from Sylhet, sorted by name.}
+CQ15 uses the \texttt{Employee} table:
 \dbtable[office]{Employee}
 \sqlex{p_cq15_salary}{BETWEEN and ORDER BY}{Show the designation of those whose salary is from 30,000 to 55,000, sorted by name.}
 
-\Needspace{6\baselineskip}
-\noindent\textbf{CQ11 and CQ2}: making tables.
+\subsection{CQ11 and CQ2: making tables}
 \sqlex{p_cq11_create}{CREATE TABLE}{Make the table patient\_covid19 (name, age, address, mobile, blood group, test result).}
 \sqlex{p_cq11_insert}{INSERT two rows}{Add two patients.}
 \sqlex{p_cq2_create}{Types for salary, date and photo}{Make the table with ID, Salary, J-date and Photo.}

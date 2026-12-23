@@ -6,7 +6,7 @@
 #     -- @show: Table      the command changes this table: Before and After grids instead of a Result grid
 #     -- @setup: file      start from _tools/sql/db_file.sql (another database) instead of school.sql
 #     -- @structure: Table the command changes the table's columns: Before and After structure grids
-#                          (column, type, NOT NULL, PK, UNIQUE, FK); a new table: its structure only
+#                          (column with its PK/FK tag, type, NOT NULL, UNIQUE, References); a new table: its structure only
 #     -- @tables           the command adds, renames or drops a table: the list of tables, Before and After
 #     -- @error            the command must fail: the box shows SQLite's real error message
 #     -- @label: word      the header of the result part (default Result)
@@ -96,8 +96,12 @@ def isnum(v):
     return v is None or isinstance(v, (int, float))
 
 
+class Raw(str):
+    """A cell already written in LaTeX (a PK / FK tag in a structure grid): not escaped."""
+
+
 def show(v):
-    return r'\dbnull' if v is None else tex(v)
+    return r'\dbnull' if v is None else v if isinstance(v, Raw) else tex(v)
 
 
 def grid(cols, rows, pk=(), fk=(), states=None, changed=None):
@@ -131,14 +135,15 @@ def structure(con, t):
             cs = [r[2] for r in con.execute(f'PRAGMA index_info("{idx[1]}")')]
             if len(cs) == 1:
                 uq.add(cs[0])
-    npk = sum(1 for r in info if r[5])
     rows = []
     for cid, name, typ, nn, dflt, pk in info:
-        rows.append((name, typ or '', 'yes' if nn else '', ('yes' if npk == 1 else f'yes ({pk})') if pk else '',
-                     'yes' if name in uq else '', fk.get(name, ''), '' if dflt is None else str(dflt)))
+        # the column name carries the same PK / FK tags as the header of a data grid
+        cell = Raw((r'\dbpk{}' if pk else '') + (r'\dbfk{}' if name in fk else '') + tex(name))
+        rows.append((cell, typ or '', 'yes' if nn else '', 'yes' if name in uq else '',
+                     fk.get(name, ''), '' if dflt is None else str(dflt)))
     return rows
 
-SCOLS = ['Column', 'Type', 'NOT NULL', 'PK', 'UNIQUE', 'FK', 'DEFAULT']
+SCOLS = ['Column', 'Type', 'NOT NULL', 'UNIQUE', 'References', 'DEFAULT']
 
 
 def trim(cols, rowsets):

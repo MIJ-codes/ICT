@@ -1,7 +1,7 @@
-\dbgrid{lllll}{4}{%
-\dbH{{Column}{Type}{NOT NULL}{PK}{FK}}%
-\dbR{1}{}{{ID}{INTEGER}{yes}{yes (1)}{Student(ID)}}%
-\dbR{2}{}{{Roll}{INTEGER}{yes}{yes (2)}{}}%
-\dbR{3}{}{{Subject}{TEXT}{yes}{yes (3)}{}}%
-\dbR{4}{}{{Marks}{REAL}{}{}{}}%
+\dbgrid{llll}{4}{%
+\dbH{{Column}{Type}{NOT NULL}{References}}%
+\dbR{1}{}{{\dbpk{}\dbfk{}ID}{INTEGER}{yes}{Student(ID)}}%
+\dbR{2}{}{{\dbpk{}Roll}{INTEGER}{yes}{}}%
+\dbR{3}{}{{\dbpk{}Subject}{TEXT}{yes}{}}%
+\dbR{4}{}{{Marks}{REAL}{}{}}%
 }
