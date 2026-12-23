@@ -34,6 +34,7 @@ A \textbf{DBMS} is a big \textbf{digital file cabinet} that solves all five. It 
     \item It also keeps the data \textbf{secure}.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Data and information}\label{c6-data}
 \begin{definitionbox}[Data and information]
 \begin{itemize}
@@ -58,6 +59,7 @@ A \textbf{DBMS} is a big \textbf{digital file cabinet} that solves all five. It 
 
 \FigMid[fig:c6-hierarchy]{.86}{Figures/ch6/02_hierarchy.pdf}{The data hierarchy: each level is made of the level below it.}
 
+\Needspace{6\baselineskip}
 \subsection{Memory and files}\label{c6-memory}
 \begin{itemize}
     \item A program and its data are in \textbf{main (primary) memory, RAM} while they are processed. RAM loses everything when the power goes off.
@@ -66,6 +68,7 @@ A \textbf{DBMS} is a big \textbf{digital file cabinet} that solves all five. It 
     \item Old way: every program keeps its own \textbf{file} (an address book program). To add an email column, or search by email, the program itself must be changed. A DBMS keeps the data apart from the programs, so this is easy.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Database}\label{c6-database}
 \begin{definitionbox}[Database]
 \begin{itemize}
@@ -110,6 +113,7 @@ In a \textbf{relational database} all data is kept in \textbf{tables}. This chap
 The same table as DB Browser shows it (the grey numbers at the left are row numbers, not data; numbers stand right, text left):
 \dbtable{Student}
 
+\Needspace{6\baselineskip}
 \subsection{NULL: no value}\label{c6-null}
 \begin{definitionbox}[NULL]
 \termdef{def:c6-null}{NULL}: \textbf{no value}: the value is unknown or does not apply. NULL is \textbf{not} 0, \textbf{not} the empty text \texttt{\sq{}}, \textbf{not} a space. In the tables of this chapter NULL is shown as \dbnull.
@@ -160,6 +164,7 @@ Board questions still ask the data types of \textbf{MS Access} (the older textbo
 \Needspace{6\baselineskip}
 \section{Keys and Constraints}\label{c6-keys}
 
+\Needspace{6\baselineskip}
 \subsection{Key field}
 \begin{definitionbox}[Key field]
 \termdef{def:c6-key}{Key field}: a field whose value is \textbf{different in every record}, so it can find one record and \textbf{link tables} together. The textbook names three: primary key, composite primary key, foreign key.
@@ -205,6 +210,7 @@ Board questions still ask the data types of \textbf{MS Access} (the older textbo
  {it can be changed, but every foreign key that holds the old value must change with it, or the rows lose their link. So it is \textbf{not changed carelessly}; the database can do it by itself (\texttt{ON UPDATE CASCADE}). For the board answer: changing it breaks the relation.}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{Constraints: rules on columns}\label{c6-constraints}
 A \textbf{constraint} is a rule that keeps the data correct. It is given when the table is made (\texttt{CREATE TABLE}, \secref{c6-ddl}):
 \begin{wmctable}[tab:c6-constraints]
@@ -246,6 +252,7 @@ A \textbf{constraint} is a rule that keeps the data correct. It is given when th
 The relation in \texttt{school.db}: every \texttt{Result} row belongs to one student. Follow the colours: student 9001 has 2 rows in \texttt{Result}, 6005 none.
 \dbrelation{Student}{Result}
 
+\Needspace{6\baselineskip}
 \subsection{Types of relation}\label{c6-reltypes}
 The textbook's teacher and course tables (pp. 596--597), as real tables. The textbook counts \textbf{three} types: 1\,:\,1, 1\,:\,M (or M\,:\,1), M\,:\,M.
 
@@ -286,6 +293,7 @@ A teacher teaches many courses \textbf{and} a course has many teachers. Two tabl
 \end{itemize}
 \end{definitionbox}
 
+\Needspace{6\baselineskip}
 \subsection{Functions of a DBMS}
 \noindent\begin{minipage}[t]{.48\linewidth}
 \begin{itemize}
@@ -306,6 +314,7 @@ A teacher teaches many courses \textbf{and} a course has many teachers. Two tabl
 \end{itemize}
 \end{minipage}\par
 
+\Needspace{6\baselineskip}
 \subsection{Components of a DBMS}
 A DBMS has five components:
 \begin{itemize}
@@ -316,6 +325,7 @@ A DBMS has five components:
     \item \textbf{Users}: the database administrator, programmers, end users.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Database administrator (DBA)}
 The DBA is the person with the \textbf{highest authority} over a database. Jobs:
 \begin{itemize}
@@ -325,6 +335,7 @@ The DBA is the person with the \textbf{highest authority} over a database. Jobs:
     \item keeps it fast and up to date.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Advantages and disadvantages of a DBMS}
 \begin{wmctable}[tab:c6-dbmsadv]
 {Advantages and disadvantages of a DBMS.}
@@ -337,6 +348,7 @@ The DBA is the person with the \textbf{highest authority} over a database. Jobs:
 \WMCplain data integrity (constraints) & a mistake or attack harms all the data at once \\ \tablastrule
 \end{wmctable}
 
+\Needspace{6\baselineskip}
 \subsection{Characteristics of an RDBMS}
 The textbook lists ten:
 \begin{enumerate}
@@ -358,6 +370,7 @@ The textbook lists ten:
     \item backup and recovery.
 \end{enumerate}
 
+\Needspace{6\baselineskip}
 \subsection{Uses of RDBMS}
 \begin{itemize}
     \item business data (shop stock); \textbf{ERP} (SAP, Oracle ERP, Microsoft Dynamics);
@@ -397,6 +410,7 @@ The textbook lists ten:
 \WMCshade Learn & easy, even for non-programmers & harder \\ \tablastrule
 \end{wmctable}
 
+\Needspace{6\baselineskip}
 \subsection{Kinds of SQL commands}\label{c6-kinds}
 \FigMid[fig:c6-kinds]{.86}{Figures/ch6/06_sql_kinds.pdf}{The four kinds of SQL commands.}
 \begin{itemize}
@@ -407,6 +421,7 @@ The textbook lists ten:
     \item Kinds of query (Access names): \textbf{select} query (reads), \textbf{parameter} query (asks a value when it runs), \textbf{crosstab} query (a summary grid), \textbf{action} queries that change data: append, update, delete, make-table.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Operators}\label{c6-operators}
 In \texttt{avg = (a + b) / 2}: \texttt{avg}, \texttt{a}, \texttt{b} are \textbf{operands} (they hold data); \texttt{=}, \texttt{+}, \texttt{/} are \textbf{operators}; \texttt{2} is a \textbf{literal} (a constant value); the whole is an \textbf{expression}.
 
@@ -456,16 +471,6 @@ Arithmetic in SQLite. Two whole numbers give a whole number (\texttt{7 / 2} = 3)
     \item \textbf{DB Browser for SQLite}: a free, open-source program with windows and menus (a GUI) for SQLite databases: \texttt{sqlitebrowser.org/dl}.
 \end{itemize}
 
-\subsection{Installing DB Browser (Windows)}
-\begin{enumerate}
-    \item Open \texttt{sqlitebrowser.org/dl} in a browser; download the latest Windows \textbf{standard installer} (32- or 64-bit, as your Windows).
-    \item Double-click the installer; at the security warning click \textbf{Run}.
-    \item Welcome: \textbf{Next}. Licence agreement: tick \emph{I accept}, \textbf{Next}.
-    \item Shortcuts: tick \textbf{Desktop} and \textbf{Program Menu} for DB Browser (SQLite), \textbf{Next}.
-    \item Custom setup: change nothing, \textbf{Next}; then \textbf{Install}; at the end \textbf{Finish}.
-    \item Open it from the \textbf{DB Browser (SQLite)} icon on the desktop.
-\end{enumerate}
-
 \begin{wmctable}[tab:c6-menus]
 {The menus of DB Browser for SQLite.}
 {|L{2.0cm}|L{13.8cm}|}
@@ -478,6 +483,7 @@ Arithmetic in SQLite. Two whole numbers give a whole number (\texttt{7 / 2} = 3)
 \end{wmctable}
 Board facts: a database is created or opened from the \textbf{File} menu; the first click is \textbf{New Database}.
 
+\Needspace{6\baselineskip}
 \subsection{A database and a table without typing SQL}
 \begin{enumerate}
     \item File $\to$ \textbf{New Database}; choose a folder, type the name \texttt{school}, Save (\texttt{school.db}; the file types are \texttt{.db}, \texttt{.sqlite}, \texttt{.sqlite3}, \texttt{.db3}).
@@ -491,6 +497,7 @@ Board facts: a database is created or opened from the \textbf{File} menu; the fi
 \Needspace{6\baselineskip}
 \section{DDL: Making and Changing Tables}\label{c6-ddl}
 
+\Needspace{6\baselineskip}
 \subsection{The database}
 \begin{sqlsyntaxonly}{CREATE DATABASE, USE (MySQL, SQL Server; not SQLite)}
 CREATE DATABASE @database_name@;
@@ -505,6 +512,7 @@ USE @database_name@;
  {SQLite has neither command (both give a syntax error). They belong to MySQL and SQL Server. In SQLite the database is a file made with \textbf{New Database}.}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{CREATE TABLE}\label{c6-create}
 \begin{sqlsyntax}[.55]{CREATE TABLE}{%
 \item one line per column: name, type, then its rules (\secref{c6-constraints});
@@ -538,6 +546,7 @@ The \texttt{Result} table: a \textbf{composite} primary key and a \textbf{foreig
 \sqlex{q_create_check}{NOT NULL, DEFAULT and CHECK}{CQ7: make the table Homework. The class roll is the key, the name is required, the fourth subject only from a list, the fee only from 1000 to 2000.}
 \sqlex{q_check_fail}{A CHECK refuses a value}{Add a student whose fee is 2500.}
 
+\Needspace{6\baselineskip}
 \subsection{A table from another table}
 \begin{sqlsyntaxonly}{CREATE TABLE ... AS SELECT}
 CREATE TABLE @new_table@ AS
@@ -550,6 +559,7 @@ FROM @old_table@;
  {SQLite refuses a column list before \texttt{AS}. The new table takes the names of the columns chosen in \texttt{SELECT}, as above. (The new table has no primary key: \texttt{AS SELECT} copies only names and values.)}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{ALTER TABLE: change the structure}\label{c6-alter}
 \begin{sqlsyntax}[.55]{ALTER TABLE}{%
 \item \texttt{RENAME TO}: a new name for the table;
@@ -588,6 +598,7 @@ ALTER TABLE @table@ MODIFY @column@ @new_type@(@size@);
  {\texttt{MODIFY} (MySQL, Oracle) changes the type and size only; a name is changed with \texttt{RENAME COLUMN}. SQLite has no \texttt{MODIFY}, \texttt{memo} is an Access type, and the column \texttt{localaddress} was never added (the example before it added \texttt{Fathersname}).}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{DROP TABLE and TRUNCATE}
 \begin{sqlsyntaxonly}{DROP TABLE}
 DROP TABLE @table_name@;
@@ -614,6 +625,7 @@ DML commands work on the \textbf{rows}: \texttt{INSERT} adds, \texttt{UPDATE} ch
  {sorting is done by \texttt{SELECT \dots\ ORDER BY} (DML), but an \textbf{index} is made with \texttt{CREATE INDEX}, a DDL command (\secref{c6-index}).}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{INSERT: add records}\label{c6-insert}
 \begin{sqlsyntax}[.55]{INSERT}{%
 \item values in the same order as the columns;
@@ -642,6 +654,7 @@ VALUES (@value1@, @value2@, ...),
  {the table has no columns \texttt{Section} and \texttt{Class\_start\_date} (and the fee column was made as \texttt{Tution\_Fees}), so SQLite refuses it. The text values are in double quotes right after the rule ``text in single quotes''; SQLite accepts \texttt{"Dinajpur"} only as a fallback (double quotes mean a \textbf{name}). Write the table's own columns and \texttt{\sq{Dinajpur}}.}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{UPDATE: change values}\label{c6-update}
 \begin{sqlsyntax}[.55]{UPDATE}{%
 \item \texttt{SET}: the new values (an expression may use the old value);
@@ -659,6 +672,7 @@ SET @col1@ = @expression@,
  {this does the opposite (it changes Polash to Anis). The new value goes after \texttt{SET}, the old one after \texttt{WHERE}: \texttt{SET Name = \sq{Polash} WHERE Name = \sq{Anis}}, in single quotes.}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{DELETE: remove records}\label{c6-delete}
 \begin{sqlsyntax}[.55]{DELETE}{%
 \item \texttt{WHERE}: which rows are deleted;
@@ -670,6 +684,7 @@ DELETE FROM @table@
 \sqlex{q_delete_all}{Delete every record}{Empty the table Result.}
 \sqlex{q_delete_parent}{A parent row with children}{Delete student 9001, who still has marks in Result.}
 
+\Needspace{6\baselineskip}
 \subsection{SELECT: read records}\label{c6-select}
 \begin{itemize}
     \item \textbf{Retrieving} = bringing data out of a table. \texttt{SELECT} picks \textbf{some columns} (projection) and \textbf{some rows} (restriction).
@@ -710,6 +725,7 @@ The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Info
 \texttt{IS NULL} finds the empty values (after Nadia Islam was added, \secref{c6-insert}; \texttt{Class = NULL} would find nothing):
 \sqlex{q_isnull}{Finding NULL}{Which students have no class yet?}
 
+\Needspace{6\baselineskip}
 \subsection{Summary functions and groups}\label{c6-group}
 \begin{wmctable}[tab:c6-agg]
 {Summary (aggregate) functions: many rows give one value.}
@@ -732,6 +748,7 @@ The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Info
  {\texttt{Group} written without quotes is the word \texttt{GROUP} of \texttt{GROUP BY}: SQLite gives a syntax error. Write \texttt{"Group"} (or name the column \texttt{Grp}).}
 \end{bookmistakes}
 
+\Needspace{6\baselineskip}
 \subsection{Join: reading two tables}\label{c6-join}
 \begin{itemize}
     \item A \textbf{join} reads rows of two or more tables together, matched by the common field. It is how a relation is used.
@@ -805,6 +822,7 @@ Indexing is \textbf{more useful than sorting} for a big table that is searched o
     \item \textbf{Data corruption}: data becomes wrong, unreadable or lost, through a power cut during a write, a disk fault, a virus, a program bug or a human mistake. Backups and integrity checks guard against it.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Parts of database security}
 The methods of data protection:
 \begin{itemize}
@@ -820,6 +838,7 @@ The methods of data protection:
 
 \FigMid[fig:c6-firewall]{.86}{Figures/ch6/11_firewall.pdf}{A bank's DBMS behind two firewalls (CQ6). The DMZ (demilitarised zone) holds the servers that the Internet may reach; the database stays inside.}
 
+\Needspace{6\baselineskip}
 \subsection{GRANT, REVOKE and transactions}
 SQLite (one file, one user) has no users, so \texttt{GRANT} and \texttt{REVOKE} are MySQL, Oracle and SQL Server commands:
 \begin{sqlsyntaxonly}{DCL: GRANT, REVOKE (MySQL, Oracle)}
@@ -867,10 +886,12 @@ COMMIT;
     \item A \textbf{parity bit} is \textbf{not} part of encryption: it only detects errors in sending (Chapter 3).
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Caesar cipher}
 Each letter is replaced by the letter a fixed number of places later. The key is the shift:
 \FigMid[fig:c6-caesar]{.86}{Figures/ch6/08_caesar.pdf}{Caesar cipher with key 3. To decrypt, shift 3 back. With key 1, AZAD becomes BABE.}
 
+\Needspace{6\baselineskip}
 \subsection{Symmetric and asymmetric encryption}
 \FigMid[fig:c6-sym]{.86}{Figures/ch6/09_symmetric.pdf}{Symmetric encryption: one secret key encrypts and decrypts.}
 \FigMid[fig:c6-asym]{.86}{Figures/ch6/10_asymmetric.pdf}{Asymmetric encryption: the receiver's public key encrypts; only the receiver's private key decrypts.}
@@ -918,6 +939,7 @@ Each letter is replaced by the letter a fixed number of places later. The key is
     \item Banks and other large financial institutions use corporate (central) databases.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \subsection{Government databases}
 \begin{itemize}
     \item \textbf{Sectors:} citizen information, revenue, health, education, law enforcement, social welfare.
@@ -940,17 +962,20 @@ Each letter is replaced by the letter a fixed number of places later. The key is
 
 The tables of the textbook's creative questions, as real databases. Try each command first, then compare.
 
+\Needspace{6\baselineskip}
 \subsection{CQ10: patients (\texttt{hospital.db})}
 \dbtable[hospital]{patient}
 \sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
 \sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
 
+\Needspace{6\baselineskip}
 \subsection{CQ8 and CQ13: results (\texttt{exam.db})}
 One student, many results (1\,:\,M):
 \dbrelation[exam]{student_info}{result}
 \sqlex{p_cq8_sort}{Sort the marks}{Show the marks from the highest to the lowest (\texttt{ASC} for the other way).}
 \sqlex{p_cq8_join}{One student's result from two tables}{Show the name and every result of roll 1.}
 
+\Needspace{6\baselineskip}
 \subsection{CQ9: a coaching centre (\texttt{coaching.db})}
 \dbtable[coaching]{student}
 \sqlex{p_cq9_not}{NOT}{Show the students who are not (class nine and morning section).}
@@ -958,11 +983,13 @@ One student, many results (1\,:\,M):
 \sqlex{p_cq9_delete}{Delete a record}{Delete Bazlur.}
 \sqlex{p_cq9_drop}{Delete the table}{Write the command that deletes the whole table.}
 
+\Needspace{6\baselineskip}
 \subsection{CQ12: a shop (\texttt{shop.db})}
 The same product code is the PK of both tables (1\,:\,1):
 \dbrelation[shop]{Product}{Inventory}
 \sqlex{p_cq12_join}{Join with a condition}{Show the code and name of the products whose quantity is less than 10.}
 
+\Needspace{6\baselineskip}
 \subsection{CQ14 and CQ15: an office (\texttt{office.db})}
 CQ14 uses the \texttt{Staff} table:
 \dbtable[office]{Staff}
@@ -971,6 +998,7 @@ CQ15 uses the \texttt{Employee} table:
 \dbtable[office]{Employee}
 \sqlex{p_cq15_salary}{BETWEEN and ORDER BY}{Show the designation of those whose salary is from 30,000 to 55,000, sorted by name.}
 
+\Needspace{6\baselineskip}
 \subsection{CQ11 and CQ2: making tables}
 \sqlex{p_cq11_create}{CREATE TABLE}{Make the table patient\_covid19 (name, age, address, mobile, blood group, test result).}
 \sqlex{p_cq11_insert}{INSERT two rows}{Add two patients.}

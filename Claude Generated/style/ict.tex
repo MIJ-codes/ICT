@@ -68,8 +68,9 @@
 \newenvironment{steps}{\begin{enumerate}[nosep,labelindent=0pt,leftmargin=*,label=\textbf{Step \arabic*:}]}{\end{enumerate}}
 % Lists stand in from the text (Miad, 2026-12-23): a bullet or a number at the text's own left edge was lost among the
 % paragraphs. The first level moves 1em in; the deeper levels already start at their parent's text.
-\setlist[itemize,1]{labelindent=1em}
-\setlist[enumerate,1]{labelindent=1em}
+% \setlist* ADDS to the template's list settings; plain \setlist would replace them (it wiped the triangles once).
+\setlist*[itemize,1]{labelindent=1em}
+\setlist*[enumerate,1]{labelindent=1em}
 
 % ---- Flowchart drawing styles (TikZ). One size for every flowchart. -------
 \tikzset{

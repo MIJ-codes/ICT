@@ -26,7 +26,7 @@ many with Before/After grids. Theory is about 16 pages.
 | 6.7 SQL: history, working figure; Know That: SQL vs general languages | 6.7 | figure 6.4, table 6.8 |
 | 6.8 Main functions of SQL: DDL, DML, DCL, TCL | 6.7.1 | figure 6.5 |
 | 6.9 Operator, operand, expression; operator tables; literal; necessity of SQL | 6.7, 6.7.2 | real runs: Commands 6.1-6.3 |
-| 6.10 Creating Database; 6.10.1 SQLite; download, install steps 1-12 | 6.8 | 12 install steps shortened to 6 |
+| 6.10 Creating Database; 6.10.1 SQLite; download, install steps 1-12 | 6.8 | download sites kept; install steps left out (part 7) |
 | DB Browser menus (File, Edit, View, Tools, Help) | 6.8 | table 6.10 |
 | 6.11 CREATE DATABASE, USE | 6.9.1 | marked "not SQLite" (mistake) |
 | 6.12 Use of Query: New Database, Create Table dialog, NN/PK/AI/U | 6.8 | drawn dialog: figure 6.6 |
@@ -155,7 +155,7 @@ IDEA.
 
 | Item | Reason |
 | --- | --- |
-| Install screenshots (figures 1-9 of p602-603) | the 6 steps say it; screenshots of an installer age fast |
+| Install steps 1-12 and their screenshots (p602-603) | Miad, 2026-12-23: not asked in any Remember box or board question; students skip long text |
 | Execute SQL / Browse Data screenshots | replaced by the real result grids, the same data |
 | Encryption dialog screenshot (p623) | shows no idea not in the text |
 | Lesson plan, individual and group work prompts | classroom tasks, not notes; the group-work answer (Student-Result = 1:M) is in 6.5 |
