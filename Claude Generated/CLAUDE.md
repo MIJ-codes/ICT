@@ -89,9 +89,13 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   the first block must fit, or the box starts on the next page (`\ictneed`, which takes a heading along); a code
   row that would not fit goes full width when 2.5 cm or more is left. A first block that misses the room by a little
   gets its flowchart scaled down to fit (not below 88%). When [Algorithm | Flowchart] still does not fit
-  and 4 cm or more is left (two half-width parts), the text parts go first and split at the page end:
+  and 3 cm or more is left (two half-width parts), the text parts go first and split at the page end:
   [Algorithm | C code] side by side, cut between steps and between lines, each piece framed, "(continued)"
   on the next page; then [Flowchart | Output] whole (`\ictsplitprog`). Flowcharts and outputs never split.
+  The same for the boxes that used to jump whole (Miad, 2026-12-25: up to 14 cm empty): a full-width code gets
+  [Algorithm | C code] with the code as wide as its longest line needs (`\cprogcodech`, written by c5.py) and the
+  algorithm the rest (at least 5.5 cm), then [Flowchart | Output]; a full-width flowchart gets the algorithm alone,
+  full width, split at the page end, then the flowchart and the code. Only where the box would otherwise move.
   `\cprogflowx` (before C) writes `\cflowbox`,
   an Example box with the same first block.
 - Syntax boxes centre the code in its half (the widest line is measured) and the chart in the other half.
@@ -181,10 +185,14 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 
 ## Cover
 
-- ICT gets its own cover (Miad, 2026-12-25), not the Physics one: in the vibe of his reference pictures (dark satin,
-  gold jewellery, violet glow, one-sided light; ornament only, no person), with ICT in the jewellery (circuit-trace
-  hairpins and embroidery, a chip pendant or brooch). Art: `python _tools/cover_ict.py`; texts: `style/cover_ict.tex`
-  on the Physics cover macros (`style/cover_physics.tex`); options: `Cover_Options.pdf` (A night, B robe, C dawn).
+- ICT gets its own cover (Miad, 2026-12-25), not the Physics one, and not a Physics composition in other colours
+  (version 1, sash/robe/moon, was rejected for that: `../Archive/ICT covers v1 (2026-12-25, Physics compositions)/`).
+  His taste stays (deep colour and gold, richness from light, one clear shape, crisp shapes on a light cover, the verse,
+  the title and footer of the Physics covers); the picture comes from ICT itself. Version 2 options in `Cover_Options.pdf`:
+  1 fibre light (optical fibres opening into glowing tips), 2 golden die (a gold chip, traces fading out),
+  3 network globe (gold globe, nodes and links, a satellite; light top). Art: `python _tools/cover_ict.py [fibre die globe]`;
+  texts: `style/cover_ict.tex` (`\ictcoverfibre`, `\ictcoverdie`, `\ictcoverglobe`) on the Physics cover macros
+  (`style/cover_physics.tex`). The footer text is ivory: the foot of every cover is dark.
   The reference pictures and the Physics style snapshot are in `_reference/` (local only, gitignored: not ours to publish).
 
 ## Lessons (one line each, with the date)
@@ -227,3 +235,6 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-25: `\begingroup\edef\x{\endgroup ...}` inside `\centerline{..}` closes the group inside the braces ("Missing }"): define first, then centre.
 - 2026-12-25: `\ictneed` acts only right after a heading, so a box whose first block is a rigid row could leave its header and question alone at a page foot (Program 4.48): rows use `\ictneedrow`.
 - 2026-12-25: the Ch5 note box had said typed input is yellow; `c5input` is blue. Check a colour word against the colour.
+- 2026-12-25: stacked browser outputs turned beige: the slices of `\partwebflow` painted nothing behind Chrome's PDF, which is transparent, so the Program box showed through (a pair, in a white tcolorbox, was right). Each slice now paints white first. Check a new way of placing a shot against the old one.
+- 2026-12-25: an SVG gradient with userSpaceOnUse inside a transformed group is measured in the group's coordinates: the page-wide gold came out brown on the chip. Give a moved shape its own gradient.
+- 2026-12-25: a code strip was left alone at a page foot (alphabet.c): listings allows a break before its first line. Glued with a 10000 penalty and a breakpoint only as deep as the strip and two lines (`\ictstripneed`, `\cpcode`). A conditional break made of stretch glue instead (`\vskip 0pt plus 4\baselineskip\penalty-300...`) moved boxes all over the chapter (+2 pages): never put stretch into a box that is planned by measuring. `_tools/strand_check.py` now also finds a lone strip, and reads down to 98% of the page (the last body line ends at 96.7%).

@@ -65,12 +65,19 @@
 % A long code, full width: a framed listing under a header strip of exactly the same width; it can run on
 % to the next page (a box inside the breakable program box could not).
 % The listing frame has no top rule and starts right under the strip (no line skip in between).
+% listings puts \par\penalty-50 before every display listing, a place to break between the strip and the first
+% line: the strip was left alone at a page foot (alphabet.c, 2026-12-25). Under a strip the listing is glued on.
+\newif\ifictlstglue
+\makeatletter
+\patchcmd{\lst@Init}{\par\penalty-50\relax}{\par\ifictlstglue\nobreak\else\penalty-50\fi\relax}{}{\PackageWarning{ictgrid}{listings patch failed}}
+\makeatother
 \newcommand{\partcodeflow}[4]{%
  \par\noindent\ictpw=\linewidth\codestrip{\ictpw}{#1}{#4}\par\nopagebreak\nointerlineskip
+ \global\ictlstgluetrue
  \lstinputlisting[style=#3, frame=lrb, framerule=0.6pt, framesep=0pt, rulecolor=\color{partcolorframe},
   backgroundcolor=\color{partcolorcodebg}, xleftmargin=6mm, framexleftmargin=6mm,
   xrightmargin=3pt, framexrightmargin=3pt, framextopmargin=3pt, framexbottommargin=3pt,
-  aboveskip=0pt, belowskip=0pt]{#2}\par}
+  aboveskip=0pt, belowskip=0pt]{#2}\par\global\ictlstgluefalse}
 
 % ---- placing the parts --------------------------------------------------------------------------------
 % A part is given as a macro with two arguments, {width}{options}: \ictpartA, \ictpartB, \ictpartC, \ictpartD below.
@@ -122,7 +129,11 @@
  \ifstrequal{#1}{half}{%
   \def\ictpartC##1##2{\partcode{##1}{##2}{#2}{#3}{vscodeC}{#4}}\def\ictpartD##1##2{\partout{##1}{##2}{#5}}%
   \ictrow\ictpartC\ictpartD}{%
+  % the strip never alone at a page foot: no break here, a break only as deep as the strip and two code lines
+  % (alphabet.c on page 63, 2026-12-25; no stretch, so nothing else moves)
+  \penalty10000\vskip\ictstripneed\penalty9999\vskip-\ictstripneed\penalty10000\relax
   \partcodeflow{#2}{#3}{vscodeC}{#4}\par\vspace{\ictpartgap}\noindent\partout{\linewidth}{}{#5}\par}}
+\newdimen\ictstripneed \ictstripneed=48pt
 \newcommand{\ictfirst}[1]{% the first block
  \ifstrequal{#1}{half}{\ictrow\ictpartA\ictpartB}{%
   \noindent\partalg{\linewidth}{}{\ictsteps}\par\vspace{\ictpartgap}\noindent\partflow{\linewidth}{}{\ictpic}\par}}
@@ -152,16 +163,36 @@
    \ifdim\dimexpr\icth{\ictA}+\dimen2+75pt\relax<\ictR \ictcolstrue
    \else\ifdim\ictNeed>\ictR \ictcolstrue\fi\fi
   \fi\fi}{}%
- % [Algorithm | Flowchart] does not fit here and the columns do not either: with 4 cm or more left, the text
+ % [Algorithm | Flowchart] does not fit here and the columns do not either: with 3 cm or more left, the text
  % parts go first and split at the page end, [Algorithm | C code]; then [Flowchart | Output] whole (\ictsplitprog)
  \ictsplitfalse
  \ifstrequal{#1#4}{halfhalf}{%
   \ifdim\ictNeed>\ictR
    \ifictcols\ifdim\dimexpr\icth{\ictA}+\dimen2+75pt\relax<\ictR\else\ictsplittrue\fi\else\ictsplittrue\fi
-   \ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax<4cm \ictsplitfalse\fi
+   \ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax<3cm \ictsplitfalse\fi
   \fi}{}%
- \ifictsplit\ictcolsfalse\ictneed{\dimexpr\icth{\ictA}+75pt+4cm\relax}%
-  \ifdim\dimexpr\icth{\ictA}+75pt+4cm\relax>\ictR \ictR=\textheight\fi   % the box starts on a new page
+ % The same for the boxes that jumped whole and left up to 14 cm empty (2026-12-25):
+ %  a full-width code (a line over 41 characters): [Algorithm | C code], the code as wide as its longest line
+ %   needs (\cprogcodech, from c5.py), the algorithm the rest (at least 5.5 cm); then [Flowchart | Output];
+ %  a full-width flowchart that does not fit under the algorithm (the flowchart jumped, Program 5.67):
+ %   [Algorithm | C code] in halves, then the flowchart and the output full width (\ictsplitR=-2pt);
+ %   with a full-width code too, the algorithm alone, full width, then flowchart and code (\ictsplitR=0pt).
+ \ictsplitR=-1pt
+ \ifx\relax#9\relax\ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax<3cm\else
+  \ifdim\ictNeed>\ictR\ifstrequal{#1#4}{halffull}{%
+   \setbox0\hbox{\ttfamily\small x}%
+   \ictsplitR=\dimexpr\wd0*\cprogcodech+6mm+4.2pt+8pt\relax
+   \ifdim\ictsplitR<\dimexpr(\ictW-\ictcolgap)/2\relax \ictsplitR=\dimexpr(\ictW-\ictcolgap)/2\relax\fi
+   \ifdim\dimexpr\ictW-\ictcolgap-\ictsplitR\relax<5.5cm \ictsplitR=-1pt\else\ictsplittrue\fi}{}\fi
+  \ifstrequal{#1}{full}{%
+   \ictmeasure{\ictC}{\ictW}{\noindent\partflow{\linewidth}{}{\ictpic}}%
+   \ifdim\dimexpr\ictNeed+\icth{\ictC}+\ictpartgap\relax>\ictR
+    \ifstrequal{#4}{half}{\ictsplitR=-2pt}{\ictsplitR=0pt}\ictsplittrue
+   \fi}{}%
+ \fi\fi
+ \def\ictoutfile{#8}%
+ \ifictsplit\ictcolsfalse\ictneed{\dimexpr\icth{\ictA}+75pt+3cm\relax}%
+  \ifdim\dimexpr\icth{\ictA}+75pt+3cm\relax>\ictR \ictR=\textheight\fi   % the box starts on a new page
  \else\ifictcols\ictneed{\dimexpr\icth{\ictA}+\dimen2+75pt\relax}\else\ictneed{\ictNeed}\fi\fi
  % a code row side by side cannot break: when it would not fit under the first block and the room
  % there is 2.5 cm or more, the code goes full width instead (it can run on to the next page)
@@ -196,26 +227,52 @@
  \begin{tcolorbox}[ictpart={#3}{#4}, width=#1, #6, #2]\copy#5\end{tcolorbox}}
 \tcbset{ictalgpiece/.style={colback=white},
  ictcodepiece/.style={colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt}}
+% \ictsplitR (set by \cprogbox): below 0pt the two halves; 0pt the algorithm alone, full width; else the width
+% of the code column, the algorithm taking the rest.
+\newdimen\ictsplitR \newdimen\ictRtwo \newdimen\ictcolL \newdimen\ictcolR \newdimen\ictoW
 \newcommand{\ictsplitprog}[3]{%
  \ictcol=\dimexpr(\linewidth-\ictcolgap)/2\relax
+ \ifdim\ictsplitR<0pt \ictcolL=\ictcol \ictcolR=\ictcol
+ \else\ifdim\ictsplitR=0pt \ictcolL=\linewidth \ictcolR=0pt
+ \else \ictcolR=\ictsplitR \ictcolL=\dimexpr\linewidth-\ictcolgap-\ictcolR\relax\fi\fi
  \splittopskip=\ht\strutbox \vbadness=10000 \vfuzz=\maxdimen
  % the whole contents, unframed, at the width inside each frame
- \setbox\ictSA\vbox{\hsize=\dimexpr\ictcol-15.2pt\relax\linewidth=\hsize\raggedright
+ \setbox\ictSA\vbox{\hsize=\dimexpr\ictcolL-15.2pt\relax\linewidth=\hsize\raggedright
   \interlinepenalty=10000 \clubpenalty=10000 \widowpenalty=10000
   \begin{steps}\ictsteps\end{steps}}%
- \setbox\ictSB\vbox{\hsize=\dimexpr\ictcol-4.2pt\relax\linewidth=\hsize
+ \ifdim\ictcolR>0pt
+ \setbox\ictSB\vbox{\hsize=\dimexpr\ictcolR-4.2pt\relax\linewidth=\hsize
   \lstinputlisting[style=vscodeC, frame=none, backgroundcolor={}, xleftmargin=6mm, framexleftmargin=0pt,
    xrightmargin=0pt, aboveskip=0pt, belowskip=0pt]{#2}}%
+ \else\setbox\ictSB\vbox{}\fi
  % the height a frame adds to its contents
- \setbox\ictCA\vbox to 20pt{}\sbox{\ictPa}{\ictpiecebox{\ictcol}{}{x}{}{\ictCA}{ictalgpiece}}\ictoA=\dimexpr\icth{\ictPa}-20pt\relax
+ \setbox\ictCA\vbox to 20pt{}\sbox{\ictPa}{\ictpiecebox{\ictcolL}{}{x}{}{\ictCA}{ictalgpiece}}\ictoA=\dimexpr\icth{\ictPa}-20pt\relax
  \sbox{\ictPa}{\ictpiecebox{\ictcol}{}{x}{}{\ictCA}{ictcodepiece}}\ictoB=\dimexpr\icth{\ictPa}-20pt\relax
  % room for the first row: the page left, less the question, the box's header and padding (75pt)
  % (less 20pt more: a two-line title makes the header taller, and a row that misses moves the whole box)
  \ictavail=\dimexpr\ictR-\icth{\ictA}-95pt\relax
  \ictpiece=0
  \ictsplitloop{#1}{#3}%
+ % the flowchart row then fits the room left on its page, its picture scaled down if it misses by a little
+ % (never below 85%): a tall flowchart jumped and left 14 cm empty (Program 5.31)
+ \ifnum\ictpiece>1 \ictRtwo=\dimexpr\textheight-\ictrowH-40pt\relax
+ \else\ictRtwo=\dimexpr\ictR-\icth{\ictA}-95pt-\ictrowH\relax\fi
+ \advance\ictRtwo by -\ictpartgap
+ \ifdim\ictsplitR<-1.5pt \ictscalepic{\linewidth}{\ictRtwo}\else\ifdim\ictsplitR=0pt\ictscalepic{\linewidth}{\ictRtwo}%
+ \else\ictscalepic{\ictcol}{\ictRtwo}\fi\fi
  \par\penalty0\vspace{\ictpartgap}%
- \ictrow\ictpartB\ictpartD}
+ \ifdim\ictsplitR=0pt
+  \noindent\partflow{\linewidth}{}{\ictpic}\par
+  \expandafter\cpcode\expandafter{\ictcodekind}{#1}{#2}{#3}{\ictoutfile}%
+ \else\ifdim\ictsplitR<-1.5pt
+  % a wide flowchart: flowchart, then output, full width
+  \noindent\partflow{\linewidth}{}{\ictpic}\par\penalty0\vspace{\ictpartgap}\noindent\partout{\linewidth}{}{\ictoutfile}\par
+ \else\ifdim\ictsplitR>0pt
+  % [Flowchart | Output], the output as wide as its longest line needs, at least half
+  \setbox0\hbox{\ttfamily\small x}\ictoW=\dimexpr\wd0*\cprogoutch+22pt\relax
+  \ifdim\ictoW<\ictcol \ictoW=\ictcol\fi
+  \sqlrowflex{\dimexpr\linewidth-\ictcolgap-\ictoW\relax}\ictpartB\ictpartD
+ \else\ictrow\ictpartB\ictpartD\fi\fi\fi}
 \newif\ifictmore
 \def\ictgobbletwo#1#2{}
 \newcommand{\ictsplitloop}[2]{%
@@ -232,16 +289,17 @@
  \ifnum\ictpiece=1 \def\ictla{Algorithm}\def\ictlb{#1}\else\def\ictla{Algorithm (continued)}\def\ictlb{#1 (continued)}\fi
  % both frames get the height of the taller one
  \ictrowH=0pt
- \ifdim\icth{\ictCA}>0pt \sbox{\ictPa}{\ictpiecebox{\ictcol}{}{\ictla}{}{\ictCA}{ictalgpiece}}\ictrowH=\icth{\ictPa}\fi
- \ifdim\icth{\ictCB}>0pt \sbox{\ictPb}{\ictpiecebox{\ictcol}{}{\ictlb}{#2}{\ictCB}{ictcodepiece}}%
+ \ifdim\icth{\ictCA}>0pt \sbox{\ictPa}{\ictpiecebox{\ictcolL}{}{\ictla}{}{\ictCA}{ictalgpiece}}\ictrowH=\icth{\ictPa}\fi
+ \ifdim\icth{\ictCB}>0pt \sbox{\ictPb}{\ictpiecebox{\ictcolR}{}{\ictlb}{#2}{\ictCB}{ictcodepiece}}%
   \ifdim\icth{\ictPb}>\ictrowH \ictrowH=\icth{\ictPb}\fi\fi
  \par\noindent
- \begin{minipage}[t]{\ictcol}\vspace{0pt}%
-  \ifdim\icth{\ictCA}>0pt \ictpiecebox{\ictcol}{height=\ictrowH}{\ictla}{}{\ictCA}{ictalgpiece}\fi
- \end{minipage}\hfill
- \begin{minipage}[t]{\ictcol}\vspace{0pt}%
-  \ifdim\icth{\ictCB}>0pt \ictpiecebox{\ictcol}{height=\ictrowH}{\ictlb}{#2}{\ictCB}{ictcodepiece}\fi
- \end{minipage}\par\kern0pt\penalty0
+ \begin{minipage}[t]{\ictcolL}\vspace{0pt}%
+  \ifdim\icth{\ictCA}>0pt \ictpiecebox{\ictcolL}{height=\ictrowH}{\ictla}{}{\ictCA}{ictalgpiece}\fi
+ \end{minipage}%
+ \ifdim\ictcolR>0pt\hfill
+ \begin{minipage}[t]{\ictcolR}\vspace{0pt}%
+  \ifdim\icth{\ictCB}>0pt \ictpiecebox{\ictcolR}{height=\ictrowH}{\ictlb}{#2}{\ictCB}{ictcodepiece}\fi
+ \end{minipage}\fi\par\kern0pt\penalty0
  % the next pieces start a new page: a whole page, less the top and bottom of a continued box
  \ictavail=\dimexpr\textheight-36pt\relax}
 % \ictcutpiece{all}{piece}{height}: piece = the first lines of all that fit in height (all of it if it fits)
@@ -273,6 +331,21 @@
     \def\ictpic{\scalebox{\ictscale}{\adjustbox{max width=\dimexpr\ictcol-15.2pt\relax}{\ictpicorig}}}%
     \ictfirstcheck{half}%
    \fi
+  \fi
+ \fi}
+% \ictscalepic{part width}{room}: the flowchart part (\ictpartB) at that width made to fit the room by scaling
+% its picture down (never below 85%: Program 5.31 needed 87%); nothing when it fits, or when it would need more
+\newcommand{\ictscalepic}[2]{%
+ \sbox{\ictPb}{\ictpartB{#1}{}}%
+ \ifdim\icth{\ictPb}>#2\relax
+  \setbox\ictD\hbox{\adjustbox{max width=\dimexpr#1-15.2pt\relax}{\ictpic}}%
+  \ictPh=\icth{\ictD}%
+  \ictPt=\dimexpr\ictPh-\icth{\ictPb}+#2\relax
+  \ifdim\ictPt>.85\ictPh
+   \edef\ictscale{\strip@pt\dimexpr1pt*\ictPt/\ictPh\relax}%
+   \edef\ictpicw{\the\dimexpr#1-15.2pt\relax}%
+   \let\ictpicorig\ictpic
+   \def\ictpic{\scalebox{\ictscale}{\adjustbox{max width=\ictpicw}{\ictpicorig}}}%
   \fi
  \fi}
 \makeatother
@@ -330,15 +403,17 @@
   \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #2};
   \draw[partcolorframe, line width=.6pt] (.3pt,0pt)--(.3pt,14.7pt)--([xshift=-.3pt]#1,14.7pt)--([xshift=-.3pt]#1,0pt);
  \end{tikzpicture}}
-\newdimen\ictwebT \newdimen\ictwebB
+\newdimen\ictwebT \newdimen\ictwebB \newbox\ictwebS
 \makeatletter
 % one slice: rows #2 to #3 of the shot's PNG (\ictwebpx rows); #4 space above, #5 space below
 \newcommand{\webslice}[5]{%
  \ictwebT=\dimexpr\ht\ictD*#2/\ictwebpx\relax \ictwebB=\dimexpr\ht\ictD*(\ictwebpx-#3)/\ictwebpx\relax
- \hbox to\linewidth{{\color{partcolorframe}\vrule width .6pt}\hfil
-  \vbox{\kern#4\hbox{\edef\ictx{\noexpand\includegraphics[width=\the\dimexpr\linewidth-15.2pt\relax,
+ \setbox\ictwebS\vbox{\kern#4\hbox{\edef\ictx{\noexpand\includegraphics[width=\the\dimexpr\linewidth-15.2pt\relax,
     trim=0pt \the\ictwebB\space 0pt \the\ictwebT,clip]}\ictx{#1}}\kern#5}%
-  \hfil{\color{partcolorframe}\vrule width .6pt}}}
+ % white behind the shot: Chrome's PDF is transparent, and the Program box is beige (2026-12-25)
+ \hbox to\linewidth{{\color{partcolorframe}\vrule width .6pt}%
+  \rlap{\color{white}\vrule width \dimexpr\linewidth-1.2pt\relax height \ht\ictwebS depth \dp\ictwebS}\hfil
+  \box\ictwebS\hfil{\color{partcolorframe}\vrule width .6pt}}}
 \newcommand{\partwebflow}[1]{%
  \par\noindent\webstrip{\linewidth}{\detokenize{#1.html}}\par\nopagebreak\nointerlineskip
  \def\ictwebsplits{}\def\ictwebpx{1}%

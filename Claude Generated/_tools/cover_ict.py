@@ -1,10 +1,14 @@
-# ICT book covers (2026-12-25). Miad: a new cover for ICT, in the vibe of his reference art (flowing dark satin,
-# gold jewellery, layered robes, violet glow, one-sided light), that matches ICT. Ornament only: no person is drawn.
-# The rules learnt on the Physics covers hold (Physics Claude Notes/_portable/covers/README.md): plain satin (no printed
-# fabric pattern), richness from light, crisp shapes (no blurred dots) on a light cover.
-# ICT enters through the jewellery: gold circuit traces with round pads (hairpins, embroidery), a chip pendant/brooch.
-# Run from Claude Generated/:  python _tools/cover_ict.py [A B C]   -> Figures/cover/ict_{a,b,c}_bg.{svg,pdf,png}
-# The texts are placed by \ictcovera / \ictcoverb / \ictcoverc in style/cover.tex.
+# ICT book covers, version 2 (2026-12-25). Miad: the first three (night sash with hairpins, amethyst robe, dawn moon)
+# were the Physics covers in other colours; ICT needs its own, with an ICT vibe that still follows his taste.
+# His taste (the Physics covers he chose and the rules learnt there, Physics _portable/covers/README.md): deep colour
+# and gold, richness from light and not from printed patterns, one clear shape, crisp shapes (no blurred dots) on a
+# light cover. The ICT vibe comes from ICT itself, not from jewellery:
+#   fibre  - optical fibres sweep in and open into a spray of glowing tips (light carrying data; dark)
+#   die    - one large gold microchip, its circuit traces radiating out and fading into the dark (dark, symmetric)
+#   globe  - a fine gold globe of a network: nodes, links arcing between them, a satellite ring (light top)
+# Run from Claude Generated/:  python _tools/cover_ict.py [fibre die globe]
+#   -> Figures/cover/ict_{fibre,die,globe}_bg.{svg,pdf,png}; the texts are placed in style/cover_ict.tex.
+# Version 1 (script and art): ../Archive/ICT covers v1 (2026-12-25, Physics compositions)/.
 import math, os, sys, subprocess, tempfile, random
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'Figures', 'cover'))
@@ -19,126 +23,73 @@ def a(s): o.append(s)
 def P(pts): return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
 
 def lin(id_, stops, x1, y1, x2, y2):
-    a(f'<linearGradient id="{id_}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" gradientUnits="userSpaceOnUse">' +
+    a(f'<linearGradient id="{id_}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" gradientUnits="userSpaceOnUse">' +
       ''.join(f'<stop offset="{p}" stop-color="{c}" stop-opacity="{op}"/>' for p, c, op in stops) + '</linearGradient>')
 def rad(id_, stops, cx=.5, cy=.5, r=.5):
     a(f'<radialGradient id="{id_}" cx="{cx}" cy="{cy}" r="{r}">' +
       ''.join(f'<stop offset="{p}" stop-color="{c}" stop-opacity="{op}"/>' for p, c, op in stops) + '</radialGradient>')
-def glow(x, y, rx, ry, g, op=1): a(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="url(#{g})" opacity="{op}"/>')
+def glow(x, y, rx, ry, g, op=1): a(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#{g})" opacity="{op}"/>')
 
 def bez(p, t):
     u = 1 - t
     return tuple(u**3 * p[0][i] + 3 * u * u * t * p[1][i] + 3 * u * t * t * p[2][i] + t**3 * p[3][i] for i in (0, 1))
 def lerp(p, q, s): return (p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s)
 
-def silk(top, bot, base, sheen, rim, n=160):
-    """A plain satin band between two Bezier edges: fill, soft folds of light, a lit rim (as on the Physics covers)."""
-    def edge(s): c = [lerp(top[k], bot[k], s) for k in range(4)]; return [bez(c, k / n) for k in range(n + 1)]
-    def band(s1, s2): return P(edge(s1) + edge(s2)[::-1]) + ' Z'
-    a(f'<path d="{band(0, 1)}" fill="url(#{base})"/>')
-    for sc, hw, op in [(.14, .09, .9), (.38, .05, .5), (.64, .10, .7), (.88, .04, .35)]:
-        for f in (1, .6, .3):
-            a(f'<path d="{band(max(sc - hw * f, 0), min(sc + hw * f, 1))}" fill="url(#{sheen})" opacity="{op / 2:.2f}"/>')
-    for w, op in [(16, .06), (8, .11), (3, .32), (1.2, .8)]:
-        a(f'<path d="{P(edge(0))}" fill="none" stroke="{rim}" stroke-width="{w}" opacity="{op}" stroke-linecap="round"/>')
-    return edge
-
 def sparkle(x, y, r, c='#FFFFFF', op=.9, outline=False):
     q = r * .22
-    d = f'M{x} {y - r} Q{x + q} {y - q} {x + r} {y} Q{x + q} {y + q} {x} {y + r} Q{x - q} {y + q} {x - r} {y} Q{x - q} {y - q} {x} {y - r} Z'
+    d = f'M{x:.1f} {y - r:.1f} Q{x + q:.1f} {y - q:.1f} {x + r:.1f} {y:.1f} Q{x + q:.1f} {y + q:.1f} {x:.1f} {y + r:.1f} Q{x - q:.1f} {y + q:.1f} {x - r:.1f} {y:.1f} Q{x - q:.1f} {y - q:.1f} {x:.1f} {y - r:.1f} Z'
     a(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="1.1" opacity="{op}"/>' if outline else f'<path d="{d}" fill="{c}" opacity="{op}"/>')
 
-def trace(pts, w=2.4, pad=4.6, glowc=None, grad='goldline', ends=(True, True)):
-    """A gold circuit trace: a polyline with 45-degree bends, round pads at its ends, a soft glow under it."""
-    d = P(pts)
-    if glowc:
-        for gw, op in [(14, .06), (7, .12)]:
-            a(f'<path d="{d}" fill="none" stroke="{glowc}" stroke-width="{gw}" opacity="{op}" stroke-linejoin="round" stroke-linecap="round"/>')
-    a(f'<path d="{d}" fill="none" stroke="{GOLDD}" stroke-width="{w + 1.2}" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>')
-    a(f'<path d="{d}" fill="none" stroke="url(#{grad})" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
-    for (x, y), on in zip((pts[0], pts[-1]), ends):
-        if on: pin(x, y, pad)
-
-def pin(x, y, r):
-    """A gold sphere: the round pad at a trace end (a hairpin's ball end)."""
-    a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.1f}" fill="url(#padglow)"/>')
+def pin(x, y, r, halo=True):
+    """A gold pad: a small sphere at a trace end."""
+    if halo: a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.1f}" fill="url(#padglow)"/>')
     a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="url(#sphere)" stroke="{GOLDD}" stroke-width=".8"/>')
     a(f'<circle cx="{x - r * .32:.1f}" cy="{y - r * .36:.1f}" r="{r * .3:.1f}" fill="#FFFBEA" opacity=".85"/>')
 
-def bus(start, segs, n, gap, **k):
-    """n parallel traces: start point, then a list of (dx, dy) moves for the first trace; the others are offset
-    sideways so that the bends stay parallel."""
-    base = [start]
-    for dx, dy in segs: base.append((base[-1][0] + dx, base[-1][1] + dy))
-    out = []
-    for i in range(n):
-        off = (i - (n - 1) / 2) * gap
-        pts = []
-        for j, (x, y) in enumerate(base):
-            # offset each vertex along the bisector of its two segments
-            if j == 0: dx, dy = base[1][0] - x, base[1][1] - y
-            elif j == len(base) - 1: dx, dy = x - base[j - 1][0], y - base[j - 1][1]
-            else:
-                ax, ay = x - base[j - 1][0], y - base[j - 1][1]; bx, by = base[j + 1][0] - x, base[j + 1][1] - y
-                la, lb = math.hypot(ax, ay), math.hypot(bx, by); dx, dy = ax / la + bx / lb, ay / la + by / lb
-            L = math.hypot(dx, dy) or 1; nx, ny = -dy / L, dx / L
-            s = 1
-            if 0 < j < len(base) - 1:
-                ax, ay = x - base[j - 1][0], y - base[j - 1][1]; la = math.hypot(ax, ay)
-                s = 1 / max(abs((-ay / la) * nx + (ax / la) * ny), .3)
-            pts.append((x + nx * off * s, y + ny * off * s))
-        out.append(pts); trace(pts, **k)
-    return out
-
-def chip(cx, cy, s, body='#1B0F2C', die='chipdie', rot=0):
-    """A chip as jewellery: a dark enamel body in a gold bezel, gold legs on four sides, a lit gold die."""
-    a(f'<g transform="translate({cx} {cy}) rotate({rot})">')
-    a(f'<rect x="{-s * .9}" y="{-s * .9}" width="{s * 1.8}" height="{s * 1.8}" rx="{s * .25}" fill="url(#padglow)" opacity=".9"/>')
-    n, L = 5, s * .22
-    for side in range(4):
-        a(f'<g transform="rotate({90 * side})">')
-        for k in range(n):
-            x = -s * .42 + k * s * .84 / (n - 1)
-            a(f'<rect x="{x - s * .045:.1f}" y="{-s * .5 - L:.1f}" width="{s * .09:.1f}" height="{L:.1f}" rx="{s * .03:.1f}" fill="url(#goldline)" stroke="{GOLDD}" stroke-width=".5"/>')
-            a(f'<circle cx="{x:.1f}" cy="{-s * .5 - L:.1f}" r="{s * .055:.1f}" fill="url(#sphere)" stroke="{GOLDD}" stroke-width=".4"/>')
-        a('</g>')
-    a(f'<rect x="{-s / 2}" y="{-s / 2}" width="{s}" height="{s}" rx="{s * .1}" fill="url(#goldline)" stroke="{GOLDD}" stroke-width="1"/>')
-    a(f'<rect x="{-s * .43}" y="{-s * .43}" width="{s * .86}" height="{s * .86}" rx="{s * .07}" fill="{body}"/>')
-    a(f'<rect x="{-s * .24}" y="{-s * .24}" width="{s * .48}" height="{s * .48}" rx="{s * .04}" fill="url(#{die})" stroke="{GOLDL}" stroke-width=".8"/>')
-    for k in range(3):                                  # fine engraved lines on the die
-        y = -s * .12 + k * s * .12
-        a(f'<path d="M{-s * .16} {y} H{s * .16}" stroke="{GOLDD}" stroke-width=".7" opacity=".55"/>')
-    a(f'<path d="M{-s * .43} {-s * .43} L{s * .43} {-s * .43}" stroke="#FFFFFF" stroke-width="1" opacity=".25"/>')
-    a(f'<circle cx="{-s * .32}" cy="{-s * .32}" r="{s * .035}" fill="{GOLDL}" opacity=".8"/>')   # pin-1 mark
+def trace(pts, w=2.4, pad=4.6, glowc=None, grad='goldline', ends=(True, True), op=1):
+    """A gold circuit trace: a polyline with 45-degree bends, round pads at its ends, a soft glow under it."""
+    d = P(pts)
+    a(f'<g opacity="{op:.2f}">')
+    if glowc:
+        for gw, gop in [(14, .06), (7, .12)]:
+            a(f'<path d="{d}" fill="none" stroke="{glowc}" stroke-width="{gw}" opacity="{gop}" stroke-linejoin="round" stroke-linecap="round"/>')
+    a(f'<path d="{d}" fill="none" stroke="{GOLDD}" stroke-width="{w + 1.2:.1f}" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>')
+    a(f'<path d="{d}" fill="none" stroke="url(#{grad})" stroke-width="{w:.1f}" stroke-linejoin="round" stroke-linecap="round"/>')
+    for (x, y), on in zip((pts[0], pts[-1]), ends):
+        if on and pad: pin(x, y, pad)
     a('</g>')
 
-def chain(p, q, r=3.2):
-    """A fine gold chain of small oval links from p to q."""
-    L = math.hypot(q[0] - p[0], q[1] - p[1]); n = max(int(L / (r * 2.1)), 2)
-    ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
-    for k in range(n + 1):
-        x, y = lerp(p, q, k / n)
-        rx, ry = (r * 1.25, r * .7) if k % 2 == 0 else (r * .7, r * .5)
-        a(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" transform="rotate({ang:.1f} {x:.1f} {y:.1f})" fill="none" stroke="url(#goldline)" stroke-width="1.3"/>')
-
-def hairpin(tail, head, w, flip=False):
-    """A gold hairpin: a tapered rod from tail to head with a sphere at the head and circuit filigree (two short
-    traces at 45 degrees, ending in small pads) branching off just below the head."""
-    (x0, y0), (x1, y1) = tail, head
-    L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L; nx, ny = -uy, ux
-    for gw, op in [(w * 3.2, .07), (w * 1.8, .12)]:
-        a(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#FFD98A" stroke-width="{gw}" opacity="{op}" stroke-linecap="round"/>')
-    tip = (x0 - ux * 6, y0 - uy * 6)
-    body = [tip, (x1 + nx * w / 2, y1 + ny * w / 2), (x1 - nx * w / 2, y1 - ny * w / 2)]
-    a(f'<path d="{P(body)} Z" fill="url(#rod)" stroke="{GOLDD}" stroke-width=".7"/>')
-    a(f'<path d="M{x0} {y0} L{x1 + nx * w * .15} {y1 + ny * w * .15}" stroke="#FFF8E0" stroke-width=".8" opacity=".7"/>')
-    s = -1 if flip else 1
-    for d, k in [(.12, 1), (.22, -1)]:                  # filigree: off the rod, a bend, a pad
-        bx, by = x1 - ux * L * d, y1 - uy * L * d
-        q1 = (bx + nx * 18 * k * s, by + ny * 18 * k * s)
-        q2 = (q1[0] + ux * 16, q1[1] + uy * 16)
-        trace([(bx, by), q1, q2], w=1.5, pad=3.4, ends=(False, True))
-    pin(x1 + ux * w * .9, y1 + uy * w * .9, w * 1.15)
+def chip(cx, cy, s, body='#1B0F2C', die='chipdie', legs=5):
+    """A chip in gold: a dark enamel body in a gold bezel, gold legs on four sides, a lit gold die."""
+    a(f'<g transform="translate({cx:.1f} {cy:.1f})">')
+    # its own gold: a gradient in the chip's coordinates (the page's runs from the page corner: the legs came out brown)
+    lin('goldchip', [(0, GOLDD, 1), (.3, GOLDL, 1), (.55, GOLD, 1), (.8, '#F0D592', 1), (1, GOLDD, 1)], -s * .8, -s * .8, s * .8, s * .8)
+    a(f'<rect x="{-s * .9:.1f}" y="{-s * .9:.1f}" width="{s * 1.8:.1f}" height="{s * 1.8:.1f}" rx="{s * .25:.1f}" fill="url(#padglow)" opacity=".9"/>')
+    L = s * .22
+    for side in range(4):
+        a(f'<g transform="rotate({90 * side})">')
+        for k in range(legs):
+            x = -s * .42 + k * s * .84 / (legs - 1)
+            a(f'<rect x="{x - s * .035:.1f}" y="{-s * .5 - L:.1f}" width="{s * .07:.1f}" height="{L:.1f}" rx="{s * .02:.1f}" fill="url(#goldchip)" stroke="{GOLDD}" stroke-width=".4"/>')
+        a('</g>')
+    a(f'<rect x="{-s / 2:.1f}" y="{-s / 2:.1f}" width="{s:.1f}" height="{s:.1f}" rx="{s * .1:.1f}" fill="url(#goldchip)" stroke="{GOLDD}" stroke-width="1"/>')
+    a(f'<rect x="{-s * .43:.1f}" y="{-s * .43:.1f}" width="{s * .86:.1f}" height="{s * .86:.1f}" rx="{s * .07:.1f}" fill="{body}"/>')
+    a(f'<rect x="{-s * .24:.1f}" y="{-s * .24:.1f}" width="{s * .48:.1f}" height="{s * .48:.1f}" rx="{s * .04:.1f}" fill="url(#{die})" stroke="{GOLDL}" stroke-width=".8"/>')
+    # the die's own fine wiring: a grid of engraved lines
+    for k in range(5):
+        t = -s * .18 + k * s * .09
+        a(f'<path d="M{-s * .19:.1f} {t:.1f} H{s * .19:.1f} M{t:.1f} {-s * .19:.1f} V{s * .19:.1f}" stroke="{GOLDD}" stroke-width=".6" opacity=".35"/>')
+    # bond wires: from the die's edge to the bezel, one per leg
+    for side in range(4):
+        a(f'<g transform="rotate({90 * side})">')
+        for k in range(legs):
+            x = -s * .42 + k * s * .84 / (legs - 1)
+            xd = x * .5
+            a(f'<path d="M{xd:.1f} {-s * .24:.1f} Q{(x + xd) / 2:.1f} {-s * .40:.1f} {x * .92:.1f} {-s * .43:.1f}" fill="none" stroke="{GOLDL}" stroke-width=".7" opacity=".8"/>')
+        a('</g>')
+    a(f'<path d="M{-s * .43:.1f} {-s * .43:.1f} L{s * .43:.1f} {-s * .43:.1f}" stroke="#FFFFFF" stroke-width="1" opacity=".25"/>')
+    a(f'<circle cx="{-s * .34:.1f}" cy="{-s * .34:.1f}" r="{s * .03:.1f}" fill="{GOLDL}" opacity=".8"/>')   # pin-1 mark
+    a('</g>')
 
 def golddefs():
     lin('goldline', [(0, GOLDD, 1), (.35, GOLDL, 1), (.6, GOLD, 1), (1, GOLDD, 1)], 0, 0, W, H)
@@ -158,136 +109,233 @@ def save(name):
     d = pymupdf.open(f + '.pdf'); d[0].get_pixmap(dpi=110).save(f + '.png'); print(name, len(d), 'page(s)'); d.close()
 
 # ------------------------------------------------------------------------------------------------------------
-# A. Gold circuit night: violet night lit from the right, a satin sash sweeping across, a gold circuit hairpin
-#    through it, a chip pendant on a fine chain (the verse hangs under it). Title low on the left.
-def cover_a():
-    rnd = random.Random(11)
+# 1. Fibre light. A night lit from the right. A bundle of optical fibres comes in from the left edge low down,
+#    runs right and rises, then opens into a fountain of fibres whose tips glow (violet, a few gold). Small pulses
+#    of light travel along some fibres. Verse at the top, title on the left above the spray, footer clear below.
+def cover_fibre():
+    rnd = random.Random(7)
     a('<defs>'); golddefs()
-    lin('night', [(0, '#170A26', 1), (.55, '#0E0619', 1), (1, '#07030D', 1)], 0, 0, 0, H)
-    rad('sideglow', [(0, '#8F5BFF', .5), (.4, '#6E3FD8', .22), (1, '#3A1E7A', 0)])
-    rad('lowglow', [(0, '#5B2BB0', .32), (1, '#2A1260', 0)])
-    lin('silkbase', [(0, '#12061F', 1), (.45, '#2A1146', 1), (.8, '#47207A', 1), (1, '#5B2D96', 1)], 0, 0, W, 0)
-    lin('silksheen', [(0, '#C9AEFF', 0), (.5, '#E6D9FF', .8), (1, '#C9AEFF', 0)], 0, 300, W, 700)
-    lin('rod', [(0, GOLDD, 1), (.45, GOLDL, 1), (.55, '#FFF8E0', 1), (1, GOLDD, 1)], 0, 0, 14, 14)
-    lin('rimline', [(0, '#C25BFF', .2), (1, '#E7D2FF', 1)], 0, 0, W, 0)
+    lin('night', [(0, '#140A28', 1), (.55, '#0C0619', 1), (1, '#05030B', 1)], 0, 0, 0, H)
+    rad('sideglow', [(0, '#8F5BFF', .42), (.45, '#6E3FD8', .16), (1, '#3A1E7A', 0)])
+    rad('heart', [(0, '#FFE2A0', .55), (.35, '#E0A8FF', .22), (1, '#8F5BFF', 0)])
+    rad('tipv', [(0, '#FFFFFF', 1), (.18, '#F1E6FF', .9), (.45, '#B48BFF', .35), (1, '#8F5BFF', 0)])
+    rad('tipg', [(0, '#FFFFFF', 1), (.18, '#FFF1C8', .9), (.45, '#F2C66A', .38), (1, '#D4AF5F', 0)])
+    rad('pulse', [(0, '#FFFFFF', .95), (.4, '#E9DCFF', .5), (1, '#B48BFF', 0)])
     a('</defs>')
     a(f'<rect width="{W}" height="{H}" fill="url(#night)"/>')
-    glow(640, 230, 380, 330, 'sideglow')            # the light comes from the upper right, behind the pendant
-    glow(130, 900, 420, 260, 'lowglow', .8)
-    # faint circuit field low on the right: thin lines, no pads, like threads in the dark
-    for i in range(7):
-        y = 640 + i * 34
-        pts = [(W + 10, y), (560 - i * 12, y), (520 - i * 12, y + 40), (430 - i * 20, y + 40)]
-        a(f'<path d="{P(pts)}" fill="none" stroke="#9C7BE0" stroke-width=".8" opacity="{.10 + .03 * (i % 3):.2f}"/>')
-    # the sash: from the left edge high, sweeping down across to the right edge
-    top = [(-40, 300), (230, 250), (450, 560), (W + 40, 590)]
-    bot = [(-40, 520), (260, 470), (420, 760), (W + 40, 800)]
-    edge = silk(top, bot, 'silkbase', 'silksheen', 'rimline')
-    # two gold hairpins through the sash, crossing: tapered rods with a ball end; at the head, circuit filigree
-    hairpin((110, 640), (330, 250), 9)
-    hairpin((350, 650), (150, 285), 8, flip=True)
-    # the pendant: a chain from the top edge to a chip at (159.7 mm, 50 mm); the verse goes under it (cover.tex)
-    cx, cy = 159.7 * MM, 52 * MM
-    chain((cx, -6), (cx, cy - 80), 3.6)
-    a(f'<circle cx="{cx}" cy="{cy - 76}" r="7" fill="none" stroke="url(#goldline)" stroke-width="2.4"/>')   # bail
-    chip(cx, cy, 86)
-    for _ in range(26):                              # sparkles: crisp four-point stars, more near the light
-        x, y = rnd.uniform(360, W - 20), rnd.uniform(40, 560)
-        if 420 < x and 300 < y < 405: continue          # keep the verse clear (it is placed at 86-102 mm)
-        if math.hypot(x - 159.7 * MM, y - 52 * MM) < 95: continue   # and the pendant
-        sparkle(x, y, rnd.uniform(1.5, 4.2), '#F3E7FF', rnd.uniform(.35, .85))
-    for x, y, r in [(500, 110, 7), (745, 255, 5.5), (470, 470, 4.5)]:
-        sparkle(x, y, r, GOLDL, .9)
-    save('ict_a_bg')
+    pv = (575, 790)                                   # where the bundle opens
+    glow(620, 560, 420, 380, 'sideglow')
+    glow(pv[0], pv[1], 120, 90, 'heart', .9)
+    N = 54
+    fib = []
+    for i in range(N):
+        u = i / (N - 1)                               # 0 = top of the bundle ... 1 = bottom
+        off = (u - .5) * 46
+        th = math.radians(-150 + 128 * u + rnd.uniform(-4, 4))     # the fountain: tips from up-left to up-right
+        R = rnd.uniform(230, 430) * (1 - .25 * abs(u - .45))
+        tip = (pv[0] + R * math.cos(th), pv[1] + R * math.sin(th) * 1.05)
+        p0 = (-30, 905 + off)
+        p1 = (250, 905 + off * .8)
+        p2 = (pv[0] - 40 + off * .25, pv[1] + 40 + off * .35)
+        mid = (pv[0] + 30 * math.cos(th), pv[1] + 30 * math.sin(th))   # leave the bundle along the spray direction
+        seg1 = [p0, p1, p2, mid]
+        c1 = (mid[0] + (mid[0] - p2[0]) * .9, mid[1] + (mid[1] - p2[1]) * .9)
+        seg2 = [mid, c1, (tip[0] - R * .25 * math.cos(th), tip[1] - R * .45 * math.sin(th) + R * .06), tip]
+        gold = i % 7 == 3
+        fib.append((seg1, seg2, tip, gold, u))
+    # the bundle's sheath: a soft light under the tight part
+    sheath = [bez([(-30, 905), (250, 905), (pv[0] - 40, pv[1] + 40), pv], k / 40) for k in range(41)]
+    for w, op in [(70, .05), (44, .08), (26, .10)]:
+        a(f'<path d="{P(sheath)}" fill="none" stroke="#9C74FF" stroke-width="{w}" opacity="{op}" stroke-linecap="round"/>')
+    for k, (s1, s2, tip, gold, u) in enumerate(fib):
+        pts = [bez(s1, t / 40) for t in range(41)] + [bez(s2, t / 40) for t in range(1, 41)]
+        g = f'f{k}'
+        c0, c1 = ('#6B4B1E', GOLDL) if gold else ('#2E1B5E', '#E4D6FF')
+        a(f'<defs><linearGradient id="{g}" x1="0" y1="905" x2="{tip[0]:.1f}" y2="{tip[1]:.1f}" gradientUnits="userSpaceOnUse">'
+          f'<stop offset="0" stop-color="{c0}" stop-opacity=".55"/><stop offset=".55" stop-color="{c1}" stop-opacity=".55"/>'
+          f'<stop offset="1" stop-color="{c1}" stop-opacity=".95"/></linearGradient></defs>')
+        a(f'<path d="{P(pts)}" fill="none" stroke="url(#{g})" stroke-width="{1.5 if gold else rnd.uniform(.9, 1.4):.2f}" stroke-linecap="round"/>')
+        if k % 5 == 1:                                # a pulse of light on its way out
+            x, y = pts[rnd.randint(45, 70)]
+            glow(x, y, 7, 7, 'pulse', .9)
+    for s1, s2, tip, gold, u in fib:                  # the tips, over the fibres
+        r = rnd.uniform(7, 13) * (1.25 if gold else 1)
+        glow(tip[0], tip[1], r, r, 'tipg' if gold else 'tipv')
+        a(f'<circle cx="{tip[0]:.1f}" cy="{tip[1]:.1f}" r="1.6" fill="#FFFFFF"/>')
+    for _ in range(34):                               # crisp stars in the dark, away from the texts
+        x, y = rnd.uniform(20, W - 20), rnd.uniform(30, 1000)
+        if y < 140 and 230 < x < 570: continue        # the verse
+        if 160 < y < 390 and x < 660: continue        # the title
+        if 860 < y and x < 700: continue              # the bundle
+        sparkle(x, y, rnd.uniform(1.4, 3.6), '#F3E7FF', rnd.uniform(.3, .75))
+    save('ict_fibre_bg')
 
 # ------------------------------------------------------------------------------------------------------------
-# B. Amethyst robe: two robe panels meet in a V; the ivory collar is edged with gold circuit embroidery; a gold
-#    sash with a chip brooch crosses under the V. The verse sits in the opening, the title on the robe below.
-def cover_b():
+# 2. Golden die. Deep plum night, a warm light behind one large gold chip high in the middle. From every leg a
+#    gold trace runs out, bends at 45 degrees and ends in a pad; the traces fade into the dark with distance.
+#    Verse at the top, the title centred below the chip.
+def cover_die():
+    rnd = random.Random(3)
+    cx, cy, s = W / 2, 400, 150
     a('<defs>'); golddefs()
-    lin('robeL', [(0, '#1A0B2B', 1), (.6, '#2C1347', 1), (1, '#3F1D63', 1)], 0, 0, W / 2, 0)
-    lin('robeR', [(0, '#4A2472', 1), (.4, '#2E144A', 1), (1, '#16091F', 1)], W / 2, 0, W, 0)
-    lin('inner', [(0, '#FBF6EC', 1), (1, '#EDE2CE', 1)], 0, 0, 0, 420)
-    lin('collar', [(0, '#F4ECDD', 1), (1, '#D9CBB2', 1)], 0, 0, W, 0)
-    lin('fold', [(0, '#C9A8FF', 0), (.5, '#D8C2FF', .35), (1, '#C9A8FF', 0)], 0, 0, W, 0)
-    lin('sashb', [(0, '#7A5A1C', 1), (.3, '#E3C27A', 1), (.5, '#F7E5AE', 1), (.7, '#D4AF5F', 1), (1, '#7A5A1C', 1)], 0, 560, 0, 640)
-    rad('vglow', [(0, '#B07BFF', .35), (1, '#6E3FD8', 0)])
+    lin('night', [(0, '#1A0B2A', 1), (.5, '#100720', 1), (1, '#06030C', 1)], 0, 0, 0, H)
+    rad('warm', [(0, '#FFD98A', .38), (.3, '#C08BFF', .18), (1, '#6E3FD8', 0)])
+    rad('fade', [(0, '#FFFFFF', 1), (.45, '#FFFFFF', .9), (.9, '#FFFFFF', 0)])
+    rad('pulse', [(0, '#FFFFFF', .95), (.35, '#FFE7A8', .6), (1, '#FFD98A', 0)])
+    a(f'<mask id="far" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+      f'<ellipse cx="{cx}" cy="{cy}" rx="440" ry="400" fill="url(#fade)"/></mask>')
     a('</defs>')
-    vx, vy = W / 2, 430                                # the V point
-    a(f'<rect width="{W}" height="{H}" fill="url(#inner)"/>')
-    # robe panels (the opening between them shows the ivory under-robe where the verse sits)
-    a(f'<path d="M0 0 H{vx - 150} Q{vx - 60} 200 {vx} {vy} L{vx} {H} H0 Z" fill="url(#robeL)"/>')
-    a(f'<path d="M{W} 0 H{vx + 150} Q{vx + 60} 200 {vx} {vy} L{vx} {H} H{W} Z" fill="url(#robeR)"/>')
-    for x0, op in [(90, .55), (170, .4), (250, .3), (560, .5), (640, .4), (720, .3)]:      # long soft folds of light down the robe
-        a(f'<path d="M{x0 - 30} 0 Q{x0 + 10} 560 {x0 - 20} {H} L{x0 + 30} {H} Q{x0 + 50} 560 {x0 + 20} 0 Z" fill="url(#fold)" opacity="{op}"/>')
-    glow(vx, vy + 160, 330, 260, 'vglow')
-    # ivory collar bands along the V edges
-    for s in (-1, 1):
-        a(f'<path d="M{vx + s * 150} 0 Q{vx + s * 60} 200 {vx} {vy} L{vx} {vy + 48} Q{vx + s * 96} 220 {vx + s * 196} 0 Z" fill="url(#collar)"/>')
-        # gold circuit embroidery along the collar: a trace following the edge, with short side branches and pads
-        edge = [(vx + s * 150 + s * 22 * t, 0) for t in (0,)]
-        pts = []
-        for k in range(0, 21):
-            t = k / 20
-            x = (1 - t)**2 * (vx + s * 172) + 2 * (1 - t) * t * (vx + s * 78) + t * t * vx
-            y = (1 - t)**2 * 0 + 2 * (1 - t) * t * 210 + t * t * (vy + 24)
-            pts.append((x, y))
-        trace(pts, w=1.8, pad=0, ends=(False, False))
-        for k in (3, 7, 11, 15):
-            x, y = pts[k]
-            br = [(x, y), (x + s * 30, y + 30), (x + s * 62, y + 30)]
-            trace(br, w=1.8, pad=4.4, ends=(False, True))
-    # gold sash across, under the V, with a chip brooch at the centre
-    a(f'<path d="M0 575 Q{vx} 540 {W} 575 L{W} 640 Q{vx} 605 0 640 Z" fill="url(#sashb)"/>')
-    a(f'<path d="M0 578 Q{vx} 543 {W} 578" fill="none" stroke="#FFF6D6" stroke-width="1.2" opacity=".7"/>')
-    chip(vx, 590, 64)
-    for x in (vx - 130, vx + 130):                      # two short traces leaving the brooch along the sash
-        s = 1 if x > vx else -1
-        trace([(vx + s * 52, 590), (x, 590), (x + s * 22, 578)], w=1.8, pad=3.6, ends=(False, True))
-    save('ict_b_bg')
+    a(f'<rect width="{W}" height="{H}" fill="url(#night)"/>')
+    glow(cx, cy, 380, 340, 'warm')
+    # faint second layer: thin straight lines of a board far behind, to give depth
+    a('<g mask="url(#far)" opacity=".22">')
+    for k in range(-9, 10):
+        x = cx + k * 38
+        a(f'<path d="M{x:.0f} {cy - 360} V{cy + 330}" stroke="#9C7BE0" stroke-width=".6"/>')
+    for k in range(-9, 9):
+        y = cy + k * 38
+        a(f'<path d="M{cx - 380} {y:.0f} H{cx + 380}" stroke="#9C7BE0" stroke-width=".6"/>')
+    a('</g>')
+    # the traces: from each leg straight out, a 45-degree bend away from the middle of the side, straight on
+    legs = 5
+    a('<g mask="url(#far)">')
+    for side in range(4):
+        ang = math.radians(90 * side)
+        cs, sn = math.cos(ang), math.sin(ang)
+        def rot(x, y): return (cx + x * cs - y * sn, cy + x * sn + y * cs)
+        for k in range(legs):
+            x = -s * .42 + k * s * .84 / (legs - 1)
+            sgn = 0 if abs(x) < 1 else (1 if x > 0 else -1)
+            y0 = -s * .5 - s * .22
+            L1 = 24 + abs(k - 2) * 14
+            d = 40 + rnd.uniform(0, 50) if sgn else 0
+            L3 = rnd.uniform(70, 150) + (50 if sgn == 0 else 0)
+            if side == 2: L3 *= .6                    # down: leave room for the title
+            if side == 0:                             # up: keep the verse clear, turn the outer ones sideways
+                L3 *= .55
+            pts = [(x, y0), (x, y0 - L1), (x + sgn * d, y0 - L1 - d), (x + sgn * d, y0 - L1 - d - L3)]
+            if side == 0 and sgn:
+                q = pts[-1]; pts.append((q[0] + sgn * 90, q[1] - 0)); pts[-1] = (q[0] + sgn * rnd.uniform(70, 140), q[1])
+            tp = [rot(*p) for p in pts]
+            trace(tp, w=2.2, pad=4.4, ends=(False, True))
+            if (side + k) % 3 == 0:                   # a signal on its way out
+                x, y = lerp(tp[-2], tp[-1], rnd.uniform(.3, .7)); glow(x, y, 9, 9, 'pulse')
+            if sgn and k in (0, 4):                   # a branch off the outer traces
+                bx, by = pts[2]
+                br = [(bx, by), (bx + sgn * 34, by - 34), (bx + sgn * 34, by - 34 - rnd.uniform(40, 90))]
+                trace([rot(*p) for p in br], w=1.5, pad=3.4, ends=(False, True))
+    a('</g>')
+    chip(cx, cy, s)
+    for _ in range(40):
+        x, y = rnd.uniform(20, W - 20), rnd.uniform(30, 1000)
+        if math.hypot(x - cx, y - cy) < 330: continue
+        if y < 140 and 230 < x < 570: continue
+        if 680 < y < 900 and 100 < x < 700: continue  # the title
+        sparkle(x, y, rnd.uniform(1.3, 3.4), '#F3E7FF', rnd.uniform(.3, .7))
+    for x, y, r in [(110, 200, 5), (690, 760, 5.5), (80, 640, 4)]:
+        sparkle(x, y, r, GOLDL, .85)
+    save('ict_die_bg')
 
 # ------------------------------------------------------------------------------------------------------------
-# C. Dawn silicon: the title on cream; a wave into plum dusk; a crescent drawn as concentric gold circuit arcs
-#    with pads, low on the right; crisp outlined sparkles in the dusk (no blurred dots: this cover is light on top).
-def cover_c():
-    rnd = random.Random(5)
+# 3. Network globe. Warm ivory, deepening low down into wine (the footer stays on dark). A globe of fine gold
+#    meridians and parallels, tilted; nodes on it, links arcing above the surface between them, a satellite on a
+#    thin ring. Crisp lines and dots on the light part (no blurred dots: they print like stains).
+def cover_globe():
+    rnd = random.Random(21)
+    cx, cy, R = 545, 690, 285
     a('<defs>'); golddefs()
-    lin('cream', [(0, '#FBF5EA', 1), (1, '#F2E6D2', 1)], 0, 0, 0, 520)
-    lin('dusk', [(0, '#5A2A6E', 1), (.45, '#331747', 1), (1, '#170A22', 1)], 0, 480, 0, H)
-    rad('cglow', [(0, '#E7B8FF', .45), (.5, '#A66BE0', .18), (1, '#6E3FD8', 0)])
-    lin('waveline', [(0, GOLDD, 0), (.2, GOLD, 1), (.8, GOLDL, 1), (1, GOLDD, 0)], 0, 0, W, 0)
+    lin('paper', [(0, '#FCF7EE', 1), (.55, '#F5EADB', 1), (.74, '#EAD3C3', 1), (.86, '#8E3B55', 1), (1, '#3E1530', 1)], 0, 0, 0, H)
+    rad('sea', [(0, '#FFFFFF', .7), (.7, '#F6E7D2', .35), (1, '#E8CFAE', .1)], .38, .32, .75)
+    a(f'<mask id="outside" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="white"/>'
+      f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="black"/></mask>')
     a('</defs>')
-    a(f'<rect width="{W}" height="{H}" fill="url(#cream)"/>')
-    wave = f'M0 520 C 200 470, 360 600, 560 540 S {W - 60} 470, {W} 500 L{W} {H} L0 {H} Z'
-    a(f'<path d="{wave}" fill="url(#dusk)"/>')
-    a(f'<path d="M0 520 C 200 470, 360 600, 560 540 S {W - 60} 470, {W} 500" fill="none" stroke="url(#waveline)" stroke-width="2.2"/>')
-    cx, cy, R = 560, 770, 150
-    glow(cx, cy, 260, 240, 'cglow')
-    a('<defs><mask id="moon"><rect width="100%" height="100%" fill="black"/>'
-      f'<circle cx="{cx}" cy="{cy}" r="{R - 8}" fill="white"/><circle cx="{cx + 62}" cy="{cy - 40}" r="{R - 18}" fill="black"/></mask>'
-      '<radialGradient id="moonfill" cx=".35" cy=".6" r=".7"><stop offset="0" stop-color="#FFF4DA"/><stop offset=".6" stop-color="#F0D9A0"/>'
-      '<stop offset="1" stop-color="#C9A35A"/></radialGradient></defs>')
-    a(f'<rect width="{W}" height="{H}" fill="url(#moonfill)" mask="url(#moon)" opacity=".95"/>')
-    # the crescent: arcs of a circle from 200 to 340 degrees ... drawn as traces of decreasing radius, each ending in pads,
-    # the inner edge cut by a second circle (the dark part of the moon)
-    for i, r in enumerate([R + 4, R + 18, R + 32]):
-        a0, a1 = math.radians(95 + i * 14), math.radians(255 - i * 14)
-        n = 40
-        pts = [(cx + r * math.cos(a0 + (a1 - a0) * k / n), cy + r * math.sin(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
-        trace(pts, w=2.1 - i * .25, pad=4.4 - i * .5, glowc='#FFD98A')
-    # short branches off the outer arc, like traces leaving a bus
-    for ang in (125, 175, 225):
-        t = math.radians(ang); x, y = cx + (R + 32) * math.cos(t), cy + (R + 32) * math.sin(t)
-        x2, y2 = cx + (R + 58) * math.cos(t), cy + (R + 58) * math.sin(t)
-        trace([(x, y), (x2, y2), (x2 - 22, y2)], w=1.6, pad=3.6, ends=(False, True))
-    for _ in range(30):
-        x, y = rnd.uniform(30, W - 30), rnd.uniform(600, 1000)
-        if math.hypot(x - cx, y - cy) < R + 40: continue
-        sparkle(x, y, rnd.uniform(2, 5), '#F3E7FF', rnd.uniform(.35, .8), outline=rnd.random() < .5)
-    for x, y, r in [(120, 640, 6), (330, 900, 5), (720, 620, 5)]:
-        sparkle(x, y, r, GOLDL, .9)
-    save('ict_c_bg')
+    a(f'<rect width="{W}" height="{H}" fill="url(#paper)"/>')
+    SP, TI, RO = math.radians(30), math.radians(22), math.radians(-16)   # spin, tilt toward the viewer, roll
+    def vec(lat, lon): return (math.cos(lat) * math.sin(lon), math.sin(lat), math.cos(lat) * math.cos(lon))
+    def view(p):                                      # globe coordinates -> view (x right, y up, z toward the viewer)
+        x, y, z = p
+        x, z = x * math.cos(SP) + z * math.sin(SP), -x * math.sin(SP) + z * math.cos(SP)
+        y, z = y * math.cos(TI) - z * math.sin(TI), y * math.sin(TI) + z * math.cos(TI)
+        x, y = x * math.cos(RO) - y * math.sin(RO), x * math.sin(RO) + y * math.cos(RO)
+        return x, y, z
+    def scr(q, h=1): return cx + R * h * q[0], cy - R * h * q[1]
+    # the ring's back half first, only outside the globe (the globe hides the rest)
+    rx, ry, rot = R * 1.34, R * .30, -16
+    def ring(t):
+        x, y = rx * math.cos(t), ry * math.sin(t)
+        c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        return cx + x * c - y * s_, cy + x * s_ + y * c
+    a(f'<path d="{P([ring(math.radians(t)) for t in range(180, 361, 2)])}" fill="none" stroke="{GOLD}" stroke-width="1.2" opacity=".55" mask="url(#outside)"/>')
+    a(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#sea)"/>')
+    def line(ps3, w):
+        seg, cur = [], None
+        for q in ps3:
+            f = q[2] >= 0
+            if cur is None or f != cur[0]:
+                if cur: seg.append(cur)
+                cur = (f, [scr(q)])
+            else: cur[1].append(scr(q))
+        seg.append(cur)
+        for f, ps in seg:
+            if len(ps) > 1:
+                a(f'<path d="{P(ps)}" fill="none" stroke="{"#A47E32" if f else "#D8C29C"}" stroke-width="{w if f else w * .7:.2f}" opacity="{.95 if f else .5}"/>')
+    for k in range(12):                               # meridians, pole to pole
+        lon = math.radians(k * 30)
+        line([view(vec(math.radians(t), lon)) for t in range(-90, 91, 2)], 1.0)
+    for lat in range(-75, 90, 15):                    # parallels
+        line([view(vec(math.radians(lat), math.radians(t))) for t in range(0, 361, 2)], 1.3 if lat == 0 else .9)
+    a(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{GOLDD}" stroke-width="1.6"/>')
+    # nodes: spread over the front (a minimum distance apart)
+    nodes = []
+    while len(nodes) < 15:
+        q = vec(math.radians(rnd.uniform(-70, 75)), math.radians(rnd.uniform(-180, 180)))
+        vq = view(q)
+        if vq[2] < .3: continue
+        if any(sum((m - n) ** 2 for m, n in zip(q, r_)) < .16 for r_ in nodes): continue
+        nodes.append(q)
+    def arc(p, q, lift=.12):                          # a link: the great circle from p to q, lifted above the surface
+        om = math.acos(max(-1, min(1, sum(i * j for i, j in zip(p, q)))))
+        out = []
+        for k in range(41):
+            t = k / 40
+            a1, b1 = math.sin((1 - t) * om) / math.sin(om), math.sin(t * om) / math.sin(om)
+            m = tuple(a1 * p[i] + b1 * q[i] for i in range(3))
+            out.append(scr(view(m), 1 + lift * om * math.sin(math.pi * t)))
+        return out
+    pairs = set()
+    for i in range(len(nodes)):                       # each node to its two nearest
+        d = sorted(range(len(nodes)), key=lambda j: sum((m - n) ** 2 for m, n in zip(nodes[i], nodes[j])))
+        for j in d[1:3]: pairs.add(tuple(sorted((i, j))))
+    for i, j in sorted(pairs):
+        pts = arc(nodes[i], nodes[j])
+        a(f'<path d="{P(pts)}" fill="none" stroke="#7A2E52" stroke-width="1.5" opacity=".85" stroke-linecap="round"/>')
+        if (i + j) % 3 == 0:                          # a packet on its way
+            x, y = pts[rnd.randint(14, 26)]
+            a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#7A2E52"/><circle cx="{x:.1f}" cy="{y:.1f}" r="5.2" fill="none" stroke="#7A2E52" stroke-width=".8" opacity=".55"/>')
+    for q in nodes:
+        x, y = scr(view(q))
+        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="none" stroke="{GOLDD}" stroke-width=".9" opacity=".7"/>')
+        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="url(#sphere)" stroke="#5A2A3E" stroke-width=".9"/>')
+    # the ring's front half, over the globe, with a satellite on it sending to the globe
+    a(f'<path d="{P([ring(math.radians(t)) for t in range(0, 181, 2)])}" fill="none" stroke="url(#goldline)" stroke-width="1.9"/>')
+    sx, sy = ring(math.radians(150))
+    a(f'<g transform="translate({sx:.1f} {sy:.1f}) rotate(-16)">'
+      f'<rect x="-25" y="-4.5" width="15" height="9" fill="#F2E3C0" stroke="{GOLDD}" stroke-width=".9"/>'
+      f'<rect x="10" y="-4.5" width="15" height="9" fill="#F2E3C0" stroke="{GOLDD}" stroke-width=".9"/>'
+      f'<path d="M-17.5 -4.5 V4.5 M17.5 -4.5 V4.5" stroke="{GOLDD}" stroke-width=".6"/>'
+      f'<rect x="-9" y="-7" width="18" height="14" rx="2" fill="url(#sphere)" stroke="{GOLDD}" stroke-width=".9"/></g>')
+    ang = math.degrees(math.atan2(cy - sy, cx - sx))  # its signal: three arcs facing the globe
+    for k in range(3):
+        r = 14 + k * 8
+        a(f'<path d="M{sx + r * math.cos(math.radians(ang - 35)):.1f} {sy + r * math.sin(math.radians(ang - 35)):.1f} '
+          f'A{r} {r} 0 0 1 {sx + r * math.cos(math.radians(ang + 35)):.1f} {sy + r * math.sin(math.radians(ang + 35)):.1f}" '
+          f'fill="none" stroke="#7A2E52" stroke-width="1.1" opacity="{.85 - k * .22:.2f}"/>')
+    for _ in range(16):                               # crisp outlined stars in the wine at the foot
+        x, y = rnd.uniform(30, W - 30), rnd.uniform(990, 1100)
+        if x < 330 or x > 540: continue               # the footer texts
+        sparkle(x, y, rnd.uniform(2, 4), '#F6E3D0', rnd.uniform(.4, .8), outline=True)
+    save('ict_globe_bg')
 
+COVERS = {'fibre': cover_fibre, 'die': cover_die, 'globe': cover_globe}
 if __name__ == '__main__':
-    pick = sys.argv[1:] or ['A', 'B', 'C']
-    for k in pick: {'A': cover_a, 'B': cover_b, 'C': cover_c}[k.upper()]()
+    for k in sys.argv[1:] or list(COVERS): COVERS[k]()

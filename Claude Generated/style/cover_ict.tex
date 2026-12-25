@@ -1,4 +1,4 @@
-% ICT book covers (2026-12-25): the art is drawn by _tools/cover_ict.py (Figures/cover/ict_{a,b,c}_bg), the texts are
+% ICT book covers, version 2 (2026-12-25): the art is drawn by _tools/cover_ict.py (Figures/cover/ict_{fibre,die,globe}_bg), the texts are
 % placed here with the macros of the Physics covers (style/cover_physics.tex: fonts, \ngL, \ngC, \ngfooter, the verse).
 % Title: \notekicker / \notetitleone / \noteictsub. No chapter names on a book cover (Miad, Physics covers 2026-12-23).
 \providecommand{\notekicker}{HIGHER SECONDARY}
@@ -12,41 +12,47 @@
   \csname ng#8\endcsname{#1}{\dimexpr#2+27mm\relax}{\gldeco\fontseries{bold}\fontsize{#6}{#6}\selectfont\color{#4}\notetitleone}
   \csname ng#8\endcsname{#1}{\dimexpr#2+38mm\relax}{\glcinzel\fontsize{11.5}{14}\selectfont\color{#5}\glspread[.16em]{\noteictsub}}}
 
-% A: gold circuit night. The chip pendant hangs at the top right with the verse under it; the title low on the left.
-\newcommand{\ictcovera}{%
+% Version 1 (night sash, robe, dawn moon: the Physics compositions recoloured) is in
+% ../Archive/ICT covers v1 (2026-12-25, Physics compositions)/.
+
+% 1. Fibre light: the verse at the top, the title on the left above the spray of fibres.
+\newcommand{\ictcoverfibre}{%
 \begin{titlepage}\thispagestyle{empty}\tnshidefooter
 \begin{tikzpicture}[remember picture,overlay]
-  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_a_bg}};
-  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(159.7mm,-86mm)$) {\ngverse{48mm}{cover_verse_taha_gold}};
-  \ngC{159.7mm}{93mm}{\parbox[t]{76mm}{\centering\glcorm\itshape\fontsize{11}{13.5}\selectfont\color{ngivory}“Have no fear! I am with you, hearing and seeing.”}}
-  \ngC{159.7mm}{102mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{TA HA 20:46}}
-  \icttitle{18mm}{206mm}{nggold}{ngivory}{nglav}{64}{x}{L}
-  \shade[left color=nggold,right color=nggold!0] ($(current page.north west)+(18mm,-249.3mm)$) rectangle ($(current page.north west)+(150mm,-249.7mm)$);
-  \fill[nggold] ($(current page.north west)+(18mm,-249.5mm)$) +(-1.6mm,0) -- +(0,1mm) -- +(1.6mm,0) -- +(0,-1mm) -- cycle;
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_fibre_bg}};
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ngverse{50mm}{cover_verse_taha_gold}};
+  \ngC{105mm}{23.5mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{ngivory}“Have no fear! I am with you, hearing and seeing.”}
+  \ngC{105mm}{29.5mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{TA HA 20:46}}
+  \icttitle{18mm}{46mm}{nggold}{ngivory}{nglav}{72}{x}{L}
+  \shade[left color=nggold,right color=nggold!0] ($(current page.north west)+(18mm,-89.3mm)$) rectangle ($(current page.north west)+(140mm,-89.7mm)$);
   \ngfooter
 \end{tikzpicture}\end{titlepage}}
 
-% B: amethyst robe. The verse in the ivory opening of the collar; the title on the robe under the gold sash.
-\newcommand{\ictcoverb}{%
+% 2. Golden die: the verse at the top, the chip high in the middle, the title centred under it.
+\newcommand{\ictcoverdie}{%
 \begin{titlepage}\thispagestyle{empty}\tnshidefooter
 \begin{tikzpicture}[remember picture,overlay]
-  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_b_bg}};
-  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-13mm)$) {\ngverse{40mm}{cover_verse_taha_plum}};
-  \ngC{105mm}{20.5mm}{\parbox[t]{44mm}{\centering\glcorm\itshape\fontsize{9.5}{12}\selectfont\color{ictplum}“Have no fear! I am with you, hearing and seeing.”}}
-  \ngC{105mm}{33mm}{\glcorm\fontsize{8}{10}\selectfont\color{ictwine}\glspread[.16em]{TA HA 20:46}}
-  \icttitle{105mm}{196mm}{nggold}{ngivory}{nggold}{60}{x}{C}
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_die_bg}};
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-13mm)$) {\ngverse{46mm}{cover_verse_taha_gold}};
+  \ngC{105mm}{21mm}{\glcorm\itshape\fontsize{10.5}{13}\selectfont\color{ngivory}“Have no fear! I am with you, hearing and seeing.”}
+  \ngC{105mm}{27mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{TA HA 20:46}}
+  \icttitle{105mm}{192mm}{nggold}{ngivory}{nggold}{66}{x}{C}
+  \fill[nggold] ($(current page.north west)+(105mm,-241.5mm)$) +(-1.6mm,0) -- +(0,1mm) -- +(1.6mm,0) -- +(0,-1mm) -- cycle;
+  \shade[left color=nggold!0,right color=nggold] ($(current page.north west)+(55mm,-241.3mm)$) rectangle ($(current page.north west)+(102mm,-241.7mm)$);
+  \shade[left color=nggold,right color=nggold!0] ($(current page.north west)+(108mm,-241.3mm)$) rectangle ($(current page.north west)+(155mm,-241.7mm)$);
   \ngfooter
 \end{tikzpicture}\end{titlepage}}
 
-% C: dawn silicon. The title on the cream, the circuit crescent in the dusk.
-\newcommand{\ictcoverc}{%
+% 3. Network globe: the verse at the top, the title on the ivory at the left, the globe low on the right.
+\newcommand{\ictcoverglobe}{%
 \begin{titlepage}\thispagestyle{empty}\tnshidefooter
+\colorlet{ngfootlab}{ngivory!80!nggold}\colorlet{ngfootline}{ngivory!75!ictwine}%
 \begin{tikzpicture}[remember picture,overlay]
-  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_c_bg}};
-  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ngverse{56mm}{cover_verse_taha_wine}};
-  \ngC{105mm}{24mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{ictink}“Have no fear! I am with you, hearing and seeing.”}
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_globe_bg}};
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ngverse{52mm}{cover_verse_taha_wine}};
+  \ngC{105mm}{23.5mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{ictink}“Have no fear! I am with you, hearing and seeing.”}
   \ngC{105mm}{29.5mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ictwine}\glspread[.16em]{TA HA 20:46}}
-  \icttitle{18mm}{58mm}{ictwine}{ictink}{ictwine}{72}{x}{L}
-  \shade[left color=ictwine,right color=ictwine!0] ($(current page.north west)+(18mm,-101.3mm)$) rectangle ($(current page.north west)+(140mm,-101.7mm)$);
+  \icttitle{18mm}{46mm}{ictwine}{ictink}{ictwine}{72}{x}{L}
+  \shade[left color=ictwine,right color=ictwine!0] ($(current page.north west)+(18mm,-89.3mm)$) rectangle ($(current page.north west)+(140mm,-89.7mm)$);
   \ngfooter
 \end{tikzpicture}\end{titlepage}}

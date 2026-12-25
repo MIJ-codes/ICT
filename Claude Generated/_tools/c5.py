@@ -666,7 +666,11 @@ def write(meta, variants):
         return '{%s}{%s}{Figures/ch5/gen/src/%s.c}{\\detokenize{%s.c}}{Figures/ch5/gen/src/%s.txt}' % (
             w, lab, v['name'], v['name'], v['name'])
     more = ''.join('\n\\cpcode' + args(v) for v in variants)
-    o = head + ['\\cprogbox{%s}{\n%s}{%s}%s{%s}' % (kind, steps, pic, args(meta), more)]
+    # longest code and output line (characters): the split layout gives the code as much width as it needs
+    ml = max(len(l.rstrip().expandtabs(4)) for l in meta['code'].split('\n'))
+    ol = max(len(l) for l in meta['_run'][0].replace('@[', '').replace(']@', '').split('\n'))
+    o = head + ['\\def\\cprogcodech{%d}\\def\\cprogoutch{%d}%%' % (ml, ol),
+                '\\cprogbox{%s}{\n%s}{%s}%s{%s}' % (kind, steps, pic, args(meta), more)]
     open(os.path.join(GEN, name + '.tex'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
     return alg, W, H
 
