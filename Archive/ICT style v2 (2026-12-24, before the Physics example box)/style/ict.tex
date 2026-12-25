@@ -1,0 +1,230 @@
+% ICT student notes: additions on top of Miad Notes Template v2.
+% C code colours, terminal output, algorithm and flowchart boxes, and the C program example.
+% Ported from the old Chapter 5 (Archive/Chapters/Chapter5.tex) and adapted to the template.
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+% Code words in the text (\texttt) must show every character as typed: T1 fonts join -- into a dash and << >>
+% into guillemets, so a-- printed as a-, <!-- as <!-, << as a French quote. Only that is switched off.
+\usepackage[protrusion=false,expansion=false]{microtype}
+\DisableLigatures{encoding = T1, family = tt*}
+
+% ---- C code, VS Code-like colours on white ---------------------------------
+\definecolor{vscBlue}{HTML}{234FB6}
+\definecolor{vscPurple}{HTML}{8624AA}
+\definecolor{vscRed}{HTML}{BD3434}
+\definecolor{vscGreen}{HTML}{238344}
+\definecolor{vscOrange}{HTML}{A65B00}
+\definecolor{vscComment}{HTML}{5F6F7E}
+\lstdefinestyle{vscodeC}{
+    style=htmlide,
+    language=C,
+    basicstyle=\linespread{1.05}\ttfamily\small,   % code lines closer than the 1.25 prose spacing
+    backgroundcolor=\color{white},
+    keywordstyle=\color{vscBlue}\bfseries,
+    commentstyle=\color{vscComment}\itshape,
+    stringstyle=\color{vscGreen},
+    directivestyle=\color{vscBlue}\bfseries,
+    emph={int,float,double,char,void,long,short,unsigned,signed},
+    emphstyle=\color{vscPurple}\bfseries,
+    emph={[2]printf,scanf,getchar,putchar,puts,gets,fgets,strlen,strcspn,sqrt,pow,strcmp,strcpy,main},
+    emphstyle={[2]\color{vscRed}},
+    numbers=left,
+    breaklines=true, breakatwhitespace=true,
+    columns=fullflexible, keepspaces=true,
+    xleftmargin=5mm, xrightmargin=0pt   % room for line numbers only; the column is sized to the code
+}
+
+% ---- Terminal: the real output of the compiled program --------------------
+% \begin{terminaloutput}{Program.exe} ... \end{terminaloutput}
+\newtcolorbox{terminaloutput}[1]{%
+    enhanced, breakable,
+    colback=white, colframe=black!45,
+    colbacktitle=black!10, coltitle=black,
+    boxrule=0.5pt, arc=1pt,
+    left=6pt, right=5pt, top=3pt, bottom=4pt,
+    fonttitle=\bfseries\small, title={Output},
+    before skip=3pt, after skip=4pt,
+    before upper={\ttfamily\small\color{black}\obeylines\obeyspaces}
+}
+
+% ---- Algorithm and flowchart boxes (inside a C program example) -----------
+\newtcolorbox{algorithmbox}{
+    enhanced, breakable,
+    colback=white, colframe=examplecolor!70,
+    colbacktitle=examplecolor!8, coltitle=black,
+    fonttitle=\bfseries\small,
+    boxrule=0.5pt, arc=0pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt,
+    before skip=2pt, after skip=4pt,
+    title={Algorithm}
+}
+\newtcolorbox{flowchartbox}{
+    enhanced,
+    colback=white, colframe=headerline!60,
+    colbacktitle=headerline!8, coltitle=black,
+    fonttitle=\bfseries\small,
+    boxrule=0.5pt, arc=1pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    before skip=2pt, after skip=4pt,
+    title={Flowchart}
+}
+% Numbered steps of an algorithm.
+\newenvironment{steps}{\begin{enumerate}[nosep,labelindent=0pt,leftmargin=*,label=\textbf{Step \arabic*:}]}{\end{enumerate}}
+% Lists stand in from the text (Miad, 2026-12-23): a bullet or a number at the text's own left edge was lost among the
+% paragraphs. The first level moves 1em in; the deeper levels already start at their parent's text.
+% \setlist* ADDS to the template's list settings; plain \setlist would replace them (it wiped the triangles once).
+\setlist*[itemize,1]{labelindent=1em}
+\setlist*[enumerate,1]{labelindent=1em}
+
+% ---- Flowchart drawing styles (TikZ). One size for every flowchart. -------
+\tikzset{
+    fc/.style={font=\footnotesize, align=center, minimum height=7mm, draw, thick},
+    fcterm/.style={fc, ellipse, minimum width=18mm, fill=green!6},
+    fcproc/.style={fc, rectangle, minimum width=26mm, fill=blue!4},
+    fcio/.style={fc, trapezium, trapezium left angle=70, trapezium right angle=110,
+                 trapezium stretches body, minimum width=26mm, fill=orange!8},
+    fcdec/.style={fc, diamond, aspect=2.2, inner sep=1pt, fill=yellow!10},
+    fcarrow/.style={-{Stealth[length=2.2mm]}, thick},
+    fclabel/.style={font=\scriptsize, inner sep=1pt}
+}
+
+% Flowchart reference symbols (used in the symbol tables).
+\newcommand{\fcTerminal}{\tikz[baseline=(n.base)]\node (n) [draw, ellipse, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcProcess}{\tikz[baseline=(n.base)]\node (n) [draw, rectangle, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcInputOutput}{\tikz[baseline=(n.base)]\node (n) [draw, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcDecision}{\tikz[baseline=(n.base)]\node (n) [draw, diamond, aspect=1.5, minimum width=1.2cm, minimum height=7mm] {};}
+\newcommand{\fcConnector}{\tikz[baseline=(n.base)]\node (n) [draw, circle, minimum size=5mm] {};}
+\newcommand{\fcFlowline}{\tikz[baseline=-0.5ex]{\draw[->, >=stealth, thick] (0,0) -- (1.6,0);}}
+\newcommand{\fcDocument}{\tikz[baseline=-0.5ex]{\draw (0,0.12) -- (0,0.55) -- (1.6,0.55) -- (1.6,0.12) .. controls (1.20,0.02) and (0.40,0.22) .. (0,0.12);}}
+\newcommand{\fcStorage}{\tikz[baseline=-0.5ex]{\draw (0,0.12) -- (0,0.53) arc (180:360:0.8 and 0.14) -- (1.6,0.12) arc (0:180:0.8 and 0.14); \draw (0,0.53) arc (180:360:0.8 and 0.14);}}
+\newcommand{\fcPunchCard}{\tikz[baseline=-0.5ex]{\draw (0,0) -- (0,0.55) -- (1.25,0.55) -- (1.6,0.25) -- (1.6,0) -- cycle;}}
+\newcommand{\fcMagneticTape}{\tikz[baseline=-0.5ex]{\draw (0.38,0.3) circle (0.30); \draw (0.68,0.3) -- (1.55,0.3);}}
+\newcommand{\fcManualInput}{\tikz[baseline=-0.5ex]{\draw (0,0.10) -- (1.6,0) -- (1.6,0.50) -- (0,0.40) -- cycle;}}
+\newcommand{\fcManualOperation}{\tikz[baseline=-0.5ex]{\draw (0,0.55) -- (1.6,0.55) -- (1.32,0) -- (0.28,0) -- cycle;}}
+\newcommand{\fcOnlineStorage}{\tikz[baseline=-0.5ex]{\draw (0.30,0) -- (1.25,0) arc (-90:90:0.25 and 0.28) -- (0.30,0.56) arc (90:270:0.25 and 0.28) -- cycle;}}
+\newcommand{\fcVisualDisplay}{\tikz[baseline=-0.5ex]{\draw (0.28,0) -- (1.32,0) -- (1.6,0.28) -- (1.32,0.56) -- (0.28,0.56) -- (0,0.28) -- cycle;}}
+\newcommand{\fcMerge}{\tikz[baseline=-0.5ex]{\draw (0,0.50) -- (1.6,0.50) -- (0.8,0) -- cycle;}}
+\newcommand{\fcCollate}{\tikz[baseline=-0.5ex]{\draw (0,0) -- (1.6,0) -- (0.8,0.56) -- cycle; \draw (0,0.56) -- (1.6,0.56) -- (0.8,0) -- cycle;}}
+\newcommand{\fcPredefinedProcess}{\tikz[baseline=(n.base)]\node (n) [draw, rectangle, double, double distance=1.5pt, minimum width=1.6cm, minimum height=5mm] {};}
+\newcommand{\fcLoop}{\tikz[baseline=(n.base)]\node (n) [draw, regular polygon, regular polygon sides=6, minimum width=1.5cm, minimum height=6mm] {};}
+\newcommand{\fcAnnotation}{\tikz[baseline=-0.5ex]{\draw[densely dotted] (0,0.28) -- (0.65,0.28); \draw (0.65,0) -- (0.65,0.56) -- (1.6,0.56);}}
+
+% ---- Small helpers ---------------------------------------------------------
+\providecommand{\Note}{\note}
+
+% ---- HTML examples (Chapter 4) ---------------------------------------------
+% The code is read from html/stem.html (the file Chrome rendered); the page is the real screenshot
+% Figures/ch4/html/stem.pdf (vector) made by _tools/html_shots.py.
+\newcommand{\tg}[1]{\texttt{<#1>}}
+% \htmlex[pair|stack]{stem}{title}{text}: one Program box (the same box as a C program) with the text (may be empty), the code and the page.
+%   pair:  code up to 39 characters a line: [HTML code | browser] side by side, the same width and height (style/ictgrid.tex),
+%          when it fits on the page; otherwise stacked, when the empty space saved is bigger than the height added.
+%   stack: code full width (it may run on to the next page), the page full width under it.
+% A page with a table wider than the half-width window got a wider shot (smaller text): such a pair is stacked.
+\newcommand{\htmlhalfwide}[1]{\setbox0\hbox{\includegraphics{Figures/ch4/html/#1_half.pdf}}\ifdim\wd0>271pt\relax}
+
+% \ictwebcutfind{stem}: a stacked page that would not fit under its code (the code fits on this page, the
+% picture cannot break) is cut at the lowest empty band that fits (the rows are in stem_splits.tex,
+% made by _tools/html_shots.py); \ictwebcut = that row, or 0. Both parts must be at least 2 cm tall.
+\newcount\ictwebcut
+\makeatletter
+\newcommand{\ictwebcutfind}[1]{%
+    \global\ictwebcut=0
+    \IfFileExists{Figures/ch4/html/#1_splits.tex}{\input{Figures/ch4/html/#1_splits.tex}}{\def\ictwebsplits{}}%
+    \ifx\ictwebsplits\empty\else
+    \ictmeasure{\ictB}{\ictW}{\partcodeflow{HTML code}{html/#1.html}{htmlide}{x}}%
+    \ictmeasure{\ictC}{\ictW}{\noindent\partweb{\linewidth}{}{x}{Figures/ch4/html/#1.pdf}}%
+    \setbox\ictD\hbox{\includegraphics[width=\dimexpr\ictW-15.2pt\relax]{Figures/ch4/html/#1.pdf}}%
+    \ictH=\dimexpr\ictR-\icth{\ictA}-\icth{\ictB}-\ictpartgap-60pt\relax   % room left for the page
+    \ifdim\icth{\ictC}>\ictH \ifdim\ictH>2cm
+        \@for\ictx:=\ictwebsplits\do{%
+            \ifdim\dimexpr\icth{\ictC}-\ht\ictD+\ht\ictD*\ictx/\ictwebpx\relax<\ictH
+            \ifdim\dimexpr\ht\ictD*(\ictwebpx-\ictx)/\ictwebpx\relax>2cm
+            \ifdim\dimexpr\ht\ictD*\ictx/\ictwebpx\relax>2cm
+                \global\ictwebcut=\ictx\relax
+            \fi\fi\fi}%
+    \fi\fi\fi}
+\makeatother
+\newdimen\ictH
+
+\newif\ifhtmlpair
+\newcommand{\htmlex}[4][pair]{%
+    \ictroom
+    \ictW=\dimexpr\linewidth-22pt\relax          % inside the Program box (left 12pt, right 10pt)
+    \ictmeasure{\ictA}{\ictW}{#4\par\medskip}%
+    \htmlpairfalse
+    \ifstrequal{#1}{pair}{\htmlpairtrue\htmlhalfwide{#2}\htmlpairfalse\fi}{}%
+    \ifhtmlpair
+        \ictmeasure{\ictB}{\ictW}{\webprog{#2}}%
+        \ictmeasure{\ictC}{\ictW}{\webprog[stack]{#2}}%
+        \ictNeed=\dimexpr\icth{\ictA}+\icth{\ictB}+75pt\relax   % 75pt: space above, header, padding, to spare
+        \ifdim\ictNeed>\ictR
+            % stacked, the code can start on this page: worth it when the room saved is more than the height added
+            \ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax>\dimexpr\icth{\ictC}-\icth{\ictB}+.5cm\relax
+                \htmlpairfalse\else\ictneed{\ictNeed}\fi
+        \fi
+    \fi
+    \ifhtmlpair\else
+        \ictneed{\dimexpr\icth{\ictA}+75pt+3cm\relax}%   the text and a few lines of code
+        \ifdim\dimexpr\icth{\ictA}+75pt+3cm\relax>\ictR \ictR=\textheight\fi   % the box starts on a new page
+        \ictwebcutfind{#2}%
+    \fi
+    \begin{programbox}[#3]{}%
+    \ifx\relax#4\relax\else #4\par\nopagebreak\medskip\fi
+    \ifhtmlpair\webprog{#2}\else\webprog[stack]{#2}\fi
+    \end{programbox}}
+
+% \bookwrong{what the textbook says}{what is correct}: the textbook's statement is kept (exams are set from it) and marked.
+% Several mistakes of one place go into one box: \begin{bookmistakes} \mistake{..}{..} \mistake{..}{..} \end{bookmistakes}.
+\newcommand{\bookwrong}[2]{\begin{bookmistakes}\mistake{#1}{#2}\end{bookmistakes}}
+
+% ---- C programs (Chapter 5) ---------------------------------------------------
+% Algorithm, flowchart, code and real output are all made by _tools/c5.py from _tools/c/name.c.
+% The flowchart and the algorithm come from the same flow, so they always agree.
+\input{style/c5chart.tex}
+\definecolor{c5termbg}{HTML}{FAF7F3}\definecolor{c5termfg}{HTML}{1A1A1A}\definecolor{c5input}{HTML}{1F5FA8}   % light output, typed input in blue
+\lstdefinestyle{c5out}{
+    basicstyle=\linespread{1.05}\ttfamily\small\color{c5termfg}, backgroundcolor=\color{c5termbg},
+    frame=none, numbers=none, columns=fullflexible, keepspaces=true, showstringspaces=false,
+    breaklines=true, xleftmargin=0pt, xrightmargin=0pt, aboveskip=0pt, belowskip=0pt,
+    moredelim=[is][\color{c5input}\bfseries]{@[}{]@}, upquote=true
+}
+% \cprogx{name}{title}{question}: the program box made by _tools/c5.py (Figures/ch5/gen/NAME.tex):
+% question + algorithm + flowchart, then code + real output.
+% \cprogflowx{name}{title}{question}: algorithm and flowchart only (before C is taught), in an Example box.
+\newcommand{\cprogT}{}\newcommand{\cprogQ}{}
+\newcommand{\cprogx}[3]{\renewcommand{\cprogT}{#2}\renewcommand{\cprogQ}{#3}\input{Figures/ch5/gen/#1.tex}}
+\newcommand{\cprogflowx}[3]{\renewcommand{\cprogT}{#2}\renewcommand{\cprogQ}{#3}\input{Figures/ch5/gen/#1_flow.tex}}
+
+% ---- C syntax boxes ----
+% \begin{csyntax}{title}{chart} ...code... \end{csyntax}   syntax (left) + general flowchart syn_chart made by _tools/c5.py
+% \begin{csyntaxonly}{title}    ...code... \end{csyntaxonly}   syntax only
+% Both are the syntax box of style/ictboxes.tex (defined there as syntaxbox / syntaxonly).
+\input{style/ictboxes.tex}
+\input{style/ictsql.tex}   % Chapter 6: SQL, tables, query boxes
+\newtcblisting{csyntax}[2]{code={\MXprepare{#1}}, syntaxbase, listing side comment, lefthand width=0.45\linewidth,
+ sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\centering\adjustbox{max width=\linewidth}{\input{Figures/ch5/gen/syn_#2.tex}}}}
+\newtcblisting{csyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only, before upper={\global\ictsynx=0pt}}
+
+% ---- Tables: the caption never goes alone to a new page ----------------------------
+% The caption is in longtable's last footer. When the rows fit on the page but the footer does not,
+% longtable ships the whole page and starts a new one with only the header and the caption.
+% 1. That case is patched: the page is split with \vsplit, so the rows after the best break move to
+%    the new page with the caption.
+% 2. longtable (with colortbl) draws every \hline twice with a page-break chance (\penalty-\@lowpenalty)
+%    between the copies. A table's last rule is written \tablastrule: for it \@lowpenalty is -10000, so
+%    that penalty becomes +10000 and the split cannot fall between the last row and the caption.
+\makeatletter
+\newcount\ictsavedpen
+\newcommand{\tablastrule}{\noalign{\global\ictsavedpen=\@lowpenalty\global\@lowpenalty=-\@M}\hline
+    \noalign{\global\@lowpenalty=\ictsavedpen}}
+\patchcmd{\LT@output}{\setbox\@cclv\vbox{\unvbox\z@\copy\LT@foot\vss}}
+  {\setbox\tw@\vsplit\z@ to\dimen@\setbox\@cclv\vbox{\unvbox\tw@\copy\LT@foot\vss}}
+  {}{\PackageWarning{ict}{longtable output not patched (1)}}
+\patchcmd{\LT@output}{\setbox\z@\vbox{\box\LT@head}}
+  {\setbox\z@\vbox{\box\LT@head\unvbox\z@}}
+  {}{\PackageWarning{ict}{longtable output not patched (2)}}
+\makeatother

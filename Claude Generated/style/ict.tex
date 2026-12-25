@@ -162,18 +162,45 @@
         \ifdim\ictNeed>\ictR
             % stacked, the code can start on this page: worth it when the room saved is more than the height added
             \ifdim\dimexpr\ictR-\icth{\ictA}-75pt\relax>\dimexpr\icth{\ictC}-\icth{\ictB}+.5cm\relax
-                \htmlpairfalse\else\ictneed{\ictNeed}\fi
+                \htmlpairfalse\else\ictneedrow{\ictNeed}\fi
         \fi
     \fi
-    \ifhtmlpair\else
+    \htmlflexfalse
+    \ifhtmlpair\else\htmlflexplan{#2}\fi
+    \ifhtmlpair\else\ifhtmlflex\else
         \ictneed{\dimexpr\icth{\ictA}+75pt+3cm\relax}%   the text and a few lines of code
         \ifdim\dimexpr\icth{\ictA}+75pt+3cm\relax>\ictR \ictR=\textheight\fi   % the box starts on a new page
-        \ictwebcutfind{#2}%
-    \fi
+        % (a stacked page runs on in slices, \partwebflow in style/ictgrid.tex: no cut to plan)
+    \fi\fi
     \begin{programbox}[#3]{}%
     \ifx\relax#4\relax\else #4\par\nopagebreak\medskip\fi
-    \ifhtmlpair\webprog{#2}\else\webprog[stack]{#2}\fi
+    \ifhtmlpair\webprog{#2}\else\ifhtmlflex\webprog[flex]{#2}\else\webprog[stack]{#2}\fi\fi
     \end{programbox}}
+
+% \htmlflexplan{stem}: instead of stacking, [code | page] in one row when the page content is narrow: the code
+% part as wide as its longest line needs (or more), the page part as wide as its content at the stacked scale
+% (stem_flex.tex from _tools/html_shots.py). Only when the row fits the room left on this page (a row cannot
+% break; stacked parts can). Miad, 2026-12-25: no browser output with an empty right half.
+\newif\ifhtmlflex
+\newdimen\htmlimgw \newdimen\htmlwebw \newdimen\htmlcodew
+\newcommand{\htmlflexplan}[1]{%
+    \IfFileExists{Figures/ch4/html/#1_flex.tex}{\input{Figures/ch4/html/#1_flex.tex}%
+        \setbox0\hbox{\ttfamily\small x}%
+        \htmlcodew=\dimexpr\wd0*\ictwebchars+6mm+3pt+1.2pt+10pt\relax   % line numbers 6mm, padding, rules, to spare
+        \htmlimgw=\dimexpr(\ictW-15.2pt)*\ictwebpermille/1000\relax        % 15.2pt: the frame's rules and padding
+        \htmlwebw=\dimexpr\htmlimgw+15.2pt\relax
+        \setbox0\hbox{\footnotesize\ttfamily\detokenize{#1.html}}%
+        \ifdim\htmlwebw<\dimexpr\wd0+75pt\relax \htmlwebw=\dimexpr\wd0+75pt\relax\fi   % the address bar
+        \ifdim\dimexpr\htmlcodew+\ictcolgap+\htmlwebw\relax<\ictW
+            \sqlwA=\dimexpr\ictW-\ictcolgap-\htmlwebw\relax
+            \ictmeasure{\ictC}{\ictW}{\webprog[flex]{#1}}%
+            \ictNeed=\dimexpr\icth{\ictA}+\icth{\ictC}+75pt\relax
+            \ifdim\ictNeed<\ictR \htmlflextrue
+            % the stacked box would start on the next page too (under 3 cm of code fits here): the row goes there
+            \else\ifdim\dimexpr\icth{\ictA}+75pt+3cm\relax>\ictR \ifdim\ictNeed<\dimexpr\textheight-20pt\relax
+                \htmlflextrue\ictneedrow{\ictNeed}\fi\fi
+            \fi
+        \fi}{}}
 
 % \bookwrong{what the textbook says}{what is correct}: the textbook's statement is kept (exams are set from it) and marked.
 % Several mistakes of one place go into one box: \begin{bookmistakes} \mistake{..}{..} \mistake{..}{..} \end{bookmistakes}.
@@ -228,3 +255,21 @@
   {\setbox\z@\vbox{\box\LT@head\unvbox\z@}}
   {}{\PackageWarning{ict}{longtable output not patched (2)}}
 \makeatother
+
+% ---- How to read the chapter: a key at its start (Miad, 2026-12-25; as the Physics chapters open with a key) ----
+% \begin{ictkey}[label] \keyrow{sample}{what it means} ... \end{ictkey}: real samples of the boxes and marks, each
+% with one line. The caption names it. It replaces the note boxes about the chapter itself.
+\newenvironment{ictkey}[1][]{\begin{figure}[H]\centering\small
+  \def\ictkeylabel{#1}\renewcommand{\arraystretch}{1.25}%
+  \begin{tabular}{@{}>{\centering\arraybackslash}m{5.4cm}@{\hspace{1.2em}}>{\raggedright\arraybackslash}m{\dimexpr\linewidth-6.6cm\relax}@{}}}%
+ {\end{tabular}\caption{Boxes and marks used in this chapter.}\if\relax\detokenize\expandafter{\ictkeylabel}\relax\else\label{\ictkeylabel}\fi
+  \end{figure}}
+\newcommand{\keyrow}[2]{#1 & #2 \\[3pt]}
+\newcommand{\keymistake}{\tikz[baseline=(t.base)]{\node[fill=warningcolorbgleft,draw=warningcolorleadtext!45,line width=.4pt,
+  text=warningcolorleadtext,font=\footnotesize\bfseries,inner xsep=5pt,inner ysep=3pt,xshift=4pt](t){\strut Textbook mistake:};
+  \fill[warningcolorraillower] ([xshift=-4pt]t.south west) rectangle (t.north west);}}
+\newcommand{\keystrip}[2]{\raisebox{-4pt}{\codestrip{#1}{#2}{}}}          % a part header: width, name
+\newcommand{\keyweb}[2]{\raisebox{-4pt}{\webstrip{#1}{\detokenize{#2}}}}  % a browser header: width, file name
+\newcommand{\keyrows}[3]{\tikz[baseline=(a.base),font=\sffamily\footnotesize,inner xsep=4pt,inner ysep=2.5pt]{%
+  \node[fill=dbbgXnew](a){\dbmark{new}new row}; \node[fill=dbbgXupd,right=3pt of a](b){\dbchg{#2}};
+  \node[fill=dbbgXdel,right=3pt of b]{\dbmark{del}#3};}}

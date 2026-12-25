@@ -1,0 +1,81 @@
+% Additions to Miad's note style (built while writing the TNS book, Dec 2026). The rest of style/ is the
+% base template: preamble.tex, miad-boxes.tex and the watermark files. Change those only on purpose.
+% Short names used in the chapters, mapped to the template.
+\let\wmctable\miadtable
+\let\endwmctable\endmiadtable
+\newcommand{\WMCplain}{\miadplain}
+\newcommand{\WMCshade}{\miadshade}
+\newcommand{\WMCPYQ}[1]{\miadpyq{#1}}
+\newcommand{\WMCSuggestion}{\miadsuggestion}
+
+% Link to another chapter. It becomes plain text when that chapter is not in the build.
+\DeclareRobustCommand{\partlink}[2]{\ifcsname r@#1\endcsname\miadlink{#1}{#2}\else#2\fi}
+% Clickable names with numbers, e.g. \figref{fig:hybrid} prints "Figure 1.14".
+\DeclareRobustCommand{\figref}[1]{Figure~\miadref{#1}}
+\DeclareRobustCommand{\tabref}[1]{Table~\miadref{#1}}
+\DeclareRobustCommand{\secref}[1]{Section~\miadref{#1}}
+\DeclareRobustCommand{\exref}[1]{Example~\miadref{#1}}
+
+% Figures. The optional argument is the label.
+\newcommand{\tnslabel}[1]{\if\relax\detokenize{#1}\relax\else\label{#1}\fi}
+% Figure beside text: [label]{figure width}{path}{caption}{text}
+\newcommand{\FigRight}[5][]{\par\medskip\noindent
+  \begin{minipage}[c]{\dimexpr.97\linewidth-#2\linewidth}#5\end{minipage}\hfill
+  \begin{minipage}[c]{#2\linewidth}\centering\includegraphics[width=\linewidth]{\subfix{#3}}%
+  \captionsetup{width=.95\linewidth}\captionof{figure}{#4}\tnslabel{#1}\end{minipage}\par\medskip}
+% Centred figure: [label]{width}{path}{caption}
+\newcommand{\FigMid}[4][]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{\subfix{#3}}\caption{#4}\tnslabel{#1}\end{figure}}
+% Less empty space around figures that stay in place.
+\AtBeginDocument{\setlength{\intextsep}{5pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{4pt}\setlength{\belowcaptionskip}{0pt}}
+
+% Hover text of a numbered box starts with its number, e.g. "Q&A 1.3: Why is a coil L ...".
+% Only boxes that print a number on the page are listed here.
+\makeatletter
+\def\tns@boxname@miadquestionanswer{Q\&A}
+\def\tns@boxname@miadexample{Example}
+\def\tns@boxname@miadformula{Formula}
+\edef\tns@bom{\string\376\string\377}% start mark of a PDF string, kept only once
+\begingroup\edef\x{\endgroup\def\noexpand\tns@dropbom##1\tns@bom##2\noexpand\@nil{##1##2}}\x
+\let\tns@getpreview\miad@getpreview
+\def\miad@getpreview#1{%
+    \tns@getpreview{#1}%
+    \edef\miad@anchor{\getrefbykeydefault{#1}{anchor}{}}%
+    \edef\miad@type{\expandafter\miad@anchortype\miad@anchor.\@nil}%
+    \ifcsname tns@boxname@\miad@type\endcsname
+        \pdfstringdef\tns@number{\csname tns@boxname@\miad@type\endcsname\space\getrefnumber{#1}:\space}%
+        \edef\miad@hoverlabel{\tns@number\expandafter\tns@dropbom\miad@hoverlabel\@nil}%
+    \fi
+}
+\makeatother
+
+% New words. Every meaning is in style/words.tex, loaded once at the start of the document.
+% [style]{key}{printed word} marks the place where a word is explained.
+% Link by meaning, not by spelling, at its first use on a page, and in every table.
+\newcommand{\termdef}[3][\term]{\phantomsection\label{#2}#1{#3}}
+\newcommand{\wordat}[1]{\phantomsection\label{#1}}
+\makeatletter
+\newcommand{\newword}[2]{\begingroup\pdfstringdef\tns@w{#2}\edef\x{\endgroup\noexpand\miadpreviewentry{#1}{\pdfescapehex{\tns@w}}}\x}
+\makeatother
+\AtBeginDocument{\input{\miadmainroot style/words}}
+
+% Symbols. Every formula or derivation box opens with \symrow{...}: the letters of that box with a few words each.
+% \symdef{key}{letter}{meaning} marks where a letter is first explained, \sy{key}{letter}{meaning} links back to it.
+% In a formula, \symb{key}{letter} links the letter: hover shows its meaning from words.tex, click goes to \symdef.
+\makeatletter
+\newcommand{\tns@symsep}{}
+\newcommand{\symrow}[1]{\par\noindent{\small\def\tns@symsep{}\textbf{Symbols:}\enspace#1}\par
+    \vspace{2pt}{\color{gray!50}\hrule height .4pt}\vspace{4pt}}
+\newcommand{\tns@symitem}[2]{\tns@symsep\def\tns@symsep{\unskip\hspace{.45em}{\color{gray}\textperiodcentered}\hspace{.45em}}%
+    \mbox{#1}\,=\,#2}
+\newcommand{\symdef}[3]{\tns@symitem{\phantomsection\label{#1}$#2$}{#3}}
+\newcommand{\sy}[3]{\tns@symitem{\miadlink{#1}{$#2$}}{#3}}
+\newcommand{\symb}[2]{\miadlink{#1}{#2}}
+\newcommand{\syp}[2]{\tns@symitem{$#1$}{#2}}% a plain item with no link (subscripts and the like)
+\makeatother
+
+% The Q&A box has its own header design.
+\input{\miadmainroot style/qa-box}
+
+% A number with its base: \hx{80} = (80)_16 and \dc{128} = (128)_10
+\newcommand{\hx}[1]{\ensuremath{(\text{\texttt{#1}})_{16}}}
+\newcommand{\dc}[1]{\ensuremath{(#1)_{10}}}

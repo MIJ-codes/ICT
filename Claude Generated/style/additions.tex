@@ -79,3 +79,129 @@
 % A number with its base: \hx{80} = (80)_16 and \dc{128} = (128)_10
 \newcommand{\hx}[1]{\ensuremath{(\text{\texttt{#1}})_{16}}}
 \newcommand{\dc}[1]{\ensuremath{(#1)_{10}}}
+
+% ==== From the Physics book's style/additions.tex (2026-12-25): example macros and box colours ====
+% ---- Worked examples, Q&A, board CQs (from Ch6, shared 2026-12-23; rules in Claude Notes/CLAUDE.md) ----
+\providecommand{\Sgn}[1]{\textcolor{red!65!black}{\boldmath$#1$}}
+\providecommand{\Src}[1]{{\small\textit{(#1)}}}
+% Worked examples: \ExFrom{source} (right-aligned), \ExQ{question}, then the Solution list of steps.
+\newcommand{\ExFrom}[1]{\par\noindent\hfill{\small\itshape #1}\par\vspace{1pt}}
+\newcommand{\ExQ}[1]{\par\noindent\textbf{Question:}\ #1\par}
+\newenvironment{Solution}{\par\medskip\noindent\textbf{Solution:}\par\nopagebreak
+  \begin{enumerate}[label=\textbf{Step \arabic*:}, labelindent=1.4em, leftmargin=*, align=left,
+    itemsep=7pt, topsep=4pt, parsep=2pt]}{\end{enumerate}\par\smallskip}
+\newcommand{\Answer}[1]{\par\smallskip{\leftskip=1.4em\noindent\textbf{Answer:}\ #1\par}}
+% A one-line solution, no step number
+\newenvironment{SolutionText}{\par\medskip\noindent\textbf{Solution:}\par\nopagebreak\vspace{3pt}\leftskip=1.4em\noindent\ignorespaces}{\par\smallskip}
+% Question beside its sketch, both aligned at the top: {sketch width}{path}{question}
+\newcommand{\ExSketch}[3]{\par\noindent
+  \begin{minipage}[t]{\dimexpr.97\linewidth-#1\linewidth}\vspace{0pt}#3\end{minipage}\hfill
+  \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{#2}\end{minipage}\par\smallskip}
+% Short questions: \QA{question}{source or empty}{answer}
+\newcommand{\QA}[3]{\par\noindent\textbf{#1}\if\relax\detokenize{#2}\relax\else\hfill{\small\itshape(#2)}\fi
+  \par\nopagebreak\vspace{3pt}{\leftskip=1.4em\noindent #3\par}\vspace{9pt}}
+% A part of a full board CQ: \CQ{ka}{question}{marks}
+\newcommand{\CQ}[3]{\par{\leftskip=2.6em\noindent\llap{\makebox[2.6em][l]{\textbf{#1.}}}#2\hfill{\small[#3]}\par}\vspace{2pt}}
+\newcommand{\CQA}[2]{\par\medskip\noindent\textbf{#1.}\par\nopagebreak\vspace{2pt}{\leftskip=1.4em\noindent #2\par}}
+
+% ---- Box colours chosen by Miad 2026-12-23: example = brick red, derivation = slate grey (same style; they looked like formulabox) ----
+% Hue rotation of the template families, lightness kept. Samples: _samples/box_colours.pdf (options A and C).
+\definecolor{derivcolorbody}{HTML}{000000}
+\definecolor{derivcolorbgleft}{HTML}{F3F5F7}
+\definecolor{derivcolorbgmid}{HTML}{FEF9FC}
+\definecolor{derivcolorbgright}{HTML}{FFFFFF}
+\definecolor{derivcolorbodytop}{HTML}{F3F5F7}
+\definecolor{derivcolorbodymid}{HTML}{FEF9FC}
+\definecolor{derivcolorbodybottom}{HTML}{F6F7F9}
+\definecolor{derivcolorbodytoprim}{HTML}{EBEDF0}
+\definecolor{derivcolorpaperbody}{HTML}{F3F5F7}
+\definecolor{derivcolorrightborder}{HTML}{C3CBD4}
+\definecolor{derivcolorbottomborder}{HTML}{C3CBD4}
+\definecolor{derivcolorheadground}{HTML}{C6CDD6}
+\definecolor{derivcolorpaperheadground}{HTML}{C6CDD6}
+\definecolor{derivcolorheadrightborder}{HTML}{C3CBD4}
+\definecolor{derivcolortoplineleft}{HTML}{343D48}
+\definecolor{derivcolortoplinemid}{HTML}{718398}
+\definecolor{derivcolortoplineright}{HTML}{C3CBD4}
+\definecolor{derivcolortitletext}{HTML}{343D48}
+\definecolor{derivcolorrail}{HTML}{343D48}
+\definecolor{derivcolorbottomright}{HTML}{BBC3CD}
+\definecolor{derivcolorbottomleft}{HTML}{5A697B}
+\definecolor{derivcolorrailend}{HTML}{718398}
+\definecolor{derivcolorendatop}{HTML}{D0D6DD}
+\definecolor{derivcolorendabottom}{HTML}{C6CDD6}
+\definecolor{derivcolorendaface}{HTML}{D1D7DD}
+\definecolor{derivcolorendaedge}{HTML}{C3CBD4}
+\definecolor{derivcolorendaline}{HTML}{718398}
+\definecolor{derivcolorendbtop}{HTML}{D2D8DE}
+\definecolor{derivcolorendbbottom}{HTML}{C6CDD6}
+\definecolor{derivcolorendbface}{HTML}{CFD6DD}
+\definecolor{derivcolorendbedge}{HTML}{C3CBD4}
+\definecolor{derivcolorendbseam}{HTML}{718398}
+\definecolor{derivcolorendbline}{HTML}{9FABB9}
+\definecolor{derivcolorendbglint}{HTML}{FFFFFF}
+\definecolor{derivcolorcollarglint}{HTML}{FFFFFF}
+\definecolor{derivcolorcollarhighlight}{HTML}{718398}
+\definecolor{derivcolorcollarshadow}{HTML}{C3CBD4}
+\definecolor{derivcolorlapellight}{HTML}{A1ADBB}
+\definecolor{derivcolorlapelmid}{HTML}{718398}
+\definecolor{derivcolorlapeldark}{HTML}{5A697B}
+\definecolor{derivcolorbaremountleft}{HTML}{343D48}
+\definecolor{derivcolorbaremountright}{HTML}{5A697B}
+\definecolor{derivcolorlapelshade}{HTML}{343D48}
+\definecolor{derivcolorcollardark}{HTML}{343D48}
+\definecolor{derivcolorornament}{HTML}{D6DBE1}
+\definecolor{derivcolorornamentoutline}{HTML}{FFFFFF}
+\definecolor{derivcolormountdark}{HTML}{343D48}
+\definecolor{derivcolormountlight}{HTML}{5A697B}
+\definecolor{examplecolorbody}{HTML}{000000}
+\definecolor{examplecolorbgleft}{HTML}{FDEFEE}
+\definecolor{examplecolorbgmid}{HTML}{FEF5FF}
+\definecolor{examplecolorbgright}{HTML}{FFFFFF}
+\definecolor{examplecolorbodytop}{HTML}{FDEFEE}
+\definecolor{examplecolorbodymid}{HTML}{FEF7FF}
+\definecolor{examplecolorbodybottom}{HTML}{FDF3F2}
+\definecolor{examplecolorbodytoprim}{HTML}{FDEFEE}
+\definecolor{examplecolorpaperbody}{HTML}{FEF5FF}
+\definecolor{examplecolorrightborder}{HTML}{F8C7C4}
+\definecolor{examplecolorbottomborder}{HTML}{F8C7C4}
+\definecolor{examplecolorheadground}{HTML}{FDEFEE}
+\definecolor{examplecolorpaperheadground}{HTML}{FEF5FF}
+\definecolor{examplecolorheadrightborder}{HTML}{F8C7C4}
+\definecolor{examplecolortoplineleft}{HTML}{AE1F15}
+\definecolor{examplecolortoplinemid}{HTML}{C34941}
+\definecolor{examplecolortoplineright}{HTML}{EE776E}
+\definecolor{examplecolortitletext}{HTML}{73140D}
+\definecolor{examplecolorlabeltext}{HTML}{73140D}
+\definecolor{examplecolornumbertext}{HTML}{FFFFFF}
+\definecolor{examplecolorintrotext}{HTML}{73140D}
+\definecolor{examplecolorheadtop}{HTML}{FBECEA}
+\definecolor{examplecolorheadbottom}{HTML}{F3D9D7}
+\definecolor{examplecolorheaderledge}{HTML}{F8C5C1}
+\definecolor{examplecolorheaderedge}{HTML}{F8C7C4}
+\definecolor{examplecolorheaderline}{HTML}{F8C5C1}
+\definecolor{examplecolortabletleft}{HTML}{73140D}
+\definecolor{examplecolortabletright}{HTML}{831C15}
+\definecolor{examplecolorlabelleft}{HTML}{F6E1E0}
+\definecolor{examplecolorlabelright}{HTML}{EBB4B0}
+\definecolor{examplecolorseamleft}{HTML}{C46A64}
+\definecolor{examplecolorseamright}{HTML}{8C2922}
+\definecolor{examplecolorseammid}{HTML}{F8C7C4}
+\definecolor{examplecolorseamglint}{HTML}{FFFFFF}
+\definecolor{examplecolorclasptop}{HTML}{EA5449}
+\definecolor{examplecolorclaspbottom}{HTML}{961B12}
+\definecolor{examplecolorclaspmid}{HTML}{F4A59F}
+\definecolor{examplecolorclaspglint}{HTML}{FFFFFF}
+\definecolor{examplecolortabletunderline}{HTML}{EA5C52}
+\definecolor{examplecolorextensionleft}{HTML}{F4A59F}
+\definecolor{examplecolorextensionright}{HTML}{FBDBD9}
+\definecolor{examplecolortablettrim}{HTML}{961B12}
+\definecolor{examplecolorrail}{HTML}{73140D}
+\definecolor{examplecolorbottomleft}{HTML}{BD2116}
+\definecolor{examplecolorbottommid}{HTML}{F9D2CF}
+\definecolor{examplecolorbottomright}{HTML}{F8C7C4}
+\definecolor{examplecolorbreakleft}{HTML}{BD2116}
+\definecolor{examplecolorbreakright}{HTML}{F8C7C4}
+\definecolor{examplecolorbreakmid}{HTML}{F6B5B0}
+\definecolor{examplecolorornament}{HTML}{F8C7C4}
+\definecolor{examplecolorornamentoutline}{HTML}{FFFFFF}

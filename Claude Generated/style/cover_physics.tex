@@ -1,0 +1,250 @@
+% The cover (Miad's cover design). The art is SVG, drawn by _tools/cover_figs.py into
+% Figures/cover/cover_*.pdf; every text comes from style/note-settings.tex.
+% A course picture in the middle is optional: put it at Figures/cover/cover_hero.pdf.
+% Needs tikz, graphicx, hyperref and xcolor.
+% Every block sits at a fixed place on the page (\tnsat{y from the top}{...}), so the
+% page margins of the book do not move it.
+\usetikzlibrary{calc}
+\definecolor{tnsnavy}{HTML}{102A43}
+\definecolor{tnsteal}{HTML}{007C89}
+\definecolor{tnsorange}{HTML}{F76707}
+\definecolor{tnsmuted}{HTML}{607080}
+\definecolor{tnsgreen}{HTML}{2F9E44}
+\definecolor{tnsamber}{HTML}{D98E04}
+\definecolor{tnscyan}{HTML}{0A93B5}
+\definecolor{tnspurple}{HTML}{7048E8}
+\providecommand{\partlink}[2]{#2}% plain text when the cover is built alone
+% A chapter name on the cover: a teal link to the chapter's label.
+\newcommand{\coverchap}[2]{{\hypersetup{linkcolor=tnsteal}\color{tnsteal}\partlink{#1}{#2}}}
+\newcommand{\coverdot}{\(\bullet\)}
+% One row of the course information: label right-aligned, value left-aligned.
+\newcommand{\tnsrow}[2]{\makebox[0pt][r]{\color{tnsorange}\bfseries #1}\hspace{2.2mm}\makebox[62mm][l]{\color{tnsnavy}#2}\hspace{-26mm}\par\vspace{1.8mm}}
+% The cover gets no name footer; every later page keeps it (the book's footer box is emptied for one page).
+\newsavebox{\tnskeptfooter}
+\newcommand{\tnshidefooter}{\ifdefined\miadfooterimage
+  \global\setbox\tnskeptfooter=\copy\miadfooterimage \global\sbox\miadfooterimage{}%
+  \AddToHookNext{shipout/after}{\global\setbox\miadfooterimage=\copy\tnskeptfooter}\fi}
+
+\newcommand{\tnsat}[2]{\node[anchor=center,inner sep=0pt,align=center]
+  at ($(current page.north)+(0,-#1)$) {#2};}
+
+\newcommand{\tnscoverclassic}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\tnshidefooter
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{cover/cover_bg}};
+
+  % Block 1: Qur'an 20:46 (Ta Ha)
+  \tnsat{15mm}{\href{https://quran.com/taha/46/tafsirs/en-tafisr-ibn-kathir}{\includegraphics[width=77mm]{cover/cover_verse_taha}}}
+  \tnsat{24mm}{\small\color{tnsnavy}\itshape “Have no fear! I am with you, hearing and seeing.”}
+  \tnsat{28.5mm}{\tiny\color{tnsmuted}[Ta Ha -- 20:46]}
+  \tnsat{37mm}{\includegraphics[width=118mm]{cover/cover_divider}}
+
+  % Block 2: title
+  \tnsat{50.5mm}{\fontfamily{lmr}\fontsize{30}{36}\selectfont\bfseries\color{tnsnavy}\notetitleone}
+  \tnsat{63mm}{\fontfamily{lmr}\fontsize{30}{36}\selectfont\bfseries\color{tnsteal}\notetitletwo}
+  \tnsat{75.5mm}{\fontfamily{lmr}\fontsize{31}{37}\selectfont\bfseries\color{tnsorange}\notetitlethree}
+  \tnsat{88mm}{\includegraphics[width=140mm]{cover/cover_divider}}
+
+  % Block 3: the course picture (optional)
+  \IfFileExists{\miadmainroot Figures/cover/cover_hero.pdf}{\tnsat{134mm}{\includegraphics[width=122mm,height=80mm,keepaspectratio]{cover/cover_hero}}}{}
+
+  % Block 4: the chapters
+  \tnsat{180mm}{\large\bfseries\color{tnsnavy}Comprehensive Study Notes}
+  \tnsat{187mm}{\footnotesize\color{tnsmuted}\notecoverchaptersone}
+  \tnsat{192.5mm}{\footnotesize\color{tnsmuted}\notecoverchapterstwo}
+  \tnsat{201mm}{\includegraphics[width=118mm]{cover/cover_divider}}
+
+  % Block 5: course information
+  \fill[tnsnavy,opacity=.14,rounded corners=3pt] ($(current page.north)+(-76.5mm,-209.5mm)$) rectangle ($(current page.north)+(79.5mm,-257.5mm)$);
+  \draw[tnsteal,line width=1.6pt,fill=white,rounded corners=3pt] ($(current page.north)+(-78mm,-208mm)$) rectangle ($(current page.north)+(78mm,-256mm)$);
+  \tnsat{214.5mm}{\large\bfseries\color{tnsnavy}Course Information}
+  \node[anchor=north,inner sep=0pt] at ($(current page.north)+(0,-220.5mm)$) {%
+    \begin{minipage}{150mm}\centering\setlength{\parskip}{0pt}\linespread{1}\fontsize{10.95}{13.6}\selectfont
+      \tnsrow{Course Code:}{\notecourse}
+      \tnsrow{Course Title:}{\notesubject}
+      \tnsrow{Course Teacher:}{\noteteacher}
+      \tnsrow{Semester:}{\notesemester}
+      \tnsrow{Institution:}{\href{\noteinstitutionlink}{\color{tnsnavy}\noteuniversity}}
+    \end{minipage}};
+
+  % Block 6: footer
+  \tnsat{264mm}{\normalsize\color{tnsteal}\bfseries Prepared by: \mdseries\color{tnsnavy}\noteauthor}
+  \tnsat{270mm}{\normalsize\color{tnsteal}\bfseries Prepared with: \mdseries\color{tnsnavy}\notepreparedwith}
+  \tnsat{276mm}{\small\color{tnsmuted}Date: \today}
+
+  % Block 7: bottom ornament (a speech wave that becomes digital pulses)
+  \tnsat{285.5mm}{\includegraphics[width=116mm]{cover/cover_bottom}}
+\end{tikzpicture}
+\end{titlepage}%
+}
+
+
+% ---- The glass cover (2026-12-23, Miad: "a cover page that would look immaculate").
+% Silk ribbons in plum, purple and gold, two glass cards: art by _tools/cover_glass.py (Figures/cover/glass_bg).
+% The card positions in mm are the same as in that script: title card 43--121 mm, course card 205--259 mm.
+% The old teal design is kept as \tnscoverclassic; this glass one as \tnscoverglass.
+\definecolor{glplum}{HTML}{3E1F4F}
+\definecolor{glpurple}{HTML}{6E3FA3}
+\definecolor{glgold}{HTML}{9A7426}
+\definecolor{glmuted}{HTML}{7A6A86}
+\newcommand{\glcinzel}{\fontencoding{T1}\fontfamily{Cinzel-LF}\selectfont}
+\newcommand{\glcorm}{\fontencoding{T1}\fontfamily{CormorantGaramond-LF}\selectfont}
+\newcommand{\glrow}[2]{\makebox[0pt][r]{\color{glgold}\glcorm\fontseries{bold}\selectfont #1}\hspace{3mm}\makebox[20mm][l]{\color{glplum}#2}\par\vspace{1mm}}
+\newcommand{\tnscoverglass}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\tnshidefooter
+\renewcommand{\coverchap}[2]{{\hypersetup{linkcolor=glpurple}\color{glpurple}\partlink{##1}{##2}}}%
+\renewcommand{\coverdot}{{\color{glgold}\(\diamond\)}}%
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{cover/glass_bg}};
+
+  % the verse
+  \tnsat{13.5mm}{\href{https://quran.com/taha/46/tafsirs/en-tafisr-ibn-kathir}{\includegraphics[width=71mm]{cover/cover_verse_taha_plum}}}
+  \tnsat{22mm}{\glcorm\itshape\fontsize{12}{14}\selectfont\color{glplum}“Have no fear! I am with you, hearing and seeing.”}
+  \tnsat{27mm}{\glcorm\fontsize{9}{11}\selectfont\color{glmuted}Ta Ha \(\cdot\) 20:46}
+  \tnsat{33.5mm}{\includegraphics[width=90mm]{cover/glass_divider}}
+
+  % the title card
+  \tnsat{63mm}{\glcinzel\fontseries{bold}\fontsize{38}{44}\selectfont\color{glplum}\notetitleone}
+  \tnsat{78.5mm}{\glcinzel\fontsize{22}{26}\selectfont\color{glpurple}\notetitletwo\ \notetitlethree}
+  \tnsat{88mm}{\includegraphics[width=60mm]{cover/glass_divider}}
+  \tnsat{97mm}{\glcorm\itshape\fontseries{semibold}\fontsize{17}{20}\selectfont\color{glgold}Comprehensive Study Notes}
+  \tnsat{107mm}{\glcorm\fontseries{semibold}\fontsize{12.5}{15}\selectfont\notecoverchaptersone}
+  \tnsat{113mm}{\glcorm\fontseries{semibold}\fontsize{12.5}{15}\selectfont\notecoverchapterstwo}
+
+  % the course card
+  \tnsat{214mm}{\glcinzel\fontsize{13}{15}\selectfont\color{glplum}Course Information}
+  \tnsat{219.5mm}{\includegraphics[width=40mm]{cover/glass_divider}}
+  \node[anchor=north,inner sep=0pt] at ($(current page.north)+(0,-223.5mm)$) {%
+    \begin{minipage}{150mm}\centering\setlength{\parskip}{0pt}\linespread{1}\glcorm\fontsize{12.5}{14.5}\selectfont
+      \glrow{Course Code}{\notecourse}
+      \glrow{Course Title}{\notesubject}
+      \glrow{Course Teacher}{\noteteacher}
+      \glrow{Semester}{\notesemester}
+      \glrow{Institution}{\href{\noteinstitutionlink}{\color{glplum}\noteuniversity}}
+    \end{minipage}};
+
+  % prepared by
+  \tnsat{267mm}{\glcorm\fontsize{12.5}{15}\selectfont{\color{glgold}\fontseries{bold}\selectfont Prepared by}\quad\color{glplum}\noteauthor}
+  \tnsat{273mm}{\glcorm\fontsize{12.5}{15}\selectfont{\color{glgold}\fontseries{bold}\selectfont Prepared with}\quad\color{glplum}\notepreparedwith}
+  \tnsat{279mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{glmuted}\today}
+  \tnsat{287.5mm}{\includegraphics[width=90mm]{cover/glass_divider}}
+\end{tikzpicture}
+\end{titlepage}%
+}
+
+
+% ---- The night-and-gold cover (2026-12-23, Miad: "create something new ... majestic").
+% From the features of Miad's reference art: a dark violet ground lit from one side, a flowing mane of strands
+% with a lit rim, a gold crescent pendant and hairpins, warm bokeh. Art: _tools/cover_majestic.py (Figures/cover/night_bg).
+% Layout: the verse hangs under the moon (top right); the title sits low on the left; a three-column footer.
+% No chapter names on this cover (Miad). The moon is at x = 159.7 mm in the art: the verse is centred on it.
+\definecolor{ngivory}{HTML}{F6EEDF}
+\definecolor{nggold}{HTML}{E2C27A}
+\definecolor{nglav}{HTML}{CDB8F5}
+\definecolor{ngmuted}{HTML}{A797C2}
+\newcommand{\gldeco}{\fontencoding{T1}\fontfamily{CinzelDecorative-LF}\selectfont}
+\ExplSyntaxOn
+\NewDocumentCommand{\glspread}{O{.24em}m}{
+  \tl_set:Ne \l_tmpa_tl {#2}
+  \seq_set_split:NnV \l_tmpa_seq {~} \l_tmpa_tl
+  \seq_map_indexed_inline:Nn \l_tmpa_seq
+    { \int_compare:nT {##1>1} {\hspace{.75em}} \tl_map_inline:nn {##2} {####1\kern #1} \unkern }
+}
+\ExplSyntaxOff
+% a text whose left end (or centre) sits x mm from the page's left edge, its baseline y mm from the top
+\newcommand{\ngL}[3]{\node[anchor=base west,inner sep=0pt] at ($(current page.north west)+(#1,-#2)$) {#3};}
+\newcommand{\ngC}[3]{\node[anchor=base,inner sep=0pt,align=center] at ($(current page.north west)+(#1,-#2)$) {#3};}
+\colorlet{ngfootlab}{nggold}\colorlet{ngfootline}{ngmuted}
+\newcommand{\ngcol}[3]{\ngL{#1}{268mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngfootlab}\glspread[.2em]{#2}}%
+  \ngL{#1}{274mm}{\glcorm\fontseries{semibold}\fontsize{12}{14}\selectfont\color{ngivory}#3}}
+\newcommand{\tnscover}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\tnshidefooter
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{cover/night_bg}};
+
+  % the verse, hanging from the crescent
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(159.7mm,-99mm)$)
+    {\href{https://quran.com/taha/46/tafsirs/en-tafisr-ibn-kathir}{\includegraphics[width=50mm]{cover/cover_verse_taha_gold}}};
+  \ngC{159.7mm}{105.8mm}{\parbox[t]{80mm}{\centering\glcorm\itshape\fontsize{11}{13.5}\selectfont\color{ngivory}“Have no fear! I am with you, hearing and seeing.”}}
+  \ngC{159.7mm}{115mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{TA HA 20:46}}
+
+  % the title, low on the left
+  \ngL{18mm}{211mm}{\glcorm\fontseries{bold}\fontsize{11}{13}\selectfont\color{nggold}\glspread[.32em]{\notekicker}}
+  \ngL{16.5mm}{232mm}{\gldeco\fontseries{bold}\fontsize{50}{56}\selectfont\color{ngivory}\notetitleone}
+  \ngL{18.5mm}{245mm}{\glcinzel\fontsize{19}{22}\selectfont\color{nglav}\glspread[.18em]{\notetitletwo\space\notetitlethree}}
+  \shade[left color=nggold,right color=nggold!0] ($(current page.north west)+(18mm,-251.3mm)$) rectangle ($(current page.north west)+(130mm,-251.7mm)$);
+  \fill[nggold] ($(current page.north west)+(18mm,-251.5mm)$) +(-1.6mm,0) -- +(0,1mm) -- +(1.6mm,0) -- +(0,-1mm) -- cycle;
+
+  % the footer: three columns, then the date
+  \ngfooter
+\end{tikzpicture}
+\end{titlepage}%
+}
+
+
+% ---- Three more options (2026-12-23), art by _tools/cover_options.py. Miad picks one for \tnscover in Book.tex.
+% Each reuses \ngL, \ngC, \ngcol and the fonts above; no chapter names.
+\definecolor{rbplum}{HTML}{3B1A4A}
+\definecolor{dwink}{HTML}{2D1B3D}
+\definecolor{dwwine}{HTML}{7A2E4F}
+\definecolor{amink}{HTML}{4A1A22}
+\definecolor{amrust}{HTML}{9C3B2E}
+\newcommand{\ngverse}[2]{\href{https://quran.com/taha/46/tafsirs/en-tafisr-ibn-kathir}{\includegraphics[width=#1]{cover/#2}}}
+\newcommand{\ngfooter}{%
+  \ngcol{18mm}{PREPARED BY}{\noteauthor}
+  \ngL{18mm}{279.2mm}{\glcorm\fontsize{10.5}{12}\selectfont\href{\noteinstitutionlink}{\color{ngivory!82!ngfootline}\noteaffil}}
+  \ngcol{152mm}{PREPARED WITH}{\notepreparedwith}
+  \ngL{18mm}{285.5mm}{\glcorm\itshape\fontsize{9.5}{11}\selectfont\color{ngfootline}\today}}
+
+% B: the royal robe. The verse sits in the open collar; the title on the robe under the gold sash.
+\newcommand{\tnscoverrobe}{%
+\begin{titlepage}\thispagestyle{empty}\tnshidefooter
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/robe_bg}};
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-12mm)$) {\ngverse{42mm}{cover_verse_taha_plum}};
+  \ngC{105mm}{20mm}{\parbox[t]{66mm}{\centering\glcorm\itshape\fontsize{9.5}{12}\selectfont\color{rbplum}“Have no fear! I am with you, hearing and seeing.”}}
+  \ngC{105mm}{29mm}{\glcorm\fontsize{8}{10}\selectfont\color{glmuted}\glspread[.16em]{TA HA 20:46}}
+  \ngC{105mm}{197mm}{\glcorm\fontseries{bold}\fontsize{11}{13}\selectfont\color{nggold}\glspread[.32em]{\notekicker}}
+  \ngC{105mm}{218mm}{\gldeco\fontseries{bold}\fontsize{46}{52}\selectfont\color{ngivory}\notetitleone}
+  \ngC{105mm}{231mm}{\glcinzel\fontsize{19}{22}\selectfont\color{nggold}\glspread[.18em]{\notetitletwo\space\notetitlethree}}
+  \ngfooter
+\end{tikzpicture}\end{titlepage}}
+
+% C: dawn split (Miad's suggested layout): the title on the cream, the prism and the crescent in the dusk.
+\newcommand{\tnscoverdawn}{%
+\begin{titlepage}\thispagestyle{empty}\tnshidefooter
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/dawn_bg}};
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ngverse{60mm}{cover_verse_taha_wine}};
+  \ngC{105mm}{24mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{dwink}“Have no fear! I am with you, hearing and seeing.”}
+  \ngC{105mm}{29.5mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{dwwine}\glspread[.16em]{TA HA 20:46}}
+  \ngL{18mm}{55mm}{\glcorm\fontseries{bold}\fontsize{11}{13}\selectfont\color{dwwine}\glspread[.32em]{\notekicker}}
+  \ngL{16.5mm}{78mm}{\glcorm\fontseries{semibold}\fontsize{50}{56}\selectfont\color{dwink}\notetitleone}
+  \ngL{18mm}{97mm}{\glcorm\fontseries{semibold}\itshape\fontsize{44}{50}\selectfont\color{dwwine}\notetitletwo\ \notetitlethree}
+  \ngfooter
+\end{tikzpicture}\end{titlepage}}
+
+% D: amber dusk. The title at the top left, the auburn mane with its gold flower pin, the verse low on the right.
+\newcommand{\tnscoveramber}{%
+\begin{titlepage}\thispagestyle{empty}\tnshidefooter
+\colorlet{ngfootlab}{ngivory!80!nggold}\colorlet{ngfootline}{ngivory!75!amrust}%
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/amber_bg}};
+  \ngL{18mm}{27mm}{\glcorm\fontseries{bold}\fontsize{11}{13}\selectfont\color{amrust}\glspread[.32em]{\notekicker}}
+  \ngL{16.5mm}{47mm}{\gldeco\fontseries{bold}\fontsize{56}{62}\selectfont\color{amink}\notetitleone}
+  \ngL{18.5mm}{60mm}{\glcinzel\fontsize{19}{22}\selectfont\color{amrust}\glspread[.18em]{\notetitletwo\space\notetitlethree}}
+  \shade[left color=amrust,right color=amrust!0] ($(current page.north west)+(18mm,-66.3mm)$) rectangle ($(current page.north west)+(120mm,-66.7mm)$);
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(140mm,-185mm)$) {\ngverse{52mm}{cover_verse_taha_crimson}};
+  \ngC{140mm}{191.8mm}{\parbox[t]{86mm}{\centering\glcorm\itshape\fontsize{11}{13.5}\selectfont\color{amink}“Have no fear! I am with you, hearing and seeing.”}}
+  \ngC{140mm}{201mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{amrust}\glspread[.16em]{TA HA 20:46}}
+  \ngfooter
+\end{tikzpicture}\end{titlepage}}

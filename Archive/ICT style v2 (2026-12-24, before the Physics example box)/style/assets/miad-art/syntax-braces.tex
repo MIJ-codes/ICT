@@ -1,0 +1,14 @@
+% Syntax box pin: { } in a ring, white on transparent (like the other pins). Compile with pdflatex.
+\documentclass[tikz,border=0pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round]
+\useasboundingbox (0,0) rectangle (70,70);
+\fill[white,opacity=.07] (35,35) circle (30);
+\draw[white,opacity=.9,line width=3] (35,35) circle (30);
+\draw[white,opacity=.35,line width=1.2] (35,35) circle (25.5);
+\draw[white,line width=3.6] (29,18) .. controls (22,18) and (25,25) .. (24,30) .. controls (23,34) and (21,35) .. (18,35)
+                                     .. controls (21,35) and (23,36) .. (24,40) .. controls (25,45) and (22,52) .. (29,52);
+\draw[white,line width=3.6] (41,18) .. controls (48,18) and (45,25) .. (46,30) .. controls (47,34) and (49,35) .. (52,35)
+                                     .. controls (49,35) and (47,36) .. (46,40) .. controls (45,45) and (48,52) .. (41,52);
+\end{tikzpicture}
+\end{document}

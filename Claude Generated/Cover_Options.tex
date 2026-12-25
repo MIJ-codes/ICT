@@ -1,0 +1,21 @@
+% !TEX program = pdflatex
+% The ICT cover options, one per page, built on their own (no book needed). Build: pdflatex Cover_Options.tex (twice).
+% Art: python _tools/cover_ict.py. Texts: style/cover_ict.tex. Miad picks one; Book.tex then calls it.
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0pt]{geometry}
+\usepackage{xcolor,graphicx,tikz}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{Figures/}}
+\newcommand{\miadmainroot}{./}
+\input{style/note-settings}
+\renewcommand{\notetitleone}{ICT}
+\renewcommand{\notepreparedwith}{Claude Opus 5.5}
+\input{style/cover_physics}
+\input{style/cover_ict}
+\begin{document}
+\ictcovera   % A: gold circuit night
+\ictcoverb   % B: amethyst robe
+\ictcoverc   % C: dawn silicon
+\end{document}

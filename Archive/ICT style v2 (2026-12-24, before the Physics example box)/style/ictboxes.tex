@@ -1,0 +1,268 @@
+% ICT notes: boxes added to the template family (loaded at the end of style/ict.tex).
+% They reuse the template's own machinery (style/miad-boxes.tex): the same glass pane, rails, top edge,
+% bottom line and pins, with new colours (style/ictcolors.tex, made from the template's colours)
+% and their own header shapes and pins (style/assets/miad-art/program-code, syntax-braces).
+%
+%   \begin{programbox}[title]{}   a member of the Example / Q&A family: amber, "Program 5.3" tablet, </> pin,
+%       the title in the header; its parts (Algorithm, Flowchart, code, Output / browser) are in style/ictgrid.tex
+%   \begin{syntaxbox}{statement}{chart} code \end{syntaxbox}   a member of the Theorem / Summary family: slate, { } pin
+%   \begin{syntaxonly}{statement} code \end{syntaxonly}        the same box, syntax only
+%   \codehead, \codestrip                  the slim slate header strip of every part box
+%   \begin{bookmistakes} \mistake{says}{correct} ... \end{bookmistakes}   all textbook mistakes of one place, one alert box
+
+\input{style/ictcolors.tex}
+\usepackage{varwidth}
+
+% ---- the same breathing room around every box ----------------------------------------
+\tcbset{miadalertlayout/.append style={before skip=10pt plus 2pt, after skip=10pt plus 2pt}}
+
+% =====================================================================================
+% Program box: the practice family (Example, Q&A) with its own tablet.
+% =====================================================================================
+\newcounter{miadprogram}[chapter]
+\newcommand{\miadprogrambadgefont}{\normalfont\bfseries\large}
+\newcommand{\miadprogramintrofont}{\raggedright\large\bfseries\linespread{1.04}\selectfont}
+\newcommand{\miadprogramintroafter}{4pt}
+\newcommand{\miadprogramdisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\tcbset{miadprogramlayout/.style={left=12pt,right=10pt,top=7pt,bottom=9pt,
+    before skip=10pt plus 2pt,after skip=10pt plus 2pt}}
+% the title sits in the header, after the // strips; a long title wraps and the header grows with it
+\tcbset{MTrialP1/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
+  code={\MiadSetTitle{\linewidth-\MiadNumEnd-17pt-30pt-12pt}{programcolorintrotext}{\TrialTitle}{\miadprogramtitlefont}%
+   \let\MiadBodyIntro\relax},
+  lefttitle=\dimexpr\MiadNumEnd+47pt\relax, righttitle=12pt,
+  title={\phantom{\usebox{\MiadTitleBox}}}, miadmatchedheader}}
+\newcommand{\miadprogramtitlefont}{\normalfont\large\bfseries\linespread{1.04}\selectfont}
+\newdimen\MPs \newdimen\MPe
+% P1: a dark mount with the </> pin, the light word "Program", a slanted "/" seam into the dark
+% number tablet, and a slanted end followed by two thin strips, like the comment mark //.
+\MTrialart{P1}{%
+ \MPs=\dimexpr\MiadNumStart+17pt\relax \MPe=\dimexpr\MiadNumEnd+17pt\relax
+ \MiadPracticePane
+ \shade[left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright]
+  (0,0)--(\MPe,0)--([xshift=9pt]\MPe,1)--(0,1)--cycle;
+ \shade[left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright]
+  (26pt,0)--([xshift=-4pt]\MPs,0)--([xshift=4pt]\MPs,1)--(26pt,1)--cycle;
+ \shade[left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid]
+  ([xshift=-4pt]\MPs,0)--([xshift=4pt]\MPs,1)--([xshift=7.5pt]\MPs,1)--([xshift=-.5pt]\MPs,0)--cycle;
+ \draw[\MTrialfamily seamglint,opacity=.62,line width=.43pt] ([xshift=-3.6pt]\MPs,.02)--([xshift=4.4pt]\MPs,.98);
+ \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
+  ([xshift=4pt]\MPe,0)--([xshift=7.5pt]\MPe,0)--([xshift=16.5pt]\MPe,1)--([xshift=13pt]\MPe,1)--cycle;
+ \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
+  ([xshift=11pt]\MPe,0)--([xshift=13.5pt]\MPe,0)--([xshift=22.5pt]\MPe,1)--([xshift=20pt]\MPe,1)--cycle;
+ \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=4.4pt]\MPe,.03)--([xshift=13.4pt]\MPe,.97);
+ \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MPe,0);
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (30pt,.5){\miadprogrambadgefont\strut\TrialLabel\strut};
+ \node[anchor=center,inner sep=0pt,text=\MTrialfamily numbertext] at ($(\MPs,.5)!.5!(\MPe,.5)+(4.5pt,0)$){\miadprogrambadgefont\strut\TrialNum\strut};
+ \ifmiadornaments\MiadArtPin{program-code}{14.4pt}{(13.5pt,.5)}{\MTrialfamily ornament}\fi
+ \MiadDrawTitle{\dimexpr\MPe+30pt\relax}
+ \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
+% #1 title (shown in the header), #2 not used any more (the question is printed by \cprogbox / \htmlex)
+\newcommand{\progq}{}
+\newenvironment{programbox}[2][]{%
+ \renewcommand{\progq}{#2}\TrialStart{P1}{program}{programcolor}{Program}{#1}}{\end{tcolorbox}}
+
+% ---- measuring the room left on the page (used by style/ictgrid.tex) -------------------------------------
+% A block that cannot break (side by side parts are one line) and does not fit moves to the next page and
+% leaves the rest of this page empty. So before a program box starts, the room left on the page and the
+% heights of its blocks are measured, and the layout is chosen from them.
+% plain dimen registers, never \newlength: after "\len=<value>" TeX looks on for "plus", and an \ifdim on the
+% next line is then tested BEFORE the value is stored (it compared the previous box's value)
+\newdimen\ictR\newdimen\ictW\newdimen\ictNeed\newdimen\ictgap\setlength{\ictgap}{3.5cm}
+\newsavebox{\ictA}\newsavebox{\ictB}\newsavebox{\ictC}\newsavebox{\ictD}
+% The page builder runs after a penalty: without it the box just before is not yet on the page and the
+% room looks bigger than it is. No penalty right after a heading (it would allow a break after it).
+\makeatletter
+\newif\ifictafterhead   % \ictroom was met right after a heading (no break allowed there)
+\newcommand{\ictroom}{\par\if@nobreak\penalty\@M\global\ictafterheadtrue\else\penalty\z@\global\ictafterheadfalse\fi
+ \ifdim\pagegoal=\maxdimen\ictR=\textheight\else\ictR=\dimexpr\pagegoal-\pagetotal\relax\fi}
+% \ictneed{height}: the next block needs this much. Right after a heading, when the block does not fit (\ictR,
+% measured just before by \ictroom), the page ends before the heading, which goes along with the block: the page
+% builder meets a place it may break (penalty 9999) with the height added, finds the page too full and ends it at
+% the last good place before (as \sqlneed). Elsewhere it does nothing: a box that starts low on the page breaks
+% across it (no blank space). (Before 2026-12-23 it never acted: a heading could stay alone at the foot of a page.)
+\newcommand{\ictneed}[1]{\par\ifictafterhead\ifdim#1>\ictR
+  \penalty\@M\vskip#1\relax\penalty9999 \vskip-#1\relax\penalty\@M\fi\fi}
+\makeatother
+\newcommand{\icth}[1]{\dimexpr\ht#1+\dp#1\relax}
+% #1 width, #2 material: typeset to measure it
+\newcommand{\ictmeasure}[3]{\setbox#1\vbox{\hsize=#2\relax\linewidth=#2\relax\columnwidth=#2\relax #3}}
+% =====================================================================================
+% Code, output and browser: Miad's framed boxes, one slim header shape for all three.
+% The header is a glass strip with a small tablet at the left whose right end is a curve
+% like a closing bracket ")": the same shape as the syntax box's plaque.
+% =====================================================================================
+\newsavebox{\codelab}
+\newdimen\codelabw
+% #1 tablet left, #2 tablet right, #3 strip top, #4 strip bottom, #5 file name colour, #6 file name
+% The shades reach .3pt below the title area, over the top of the body: two fills that only touch show a hairline seam.
+\newcommand{\codehead}[6]{%
+ \shade[top color=#3,bottom color=#4] ([yshift=-.3pt]title.south west) rectangle (title.north east);
+ \coordinate (P) at ([xshift=\codelabw,yshift=-.3pt]title.south west);
+ \coordinate (Q) at ([xshift=\codelabw]title.north west);
+ \shade[left color=#1,right color=#2] ([yshift=-.3pt]title.south west)--(P)
+  ..controls ([xshift=7pt]P) and ([xshift=7pt]Q)..(Q)--(title.north west)--cycle;
+ \draw[white,opacity=.55,line width=.5pt] ([xshift=2.5pt]P)
+  ..controls ([xshift=9.5pt]P) and ([xshift=9.5pt]Q)..([xshift=2.5pt]Q);
+ \node[anchor=west,inner sep=0pt,text=white] at ([xshift=7pt]title.west){\usebox{\codelab}};
+ \node[anchor=west,inner sep=0pt,text=#5] at ([xshift=\dimexpr\codelabw+14pt\relax]title.west)
+  {\footnotesize\ttfamily #6};}
+\tcbset{icthead/.style={enhanced, sharp corners, boxrule=0.6pt, boxsep=0pt,
+  title={\footnotesize\strut}, toptitle=2.5pt, bottomtitle=2.5pt, titlerule=0pt, opacitybacktitle=0,
+  before skip=6pt, after skip=6pt, width=\linewidth}}
+% The code box is a framed listing (it can run on to the next page, also inside a program or example box;
+% a box nested in a breakable box cannot break) under a slim header strip of the same width.
+% \codestrip{width}{label}{file name shown}: the header strip alone
+\newcommand{\codestrip}[3]{%
+ \sbox{\codelab}{\color{white}\footnotesize\bfseries #2}\codelabw=\dimexpr\wd\codelab+12pt\relax
+ \begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (#1,15pt);
+  \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
+  \codehead{partcolortabletleft}{partcolortabletright}{partcolorheadtop}{partcolorheadbottom}{partcolortitletext}{#3}
+  % the rules lie outside the strip, as the rules of the listing frame under it do
+  \draw[partcolorframe, line width=.6pt] (-.3pt,-.3pt)--(-.3pt,15.3pt)--([xshift=.3pt]#1,15.3pt)--([xshift=.3pt]#1,-.3pt);
+ \end{tikzpicture}}
+% =====================================================================================
+% Syntax box: the Theorem / Summary family with its own slate plaque.
+% =====================================================================================
+\newsavebox{\synlab}
+\newdimen\synP
+\newcommand{\miadsyntaxtitlefont}{\normalfont\large\bfseries}
+% X1: a dark plaque with the { } pin and the word "Syntax", ending in a curve ")" with a light seam;
+% the statement's name follows on the glass strip.
+\newcommand{\MXart}{%
+ \MiadHeaderGround{syntaxcolor}
+ \shade[top color=syntaxcolorheadtop,bottom color=syntaxcolorheadbottom] (0,0) rectangle (1,1);
+ \ifMiadArtwork\MiadPlaceArt{header-glass}{\MShw}{\MShh}\fi
+ \shade[left color=syntaxcolortabletleft,right color=syntaxcolortabletright]
+  (0,0)--(\synP,0)..controls ([xshift=10pt]\synP,0) and ([xshift=10pt]\synP,1)..(\synP,1)--(0,1)--cycle;
+ \shade[left color=syntaxcolorseamleft,right color=syntaxcolorseamright,middle color=syntaxcolorseammid]
+  (\synP,0)..controls ([xshift=10pt]\synP,0) and ([xshift=10pt]\synP,1)..(\synP,1)
+  --([xshift=5pt]\synP,1)..controls ([xshift=15pt]\synP,1) and ([xshift=15pt]\synP,0)..([xshift=5pt]\synP,0)--cycle;
+ \draw[syntaxcolorseamglint,opacity=.65,line width=.45pt]
+  ([xshift=5.6pt]\synP,.03)..controls ([xshift=14.4pt]\synP,.05) and ([xshift=14.4pt]\synP,.95)..([xshift=5.6pt]\synP,.97);
+ \draw[syntaxcolorheaderline,line width=.5pt] ([xshift=8pt]\synP,0)--(1,0);
+ \node[anchor=west,inner sep=0pt,text=syntaxcolornumbertext] at (27pt,.5){\usebox{\synlab}};
+ \ifmiadornaments\MiadArtPin{syntax-braces}{14.4pt}{(13.5pt,.5)}{syntaxcolorornament}\fi
+ \MiadDrawTitle{\MSleft}}
+\newcommand{\MXheader}{%
+ \pgfextractx{\MShw}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \pgfextracty{\MShh}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \begin{scope}[shift={(title.south west)},x=\MShw,y=\MShh]\MXart\end{scope}%
+ \MiadTopEdge{syntaxcolor}}
+\newcommand{\MXrail}{\fill[syntaxcolorrail] (frame.north west) rectangle ([xshift=1.1pt]frame.south west);}
+\newcommand{\MXbottom}{\shade[left color=syntaxcolorbottomleft,right color=syntaxcolorbottomright]
+  (frame.south west) rectangle ([yshift=.62pt]frame.south east);}
+% [#1] the word on the plaque (Syntax; Build-up in Chapter 6), #2 the statement's name: set the plaque width, the title box and the title space
+\newcommand{\MXprepare}[2][Syntax]{%
+ \sbox{\synlab}{\color{syntaxcolornumbertext}\normalfont\bfseries\large\strut #1}%
+ \global\synP=\dimexpr27pt+\wd\synlab+6pt\relax
+ \global\MSleft=\dimexpr\synP+22pt\relax
+ \MiadSetTitle{\linewidth-\MSleft-13pt}{syntaxcolortitletext}{#2}{\miadsyntaxtitlefont}}
+\tcbset{syntaxbase/.style={enhanced, unbreakable, sharp corners, frame hidden, boxrule=0pt, boxsep=0pt,
+  titlerule=0pt, width=\linewidth, independentboxfill=syntaxcolor, MGsurface=syntaxcolor,
+  coltext=syntaxcolorbody, left=14pt, right=12pt, top=7pt, bottom=8pt,
+  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
+  lefttitle=\MSleft, righttitle=13pt, miadmatchedheader,
+  title={\phantom{\usebox{\MiadTitleBox}}},
+  overlay={\MXrail\MXheader\MXbottom},
+  listing options={style=vscodeC, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt, xleftmargin=\ictsynx}}}
+% Side by side, the code is centred in its half (and the chart in its half; both centred vertically):
+% \ictsyncentre reads the box's listing file, finds the widest line and sets the left margin to half the room left.
+\newdimen\ictsynx\newdimen\ictsynw\newread\ictsynread
+\makeatletter
+\newcommand{\ictsyncentre}{%
+ \begingroup\linespread{1.05}\ttfamily\small\endlinechar=-1 \global\ictsynw=0pt
+ \openin\ictsynread=\kvtcb@listingfile\relax
+ \loop\unless\ifeof\ictsynread
+  \readline\ictsynread to \ictsynline
+  \setbox0\hbox{\ictsynline}\ifdim\wd0>\ictsynw \global\ictsynw=\wd0\fi
+ \repeat
+ \closein\ictsynread\endgroup
+ \global\ictsynx=0pt
+ \ifdim\ictsynw<\linewidth \global\ictsynx=\dimexpr(\linewidth-\ictsynw)/2\relax\fi}
+\makeatother
+% #1 statement, #2 general chart (syn_NAME from _tools/c5.py)
+\newtcblisting{syntaxbox}[2]{code={\MXprepare{#1}}, syntaxbase, listing side comment, lefthand width=0.45\linewidth,
+ sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\centering\adjustbox{max width=\linewidth}{\input{Figures/ch5/gen/syn_#2.tex}}}}
+\newtcblisting{syntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, listing only, before upper={\global\ictsynx=0pt}}
+% HTML: the same box with HTML colours. HTML has no flowchart: short notes on the parts stand on the right.
+% \begin{htmlsyntax}[code width, default .5]{statement}{notes} code \end{htmlsyntax}     code | notes
+% \begin{htmlsyntaxonly}{statement} code \end{htmlsyntaxonly}                            code only
+\tcbset{htmlsynlisting/.style={listing options={style=htmlide, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small\color{htmlcodetextcolor}, aboveskip=0pt, belowskip=0pt, xleftmargin=\ictsynx}}}
+\newtcblisting{htmlsyntax}[3][.5]{code={\MXprepare{#2}}, syntaxbase, htmlsynlisting, listing side comment,
+ lefthand width=#1\linewidth, sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\raggedright\small\begin{itemize}[labelindent=0pt,leftmargin=1.1em,itemsep=2pt,topsep=0pt,parsep=0pt]#3\end{itemize}}}
+\newtcblisting{htmlsyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, htmlsynlisting, listing only,
+ before upper={\global\ictsynx=0pt}}
+
+% =====================================================================================
+% Alert box across a page break: the template draws the shield only on the first part, near its top. Here every
+% part has its shield, in the middle of its own ribbon, at the tip of the ribbon's arrow (frame.west), as in an
+% unbroken box. (The template's own file is left as it is.)
+% =====================================================================================
+\renewenvironment{alertbox}[1][]{%
+ \MSColours{warningcolor}\def\MiadPlainTopic{#1}%
+ \begin{tcolorbox}[enhanced,breakable,pad at break*=10pt,sharp corners,frame hidden,
+ notitle,boxrule=0pt,boxsep=0pt,width=\linewidth,independentboxfill=warningcolor,
+ MGsurface=warningcolor,coltext=warningcolorbody,miadalertlayout,
+ before upper={\miadboxanchor{miadalert}{\MiadPlainTopic}\ifstrempty{#1}{}{\textcolor{warningcolorleadtext}{\miadalertleadstyle{#1}}\enspace}},
+ overlay={\MSAlertRail\MSPin{alert-shield}{14pt}{([xshift=13pt]frame.west)}\MiadTopEdge{warningcolor}\MSAlertEnd}]%
+}{\end{tcolorbox}}
+
+% =====================================================================================
+% Textbook mistakes: one alert box for all mistakes of one place.
+% =====================================================================================
+\newenvironment{bookmistakes}{\Needspace{6\baselineskip}\begin{alertbox}[Textbook mistake:]\begin{itemize}}{\end{itemize}\end{alertbox}}
+\newcommand{\mistake}[2]{\item \textbf{The textbook says:} #1\par \textbf{Correct:} #2}
+
+% =====================================================================================
+% Example and Q&A (the template's Q20 header): the title sits in the header after the clasp,
+% not as a line in the body; a long title wraps and the header grows with it.
+% =====================================================================================
+\MTrialart{Q20}{%
+ \MiadPracticePane
+ \shade[left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright]
+ (0,0)--(\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)--(0,1)--cycle;
+ % QJ: the light label is scarfed into the dark tablet at left. Its
+ % opposite edge is a small polished, stepped clasp.
+ \shade[left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright]
+ (0,0)--([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--(0,1)--cycle;
+ \shade[left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid]
+ ([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--([xshift=8pt]\MiadNumStart,1)
+ --([xshift=1pt]\MiadNumStart,.47)--([xshift=-2.5pt]\MiadNumStart,0)--cycle;
+ \draw[\MTrialfamily seamglint,opacity=.62,line width=.43pt] ([xshift=-5.5pt]\MiadNumStart,.02)
+ --([xshift=-1.7pt]\MiadNumStart,.47)--([xshift=4.7pt]\MiadNumStart,.98);
+ \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
+ (\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)
+ --([xshift=21pt]\MiadNumEnd,1)--([xshift=12pt]\MiadNumEnd,.48)
+ --([xshift=12pt]\MiadNumEnd,.20)--([xshift=6pt]\MiadNumEnd,0)--cycle;
+ \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=20pt]\MiadNumEnd,.97)
+ --([xshift=11pt]\MiadNumEnd,.47)--([xshift=11pt]\MiadNumEnd,.22)--([xshift=5pt]\MiadNumEnd,.025);
+ \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MiadNumEnd,0);
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (13pt,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialLabel\strut};
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=8pt]\MiadNumStart,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialNum\strut};
+ \ifmiadornaments
+  \MiadArtPin{qa-clasp}{14.4pt}{([xshift=-3pt]\MiadNumEnd,.5)}{\MTrialfamily ornament}
+ \fi
+ \MiadDrawTitle{\dimexpr\MiadNumEnd+30pt\relax}
+ \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
+\MTrialart{Q21}{\csname MTrialartQ20\endcsname}
+\newcommand{\ictpracticefont}{\csname miad\MTrialkind introfont\endcsname}
+\tcbset{MTrialQ20/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
+  code={\MiadSetTitle{\linewidth-\MiadNumEnd-30pt-12pt}{\MTrialfamily introtext}{\TrialTitle}%
+   {\ictpracticefont}\let\MiadBodyIntro\relax},
+  lefttitle=\dimexpr\MiadNumEnd+30pt\relax, righttitle=12pt,
+  title={\phantom{\usebox{\MiadTitleBox}}}, miadmatchedheader},
+ MTrialQ21/.style={MTrialQ20}}
+
+\input{style/ictgrid.tex}

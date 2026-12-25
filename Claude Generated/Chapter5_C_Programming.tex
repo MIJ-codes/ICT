@@ -7,13 +7,11 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{4}}{}
 \chapter{Programming Language}\label{c5}
 
-\begin{infobox}
-\begin{itemize}
-    \item \textbf{Every program here was compiled and run} with the gcc compiler. The output boxes show the real output; what the user typed is in \textcolor{c5input!70!black}{\textbf{yellow}}.
-    \item Each program has four parts: \textbf{algorithm, flowchart, code, output}. The algorithm and the flowchart are made from the same plan, so their step numbers and arrows always agree with the code.
-    \item \textbf{Textbook mistakes:} where the textbook is wrong, its words are kept and marked in a red \textbf{Textbook mistake} box, with the correct fact. Exam questions follow the textbook, so know both.
-\end{itemize}
-\end{infobox}
+\begin{ictkey}[fig:c5-key]
+\keyrow{\keystrip{2.5cm}{Algorithm}\hspace{3pt}\keystrip{2.5cm}{Flowchart}\\[5pt]\keystrip{2.5cm}{C code}\hspace{3pt}\keystrip{2.5cm}{Output}}{Each program has four parts: \textbf{algorithm, flowchart, code, output}. The algorithm and the flowchart are made from the same plan, so their step numbers and arrows always agree with the code.}
+\keyrow{\colorbox{c5termbg}{\ttfamily Enter n: {\color{c5input}\bfseries 5}}}{Every program here was compiled and run with the gcc compiler. The output boxes show the real output; what the user typed is in \textcolor{c5input}{\textbf{blue}}.}
+\keyrow{\keymistake}{Where the textbook is wrong: its words are kept and marked in a red \textbf{Textbook mistake} box, with the correct fact. Exam questions follow the textbook, so know both.}
+\end{ictkey}
 
 % =====================================================================
 \section{Program and Programming Language}\label{c5-program}
@@ -81,6 +79,18 @@
     \end{itemize}
 \end{itemize}
 
+\begin{wmctable}[tab:c5-low-high]
+{Low-level and high-level languages.}
+{|L{4.6cm}|L{5.4cm}|L{5.6cm}|}
+{\tblcolhdcell{Point} & \tblcolhdcell{Low-level (machine, assembly)} & \tblcolhdcell{High-level}}
+\WMCplain Written with & 0 and 1, or short symbols & English-like words \\ \hline
+\WMCshade Depends on the machine & yes; one program for one kind of CPU & no; runs on any computer \\ \hline
+\WMCplain Translator & none (machine) or assembler & compiler or interpreter \\ \hline
+\WMCshade Writing and correcting & hard, slow; errors hard to find & easy, fast; errors easy to find \\ \hline
+\WMCplain Knowledge of hardware & needed & not needed \\ \hline
+\WMCshade Speed, memory & runs faster, needs less memory & runs slower, needs more memory \\ \tablastrule
+\end{wmctable}
+
 \begin{examplebox}[An assembly program: add A and B, put the result in C]
 \def\ictpartA#1#2{\begin{tcolorbox}[ictpart={Assembly code}{}, width=#1, colback=htmlcodebackgroundcolor, #2]
  \begin{tabular}[t]{@{}l@{\quad}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-5.6em\relax}@{}}
@@ -102,18 +112,6 @@
  \end{itemize}\end{tcolorbox}}%
 \ictrow\ictpartA\ictpartB
 \end{examplebox}
-
-\begin{wmctable}[tab:c5-low-high]
-{Low-level and high-level languages.}
-{|L{4.6cm}|L{5.4cm}|L{5.6cm}|}
-{\tblcolhdcell{Point} & \tblcolhdcell{Low-level (machine, assembly)} & \tblcolhdcell{High-level}}
-\WMCplain Written with & 0 and 1, or short symbols & English-like words \\ \hline
-\WMCshade Depends on the machine & yes; one program for one kind of CPU & no; runs on any computer \\ \hline
-\WMCplain Translator & none (machine) or assembler & compiler or interpreter \\ \hline
-\WMCshade Writing and correcting & hard, slow; errors hard to find & easy, fast; errors easy to find \\ \hline
-\WMCplain Knowledge of hardware & needed & not needed \\ \hline
-\WMCshade Speed, memory & runs faster, needs less memory & runs slower, needs more memory \\ \tablastrule
-\end{wmctable}
 
 \subsection{Some high-level languages}\label{c5-hll}
 
@@ -298,10 +296,13 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 % =====================================================================
 \section{Program Design Models}\label{c5-models}
 
+\begin{itemize}
+    \item \textbf{Waterfall model}: the oldest model of the Software Development Life Cycle (SDLC). Six phases run one after another like a waterfall: requirement analysis, system design, coding, testing, deployment, maintenance. Easy to plan and document; changing a requirement later is hard.
+\end{itemize}
+
 \FigMid[fig:c5-waterfall]{.86}{Figures/ch5/07_waterfall.pdf}{The waterfall model.}
 
 \begin{itemize}
-    \item \textbf{Waterfall model}: the oldest model of the Software Development Life Cycle (SDLC). Six phases run one after another like a waterfall: requirement analysis, system design, coding, testing, deployment, maintenance. Easy to plan and document; changing a requirement later is hard.
     \item \textbf{Structured programming}: a big program is divided into small parts (\textbf{modules}, functions) that are written and tested one by one (top-down design). Idea of \textbf{Edsger W.\ Dijkstra}. It uses three structures: sequence, decision, loop. Examples: C, BASIC, FORTRAN, Pascal, COBOL.
     \item \textbf{Object-oriented programming (OOP)}: data and the functions that use it are kept together in a \textbf{class}; a program is made of \textbf{objects} of classes. Examples: C++, Java, C\#, Python.
     \begin{itemize}
@@ -448,7 +449,10 @@ The three algorithms below show sequence, selection and repetition. Their C prog
 \end{formulabox}
 
 \begin{examplebox}[Valid or not? (textbook individual work)]
+\ExQ{Which of these are valid variable names?}
+\begin{SolutionText}
 \texttt{num} \checkmark\quad \texttt{1num} $\times$ (starts with a digit)\quad \texttt{n\_um} \checkmark\quad \texttt{\_num} \checkmark\quad \texttt{!num} $\times$\quad \texttt{.num} $\times$\quad \texttt{num\_} \checkmark\quad \texttt{n um} $\times$ (space)\quad \texttt{Roll07} \checkmark\quad \texttt{int} $\times$ (keyword)\quad \texttt{char fa-name;} $\times$ (hyphen)\quad \texttt{float marks 50;} $\times$ (no \texttt{=})
+\end{SolutionText}
 \end{examplebox}
 
 \begin{wmctable}[tab:c5-var-kinds]
@@ -616,10 +620,13 @@ struct & switch & typedef & union & unsigned & void & volatile & while
 \end{formulabox}
 
 \begin{examplebox}[Worked expressions (textbook examples, checked with gcc)]
-\begin{itemize}
+\ExQ{Find the value of each expression.}
+\begin{SolutionText}
+\begin{itemize}[leftmargin=*]
     \item \texttt{a + b*c/d} with \texttt{a=10, b=20, c=7, d=2}:\quad $10 + 20\times7/2 = 10 + 140/2 = 10 + 70 = \mathbf{80}$
     \item \texttt{a+(a*b-(c\%d)/2)*3-(c-d+(a-b))} with \texttt{a=10, b=20, c=30, d=5}:\quad $10 + (200 - 0/2)\times3 - (25 - 10) = 10 + 600 - 15 = \mathbf{595}$
 \end{itemize}
+\end{SolutionText}
 \end{examplebox}
 
 \begin{wmctable}[tab:c5-classwork]
@@ -987,22 +994,24 @@ for (initial value; condition; update)
 \cprogx{alphabet}{Print a to z}{The loop variable can be a \texttt{char}: \texttt{'a'} is the number 97, so \texttt{ch++} gives the next letter.}
 
 \begin{examplebox}[Class work: write the output (textbook)]
+\ExQ{Write the output of each loop.}
+\smallskip
 \begin{minipage}[t]{0.48\linewidth}
 \begin{lstlisting}[style=vscodeC, numbers=none]
 for (i = 1, j = 2; i <= 5; i++)
     printf("%d %d\n", i, j);
 \end{lstlisting}
-Output (gcc): \texttt{1 2}, \texttt{2 2}, \texttt{3 2}, \texttt{4 2}, \texttt{5 2}, one pair per line. Only \texttt{i} changes.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\linewidth}
 \begin{lstlisting}[style=vscodeC, numbers=none]
 for (i = 1, j = 2; i <= 5; i++, j++)
     printf("%d %d\n", i, j);
 \end{lstlisting}
-Output (gcc): \texttt{1 2}, \texttt{2 3}, \texttt{3 4}, \texttt{4 5}, \texttt{5 6}. Both change.
 \end{minipage}
-
-\smallskip
+\begin{Solution}
+    \item First loop, output (gcc): \texttt{1 2}, \texttt{2 2}, \texttt{3 2}, \texttt{4 2}, \texttt{5 2}, one pair per line. Only \texttt{i} changes.
+    \item Second loop, output (gcc): \texttt{1 2}, \texttt{2 3}, \texttt{3 4}, \texttt{4 5}, \texttt{5 6}. Both change.
+\end{Solution}
 A comma lets one part of a \texttt{for} hold two expressions. Without braces, only the \textbf{one} statement after \texttt{for} is the body. (The textbook's third program is the same as the second.)
 \end{examplebox}
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="64" viewBox="0 0 72 64">
+<title>Definition — sculpted hair ornament, reading-size silhouette</title>
+<defs><linearGradient id="silver" x1=".08" y1=".17" x2=".92" y2=".8">
+<stop stop-color="#fff" stop-opacity=".98"/><stop offset=".40" stop-color="#fff" stop-opacity=".79"/><stop offset=".66" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".91"/>
+</linearGradient></defs>
+<!-- Retain the original asymmetric double wing and strong diagonal pin. -->
+<path fill="url(#silver)" d="M5 57C13 41 24 35 35 30C27 20 22 14 24 3C35 14 48 16 46 30C58 20 64 12 68 6C66 33 58 43 40 44C24 44 14 50 5 57Z"/>
+<path fill="#102338" opacity=".20" d="M35 30C30 20 26 14 24 3C34 13 44 19 46 30L40 37Z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".99" stroke-width="3.8" stroke-linecap="round" d="M9 60L44 39"/>
+<path stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".98" fill="none" d="M7 55C19 44 28 40 40 39C54 36 63 22 68 6"/>
+<circle cx="40" cy="39" r="4.3" fill="#fff"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="58" viewBox="0 0 76 58">
+<title>Summary — folded folio</title>
+<defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".48" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity=".83"/></linearGradient></defs>
+<path d="M38 49C27 39 14 34 5 35L6 10C21 10 31 15 38 24C45 15 55 10 70 10L71 35C57 34 46 40 38 49Z" fill="url(#p)" stroke="#fff" stroke-opacity=".87" stroke-width="1.8"/>
+<path d="M7 6C22 6 31 12 38 22C45 12 55 6 69 6M38 24V49M14 17Q27 18 33 28M62 17Q49 18 43 28" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".89" stroke-linecap="round"/>
+<path d="M6 40Q23 39 37 53L39 53Q53 39 70 40" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".72"/>
+</svg>

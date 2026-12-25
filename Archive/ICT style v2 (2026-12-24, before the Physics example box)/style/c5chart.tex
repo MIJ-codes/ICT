@@ -1,0 +1,19 @@
+% Flowchart colours and TikZ styles of Chapter 5. Loaded by style/ict.tex and by the
+% stand-alone chart files that _tools/c5.py compiles (Figures/ch5/gen/charts/).
+\definecolor{c5term}{HTML}{DFF3E4}\definecolor{c5proc}{HTML}{E3EEFB}
+\definecolor{c5io}{HTML}{FFEBD2}\definecolor{c5dec}{HTML}{FFF6C9}\definecolor{c5line}{HTML}{3A4A5C}
+\tikzset{
+    c5chart/.style={x=1cm, y=1cm, font=\footnotesize},
+    c5base/.style={draw=c5line, line width=0.6pt, align=center, inner sep=2pt, minimum height=6.4mm,
+        drop shadow={shadow xshift=0.7pt, shadow yshift=-0.9pt, opacity=0.22}},
+    c5t/.style={c5base, rounded rectangle, fill=c5term, font=\footnotesize\bfseries},
+    c5p/.style={c5base, rectangle, fill=c5proc},
+    c5c/.style={c5base, rectangle, fill=c5proc, double, double distance=1.2pt},
+    c5io/.style={c5base, trapezium, trapezium left angle=72, trapezium right angle=108,
+        trapezium stretches body, fill=c5io},
+    c5d/.style={c5base, diamond, fill=c5dec, inner sep=0pt},
+    c5ln/.style={draw=c5line, line width=0.6pt, rounded corners=1.5pt},
+    c5ar/.style={c5ln, -{Stealth[length=2mm, width=1.6mm]}},
+    c5dot/.style={c5line},
+    c5lab/.style={font=\scriptsize\bfseries, text=black!65, inner sep=1pt}
+}

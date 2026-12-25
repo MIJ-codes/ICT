@@ -38,10 +38,19 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   the slate Syntax box; light fills only, the C output is light too, not a black terminal, to save ink), the header exactly as wide as its body (`style/ictgrid.tex`): Algorithm, Flowchart,
   code, Output (terminal for C, browser window for HTML). Two parts side by side have the same width; parts in
   one row get the same height. The Example box is not used for code.
+- **Example box = the Physics one** (Miad, 2026-12-25): brick red, title on its own line under the band (the
+  template header; the ICT header with the title in the band is archived in `../Archive/ICT style v2 (2026-12-24, ...)/`).
+  A question inside it: `\ExQ{..}`, then `Solution` (Step 1, 2 ...) or `SolutionText`, `\Answer{..}` (macros at the
+  end of `style/additions.tex`, copied from the Physics book). Program, code, output, syntax, SQL and table boxes stay ICT.
+- **Each chapter opens with a key** (`\begin{ictkey}[fig:cN-key] \keyrow{sample}{meaning} \end{ictkey}`, style/ict.tex):
+  real samples of its boxes and marks, one line each, as the Physics chapters open with a key figure. No info box
+  about the note itself. An info box elsewhere gets a title (`infobox[Key facts: ...]`).
+- **No empty space** (Miad, 2026-12-25): `python _tools/space_check.py X.pdf` lists blank page feet (rendered pixels);
+  `--html` lists stacked browser outputs whose content fills under half the width.
 - **Alert box across a page break:** every part has its shield, centred at the tip of its ribbon's arrow
   (`alertbox` redefined in style/ictboxes.tex; the template draws it only on the first part, near the top).
-- **Box headers:** the title is in the header line (Program, Example, Q&A, Syntax), not a line in the body;
-  the Program number is centred in its tablet.
+- **Box headers:** the title is in the header line (Program, Syntax), not a line in the body;
+  the Program number is centred in its tablet. Example and Q&A: the template header, as in Physics (above).
 - **Textbook mistakes:** `\bookwrong{says}{correct}`; several in one place go into one box
   (`\begin{bookmistakes} \mistake{..}{..} ... \end{bookmistakes}`): two alert boxes never touch.
 - **Tables:** `wmctable` with `|L{..}|` dividers, a header in every column, caption ending in a full stop, and the
@@ -107,9 +116,17 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   pair: code lines up to 39 characters, [HTML code | browser] side by side, the same width and height; when that
   does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added);
   a pair whose half shot had to widen past 360 px (a wide table) is stacked.
-  stack: code full width (it can run on), the browser full width under it, the same width as the code. When the
-  code fits on the page but the page under it does not, the page is cut at an empty band and continues in a
-  second frame ("(continued)") on the next page. Sample of all layouts: `Sample_Layout.tex`.
+  stack: code full width (it can run on), the browser full width under it, the same width as the code. The
+  browser runs on to the next page like the code: framed slices cut at the empty bands of `NAME_splits.tex`
+  (`\partwebflow`, style/ictgrid.tex), so a tall page never jumps whole and leaves a page foot empty.
+  flex (chosen by `\htmlex` before stacking, 2026-12-25): when the page content is narrow, [code | page] in one
+  row: the code as wide as its longest line needs, the page cut at the right edge of its content and printed at the
+  stacked scale (`NAME_flex.tex`: content width in thousandths, longest code line). Only where the row fits the room
+  left, or where a stacked box would move to the next page anyway. A rigid row that does not fit takes the whole box
+  to the next page (`\ictneedrow`), never only its header and question.
+  Separate things one under another inside one page (two tables, three lists) are put side by side in the shot
+  (`PACK` in `_tools/html_shots.py`, same scale, vector). Never for a page whose point is the order (headings,
+  paragraphs, nested lists). Sample of all layouts: `Sample_Layout.tex`.
 - HTML syntax boxes: `\begin{htmlsyntax}[code width, .5]{statement}{\item note ...} code \end{htmlsyntax}`
   (code | short notes; `a|b` in a syntax box means a or b) or `htmlsyntaxonly`. One before each tag's examples.
   Bangla cannot be typeset by pdfLaTeX: the Bangla line in a listing is a picture (`Figures/ch4/bangla_text.png`).
@@ -162,6 +179,14 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 6. Chapter 6 (Database): boxes approved 2026-12-22; chapter written 2026-12-23 (49 pages), waiting for Miad's
    review. `Ch6_Coverage.md` maps every textbook heading, Remember fact and board question to the notes.
 
+## Cover
+
+- ICT gets its own cover (Miad, 2026-12-25), not the Physics one: in the vibe of his reference pictures (dark satin,
+  gold jewellery, violet glow, one-sided light; ornament only, no person), with ICT in the jewellery (circuit-trace
+  hairpins and embroidery, a chip pendant or brooch). Art: `python _tools/cover_ict.py`; texts: `style/cover_ict.tex`
+  on the Physics cover macros (`style/cover_physics.tex`); options: `Cover_Options.pdf` (A night, B robe, C dawn).
+  The reference pictures and the Physics style snapshot are in `_reference/` (local only, gitignored: not ours to publish).
+
 ## Lessons (one line each, with the date)
 
 - 2026-12-21: Old terminal and browser outputs were invented by Codex; regenerate them from real runs.
@@ -199,3 +224,6 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   boxes that used to break across a page to the next page (Chapter 4 grew 2 pages of blank space).
 - 2026-12-23: T1 fonts joined `--` into a dash and `<<` `>>` into guillemets inside `\texttt` (a-- printed a-, <!-- printed <!-):
   `\DisableLigatures{encoding = T1, family = tt*}` (microtype, style/ict.tex). Listings were never affected. Check code words in the PDF, not the source.
+- 2026-12-25: `\begingroup\edef\x{\endgroup ...}` inside `\centerline{..}` closes the group inside the braces ("Missing }"): define first, then centre.
+- 2026-12-25: `\ictneed` acts only right after a heading, so a box whose first block is a rigid row could leave its header and question alone at a page foot (Program 4.48): rows use `\ictneedrow`.
+- 2026-12-25: the Ch5 note box had said typed input is yellow; `c5input` is blue. Check a colour word against the colour.

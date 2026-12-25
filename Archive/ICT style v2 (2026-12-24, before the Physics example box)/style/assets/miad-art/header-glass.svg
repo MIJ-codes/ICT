@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="80" viewBox="0 0 1000 80">
+<title>Colour-independent glass surface</title>
+<defs><linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".43"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#white)" d="M1 1H999V10C681 22 315 25 1 15Z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".70" stroke-width="1.65" d="M2 3H998"/>
+</svg>

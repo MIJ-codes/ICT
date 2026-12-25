@@ -1,0 +1,385 @@
+% ICT notes, Chapter 6 (Database): SQL code, database tables, the SQL syntax box and the Command box.
+% Loaded by style/ict.tex after style/ictboxes.tex. Everything shown is made by _tools/sql6.py from a real
+% SQLite run (Figures/ch6/gen/).
+%
+%   \dbtable{Table}                     a table of school.db as it starts, framed, slate header (can break)
+%   \dbrelation{Parent}{Child}          both tables side by side, a parent row and its child rows in one colour
+%   \begin{sqlsyntax}[code width]{statement}{\item note ...} code \end{sqlsyntax}   general form | notes
+%   \begin{sqlsyntaxonly}{statement} code \end{sqlsyntaxonly}
+%       in a syntax box @name@ is a placeholder (italic) and [ ... ] an optional part (grey brackets)
+%   \sqlex{q_NAME}{title}{question}     one command in the amber Command box: [SQL | Result] (halves, or the code as
+%                                       wide as it needs and the table the rest) or SQL, Result; a command that changes
+%                                       a table: SQL, then [Before | After] (one size smaller if needed) or one under the other
+%   \sqlsteps{b_NAME}{title}{question}  one statement grown step by step in one Command box: every step is
+%                                       numbered, says what is new, and has its SQL (new part marked) and real Result
+%
+% Everything breaks across pages: code between lines, a table between rows (never after its header or first row,
+% nor before its last row). Only two parts side by side cannot break: they are used only where the page has room.
+
+\makeatletter
+% ---- SQL code: the same colours as the C code ---------------------------------------------------
+\definecolor{sqlph}{HTML}{A65B00}          % placeholder in a syntax box
+\lstdefinestyle{sqlide}{
+    style=vscodeC, language=SQL,
+    deletekeywords={integer,text,real,blob,numeric,sum,avg,count,max,min,upper,lower,length,round},
+    morekeywords={replace,truncate,database,use,savepoint,rename,to,column,limit},
+    emph={INTEGER,TEXT,REAL,BLOB,NUMERIC}, emphstyle=\color{vscPurple}\bfseries,
+    emph={[2]SUM,AVG,COUNT,MAX,MIN,UPPER,LOWER,LENGTH,ROUND}, emphstyle={[2]\color{vscRed}},
+    morestring=[b]', commentstyle=\color{vscComment}\itshape, upquote=true}
+% code typeset by sql6.py (\sqlL lines): the same colours
+\newcommand{\sqlkw}[1]{{\color{vscBlue}\bfseries#1}}
+\newcommand{\sqlty}[1]{{\color{vscPurple}\bfseries#1}}
+\newcommand{\sqlfn}[1]{{\color{vscRed}#1}}
+\newcommand{\sqlstr}[1]{{\color{vscGreen}#1}}
+\newcommand{\sqlcom}[1]{{\color{vscComment}\itshape#1}}
+% the part that is new in a step: a highlighter mark as tall as the line (the line does not grow)
+\definecolor{sqlnewbg}{HTML}{FFE98A}
+\newcommand{\sqlnew}[1]{\setbox\z@\hbox{#1}%
+ \rlap{\hskip-1.5pt\color{sqlnewbg}\vrule width\dimexpr\wd\z@+3pt\relax height\ht\strutbox depth\dp\strutbox}\box\z@}
+\newcommand{\sqlcodefont}{\linespread{1.05}\ttfamily\small}
+% one line: its number in the margin (as the listings show it), then the code
+\newcommand{\sqlLbox}[2]{\hbox{\sqlcodefont\hbox to 6mm{\hss\tiny\color{htmlcodelinenumbercolor}#1\hskip 8pt}\strut#2\hskip3pt}}
+
+% ---- frames that can break: a header strip, then one framed line after another ------------------------------
+% A box inside the breakable Command box could not break, so a full-width part is not a box: its strip, every
+% line of it (code line, table row) with the frame's sides, and the bottom rule are separate lines of the page.
+\newdimen\flowW \newdimen\flowx \newdimen\flowh \newdimen\flowd \newbox\flowbox
+\def\flowcolours@part{\def\fTl{partcolortabletleft}\def\fTr{partcolortabletright}\def\fHt{partcolorheadtop}%
+ \def\fHb{partcolorheadbottom}\def\fTt{partcolortitletext}\def\fFr{partcolorframe}}
+\def\flowcolours@syn{\def\fTl{syntaxcolortabletleft}\def\fTr{syntaxcolortabletright}\def\fHt{syntaxcolorheadtop}%
+ \def\fHb{syntaxcolorheadbottom}\def\fTt{syntaxcolortitletext}\def\fFr{syntaxcolorrail}}
+% the strip: the same as \codestrip (style/ictboxes.tex), in the colours chosen
+\newcommand{\flowstrip}[3]{%
+ \sbox{\codelab}{\color{white}\footnotesize\bfseries #2}\codelabw=\dimexpr\wd\codelab+12pt\relax
+ \begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (#1,15pt);
+  \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
+  \codehead{\fTl}{\fTr}{\fHt}{\fHb}{\fTt}{#3}
+  \draw[\fFr, line width=.6pt] (-.3pt,-.3pt)--(-.3pt,15.3pt)--([xshift=.3pt]#1,15.3pt)--([xshift=.3pt]#1,-.3pt);
+ \end{tikzpicture}}
+% \flowline{material}: one line inside the frame (left, or centred when \flowal is c), its fill behind it
+\newcommand{\flowline}[1]{\setbox\flowbox\hbox{#1}\flowh=\ht\flowbox \flowd=\dp\flowbox
+ \nointerlineskip\moveright\dimexpr\flowx-.6pt\relax\hbox{%
+  {\color{\fFr}\vrule width .6pt height\flowh depth\flowd}%
+  \rlap{\color{\flowbg}\vrule width\flowW height\flowh depth\flowd}%
+  \hbox to\flowW{\if c\flowal\hfil\fi\box\flowbox\hfil}%
+  {\color{\fFr}\vrule width .6pt height\flowh depth\flowd}}}
+% \flowpart{width}{part|syn}{label}{name shown}{fill}{l|c}{lines}   (centred on the line)
+\newcommand{\flowpart}[7]{\par\begingroup
+ \flowW=#1\relax \flowx=\dimexpr(\linewidth-\flowW)/2\relax
+ \csname flowcolours@#2\endcsname\def\flowbg{#5}\def\flowal{#6}%
+ \nointerlineskip\moveright\flowx\hbox{\flowstrip{\flowW}{#3}{#4}}\penalty\@M
+ \flowline{\vrule width\z@ height\if c#6 6pt\else 3pt\fi depth\z@}\penalty\@M
+ #7%
+ \penalty\@M\flowline{\vrule width\z@ height\if c#6 6pt\else 3pt\fi depth\z@}%
+ \penalty\@M\nointerlineskip\moveright\dimexpr\flowx-.6pt\relax
+ \hbox{\color{\fFr}\vrule width\dimexpr\flowW+1.2pt\relax height .6pt depth\z@}%
+ \endgroup\par}
+
+% ---- the database table grid (like DB Browser's Browse Data tab) --------------------------------------
+% Grey row numbers at the left, a shaded header with PK / FK tags, numbers right and text left (as DB Browser
+% shows them), NULL in grey italics. A changed table marks rows: new (green, +), upd (yellow, the changed cell
+% bold), del (red, x). In a relation figure c1 ... c6 colour a parent row and its child rows alike.
+% The grid is built row by row (not a tabular, which is one unbreakable box): sql6.py writes
+%   \dbgrid{alignments, one letter a column}{number of rows}{\dbH{{cell}{cell}..} \dbR{n}{state}{{cell}..} ...}
+% and \dbgrid measures every column first, then puts each row with \dbput{row}{penalty after it}.
+\definecolor{dbrule}{HTML}{BFC9D3}
+\definecolor{dbheadbg}{HTML}{E6ECF2}
+\definecolor{dbheadtext}{HTML}{273E59}
+\definecolor{dbrnbg}{HTML}{F1F3F5}
+\definecolor{dbrntext}{HTML}{8492A0}
+\definecolor{dbchgtext}{HTML}{8A4B00}
+\definecolor{dbdeltext}{HTML}{B4232F}
+\definecolor{dbpkbg}{HTML}{B7790C}
+\definecolor{dbfkbg}{HTML}{3F6FA8}
+\definecolor{dbbgX}{HTML}{FFFFFF}
+\definecolor{dbbgXnew}{HTML}{DDF3E5}
+\definecolor{dbbgXupd}{HTML}{FFF3C8}
+\definecolor{dbbgXdel}{HTML}{FBE1E3}
+% relation colours: light row fill, strong line
+\definecolor{dbbgXc1}{HTML}{FDE7D3}\definecolor{dblinec1}{HTML}{C7600C}
+\definecolor{dbbgXc2}{HTML}{DDEBFA}\definecolor{dblinec2}{HTML}{2F6DB5}
+\definecolor{dbbgXc3}{HTML}{DFF3E6}\definecolor{dblinec3}{HTML}{1E8048}
+\definecolor{dbbgXc4}{HTML}{EFE5FA}\definecolor{dblinec4}{HTML}{7E3BB8}
+\definecolor{dbbgXc5}{HTML}{FBE1E6}\definecolor{dblinec5}{HTML}{B4233F}
+\definecolor{dbbgXc6}{HTML}{DDF2F3}\definecolor{dblinec6}{HTML}{14808A}
+\newcommand{\dbtag}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,font=\sffamily\bfseries\tiny,
+  inner xsep=1.6pt,inner ysep=1.1pt,rounded corners=1.3pt](t){#2};\,}
+\newcommand{\dbpk}{\dbtag{dbpkbg}{PK}}
+\newcommand{\dbfk}{\dbtag{dbfkbg}{FK}}
+\newcommand{\dbnull}{{\color{dbrntext}\itshape NULL}}
+\newcommand{\dbh}[1]{{\color{dbheadtext}\bfseries#1}}
+\newcommand{\dbchg}[1]{{\color{dbchgtext}\bfseries#1}}
+\newcommand{\dbrn}{\color{dbrntext}\footnotesize}
+\newcommand{\dbmark}[1]{\ifstrequal{#1}{new}{{\color{dblinec3}\bfseries+}\,}{}%
+  \ifstrequal{#1}{del}{{\color{dbdeltext}\bfseries\texttimes}\,}{}}
+% sizes
+\newdimen\dbrowh \newdimen\dbrowd \newdimen\dbpad \newdimen\dbrule \newdimen\dbpitch
+\newcount\dbn \newcount\dbi \newcount\dbrows
+\newif\ifdbcompact   % Before | After side by side: one size smaller, closer columns (Miad chose this, 2026-12-22)
+\newcommand{\dbsize}{\sffamily\ifdbcompact\footnotesize\dbpad=3pt\relax\else\small\dbpad=5pt\relax\fi
+ \dbrowh=1.08em\relax\dbrowd=.48em\relax\dbrule=.5pt\relax
+ \dbpitch=\dimexpr\dbrowh+\dbrowd+\dbrule\relax}
+% column widths: \dbw0 (row numbers) ... \dbw16; alignments \dbA1 ...
+\@tempcnta=0
+\loop\expandafter\newdimen\csname dbw\the\@tempcnta\endcsname\ifnum\@tempcnta<16 \advance\@tempcnta by 1 \repeat
+\def\dbw#1{\csname dbw\number#1\endcsname}
+\def\dbmeas#1#2{\setbox\z@\hbox{#2}\ifdim\wd\z@>\dbw{#1}\dbw{#1}=\wd\z@\fi}
+\def\dbsep{{\color{dbrule}\vrule width\dbrule height\dbrowh depth\dbrowd}}
+% #1 column, #2 alignment (l, r, c), #3 fill, #4 content
+\def\dbcell#1#2#3#4{%
+ \rlap{\color{#3}\vrule width\dimexpr\dbw{#1}+2\dbpad\relax height\dbrowh depth\dbrowd}%
+ \hbox to\dimexpr\dbw{#1}+2\dbpad\relax{\hskip\dbpad\if r#2\hfil\fi\if c#2\hfil\fi #4%
+  \if l#2\hfil\fi\if c#2\hfil\fi\hskip\dbpad}}
+\def\dbHmeasure#1{\dbi=0 \@tfor\dbx:=#1\do{\advance\dbi by 1 \dbmeas{\dbi}{\dbh{\dbx}}}}
+\def\dbRmeasure#1#2#3{\dbmeas{0}{\dbrn\dbmark{#2}#1}\dbi=0 \@tfor\dbx:=#3\do{\advance\dbi by 1 \dbmeas{\dbi}{\dbx}}}
+\def\dbHput#1{%
+ \setbox\z@\hbox{\dbsep\dbcell{0}{r}{dbheadbg}{}\dbi=0
+  \@tfor\dbx:=#1\do{\advance\dbi by 1 \dbsep\dbcell{\dbi}{\csname dbA\number\dbi\endcsname}{dbheadbg}{\dbh{\dbx}}}\dbsep}%
+ \dbput{\vbox{\box\z@{\color{dbrule}\hrule height\dbrule}}}{\@M}}
+\def\dbRput#1#2#3{%
+ \setbox\z@\hbox{\dbsep\dbcell{0}{r}{dbrnbg}{\dbrn\dbmark{#2}#1}\dbi=0
+  \@tfor\dbx:=#3\do{\advance\dbi by 1 \dbsep\dbcell{\dbi}{\csname dbA\number\dbi\endcsname}{dbbgX#2}{\dbx}}\dbsep}%
+ % no break after the first row, before the last row, or after the last row (the frame's end follows)
+ \dbput{\vbox{\box\z@{\color{dbrule}\hrule height\dbrule}}}%
+  {\ifnum#1=1 \@M\else\ifnum#1=\numexpr\dbrows-1\relax\@M\else\ifnum#1=\dbrows\@M\else\z@\fi\fi\fi}}
+\newcommand{\dbgrid}[3]{\begingroup\dbsize\dbrows=#2\relax
+ \dbn=0 \@tfor\dbx:=#1\do{\advance\dbn by 1 \expandafter\let\csname dbA\number\dbn\endcsname\dbx}%
+ \dbi=0 \loop\dbw{\dbi}=\z@\ifnum\dbi<\dbn\advance\dbi by 1 \repeat
+ \let\dbH\dbHmeasure\let\dbR\dbRmeasure #3%
+ \dimen@=\dbrule \dbi=0
+ \loop\advance\dimen@ by \dimexpr\dbw{\dbi}+2\dbpad+\dbrule\relax\ifnum\dbi<\dbn\advance\dbi by 1 \repeat
+ \dbput{\hbox{\color{dbrule}\vrule width\dimen@ height\dbrule depth\z@}}{\@M}%
+ \let\dbH\dbHput\let\dbR\dbRput #3%
+ \endgroup}
+% where the rows go: stacked in a box, or framed lines of a breakable part
+\def\dbputplain#1#2{#1}
+\def\dbputflow#1#2{\flowline{#1}\penalty#2\relax}
+\newcommand{\dbgridbox}[1]{\vbox{\offinterlineskip\let\dbput\dbputplain\input{#1}}}
+
+% \dbtable{Table}: a table of the database, outside a Command box: the slate header of the syntax family
+% (a table is part of the database, not of one command). It can break between rows.
+\newcommand{\dbtable}[2][school]{%
+ \par\medskip\setbox\tw@\dbgridbox{Figures/ch6/gen/tab_#1_#2.tex}%
+ \flowpart{\dimexpr\wd\tw@+14pt\relax}{syn}{Table}{\detokenize{#2} \textrm{\color{dbrntext}(#1.db)}}{white}{c}%
+  {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#1_#2.tex}}%
+ \medskip}
+
+% \dbrelation{Parent}{Child}: rel_Parent_Child.tex (sql6.py) calls \dbrelfig. The two tables side by side, the
+% table's name above each; each parent row has one line to a bracket over its child rows, all in one colour.
+\newbox\dbP \newbox\dbC \newdimen\dbgap \newdimen\dbwp
+\newdimen\dbxa \newdimen\dbxm \newdimen\dbxb \newdimen\dbxc \newdimen\dbya \newdimen\dbyb \newdimen\dbyt \newdimen\dbym \newdimen\dbxj \newdimen\dbxk
+% No center environment: its own space above and below came on top of the \medskip (a gap of about 30pt before a heading).
+\newcommand{\dbrelation}[3][school]{\par\medskip{\centering\input{Figures/ch6/gen/rel_#1_#2_#3.tex}\par}\medskip}
+\def\dbrelkind{many}% the child side of a relation figure: many (1:M), or one (1:1, sql6.py sets it)
+\newcommand{\dbrelfig}[5]{\begingroup\dbsize
+ \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}%
+ \setbox\dbC\vbox{\offinterlineskip\let\dbput\dbputplain#4}%
+ \dbsize\dbwp=\wd\dbP
+ \dbgap=\dimexpr\linewidth-\wd\dbP-\wd\dbC\relax
+ \ifdim\dbgap>3.2cm \dbgap=3.2cm\fi
+ \dbxa=\dimexpr\dbwp+2pt\relax \dbxm=\dimexpr\dbwp+.5\dbgap\relax \dbxb=\dimexpr\dbwp+\dbgap-2pt\relax
+ \dbxc=\dimexpr\dbwp+\dbgap\relax \dbxj=\dimexpr\dbxc-7pt\relax \dbxk=\dimexpr\dbxc-2pt\relax
+ % the middle of row ##1 (the header is row 0): below the top rule and ##1 rows
+ \def\dbrowy##1##2{##2=-\dimexpr\dbrule+##1\dbpitch+(\dbrowh+\dbrowd)/2\relax}%
+ % \dbgroup{parent row}{first child row}{last child row}{colour}: one line from the parent row to a bracket
+ % that holds all its child rows (they stand together: sql6.py sorts them in parent order)
+ \def\dbgroup##1##2##3##4{\dbrowy{##1}\dbya
+  \dbyt=-\dimexpr\dbrule+##2\dbpitch-1pt\relax \dbyb=-\dimexpr\dbrule+##3\dbpitch+\dbrowh+\dbrowd-1pt\relax
+  \dbym=\dimexpr(\dbyt+\dbyb)/2\relax
+  \draw[dbline##4, line width=1.1pt, line cap=round, line join=round]
+   (\the\dbxk,\the\dbyt)--(\the\dbxj,\the\dbyt)--(\the\dbxj,\the\dbyb)--(\the\dbxk,\the\dbyb);
+  \draw[dbline##4, line width=1.1pt] (\the\dbxa,\the\dbya)
+   .. controls (\the\dbxm,\the\dbya) and (\the\dbxm,\the\dbym) .. (\the\dbxj,\the\dbym);
+  \fill[dbline##4] (\the\dbxa,\the\dbya) circle (2.2pt);}%
+ \begin{tikzpicture}
+  \node[anchor=north west,inner sep=0pt] at (0,0) {\copy\dbP};
+  \node[anchor=north west,inner sep=0pt] at (\the\dbxc,0) {\copy\dbC};
+  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (0,5pt) {\normalsize\bfseries #1\ \textmd{\small(one)}};
+  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (\the\dbxc,5pt) {\normalsize\bfseries #2\ \textmd{\small(\dbrelkind)}};
+  #5
+ \end{tikzpicture}\endgroup}
+
+% ---- SQL syntax box: the slate syntax box, general form | notes ----------------------------------------
+\lstdefinestyle{sqlsyn}{style=sqlide, numbers=none, frame=none, backgroundcolor={},
+   basicstyle=\linespread{1.05}\ttfamily\small, aboveskip=0pt, belowskip=0pt,
+   moredelim=[is][\itshape\mdseries\color{sqlph}]{@}{@},
+   literate={[}{{{\color{dbrntext}[}}}1 {]}{{{\color{dbrntext}]}}}1}
+\tcbset{sqlsynlisting/.style={listing options={style=sqlsyn, xleftmargin=\ictsynx}}}
+\newtcblisting{sqlsyntax}[3][.5]{code={\MXprepare{#2}}, syntaxbase, sqlsynlisting, listing side comment,
+ lefthand width=#1\linewidth, sidebyside gap=8mm, sidebyside align=center, before upper=\ictsyncentre,
+ segmentation style={draw=syntaxcolorrail!45, dashed, line width=0.5pt},
+ comment={\raggedright\small\begin{itemize}[labelindent=0pt,leftmargin=1.1em,itemsep=2pt,topsep=0pt,parsep=0pt]#3\end{itemize}}}
+\newtcblisting{sqlsyntaxonly}[1]{code={\MXprepare{#1}}, syntaxbase, sqlsynlisting, listing only,
+ before upper={\global\ictsynx=0pt}}
+
+% ---- the Command box: the amber Program box with the word "Command" (an SQL command: CREATE, INSERT, SELECT ...;
+% the textbook's word). The same counter as the Program box.
+\newenvironment{commandbox}[1][]{\TrialStart{P1}{program}{programcolor}{Command}{#1}}{\end{tcolorbox}}
+
+% the parts: full width (they break) and half width (boxes, for two side by side)
+\def\sqlLflow#1#2{\ifnum#1>1 \penalty\ifnum#1=2 \@M\else\z@\fi\fi\flowline{\sqlLbox{#1}{#2}}}
+\def\sqlLplain#1#2{\sqlLbox{#1}{#2}}
+% \sqldb: the database of the command (sql6.py sets it in NAME.tex); \sqlreslabel: the result part's header
+\newcommand{\sqldb}{school.db}\newcommand{\sqlreslabel}{Result}
+\newcommand{\sqlcodeflow}[1]{\flowpart{\linewidth}{part}{SQL}{\sqldb}{partcolorcodebg}{l}%
+ {\let\sqlL\sqlLflow\input{Figures/ch6/gen/#1_code.tex}}}
+\newcommand{\sqlgridflow}[3]{\flowpart{\linewidth}{part}{#1}{#2}{white}{c}{\let\dbput\dbputflow\input{#3}}}
+\newcommand{\sqlcodehalf}[3]{%
+ \begin{tcolorbox}[ictpart={SQL}{\sqldb}, width=#1, colback=partcolorcodebg, left=0pt, right=3pt, top=3pt, bottom=3pt, #2]
+  {\offinterlineskip\let\sqlL\sqlLplain\input{Figures/ch6/gen/#3_code.tex}}%
+ \end{tcolorbox}}
+\newcommand{\sqlgridhalf}[5]{%
+ \begin{tcolorbox}[ictpart={#3}{#4}, width=#1, colback=white, left=4pt, right=4pt, top=6pt, bottom=6pt, valign=center, #2]
+  \centerline{\dbgridbox{#5}}%
+ \end{tcolorbox}}
+% does a grid fit half a Command box? (at the same size as everywhere: no smaller type)
+\newif\ifsqlhalf
+\newcommand{\sqlfitshalf}[1]{\setbox\z@\dbgridbox{#1}%
+ \ifdim\wd\z@<\dimexpr\ictcol-10pt\relax\sqlhalftrue\else\sqlhalffalse\fi}
+
+% two parts side by side with different widths: #1 the first part's width, #2 #3 the parts (as for \ictrow);
+% the second part gets the rest of the line; the shorter part is stretched to the same height
+\newdimen\sqlwA \newdimen\sqlwB
+\newcommand{\sqlrowflex}[3]{%
+ \sqlwA=#1\relax \sqlwB=\dimexpr\linewidth-\ictcolgap-\sqlwA\relax
+ \sbox{\ictPa}{#2{\sqlwA}{}}\sbox{\ictPb}{#3{\sqlwB}{}}%
+ \ictHa=\icth{\ictPa}\ictHb=\icth{\ictPb}\ictHc=\ictHa \ifdim\ictHb>\ictHc \ictHc=\ictHb\fi
+ \par\noindent
+ \begin{minipage}[t]{\sqlwA}\vspace{0pt}\ifdim\ictHa<\ictHc #2{\sqlwA}{height=\ictHc}\else\usebox{\ictPa}\fi\par\end{minipage}\hfill
+ \begin{minipage}[t]{\sqlwB}\vspace{0pt}\ifdim\ictHb<\ictHc #3{\sqlwB}{height=\ictHc}\else\usebox{\ictPb}\fi\par\end{minipage}\par\kern0pt}
+% the width a code part needs: its widest line, the frame and padding, and a little room
+\newcommand{\sqlcodewidth}[1]{\setbox\z@\vbox{\let\sqlL\sqlLplain\input{Figures/ch6/gen/#1_code.tex}}%
+ \sqlwA=\dimexpr\wd\z@+16pt\relax}
+
+% ---- planning: where the page will end ----------------------------------------------------------------
+% A box is typeset before it is split into pages, so the page cannot be measured inside it. Before the box
+% starts, \sqly = the room left on this page for its contents; every block is measured and \sqlspend takes its
+% height off (a new page gives a page's room). Two parts side by side are chosen only when they fit in \sqly.
+\newdimen\sqly
+\newcommand{\sqlspend}[1]{\advance\sqly by -#1\relax
+ \loop\ifdim\sqly<\z@\advance\sqly by \dimexpr\textheight-40pt\relax\repeat}
+\newcommand{\sqlstepgap}{\par\penalty\z@\vspace{6pt}{\color{programcolorrightborder}\hrule height .6pt}\vspace{6pt}}
+\newcommand{\sqlstepnum}[1]{\tikz[baseline=(n.base)]\node[circle,fill=programcolortabletleft,text=white,
+  font=\sffamily\bfseries\small,inner sep=0pt,minimum size=1.4em](n){#1};}
+\newcommand{\sqlsteptitle}[2]{\par\noindent\sqlstepnum{#1}\hspace{.5em}{\color{programcolortitletext}\bfseries #2}\par}
+% start: measure the question and the room; with less than 3 cm for the contents the box starts on the next
+% page (a heading just above goes with it)
+\newcommand{\sqlstart}{%
+ % the room left: \ictroom. Right after a heading the page builder may still count a page that is already
+ % full (the heading forbids a break, so the page has not ended yet): then \sqlneed{0pt} makes it end that page
+ % (before the heading), and the room is measured again
+ \ictroom
+ \ifdim\ictR<\z@\sqlneed{\z@}\sqlroom\fi
+ \ictW=\dimexpr\linewidth-22pt\relax \ictcol=\dimexpr(\ictW-\ictcolgap)/2\relax
+ \ictmeasure{\ictA}{\ictW}{\sqlQ\par\medskip}%
+ \sqly=\dimexpr\ictR-\icth{\ictA}-75pt\relax
+ \ifdim\sqly<3cm \ifdim\ictR<\textheight
+  \sqlneed{\dimexpr\icth{\ictA}+75pt+3cm\relax}%
+  \sqlroom
+  \sqly=\dimexpr\ictR-\icth{\ictA}-75pt\relax\fi\fi}
+\newcommand{\sqlroom}{\ifdim\pagegoal=\maxdimen\ictR=\textheight\else\ictR=\dimexpr\pagegoal-\pagetotal\relax\fi}
+% \sqlneed{height}: the page ends here, or before the heading just above (which goes along): the page builder
+% meets a place it may break (penalty 9999) with the height added, finds the page too full and ends it at the
+% last good place before; the height is taken off again at once. (Only when the page is too full: on a page
+% that is not, TeX could choose this place itself, after the heading.)
+\newcommand{\sqlneed}[1]{\penalty\@M\vskip#1\relax\penalty9999 \vskip-#1\relax\penalty\@M}
+% one step (also a whole one-step example, number 0, no title): #1 number, #2 what is new, #3 stem,
+% #4 rows note, #5 longest code line. Plan: choose [SQL | Result] or SQL, Result; Put: typeset it.
+\def\sqlsetparts#1#2{%
+ \def\sqlpC##1##2{\sqlcodehalf{##1}{##2}{#1}}%
+ \def\sqlpD##1##2{\sqlgridhalf{##1}{##2}{\sqlreslabel}{#2}{Figures/ch6/gen/#1_res.tex}}}
+\def\sqlstackword{stack}
+\def\sqlstepplan#1#2#3#4#5{\sqlsetparts{#3}{#4}%
+ \ifnum#1>1 \sqlspend{20pt}\fi
+ \ifnum#1>0 \ictmeasure{\ictB}{\ictW}{\sqlsteptitle{#1}{#2}\vspace{3pt}}\sqlspend{\icth{\ictB}}\fi
+ \sqlfitshalf{Figures/ch6/gen/#3_res.tex}%
+ \def\sqllay{stack}%
+ % [SQL | Result] in two halves; or, when the code is short and the table wide, the code as wide as it needs
+ % and the table the rest (as a tall flowchart takes the height in a C program box, a wide table takes the width)
+ \ifsqlhalf\ifnum#5<40
+  \ictmeasure{\ictC}{\ictW}{\ictrow\sqlpC\sqlpD}%
+  \ifdim\icth{\ictC}<\sqly \def\sqllay{pair}\sqlspend{\icth{\ictC}}\fi
+ \fi\fi
+ \ifx\sqllay\sqlstackword
+  \sqlcodewidth{#3}\setbox\z@\dbgridbox{Figures/ch6/gen/#3_res.tex}%
+  \ifdim\dimexpr\wd\z@+12pt+\sqlwA+\ictcolgap\relax<\ictW
+   \ictmeasure{\ictC}{\ictW}{\sqlrowflex{\sqlwA}\sqlpC\sqlpD}%
+   \ifdim\icth{\ictC}<\sqly \def\sqllay{flex}\sqlspend{\icth{\ictC}}%
+    \expandafter\edef\csname sqlw\number#1\endcsname{\the\sqlwA}\fi
+  \fi
+ \fi
+ \ifx\sqllay\sqlstackword
+  \ictmeasure{\ictC}{\ictW}{\sqlcodeflow{#3}\vspace{\ictpartgap}\sqlgridflow{\sqlreslabel}{#4}{Figures/ch6/gen/#3_res.tex}}%
+  \sqlspend{\icth{\ictC}}\fi
+ \expandafter\let\csname sqllay\number#1\endcsname\sqllay}
+\def\sqlstepput#1#2#3#4#5{\sqlsetparts{#3}{#4}%
+ \ifnum#1>1 \sqlstepgap\fi
+ \ifnum#1>0 \sqlsteptitle{#1}{#2}\nopagebreak\vspace{3pt}\fi
+ \expandafter\ifx\csname sqllay\number#1\endcsname\sqlstackword
+  \sqlcodeflow{#3}\penalty\z@\vspace{\ictpartgap}%
+  \sqlgridflow{\sqlreslabel}{#4}{Figures/ch6/gen/#3_res.tex}%
+ \else\nointerlineskip
+  \expandafter\ifx\csname sqllay\number#1\endcsname\sqlflexword
+   \sqlrowflex{\csname sqlw\number#1\endcsname}\sqlpC\sqlpD
+  \else\ictrow\sqlpC\sqlpD\fi
+  \par\penalty\z@\fi}
+\def\sqlflexword{flex}
+
+\newcommand{\sqlQ}{}\newcommand{\sqlT}{}
+\newcommand{\sqlex}[3]{\renewcommand{\sqlT}{#2}\renewcommand{\sqlQ}{#3}\input{Figures/ch6/gen/#1.tex}}
+\newcommand{\sqlsteps}[3]{\renewcommand{\sqlT}{#2}\renewcommand{\sqlQ}{#3}%
+ \sqlstart
+ \let\sqlstepdo\sqlstepplan\input{Figures/ch6/gen/#1.tex}%
+ \begin{commandbox}[\sqlT]%
+ \sqlQ\par\nopagebreak\medskip
+ \let\sqlstepdo\sqlstepput\input{Figures/ch6/gen/#1.tex}%
+ \end{commandbox}}
+% written by sql6.py: #1 select|change, #2 name, #3 rows note, #4 longest code line, #5 table changed
+% a command that must fail: the SQL, then SQLite's real error message (red, in a Message part)
+\definecolor{sqlerrtext}{HTML}{B3261E}
+\newcommand{\sqlerrbox}[2]{%
+ \sqlstart
+ \begin{commandbox}[\sqlT]%
+ \sqlQ\par\nopagebreak\medskip
+ \sqlcodeflow{#1}\penalty\@M\vspace{\ictpartgap}%
+ \flowpart{\linewidth}{part}{Message}{#2}{white}{l}{\flowline{\hskip6pt\strut{\ttfamily\small\color{sqlerrtext}\input{Figures/ch6/gen/#1_msg.tex}\unskip}\hskip6pt}}%
+ \end{commandbox}}
+\newcommand{\sqlbox}[5]{%
+ \ifstrequal{#1}{error}{\sqlerrbox{#2}{#3}}{\sqlboxsc{#1}{#2}{#3}{#4}{#5}}}
+\newcommand{\sqlboxsc}[5]{%
+ \sqlstart
+ \ifstrequal{#1}{select}{%
+  \sqlstepplan{0}{}{#2}{#3}{#4}%
+  \begin{commandbox}[\sqlT]%
+  \sqlQ\par\nopagebreak\medskip
+  \sqlstepput{0}{}{#2}{#3}{#4}%
+  \end{commandbox}}{%
+  % the SQL, then [Before | After] when both fit half and the page has room, else one under the other
+  \def\sqlpA##1##2{\sqlgridhalf{##1}{##2}{Before}{#5}{Figures/ch6/gen/#2_before.tex}}%
+  \def\sqlpB##1##2{\sqlgridhalf{##1}{##2}{After}{#3}{Figures/ch6/gen/#2_after.tex}}%
+  \ictmeasure{\ictB}{\ictW}{\sqlcodeflow{#2}\vspace{\ictpartgap}}\sqlspend{\icth{\ictB}}%
+  % Before | After side by side (students compare them): at the normal size if they fit, else one size smaller;
+  % one under the other only when even that does not fit
+  \global\dbcompactfalse\sqlfitshalf{Figures/ch6/gen/#2_after.tex}%
+  \ifsqlhalf\else\global\dbcompacttrue\sqlfitshalf{Figures/ch6/gen/#2_after.tex}\fi
+  % (the pair is kept even when the page has no room left for it: it then starts the next page; comparing
+  % the two tables matters more here than the space)
+  \ifsqlhalf\else\global\dbcompactfalse\fi
+  \begin{commandbox}[\sqlT]%
+  \sqlQ\par\nopagebreak\medskip
+  \sqlcodeflow{#2}\penalty\z@\vspace{\ictpartgap}%
+  \ifsqlhalf\nointerlineskip\ictrow\sqlpA\sqlpB\par
+  \else\sqlgridflow{Before}{#5}{Figures/ch6/gen/#2_before.tex}\penalty\z@\vspace{\ictpartgap}%
+   \sqlgridflow{After}{#3}{Figures/ch6/gen/#2_after.tex}\fi
+  \end{commandbox}\global\dbcompactfalse}}
+\makeatother
+
+% Board questions of a practice section (Miad chose this look, 2026-12-23, Sample_CQ option A): each CQ is one
+% item of a numbered list (the template's list number), its boxes full width under it. The label stays on the page
+% of its table. \cqitem[note under the label]{CQ10: patients}{hospital.db}; an empty database name is left out.
+\newcounter{cqn}[section]
+\newcommand{\cqitem}[3][]{\par\Needspace{6\baselineskip}\stepcounter{cqn}%
+ \begin{enumerate}[label=\arabic{cqn}.,topsep=8pt]\item \textbf{#2}%
+ \if\relax\detokenize{#3}\relax\else\quad{\color{dbrntext}(\texttt{#3})}\fi
+ \if\relax\detokenize{#1}\relax\else\\#1\fi\end{enumerate}\nopagebreak}

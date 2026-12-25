@@ -54,9 +54,14 @@
    \draw[fill=white,draw=partcolortitletext!40,rounded corners=4pt,line width=.4pt]
     ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
    \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #3};}]
-  \begingroup\edef\ictx{\endgroup\noexpand\includegraphics[width=\noexpand\linewidth,\ictwebgopt]}\ictx{#4}%
+  \ifdim\ictwebimgw>0pt
+   \edef\ictx{\noexpand\includegraphics[width=\the\ictwebimgw,\ictwebgopt]}\centerline{\ictx{#4}}%
+  \else
+   \begingroup\edef\ictx{\endgroup\noexpand\includegraphics[width=\noexpand\linewidth,\ictwebgopt]}\ictx{#4}%
+  \fi
  \end{tcolorbox}}
 \newcommand{\ictwebgopt}{}   % extra \includegraphics keys: the trim of a page cut in two
+\newdimen\ictwebimgw         % 0pt: the page fills the frame; else its width (the flex row: same scale as stacked)
 % A long code, full width: a framed listing under a header strip of exactly the same width; it can run on
 % to the next page (a box inside the breakable program box could not).
 % The listing frame has no top rule and starts right under the strip (no line skip in between).
@@ -282,11 +287,11 @@
  \def\ictsteps{#2}\def\ictpic{#3}%
  \ictroom
  \ictW=\dimexpr\linewidth-26pt\relax
- \ictmeasure{\ictA}{\ictW}{\cprogQ\par\medskip}%
+ \ictmeasure{\ictA}{\ictW}{\ExQ{\cprogQ}\medskip}%
  \ictfirstcheck{#1}%
  \ictneed{\ictNeed}%
  \begin{examplebox}[\cprogT]%
- \cprogQ\par\nopagebreak\medskip
+ \ExQ{\cprogQ}\nopagebreak\medskip
  \ictfirst{#1}%
  \end{examplebox}}
 
@@ -297,17 +302,56 @@
 \newcommand{\webprog}[2][pair]{%
  \def\ictpartC##1##2{\partcode{##1}{##2}{HTML code}{html/#2.html}{htmlide}{\detokenize{#2.html}}}%
  \def\ictpartD##1##2{\partweb{##1}{##2}{\detokenize{#2.html}}{Figures/ch4/html/#2_half.pdf}}%
+ % [flex]: the code as wide as it needs (\sqlwA, set by \htmlflexplan), the page the rest: the 700-px shot
+ % cut at the right edge of its content and printed at the same scale as stacked (Miad, 2026-12-25: no empty right half)
+ \def\ictpartE##1##2{\setbox0\hbox{\includegraphics{Figures/ch4/html/#2.pdf}}%
+  \edef\ictwebgopt{trim=0pt 0pt \the\dimexpr\wd0*(1000-\ictwebpermille)/1000\relax\space 0pt,clip}%
+  \ictwebimgw=\htmlimgw
+  \partweb{##1}{##2, valign=center}{\detokenize{#2.html}}{Figures/ch4/html/#2.pdf}%
+  \def\ictwebgopt{}\ictwebimgw=0pt}%
+ \ifstrequal{#1}{flex}{\sqlrowflex{\sqlwA}\ictpartC\ictpartE}{%
  \ifstrequal{#1}{pair}{\ictrow\ictpartC\ictpartD}{%
   \partcodeflow{HTML code}{html/#2.html}{htmlide}{\detokenize{#2.html}}\vspace{\ictpartgap}%
-  \ifnum\ictwebcut>0
-   % the page does not fit under the code: cut at row \ictwebcut (an empty band, from #2_splits.tex);
-   % the rest goes on in a second frame on the next page
-   \setbox0\hbox{\includegraphics{Figures/ch4/html/#2.pdf}}%
-   \edef\ictwebgopt{trim=0pt \the\dimexpr\ht0*(\ictwebpx-\ictwebcut)/\ictwebpx\relax\space 0pt 0pt,clip}%
-   \noindent\partweb{\linewidth}{}{\detokenize{#2.html}}{Figures/ch4/html/#2.pdf}\par\penalty0\vspace{\ictpartgap}%
-   \edef\ictwebgopt{trim=0pt 0pt 0pt \the\dimexpr\ht0*\ictwebcut/\ictwebpx\relax,clip}%
-   \noindent\partweb{\linewidth}{}{\detokenize{#2.html} (continued)}{Figures/ch4/html/#2.pdf}\par
-   \def\ictwebgopt{}\global\ictwebcut=0
-  \else
-   \noindent\partweb{\linewidth}{}{\detokenize{#2.html}}{Figures/ch4/html/#2.pdf}\par
-  \fi}}
+  \partwebflow{#2}\global\ictwebcut=0}}}
+
+% ---- a stacked browser page that can run on to the next page, like a long code (2026-12-25) --------------
+% The header strip, then the shot in framed slices cut at its empty bands (stem_splits.tex from
+% _tools/html_shots.py), with a place to break between slices. A tall page no longer jumps whole to the next
+% page and leaves the foot of this one empty (Program 4.61).
+\newcommand{\webstrip}[2]{%
+ \begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (#1,15pt);
+  \node[minimum width=#1, minimum height=15pt, inner sep=0pt, outer sep=0pt, anchor=south west] (title) at (0,0) {};
+  \shade[top color=partcolorheadtop,bottom color=partcolorheadbottom] (title.south west) rectangle (title.north east);
+  \node[anchor=west,inner sep=0pt,text=partcolortitletext] at ([xshift=7pt]title.west)
+   {\footnotesize$\leftarrow\;\rightarrow\;\circlearrowright$};
+  \draw[fill=white,draw=partcolortitletext!40,rounded corners=4pt,line width=.4pt]
+   ([xshift=48pt,yshift=1.6pt]title.south west) rectangle ([xshift=-7pt,yshift=-1.6pt]title.north east);
+  \node[anchor=west,inner sep=0pt,text=black!75] at ([xshift=55pt]title.west){\footnotesize\ttfamily #2};
+  \draw[partcolorframe, line width=.6pt] (.3pt,0pt)--(.3pt,14.7pt)--([xshift=-.3pt]#1,14.7pt)--([xshift=-.3pt]#1,0pt);
+ \end{tikzpicture}}
+\newdimen\ictwebT \newdimen\ictwebB
+\makeatletter
+% one slice: rows #2 to #3 of the shot's PNG (\ictwebpx rows); #4 space above, #5 space below
+\newcommand{\webslice}[5]{%
+ \ictwebT=\dimexpr\ht\ictD*#2/\ictwebpx\relax \ictwebB=\dimexpr\ht\ictD*(\ictwebpx-#3)/\ictwebpx\relax
+ \hbox to\linewidth{{\color{partcolorframe}\vrule width .6pt}\hfil
+  \vbox{\kern#4\hbox{\edef\ictx{\noexpand\includegraphics[width=\the\dimexpr\linewidth-15.2pt\relax,
+    trim=0pt \the\ictwebB\space 0pt \the\ictwebT,clip]}\ictx{#1}}\kern#5}%
+  \hfil{\color{partcolorframe}\vrule width .6pt}}}
+\newcommand{\partwebflow}[1]{%
+ \par\noindent\webstrip{\linewidth}{\detokenize{#1.html}}\par\nopagebreak\nointerlineskip
+ \def\ictwebsplits{}\def\ictwebpx{1}%
+ \IfFileExists{Figures/ch4/html/#1_splits.tex}{\input{Figures/ch4/html/#1_splits.tex}}{}%
+ \setbox\ictD\hbox{\includegraphics{Figures/ch4/html/#1.pdf}}%   natural size: trims are in its units
+ \ifx\ictwebsplits\empty
+  \noindent\webslice{Figures/ch4/html/#1.pdf}{0}{\ictwebpx}{6pt}{6pt}\par
+ \else
+  \def\ictwebprev{0}\def\ictwebabove{6pt}%
+  \@for\ictx:=\ictwebsplits\do{%
+   \noindent\webslice{Figures/ch4/html/#1.pdf}{\ictwebprev}{\ictx}{\ictwebabove}{0pt}\par\penalty\z@\nointerlineskip
+   \xdef\ictwebprev{\ictx}\gdef\ictwebabove{0pt}}%
+  \noindent\webslice{Figures/ch4/html/#1.pdf}{\ictwebprev}{\ictwebpx}{0pt}{6pt}\par
+ \fi
+ \nointerlineskip{\color{partcolorframe}\hrule height .6pt}}
+\makeatother

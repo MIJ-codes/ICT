@@ -1,0 +1,2256 @@
+% !TeX root = main.tex
+% Miad Notes template. Course identity and edition are in note-settings.tex.
+%
+% Find settings by feature:
+% [A] Engine and packages          [H] Tables and chapter references
+% [B] Page layout and cover        [I] Listings and HTML aids
+% [C] Heading formats              [J] Browser previews
+% [D] Running headers and numbers  [K] Miad boxes
+% [E] Attribution and watermarks   [L] Hyperlinks and PDF navigation
+% [F] List markers and spacing     [M] Study commands and math shortcuts
+% [G] Figures and captions         [N] Exam markers
+% [O] Reserved colors
+% Use six HTML hex digits for editable colors, without a leading #.
+
+% ======================================================================
+% [A] ENGINE AND PACKAGES
+% ======================================================================
+
+\usepackage{iftex}
+
+% Requires pdfLaTeX as the engine.
+\RequirePDFTeX
+% Writes PDF 1.7 output.
+\pdfminorversion=7
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Accepts a Unicode minus sign in source input.
+\DeclareUnicodeCharacter{2212}{-}
+
+\usepackage{geometry}
+
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{gensymb}
+\usepackage{cancel}
+\usepackage{mathtools}
+
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[export]{adjustbox}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{
+    shapes, arrows, arrows.meta, positioning,
+    decorations.pathmorphing, decorations.pathreplacing, decorations.markings,
+    patterns, shadows, fadings, backgrounds, calc, fit
+}
+\usepackage{xcolor}
+
+\usepackage{colortbl}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+
+\usepackage{enumitem}
+
+\usepackage{listings}
+\usepackage{verbatim}
+
+% Initial caption package options. Edit caption formatting in [G] and [H].
+\usepackage[font=small, labelfont=bf]{caption}
+
+\usepackage{mdframed}
+\usepackage{calligra}
+\usepackage{subfiles}
+% Save the master directory while subfiles is importing this preamble.
+\edef\miadmainroot{\subfix{}}
+\usepackage{titlesec}
+\usepackage{needspace}
+% Load the copies mode used by the box artwork. See [K] for thickness.
+\usepackage[copies]{contour}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins, theorems}
+
+
+% Array and tagging compatibility for older LaTeX installations.
+\makeatletter
+\@ifundefined{insert@pcolumn}{%
+    \def\insert@pcolumn{\ignorespaces\@sharp\unskip}%
+}{}
+\makeatother
+
+\ExplSyntaxOn
+\cs_if_exist:NF \tag_mc_end:          { \cs_new_protected:Npn \tag_mc_end:          {} }
+\cs_if_exist:NF \tbl_gdecr_row_count: { \cs_new_protected:Npn \tbl_gdecr_row_count: {} }
+\ExplSyntaxOff
+
+% ======================================================================
+% [B] PAGE LAYOUT AND COVER
+% ======================================================================
+
+% Paper size and base point size are class options on the first lines of main.tex.
+% Multiplier for base text line spacing.
+\linespread{1.25}
+
+\geometry{
+    % Top margin of the text block.
+    top=2.0cm,
+    % Bottom margin of the text block.
+    bottom=1cm,
+    % Left margin of the text block.
+    left=1.5cm,
+    % Right margin of the text block.
+    right=1.5cm,
+    % Vertical room reserved for running headers.
+    headheight=24pt,
+    % Gap between the running header and main text.
+    headsep=10pt,
+    % Distance from the text block to the footer baseline.
+    footskip=0.75cm
+}
+
+% Page breaking and paragraph flow.
+% Leaves leftover vertical space at the foot of the page.
+\raggedbottom
+% Discourages a paragraph's last line at the top of a page.
+\widowpenalty=10000
+% Discourages a paragraph's first line at the bottom of a page.
+\clubpenalty=10000
+
+\definecolor{bodytextcolor}{HTML}{000000} % Default color for the study text.
+\definecolor{papercolor}{HTML}{FFFFFF} % Page background.
+\AtBeginDocument{\color{bodytextcolor}\pagecolor{papercolor}}
+
+% Cover typography, spacing, rule and colors. Course values are in note-settings.tex.
+\definecolor{covercoursecolor}{HTML}{1645AD} % Course code on the cover.
+\definecolor{covertitlecolor}{HTML}{1645AD} % Main title on the cover.
+\definecolor{coverrulecolor}{HTML}{1645AD} % Horizontal rule below the cover title.
+\definecolor{coverauthorcolor}{HTML}{000000} % Author name on the cover.
+\definecolor{coveraffiliationcolor}{HTML}{000000} % University, department, and batch on the cover.
+\definecolor{covereditioncolor}{HTML}{000000} % Edition label on the cover.
+\definecolor{coverseparatorcolor}{HTML}{000000} % Divider between the edition and year.
+\definecolor{coveryearcolor}{HTML}{000000} % Year printed on the cover.
+
+\newcommand{\miadcover}{%
+  \begin{titlepage}
+    % Centers the cover text.
+    \centering
+    % Placement of the cover block as a fraction of the text height.
+    \vspace*{0.26\textheight}
+    % Type size, weight, and color of the course code.
+    {\large\bfseries\textcolor{covercoursecolor}{\notecourse}\par}
+    % Gap from the course code to the main title.
+    \vspace{0.7em}
+    % Type size, weight, and color of the note title.
+    {\Huge\bfseries\textcolor{covertitlecolor}{\notesubject}\par}
+    % Gap from the main title to its rule.
+    \vspace{0.5cm}
+    % Thickness and color of the cover rule.
+    {\color{coverrulecolor}\hrule height 2.5pt}
+    % Gap from the rule to the author.
+    \vspace{0.9cm}
+    % Type size and color of the author line.
+    {\Large\textcolor{coverauthorcolor}{\noteauthor}\par}
+    % Type size and color of the affiliation line.
+    {\large\textcolor{coveraffiliationcolor}{\noteaffil}\par}
+    % Gap between the affiliation and edition line.
+    \vspace{0.7em}
+    % Spacing and separator between the edition and year.
+    {\textcolor{covereditioncolor}{\noteedition}\enspace\textcolor{coverseparatorcolor}{|}\enspace\textcolor{coveryearcolor}{\noteyear}\par}
+    % Prints the official-copy link when its URL is set.
+    \ifx\noteorigin\empty\else
+      % Gap before the official-copy link.
+      \vspace{0.7em}\href{\noteorigin}{Official copy}\par
+    \fi
+  \end{titlepage}%
+}
+
+% ======================================================================
+% [C] HEADING FORMATS
+% ======================================================================
+
+% Deepest heading level to number. Paragraph is 4 and subparagraph is 5.
+\setcounter{secnumdepth}{5}
+% Deepest level shown in the contents. Subsubsection is 3.
+\setcounter{tocdepth}{3}
+ 
+% Chapter heading fonts, colors and spacing.
+\definecolor{chaptercolor}{HTML}{1645AD} % Chapter number and title.
+\definecolor{chapterrulecolor}{HTML}{1645AD} % Rule under the chapter title.
+% Font size used for chapter titles.
+\newcommand{\miadchaptertitlestyle}{\Huge}
+% Font size used for the chapter-number line.
+\newcommand{\miadchapternumberstyle}{\Large}
+% Thickness of the rule beneath a chapter title.
+\newcommand{\miadchapterrulethickness}{2.5pt}
+\newlength{\chapterbeforeskip}
+\newlength{\chapternumtitlegap}
+\newlength{\chaptertitlerulegap}
+\newlength{\chapterafterskip}
+% Space above the chapter heading. A negative value moves it up.
+\setlength{\chapterbeforeskip}{-30pt}   % was -55pt; safer across all page situations
+% Gap between the chapter number and its title.
+\setlength{\chapternumtitlegap}{0.45em}
+% Gap from the chapter title to its rule.
+\setlength{\chaptertitlerulegap}{0.5cm}
+% Gap from the chapter rule to the content below it.
+\setlength{\chapterafterskip}{2.5ex}    % was 3.2ex
+ 
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{\chapterbeforeskip}%
+  {\parindent\z@\centering\normalfont\bfseries\color{chaptercolor}%
+    \ifnum\c@secnumdepth>\m@ne
+      \miadchapternumberstyle Chapter -- \thechapter\par
+      \vskip \chapternumtitlegap
+    \fi
+    \miadchaptertitlestyle #1\par
+    \vskip \chaptertitlerulegap
+    {\color{chapterrulecolor}\hrule height \miadchapterrulethickness\relax}%
+    \par\nobreak
+    \vskip \chapterafterskip
+  }%
+}
+\def\@makeschapterhead#1{%
+  \vspace*{\chapterbeforeskip}%
+  {\parindent\z@\centering\normalfont\bfseries\color{chaptercolor}%
+    \miadchaptertitlestyle #1\par
+    \vskip \chaptertitlerulegap
+    {\color{chapterrulecolor}\hrule height \miadchapterrulethickness\relax}%
+    \par\nobreak
+    \vskip \chapterafterskip
+  }%
+}
+\makeatother
+ 
+
+% Format:
+% {left indent}{space before heading}{space after heading}
+
+\definecolor{sectioncolor}{HTML}{007BBF} % Section headings and numbers.
+\titleformat{\section}
+    % Typeface, size, weight, and color of this heading level.
+    {\normalfont\huge\bfseries\color{sectioncolor}}
+    % Printed number, gap after the number, and extra code before the title.
+    {\thesection}{1em}{}
+\titlespacing*{\section}
+    % Indent from the left margin.
+    {0pt}
+    % Space before the heading. Plus and minus allow stretch and shrink.
+    {2.6ex plus 0.5ex minus .2ex}
+    % Space after the heading.
+    {1.3ex plus .25ex}
+
+\definecolor{subsectioncolor}{HTML}{6519C5} % Subsection headings and numbers.
+\titleformat{\subsection}
+    % Typeface, size, weight, and color of this heading level.
+    {\normalfont\LARGE\bfseries\color{subsectioncolor}}
+    % Printed number, gap after the number, and extra code before the title.
+    {\thesubsection}{1em}{}
+\titlespacing*{\subsection}
+    % Indent from the left margin.
+    {0pt}
+    % Space before the heading. Plus and minus allow stretch and shrink.
+    {2.2ex plus 0.4ex minus .2ex}
+    % Space after the heading.
+    {1.0ex plus .2ex}
+
+\definecolor{subsubcolor}{HTML}{B91780} % Subsubsection headings and numbers.
+\titleformat{\subsubsection}
+    % Typeface, size, weight, and color of this heading level.
+    {\normalfont\Large\bfseries\color{subsubcolor}}
+    % Printed number, gap after the number, and extra code before the title.
+    {\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}
+    % Indent from the left margin.
+    {0pt}
+    % Space before the heading. Plus and minus allow stretch and shrink.
+    {2.0ex plus 0.35ex minus .15ex}
+    % Space after the heading.
+    {0.9ex plus .2ex}
+
+\definecolor{paragraphcolor}{HTML}{008D76} % Numbered paragraph headings.
+\titleformat{\paragraph}
+    % Typeface, size, weight, and color of this heading level.
+    {\normalfont\large\bfseries\color{paragraphcolor}}
+    % Printed number, gap after the number, and extra code before the title.
+    {\theparagraph}{1em}{}
+\titlespacing*{\paragraph}
+    % Indent from the left margin.
+    {0pt}
+    % Space before the heading. Plus and minus allow stretch and shrink.
+    {1.4ex plus 0.2ex minus .1ex}
+    % Space after the heading.
+    {0.8em}
+
+\definecolor{subparagraphcolor}{HTML}{D32952} % Numbered subparagraph headings.
+\titleformat{\subparagraph}
+    % Typeface, size, weight, and color of this heading level.
+    {\normalfont\normalsize\bfseries\color{subparagraphcolor}}
+    % Printed number, gap after the number, and extra code before the title.
+    {\thesubparagraph}{1em}{}
+\titlespacing*{\subparagraph}
+    % Indent from the left margin.
+    {0pt}
+    % Space before the heading. Plus and minus allow stretch and shrink.
+    {1.0ex plus 0.15ex minus .1ex}
+    % Space after the heading.
+    {0.7em}
+
+% Heading page-break protection is intentionally not forced globally.
+% Large \needspace values before every heading can push headings and following
+% content to the next page, collecting blank space at page bottoms.
+ 
+% Printed paragraph number includes its parent subsubsection.
+\renewcommand{\theparagraph}   {\thesubsubsection.\arabic{paragraph}}
+% Printed subparagraph number includes its parent paragraph.
+\renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
+
+% ======================================================================
+% [D] RUNNING HEADERS AND PAGE NUMBERS
+% ======================================================================
+
+\definecolor{leftheadercolor}{HTML}{152856} % Running chapter header on the left.
+\definecolor{rightheadercolor}{HTML}{152856} % Running section header on the right.
+\definecolor{headerline}{HTML}{1645AD} % Rule below the running headers.
+\definecolor{pagenumbercolor}{HTML}{1645AD} % Centered page number.
+
+\usepackage{fancyhdr}
+% Change header height, header gap and footer drop in [B].
+
+% Text sent to the left running header.
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter: #1}{}}
+% Text sent to the right running header.
+\renewcommand{\sectionmark}[1]{\markright{Section \thesection: #1}}
+
+% Default page style for running headers and page numbers.
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{%
+    % Width reserved for this running header.
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedright
+        % Shrinks the bold left header text when it exceeds the header width.
+        \adjustbox{max width=\linewidth}{\textcolor{leftheadercolor}{\textbf{\leftmark}}}
+    \end{minipage}%
+}
+\fancyhead[R]{%
+    % Width reserved for this running header.
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedleft
+        % Shrinks the bold right header text when it exceeds the header width.
+        \adjustbox{max width=\linewidth}{\textcolor{rightheadercolor}{\textbf{\rightmark}}}
+    \end{minipage}%
+}
+
+% Content of the centered page-number area.
+\fancyfoot[C]{\textcolor{pagenumbercolor}{\thepage}}
+
+% Rule thickness on ordinary pages.
+\renewcommand{\headrulewidth}{2pt}
+\renewcommand{\headrule}{%
+    % Draws the header rule across the width of the running header.
+    \hbox to\headwidth{\color{headerline}\leaders\hrule height \headrulewidth\hfill}%
+}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    % Content of the centered page-number area.
+    \fancyfoot[C]{\textcolor{pagenumbercolor}{\thepage}}
+    % Rule thickness on chapter-opening pages. Zero hides it.
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ======================================================================
+% [E] ATTRIBUTION AND WATERMARKS
+% ======================================================================
+
+\definecolor{authorfootercolor}{HTML}{D32952} % Author name in the outlined footer.
+\definecolor{affiliationfootercolor}{HTML}{D32952} % Affiliation in the outlined footer.
+\definecolor{footerseparatorcolor}{HTML}{D32952} % Dash in the outlined footer.
+\definecolor{watermarkcolor}{HTML}{000000} % Outlined watermark artwork. Regenerate it after editing.
+\definecolor{copywatermarkcolor}{HTML}{000000} % Both selectable watermark layers.
+
+\makeatletter
+\@ifundefined{IfPDFManagementActiveF}{%
+    \newcommand{\IfPDFManagementActiveF}[1]{#1}%
+}{}
+\makeatother
+
+\usepackage{transparent}
+\providecommand{\transparent}[1]{}
+\providecommand{\texttransparent}[2]{#2}
+\makeatletter
+\providecommand{\transparent@use}[1]{}
+\makeatother
+
+% Footer credit. The drawing uses this type style and is regenerated with
+% tools/build_attribution.py after a font, color, or identity change.
+% Font, size, and baseline distance used for the attribution artwork.
+\newcommand{\miadfooterfont}{\normalfont\rmfamily\fontsize{7}{8}\selectfont}
+% Maximum width of the footer credit as a fraction of the page.
+\newcommand{\miadfootermaxwidth}{.42\paperwidth}
+% Distance from the right page edge to the outlined credit.
+\newcommand{\miadfooterright}{1.5cm}
+% Distance from the bottom page edge to the outlined credit.
+\newcommand{\miadfooterbottom}{5pt}
+
+% Typeset these in the note font when tools/build_attribution.py generates
+% the outlined SVG and PDF assets. Edit the identity in note-settings.tex.
+\newcommand{\miadfooterarttext}{%
+    \miadfooterfont
+    \textcolor{authorfootercolor}{\noteauthor}%
+    % Separator glyph and padding between the author and affiliation.
+    \textcolor{footerseparatorcolor}{\enspace\textendash\enspace}%
+    \textcolor{affiliationfootercolor}{\noteaffil}%
+}
+\newcommand{\miadwatermarkarttext}[1]{%
+    % Font, weight, and size of the outlined watermark source text.
+    \normalfont\rmfamily\bfseries\Large
+    \mbox{\textcolor{watermarkcolor}{#1\enspace\textendash\enspace\noteaffil}}%
+}
+
+% Watermark artwork dimensions and opacity. Identity wording is shared
+% with the exporter in miad-watermark-identity.tex.
+\input{style/miad-watermark-identity}
+% Opacity of the outlined watermarks from 0 to 1.
+\providecommand{\mainwatermarkopacity}{0.032}
+% Opacity of the more visible selectable watermarks.
+\providecommand{\copyvisiblewatermarkopacity}{0.022}
+% Opacity of the faint selectable watermarks.
+\providecommand{\copywatermarkopacity}{0.006}
+% Use 0 to disable either selectable layer. The catalog has 100 phrases,
+% with up to 25 places reserved for the more visible selectable marks.
+% Maximum number of selectable marks per page, up to 100.
+\newcommand{\miadcopytotalcount}{100}
+% How many selectable marks use the more visible setting, up to 25.
+\newcommand{\miadcopyvisiblecount}{25}
+% Target number of outlined marks per page.
+\newcommand{\miadwatermarkcount}{\miadwatermarkbankcount}
+% Smallest height for an outlined mark.
+\newcommand{\miadwatermarkminheight}{7pt}
+% Largest height for an outlined mark.
+\newcommand{\miadwatermarkmaxheight}{10pt}
+% Maximum rotation either way, in degrees.
+\newcommand{\miadwatermarkmaxangle}{23}
+% Maximum width of any outlined mark.
+\newcommand{\miadwatermarkmaxwidth}{.27\paperwidth}
+% Typography for the outlined bank and for the selectable marks.
+% Selectable font sizes and baseline distance are in points.
+% Font used when generating the outlined marks.
+\newcommand{\miadoutlinedmarkfont}{\normalfont\rmfamily\large}
+% Font used for live, selectable watermark text.
+\newcommand{\miadselectablemarkfont}{\normalfont\rmfamily}
+% Baseline distance of the selectable watermark font, in points.
+\newcommand{\miadselectablemarkbaseline}{9}
+% Smallest faint selectable mark font size, in points.
+\newcommand{\miadfaintmarkminsize}{4.3}
+% Largest faint selectable mark font size, in points.
+\newcommand{\miadfaintmarkmaxsize}{5.5}
+% Smallest more visible mark font size, in points.
+\newcommand{\miadvisiblemarkminsize}{6.3}
+% Largest more visible mark font size, in points.
+\newcommand{\miadvisiblemarkmaxsize}{7.7}
+
+\newsavebox{\miadfooterimage}
+% Folder containing the compiled vector attribution artwork.
+\newcommand{\miadattributionpath}{\miadmainroot style/assets/attribution/}
+
+\ifdefined\miadbuildingattribution
+    % The artwork export typesets the two source lines on otherwise empty pages.
+\else
+    \input{style/miad-watermark}%
+    \AtBeginDocument{%
+        \sbox{\miadfooterimage}{%
+            \adjustbox{max width=\miadfootermaxwidth}{%
+                \includegraphics{\miadattributionpath footer.pdf}}}%
+        \miadloadwatermarkart
+    }%
+    % Shipout coordinates start at the upper-left corner of the physical page.
+    \AddToHook{shipout/background}{\miadscatterwatermark}%
+    \AddToHook{shipout/foreground}{%
+        \put(0,0){%
+            \raisebox{\dimexpr-\paperheight+\miadfooterbottom\relax}[0pt][0pt]{%
+                \makebox[\dimexpr\paperwidth-\miadfooterright\relax][r]{%
+                    \usebox{\miadfooterimage}}}%
+        }%
+    }%
+\fi
+
+\usepackage{atbegshi}
+\makeatletter
+\AtBeginShipout{%
+    \pdfliteral direct {0.001 w 0 0 m 0.001 0.001 l S}%
+}
+\makeatother
+
+% Optional signature hook. Its default prints nothing.
+\newcommand{\authorsignature}{\relax}
+% Symbol available for a custom author mark.
+\newcommand{\fingersymbol}   {\psi}
+% Text available for a custom author mark.
+\newcommand{\authorphrase}   {Here\textendash}
+
+% ======================================================================
+% [F] LIST MARKERS AND SPACING
+% ======================================================================
+
+\definecolor{itemizeonecolor}{HTML}{1645AD} % Bullet color at nesting level one.
+\definecolor{itemizetwocolor}{HTML}{007BBF} % Bullet color at nesting level two.
+\definecolor{itemizethreecolor}{HTML}{6519C5} % Bullet color at nesting level three.
+\definecolor{itemizefourcolor}{HTML}{B91780} % Bullet color at nesting level four.
+\definecolor{enumonecolor}{HTML}{1645AD} % Number marker color at nesting level one.
+\definecolor{enumtwocolor}{HTML}{008D76} % Number marker color at nesting level two.
+\definecolor{enumthreecolor}{HTML}{D32952} % Number marker color at nesting level three.
+\definecolor{enumfourcolor}{HTML}{000000} % Number marker color at nesting level four.
+
+% Topsep is the gap around the list. Itemsep is the gap between items.
+% Parsep separates paragraphs in an item. Partopsep adds space when the list starts a new paragraph.
+\setlist[itemize]  {topsep=4pt, itemsep=3pt, parsep=0pt, partopsep=0pt}
+% Topsep is the gap around the list. Itemsep is the gap between items.
+% Parsep separates paragraphs in an item. Partopsep adds space when the list starts a new paragraph.
+\setlist[enumerate]{topsep=4pt, itemsep=3pt, parsep=0pt, partopsep=0pt}
+ 
+% Marker glyphs and labels for each of the four nesting levels.
+% Bullet glyph at the first nesting level.
+\newcommand{\miadbulletone}{$\triangleright$}
+% Bullet glyph at the second nesting level.
+\newcommand{\miadbullettwo}{$\rightarrow$}
+% Bullet glyph at the third nesting level.
+\newcommand{\miadbulletthree}{\textendash}
+% Bullet glyph at the fourth nesting level.
+\newcommand{\miadbulletfour}{$\circ$}
+% First-level list labels use Arabic numerals followed by a period.
+\newcommand{\miadenumone}{\arabic{enumi}.}
+% Second-level list labels use lowercase letters in parentheses.
+\newcommand{\miadenumtwo}{(\alph{enumii})}
+% Third-level list labels use lowercase Roman numerals and a period.
+\newcommand{\miadenumthree}{\roman{enumiii}.}
+% Fourth-level list labels use uppercase letters and a period.
+\newcommand{\miadenumfour}{\Alph{enumiv}.}
+
+% This level uses its marker and color, with an indent sized to the marker.
+\setlist[itemize,1]{label=\miadbulletone,font=\color{itemizeonecolor},leftmargin=*}
+% This level uses its marker and color, with an indent sized to the marker.
+\setlist[itemize,2]{label=\miadbullettwo,font=\color{itemizetwocolor},leftmargin=*}
+% This level uses its marker and color, with an indent sized to the marker.
+\setlist[itemize,3]{label=\miadbulletthree,font=\color{itemizethreecolor},leftmargin=*}
+% This level uses its marker and color, with an indent sized to the marker.
+\setlist[itemize,4]{label=\miadbulletfour,font=\color{itemizefourcolor},leftmargin=*}
+
+% Sets the marker, its color, and its format in references for this level.
+\setlist[enumerate,1]{label=\miadenumone,font=\color{enumonecolor},ref=\arabic*,leftmargin=*}
+% Sets the marker, its color, and its format in references for this level.
+\setlist[enumerate,2]{label=\miadenumtwo,font=\color{enumtwocolor},ref=\alph*,leftmargin=*}
+% Sets the marker, its color, and its format in references for this level.
+\setlist[enumerate,3]{label=\miadenumthree,font=\color{enumthreecolor},ref=\roman*,leftmargin=*}
+% Sets the marker, its color, and its format in references for this level.
+\setlist[enumerate,4]{label=\miadenumfour,font=\color{enumfourcolor},ref=\Alph*}
+
+% ======================================================================
+% [G] FIGURES AND CAPTIONS
+% ======================================================================
+
+\definecolor{figurecaptionlabelcolor}{HTML}{000000} % Figure number and label in its caption.
+\definecolor{figurecaptiontextcolor}{HTML}{000000} % Figure caption wording.
+\definecolor{subfigurecaptionlabelcolor}{HTML}{000000} % Subfigure letter in its caption.
+\definecolor{subfigurecaptiontextcolor}{HTML}{000000} % Subfigure caption wording.
+\definecolor{missingimageframecolor}{HTML}{000000} % Border around a missing-image message.
+\definecolor{missingimagetextcolor}{HTML}{000000} % Text in a missing-image message.
+\definecolor{diagramoutlinecolor}{HTML}{1645AD} % Optional standard outline color for authored diagrams.
+\definecolor{diagramoutputcolor}{HTML}{007BBF} % Optional accent for diagram outputs.
+\definecolor{diagraminputcolor}{HTML}{000000} % Optional color for diagram input marks.
+\definecolor{diagramlabelcolor}{HTML}{000000} % Optional color for diagram labels.
+\definecolor{demodiagramoutlinecolor}{HTML}{007BBF} % Node outlines in the demo flowchart.
+\definecolor{demodiagramfillcolor}{HTML}{F2F8FC} % Node interiors in the demo flowchart.
+\definecolor{demodiagramarrowcolor}{HTML}{007BBF} % Arrows in the demo flowchart.
+\definecolor{demodiagramlabelcolor}{HTML}{000000} % Text in the demo flowchart nodes.
+\definecolor{demobelowcolor}{HTML}{6519C5} % Demo bar for the below-threshold case.
+\definecolor{demoabovecolor}{HTML}{1645AD} % Demo bar for the at-or-above-threshold case.
+
+% Extra directories searched for figures from the master, chapter, or section.
+\graphicspath{{Figures/}{../Figures/}{../../Figures/}}
+
+% Default included image width. An optional argument can override it.
+\newcommand{\safeimg}[2][width=0.8\textwidth]{%
+    \IfFileExists{#2}{%
+        \includegraphics[#1]{#2}%
+    }{%
+        {\color{missingimageframecolor}\fbox{%
+            % Width and alignment of the missing-image placeholder.
+            \begin{minipage}{0.6\linewidth}\centering
+                % Warning text and vertical gap before the filename.
+                \color{missingimagetextcolor}\textbf{[Missing image]}\\[4pt]
+                % Font and size used to show the missing filename.
+                \ttfamily\small\detokenize{#2}
+            \end{minipage}%
+        }}%
+    }%
+}
+\let\safeincludegraphics\safeimg
+
+% Base caption settings. Specific figure and table roles extend these.
+% Space above a caption.
+\setlength{\abovecaptionskip}{8pt}
+% Space below a caption.
+\setlength{\belowcaptionskip}{4pt}
+
+\captionsetup{
+    % Base caption type size.
+    font      = small,
+    % Type style for the caption number and label.
+    labelfont = bf,
+    % Width available to the caption.
+    width     = \linewidth,
+    % How the caption text aligns within its width.
+    justification = centering,
+    % Whether a one-line caption can override the specified alignment.
+    singlelinecheck = false
+}
+% Independent colors for the caption wording and its number or letter.
+\captionsetup[figure]{textfont={color=figurecaptiontextcolor},labelfont+={color=figurecaptionlabelcolor}}
+% Independent colors for the caption wording and its number or letter.
+\captionsetup[subfigure]{textfont={color=subfigurecaptiontextcolor},labelfont+={color=subfigurecaptionlabelcolor}}
+
+% ======================================================================
+% [H] TABLES AND CHAPTER REFERENCES
+% ======================================================================
+
+\definecolor{tablecolhdbg}{HTML}{FFF8E4} % Fill behind the table column headers.
+\definecolor{tablecolhdtext}{HTML}{624803} % Text in the table column headers.
+\definecolor{tableplainrowcolor}{HTML}{FFFFFF} % Fill behind plain table rows.
+\definecolor{tablezebrarow}{HTML}{FEFAF0} % Fill behind shaded alternate rows.
+\definecolor{tablebottomrowcolor}{HTML}{FFFDF7} % Fill applied by the bottom-rule helper.
+\definecolor{tablebodycolor}{HTML}{000000} % Text in the table body cells.
+\definecolor{tabletoprulecolor}{HTML}{C39135} % Top rule above the first or repeated Miad Table header.
+\definecolor{tableheadrulecolor}{HTML}{AA7817} % Rule directly below a Miad Table header.
+\definecolor{tablegrid}{HTML}{C39135} % Default grid and body rules.
+\definecolor{tablerail}{HTML}{B28220} % Emphasized table rules, such as the bottom rule.
+\definecolor{tablecaptionlabelcolor}{HTML}{000000} % Number and label in a regular table caption.
+\definecolor{tablecaptiontextcolor}{HTML}{000000} % Wording of a regular table caption.
+\definecolor{longtablecaptionlabelcolor}{HTML}{000000} % Number and label in a longtable caption.
+\definecolor{longtablecaptiontextcolor}{HTML}{000000} % Wording of a longtable caption.
+\definecolor{subtablecaptionlabelcolor}{HTML}{000000} % Letter or number in a subtable caption.
+\definecolor{subtablecaptiontextcolor}{HTML}{000000} % Wording of a subtable caption.
+
+% Longtables use their own width and bottom-caption layout.
+\captionsetup[longtable]{
+    % Width available to the longtable caption.
+    width         = \textwidth,
+    % How the caption text aligns within its width.
+    justification = centering,
+    % Places the caption below or above its table.
+    position      = bottom,
+    % Type style for the caption number and label.
+    labelfont     = bf,
+    % Base caption type size.
+    font          = small
+}
+% Default width of the longtable caption.
+\setlength{\LTcapwidth}{\textwidth}
+% Independent colors for the caption wording and its number or letter.
+\captionsetup[table]{textfont={color=tablecaptiontextcolor},labelfont+={color=tablecaptionlabelcolor}}
+% Independent colors for the caption wording and its number or letter.
+\captionsetup[longtable]{textfont={color=longtablecaptiontextcolor},labelfont+={color=longtablecaptionlabelcolor}}
+% Independent colors for the caption wording and its number or letter.
+\captionsetup[subtable]{textfont={color=subtablecaptiontextcolor},labelfont+={color=subtablecaptionlabelcolor}}
+
+% Scales the minimum height of table rows.
+\renewcommand{\arraystretch}{1.3}
+% Padding on each side of a table column.
+\setlength{\tabcolsep}{6pt}
+% Thickness of table grid lines and rules.
+\setlength{\arrayrulewidth}{0.5pt}
+% Extra height added above the standard row strut.
+\setlength{\extrarowheight}{0pt}
+% Vertical space before the whole longtable.
+\setlength{\LTpre}{6pt}
+% Vertical space after the whole longtable.
+\setlength{\LTpost}{2pt}
+% Space to the left of a longtable. Equal flexible sides center it.
+\setlength{\LTleft}{\fill}
+% Space to the right of a longtable. Equal flexible sides center it.
+\setlength{\LTright}{\fill}
+
+% Applies the default grid, text color, and alternating fills to longtables.
+\AtBeginEnvironment{longtable}{%
+    \arrayrulecolor{tablegrid}%
+    \color{tablebodycolor}%
+    % Begins alternating row fills on the second row.
+    \rowcolors{2}{tableplainrowcolor}{tablezebrarow}%
+}
+
+\AtEndEnvironment{longtable}{\rowcolors{2}{}{}}
+
+
+\newlength{\miadcelltop}
+\newlength{\miadcellbottom}
+
+% Extra padding above text inside a Miad Table cell.
+\setlength{\miadcelltop}{4pt}
+% Extra padding below text inside a Miad Table cell.
+\setlength{\miadcellbottom}{5pt}
+
+\newcommand{\miadcellstart}{%
+    \vspace*{\miadcelltop}%
+}
+
+\newcommand{\miadcellend}{%
+    \par\vspace*{\miadcellbottom}%
+}
+
+
+\newcolumntype{L}[1]{%
+    >{\raggedright\arraybackslash\miadcellstart}%
+    m{#1}%
+    <{\miadcellend}%
+}
+
+\newcolumntype{C}[1]{%
+    >{\centering\arraybackslash\miadcellstart}%
+    m{#1}%
+    <{\miadcellend}%
+}
+
+\newcolumntype{R}[1]{%
+    >{\raggedleft\arraybackslash\miadcellstart}%
+    m{#1}%
+    <{\miadcellend}%
+}
+
+% Readable lowercase column specifiers. The older short letters still work.
+\newcolumntype{\miadleftcolumn}[1]{L{#1}}
+\newcolumntype{\miadcentercolumn}[1]{C{#1}}
+\newcolumntype{\miadrightcolumn}[1]{R{#1}}
+
+
+\newcommand{\tblhline}{%
+    \arrayrulecolor{tablegrid}\hline
+}
+
+\newcommand{\tblbottomrule}{%
+    \arrayrulecolor{tablerail}\hline
+    \arrayrulecolor{tablegrid}%
+    \rowcolor{tablebottomrowcolor}%
+}
+
+
+% Formats a column heading. Edit the type style in its text-color line.
+\newcommand{\tblhead}[1]{%
+    \cellcolor{tablecolhdbg}%
+    \centering\arraybackslash%
+    \textcolor{tablecolhdtext}{\bfseries #1}%
+}
+
+\let\tblcolhdcell\tblhead
+
+% #1 = Column count
+% #2 = Unused title (retained for compatibility)
+% #3 = Header cells
+
+\newcommand{\longtableheader}[3]{%
+    \arrayrulecolor{tablerail}\hline
+    #3 \\
+    \arrayrulecolor{tablegrid}\hline
+    \endfirsthead
+    \arrayrulecolor{tablerail}\hline
+    #3 \\
+    \arrayrulecolor{tablegrid}\hline
+    \endhead
+    \endfoot
+}
+
+
+\newcommand{\evenrow}{}
+
+
+% Sets the row-height multiplier for a particular table.
+\newcommand{\tablerowstretch}[1]{%
+    % Scales the minimum height of table rows.
+    \renewcommand{\arraystretch}{#1}%
+}
+
+% Sets side padding for a particular table's columns.
+\newcommand{\tablecolpadding}[1]{%
+    % Padding on each side of a table column.
+    \setlength{\tabcolsep}{#1}%
+}
+
+% Sets a minimum height for an individual row.
+\newcommand{\tblrowheight}[1]{%
+    \rule{0pt}{#1}%
+}
+
+
+% Makes a centered, bold multiline column heading.
+\newcommand{\theadcell}[1]{%
+    \makecell[c]{\bfseries #1}%
+}
+
+% MIAD BREAKABLE TABLES
+%
+% Usage:
+%
+% \begin{miadtable}[tab:example]
+%     {Caption}
+%     {|\miadcentercolumn{2.5cm}|\miadleftcolumn{8.5cm}|\miadrightcolumn{5cm}|}
+%     {\tblcolhdcell{Column A} &
+%      \tblcolhdcell{Column B} &
+%      \tblcolhdcell{Column C}}
+%
+% \miadplain
+% First row & Data & Data \\ \hline
+%
+% \miadshade
+% Second row & Data & Data \\ \hline
+%
+% \end{miadtable}
+%
+% Leave the caption argument {} empty if not required.
+%
+
+\newenvironment{miadtable}[4][]{%
+    \arrayrulecolor{tablegrid}%
+    \color{tablebodycolor}%
+    \captionsetup{position=bottom}%
+    %
+    % Optional caption
+    \if\relax\detokenize{#2}\relax
+        \def\miadtablecaption{}%
+    \else
+        \def\miadtablecaption{\caption{#2}\\}%
+    \fi
+    %
+    % Start the breakable table
+    \longtable{#3}%
+    %
+    % First-page header and optional numbered table label
+    \arrayrulecolor{tabletoprulecolor}\hline
+    \arrayrulecolor{tablegrid}
+    \if\relax\detokenize{#1}\relax
+    \else
+        \label{#1}%
+        \if\relax\detokenize{#2}\relax\else
+            \miadpreview{#1}{Table \thetable. #2}%
+        \fi
+    \fi
+    #4 \\ \arrayrulecolor{tableheadrulecolor}\hline
+    \arrayrulecolor{tablegrid}\endfirsthead
+    %
+    % Repeated header
+    \arrayrulecolor{tabletoprulecolor}\hline
+    \arrayrulecolor{tablegrid}
+    #4 \\ \arrayrulecolor{tableheadrulecolor}\hline
+    \arrayrulecolor{tablegrid}\endhead
+    %
+    % Footer for intermediate pages
+    \endfoot
+    %
+    % Bottom caption on the final page
+    \miadtablecaption
+    \endlastfoot
+}{%
+    \endlongtable
+}
+
+
+% Compact bullet list for use inside a cell.
+\newcommand{\miaditems}[1]{%
+    \begin{itemize}[
+        % List indent inside a table cell. A star sizes it to the marker.
+        leftmargin=*,
+        % Removes the usual item spacing in a compact table list.
+        nosep,
+        % Vertical gap around this list inside the cell.
+        topsep=5pt
+    ]
+        #1
+    \end{itemize}%
+}
+
+
+% Applies the plain row fill to the next table row.
+\newcommand{\miadplain}{%
+    \rowcolor{tableplainrowcolor}%
+}
+
+% Applies the shaded row fill to the next table row.
+\newcommand{\miadshade}{%
+    \rowcolor{tablezebrarow}%
+}
+
+% Chapter reference table layout and navigation heading.
+% Formats the source-reference heading and its navigation entry.
+\newcommand{\miadreferences}{%
+    % Keeps the references heading with roughly seven lines of space.
+    \Needspace{7\baselineskip}%
+    \phantomsection
+    \section*{Chapter References}%
+    \addcontentsline{toc}{section}{Chapter References}%
+    \markright{Chapter References}%
+}
+\newenvironment{miadreftable}{%
+    \small
+    % Sets the widths of the reference-name and source columns.
+    \begin{miadtable}{}{|\miadleftcolumn{5cm}|\miadleftcolumn{11.4cm}|}{%
+        \tblcolhdcell{Content element} & \tblcolhdcell{Source and location}}%
+}{\end{miadtable}}
+\newcommand{\miadrefrow}[3]{#2~\miadref{#1} & #3 \\ \hline}
+
+% ======================================================================
+% [I] LISTINGS AND HTML AIDS
+% ======================================================================
+
+\definecolor{htmltagcolor}{HTML}{1645AD} % Accent for HTML tags mentioned in prose.
+\definecolor{htmlattrcolor}{HTML}{007BBF} % Accent for HTML attributes mentioned in prose.
+\definecolor{htmlstringcolor}{HTML}{B91780} % Accent for HTML strings mentioned in prose.
+\definecolor{htmlcommentcolor}{HTML}{008D76} % Accent for HTML comments shown outside listings.
+\definecolor{htmlsymbolcolor}{HTML}{6519C5} % Accent for HTML symbols shown outside listings.
+\definecolor{htmloperatorcolor}{HTML}{152959} % Accent for HTML operators shown outside listings.
+\definecolor{htmltextcolor}{HTML}{151522} % Accent for ordinary HTML text shown outside listings.
+\definecolor{htmldeprecatedcolor}{HTML}{D32952} % Accent for deprecated HTML features mentioned in prose.
+\definecolor{htmlcodetextcolor}{HTML}{000000} % Ordinary source text.
+\definecolor{htmlcodekeywordcolor}{HTML}{1645AD} % Language keywords.
+\definecolor{htmlcodeattributecolor}{HTML}{1645AD} % HTML attributes in keyword group 2.
+\definecolor{htmlcodedeprecatedkeywordcolor}{HTML}{1645AD} % Deprecated HTML tags in keyword group 3.
+\definecolor{htmlcodecommentcolor}{HTML}{00715E} % Source comments.
+\definecolor{htmlcodestringcolor}{HTML}{6519C5} % Quoted strings.
+\definecolor{htmlcodebackgroundcolor}{HTML}{F5F7FB} % Listing background fill.
+\definecolor{htmlcodeframecolor}{HTML}{000000} % Border around the listing.
+\definecolor{htmlcodelinenumbercolor}{HTML}{152856} % Source line numbers.
+\definecolor{htmlblocktitlecolor}{HTML}{1645AD} % Text of an HTML reference block title.
+\definecolor{htmlblockmarkercolor}{HTML}{1645AD} % Arrow beside an HTML reference block title.
+\definecolor{swatchbordercolor}{HTML}{D4BFA2} % Border of the color sample drawn by the swatch command.
+
+\lstdefinelanguage{HTML5}{
+    % Language rules used to interpret the source code.
+    language=HTML,
+    % Whether keyword matching is case-sensitive.
+    sensitive=true,
+    % Extra words the listing treats as keywords.
+    morekeywords={
+        html,head,body,title,meta,link,style,script,noscript,
+        h1,h2,h3,h4,h5,h6,p,br,hr,b,i,u,strong,em,small,big,mark,
+        del,ins,sub,sup,font,center,a,img,map,area,ul,ol,li,dl,dt,dd,
+        table,tr,td,th,caption,colgroup,col,thead,tbody,tfoot,
+        form,input,label,fieldset,legend,select,optgroup,option,textarea,button,
+        div,span,header,nav,main,section,article,footer,address,
+        audio,video,source,iframe,frameset,frame,noframes,
+        pre,code,kbd,var,dfn,samp,tt,abbr,acronym,blockquote,q,cite,bdo,
+        object,param,applet,menu
+    },
+    % Additional HTML attribute keywords.
+    morekeywords=[2]{
+        charset,name,content,http-equiv,lang,dir,class,id,style,title,
+        href,src,alt,target,width,height,border,align,valign,bgcolor,
+        color,face,size,background,text,link,vlink,alink,type,value,
+        action,method,for,placeholder,checked,selected,disabled,readonly,
+        rows,cols,colspan,rowspan,cellspacing,cellpadding,controls,autoplay,
+        loop,muted,poster,rel,media
+    },
+    % Additional deprecated HTML keywords.
+    morekeywords=[3]{
+        font,center,big,tt,strike,s,basefont,marquee,frameset,frame,noframes,applet
+    },
+    % Delimiters used to identify comments.
+    morecomment=[s]{<!--}{-->},
+    % Delimiter used to identify quoted strings.
+    morestring=[b]",
+}
+
+\lstdefinestyle{htmlide}{
+    % Language rules used to interpret the source code.
+    language=HTML5,
+    % Default font, size, and color of code text.
+    basicstyle=\ttfamily\small\color{htmlcodetextcolor},
+    % Appearance of the main keyword group.
+    keywordstyle=\color{htmlcodekeywordcolor}\bfseries,
+    % Appearance of the HTML attribute group.
+    keywordstyle=[2]\color{htmlcodeattributecolor},
+    % Appearance of the deprecated HTML keyword group.
+    keywordstyle=[3]\color{htmlcodedeprecatedkeywordcolor}\bfseries,
+    % Appearance of comments in the listing.
+    commentstyle=\color{htmlcodecommentcolor}\itshape,
+    % Appearance of quoted strings in the listing.
+    stringstyle=\color{htmlcodestringcolor},
+    % Fill behind the source listing.
+    backgroundcolor=\color{htmlcodebackgroundcolor},
+    % Positions of the rules surrounding the listing.
+    frame=single,
+    % Color of the rule surrounding the listing.
+    rulecolor=\color{htmlcodeframecolor},
+    % Thickness of the listing frame.
+    framerule=0.6pt,
+    % Side where source line numbers are printed.
+    numbers=left,
+    % Font, size, and color of line numbers.
+    numberstyle=\tiny\color{htmlcodelinenumbercolor},
+    % Prints one number every specified number of source lines.
+    stepnumber=1,
+    % Gap between the line numbers and code.
+    numbersep=8pt,
+    % How many character columns a tab occupies.
+    tabsize=4,
+    % Whether spaces inside strings get visible markers.
+    showstringspaces=false,
+    % Whether long source lines may wrap.
+    breaklines=true,
+    % Whether wrapping can occur only at whitespace.
+    breakatwhitespace=false,
+    % How the character widths are handled.
+    columns=fullflexible,
+    % Whether literal spacing in source is preserved.
+    keepspaces=true,
+    % Left offset of the listing.
+    xleftmargin=8mm,
+    % Right offset of the listing.
+    xrightmargin=8mm,
+    % Extra space inside the frame on the line-number side.
+    framexleftmargin=1.5em,
+    % Placement of the listing caption. The letter b means bottom.
+    captionpos=b
+}
+
+\lstnewenvironment{htmlcode}[1][]{%
+    \lstset{style=htmlide,#1}%
+}{}
+
+\newcommand{\colorswatch}[1]{%
+    \begingroup
+    \definecolor{tempswatch}{HTML}{#1}%
+    % Controls the height and width of the color swatch.
+    \fcolorbox{swatchbordercolor}{tempswatch}{\rule{0pt}{0.1cm}\rule{0.1cm}{0pt}}%
+    \endgroup
+}
+
+\newcommand{\htmlblocktitle}[1]{%
+    % Vertical breathing room around the HTML reference heading.
+    \par\medskip
+    \noindent{\textcolor{htmlblockmarkercolor}{$\leadsto$}\enspace\textcolor{htmlblocktitlecolor}{\bfseries\textsc{#1}}}%
+    % Vertical breathing room around the HTML reference heading.
+    \par\smallskip
+}
+
+\definecolor{hdlcodetextcolor}{HTML}{000000} % Ordinary source text.
+\definecolor{hdlcodekeywordcolor}{HTML}{1645AD} % Language keywords.
+\definecolor{hdlcodecommentcolor}{HTML}{00715E} % Source comments.
+\definecolor{hdlcodestringcolor}{HTML}{6519C5} % Quoted strings.
+\definecolor{hdlcodebackgroundcolor}{HTML}{F5F7FB} % Listing background fill.
+\definecolor{hdlcodeframecolor}{HTML}{000000} % Border around the listing.
+\definecolor{hdlcodelinenumbercolor}{HTML}{152856} % Source line numbers.
+
+\lstdefinelanguage{VHDLCode}{
+    % Extra words the listing treats as keywords.
+    morekeywords={
+        library,use,all,entity,is,port,in,out,end,architecture,of,begin,
+        process,if,then,else,elsif,case,when,others,signal,variable,
+        constant,component,map,generic,wait,for,loop,and,or,not,xor,nand,nor
+    },
+    % Whether keyword matching is case-sensitive.
+    sensitive=false,
+    % Delimiters used to identify comments.
+    morecomment=[l]{--},
+    % Delimiter used to identify quoted strings.
+    morestring=[b]"
+}
+
+\lstdefinelanguage{VerilogCode}{
+    % Extra words the listing treats as keywords.
+    morekeywords={
+        module,primitive,input,output,inout,wire,reg,assign,always,initial,
+        begin,end,if,else,case,endcase,table,endtable,endmodule,endprimitive,
+        parameter,localparam,posedge,negedge
+    },
+    % Whether keyword matching is case-sensitive.
+    sensitive=true,
+    % Delimiters used to identify comments.
+    morecomment=[l]{//},
+    % Delimiters used to identify comments.
+    morecomment=[s]{/*}{*/},
+    % Delimiter used to identify quoted strings.
+    morestring=[b]"
+}
+
+\lstdefinestyle{hdlcode}{
+    % Default font, size, and color of code text.
+    basicstyle=\ttfamily\small\color{hdlcodetextcolor},
+    % Appearance of the main keyword group.
+    keywordstyle=\color{hdlcodekeywordcolor}\bfseries,
+    % Appearance of comments in the listing.
+    commentstyle=\color{hdlcodecommentcolor}\itshape,
+    % Appearance of quoted strings in the listing.
+    stringstyle=\color{hdlcodestringcolor},
+    % Fill behind the source listing.
+    backgroundcolor=\color{hdlcodebackgroundcolor},
+    % Positions of the rules surrounding the listing.
+    frame=single,
+    % Color of the rule surrounding the listing.
+    rulecolor=\color{hdlcodeframecolor},
+    % Thickness of the listing frame.
+    framerule=0.6pt,
+    % Side where source line numbers are printed.
+    numbers=left,
+    % Font, size, and color of line numbers.
+    numberstyle=\tiny\color{hdlcodelinenumbercolor},
+    % Prints one number every specified number of source lines.
+    stepnumber=1,
+    % Gap between the line numbers and code.
+    numbersep=8pt,
+    % How many character columns a tab occupies.
+    tabsize=4,
+    % Whether spaces inside strings get visible markers.
+    showstringspaces=false,
+    % Whether long source lines may wrap.
+    breaklines=true,
+    % Whether wrapping can occur only at whitespace.
+    breakatwhitespace=false,
+    % How the character widths are handled.
+    columns=fullflexible,
+    % Whether literal spacing in source is preserved.
+    keepspaces=true,
+    % Left offset of the listing.
+    xleftmargin=8mm,
+    % Right offset of the listing.
+    xrightmargin=8mm,
+    % Extra space inside the frame on the line-number side.
+    framexleftmargin=1.5em,
+    % Placement of the listing caption. The letter b means bottom.
+    captionpos=b
+}
+
+\lstdefinelanguage{asm}{
+    % Extra words the listing treats as keywords.
+    morekeywords={MOV,DEC,CMP,JNZ,LOOP,ADD,SUB,MUL,DIV,JMP,CALL,RET,PUSH,POP},
+    % Whether keyword matching is case-sensitive.
+    sensitive=false,
+    % Delimiters used to identify comments.
+    morecomment=[l]{;},
+    % Delimiter used to identify quoted strings.
+    morestring=[b]"
+}
+
+% ======================================================================
+% [J] BROWSER PREVIEWS
+% ======================================================================
+
+\definecolor{browserpagecolor}{HTML}{FFFFFF} % Fill behind the mock browser page.
+\definecolor{browserframecolor}{HTML}{000000} % Outer browser frame.
+\definecolor{browsertabbarcolor}{HTML}{141414} % Strip behind the browser tabs.
+\definecolor{browsertabcolor}{HTML}{2E2E2E} % Fill of the active tab.
+\definecolor{browsertoolbarcolor}{HTML}{242424} % Fill of the navigation toolbar.
+\definecolor{browseraddressbgcolor}{HTML}{525252} % Fill behind the address text.
+\definecolor{browsertabtextcolor}{HTML}{FFFFFF} % Active tab title.
+\definecolor{browsercloseiconcolor}{HTML}{FFFFFF} % Close-tab icon.
+\definecolor{browsernewtabiconcolor}{HTML}{FFFFFF} % New-tab icon.
+\definecolor{browserbackiconcolor}{HTML}{B3B3B3} % Back icon.
+\definecolor{browserforwardiconcolor}{HTML}{B3B3B3} % Forward icon.
+\definecolor{browserreloadiconcolor}{HTML}{D9D9D9} % Reload icon.
+\definecolor{browseraddresstextcolor}{HTML}{D1D1D1} % Text in the address field.
+\definecolor{browsertextcolor}{HTML}{000000} % Page content text.
+
+\newenvironment{browseroutput}[2]{%
+    \begin{tcolorbox}[
+        % Enables the enhanced tcolorbox drawing mode.
+        enhanced,
+        % Fill behind the rendered page.
+        colback=browserpagecolor,
+        % Default text color of the rendered page.
+        coltext=browsertextcolor,
+        % Color of the outer browser frame.
+        colframe=browserframecolor,
+        % Thickness of the outer browser frame.
+        boxrule=0.8pt,
+        % Corner radius of the outer browser frame.
+        arc=1pt,
+        % Extra inset along the left edge of the page.
+        left=0pt,
+        % Extra inset along the right edge of the page.
+        right=0pt,
+        % Extra inset along the top edge of the page.
+        top=0pt,
+        % Extra inset along the bottom edge of the page.
+        bottom=0pt,
+        % Shared padding inside the browser frame.
+        boxsep=0pt,
+        % Whether the browser preview may split across pages.
+        breakable=false
+    ]%
+    \begingroup
+    % Extra space around the colored tab and toolbar backgrounds.
+    \setlength{\fboxsep}{0pt}%
+    \colorbox{browsertabbarcolor}{%
+        \parbox{\linewidth}{%
+            % Vertical padding inside the tab strip.
+            \vspace{3pt}%
+            % Left padding before the active tab.
+            \hspace{6pt}%
+            \colorbox{browsertabcolor}{%
+                % Height, width, and vertical alignment of the active tab.
+                \parbox[c][22pt][c]{0.32\linewidth}{%
+                    % Left padding and type size of the active tab title.
+                    \hspace{6pt}{\color{browsertabtextcolor}\scriptsize #1}%
+                    % Glyph, size, and right padding of the close icon.
+                    \hfill{\color{browsercloseiconcolor}\scriptsize $\times$}\hspace{6pt}%
+                }%
+            }%
+            % Glyph, size, and right padding of the new-tab icon.
+            \hfill{\color{browsernewtabiconcolor}\scriptsize $\triangleright$}\hspace{8pt}%
+            % Vertical padding inside the tab strip.
+            \vspace{3pt}%
+        }%
+    }%
+    \par
+    \colorbox{browsertoolbarcolor}{%
+        \parbox{\linewidth}{%
+            % Vertical padding inside the navigation toolbar.
+            \vspace{4pt}%
+            % Glyph, size, and space before the Back icon.
+            \hspace{7pt}{\color{browserbackiconcolor}\scriptsize $\leftarrow$}%
+            % Glyph, size, and space before the Forward icon.
+            \hspace{9pt}{\color{browserforwardiconcolor}\scriptsize $\rightarrow$}%
+            % Glyph, size, and space before the Reload icon.
+            \hspace{9pt}{\color{browserreloadiconcolor}\scriptsize $\circlearrowright$}%
+            % Gap before the address field.
+            \hspace{8pt}%
+            \colorbox{browseraddressbgcolor}{%
+                % Height, width, and vertical alignment of the address field.
+                \parbox[c][20pt][c]{0.74\linewidth}{%
+                    % Left padding, size, and font of the address text.
+                    \hspace{7pt}{\color{browseraddresstextcolor}\scriptsize\ttfamily #2}%
+                }%
+            }%
+            % Vertical padding inside the navigation toolbar.
+            \vspace{4pt}%
+        }%
+    }%
+    % Vertical gap between browser controls and page content.
+    \par\vspace{0pt}%
+    \endgroup
+}{%
+    \end{tcolorbox}%
+}
+
+\definecolor{compactbrowserpagecolor}{HTML}{FFFFFF} % Fill behind the mock browser page.
+\definecolor{compactbrowserframecolor}{HTML}{000000} % Outer browser frame.
+\definecolor{compactbrowsertabbarcolor}{HTML}{141414} % Strip behind the browser tabs.
+\definecolor{compactbrowsertabcolor}{HTML}{2E2E2E} % Fill of the active tab.
+\definecolor{compactbrowsertoolbarcolor}{HTML}{242424} % Fill of the navigation toolbar.
+\definecolor{compactbrowseraddressbgcolor}{HTML}{525252} % Fill behind the address text.
+\definecolor{compactbrowsertabtextcolor}{HTML}{FFFFFF} % Active tab title.
+\definecolor{compactbrowsercloseiconcolor}{HTML}{FFFFFF} % Close-tab icon.
+\definecolor{compactbrowsernewtabiconcolor}{HTML}{FFFFFF} % New-tab icon.
+\definecolor{compactbrowserbackiconcolor}{HTML}{B3B3B3} % Back icon.
+\definecolor{compactbrowserforwardiconcolor}{HTML}{B3B3B3} % Forward icon.
+\definecolor{compactbrowserreloadiconcolor}{HTML}{D9D9D9} % Reload icon.
+\definecolor{compactbrowseraddresstextcolor}{HTML}{D1D1D1} % Text in the address field.
+\definecolor{compactbrowsertextcolor}{HTML}{000000} % Page content text.
+
+\newenvironment{browseroutputcompact}[2]{%
+    \begin{center}%
+    \begin{tcolorbox}[
+        % Enables the enhanced tcolorbox drawing mode.
+        enhanced,
+        % Overall width of the compact browser preview.
+        width=0.78\linewidth,
+        % Fill behind the rendered page.
+        colback=compactbrowserpagecolor,
+        % Default text color of the rendered page.
+        coltext=compactbrowsertextcolor,
+        % Color of the outer browser frame.
+        colframe=compactbrowserframecolor,
+        % Thickness of the outer browser frame.
+        boxrule=0.7pt,
+        % Corner radius of the outer browser frame.
+        arc=1pt,
+        % Extra inset along the left edge of the page.
+        left=0pt,
+        % Extra inset along the right edge of the page.
+        right=0pt,
+        % Extra inset along the top edge of the page.
+        top=0pt,
+        % Extra inset along the bottom edge of the page.
+        bottom=0pt,
+        % Shared padding inside the browser frame.
+        boxsep=0pt,
+        % Whether the browser preview may split across pages.
+        breakable=false
+    ]%
+    \begingroup
+    % Extra space around the colored tab and toolbar backgrounds.
+    \setlength{\fboxsep}{0pt}%
+    \colorbox{compactbrowsertabbarcolor}{%
+        \parbox{\linewidth}{%
+            % Vertical padding inside the tab strip.
+            \vspace{1.5pt}%
+            % Left padding before the active tab.
+            \hspace{4pt}%
+            \colorbox{compactbrowsertabcolor}{%
+                % Height, width, and vertical alignment of the active tab.
+                \parbox[c][15pt][c]{0.36\linewidth}{%
+                    % Left padding and type size of the active tab title.
+                    \hspace{4pt}{\color{compactbrowsertabtextcolor}\tiny #1}%
+                    % Glyph, size, and right padding of the close icon.
+                    \hfill{\color{compactbrowsercloseiconcolor}\tiny $\times$}\hspace{4pt}%
+                }%
+            }%
+            % Glyph, size, and right padding of the new-tab icon.
+            \hfill{\color{compactbrowsernewtabiconcolor}\tiny $\triangleright$}\hspace{5pt}%
+            % Vertical padding inside the tab strip.
+            \vspace{1.5pt}%
+        }%
+    }%
+    \par
+    \colorbox{compactbrowsertoolbarcolor}{%
+        \parbox{\linewidth}{%
+            % Vertical padding inside the navigation toolbar.
+            \vspace{2pt}%
+            % Glyph, size, and space before the Back icon.
+            \hspace{5pt}{\color{compactbrowserbackiconcolor}\tiny $\leftarrow$}%
+            % Glyph, size, and space before the Forward icon.
+            \hspace{6pt}{\color{compactbrowserforwardiconcolor}\tiny $\rightarrow$}%
+            % Glyph, size, and space before the Reload icon.
+            \hspace{6pt}{\color{compactbrowserreloadiconcolor}\tiny $\circlearrowright$}%
+            % Gap before the address field.
+            \hspace{5pt}%
+            \colorbox{compactbrowseraddressbgcolor}{%
+                % Height, width, and vertical alignment of the address field.
+                \parbox[c][14pt][c]{0.70\linewidth}{%
+                    % Left padding, size, and font of the address text.
+                    \hspace{5pt}{\color{compactbrowseraddresstextcolor}\tiny\ttfamily #2}%
+                }%
+            }%
+            % Vertical padding inside the navigation toolbar.
+            \vspace{2pt}%
+        }%
+    }%
+    % Vertical gap between browser controls and page content.
+    \par\vspace{0pt}%
+    \endgroup
+}{%
+    \end{tcolorbox}%
+    \end{center}%
+}
+
+% ======================================================================
+% [K] MIAD BOXES
+% ======================================================================
+
+% Box ornament paths are drawn in miad-boxes.tex.
+% For colors inside imported vector artwork, edit the matching SVG asset.
+% Thickness of the outline around outlined box-title artwork.
+\contourlength{1pt}
+% The Example and Q&A bands set the common one-line header height.
+% Reference font used to measure the matched one-line box headers.
+\newcommand{\miadpracticefont}{\linespread{1}\normalsize\bfseries}
+% Padding above and below the reference Example and Q&A headers.
+\newcommand{\miadpracticepad}{5pt}
+\tikzfading[
+    name=boxlabel wash fade,
+    % Opacity at this end of the fade.
+    left color=transparent!0,
+    % Opacity at this end of the fade.
+    right color=transparent!100
+]
+
+% Color at the center of the soft light behind each box ornament.
+\definecolor{miadornamentglowcolor}{HTML}{FFFFFF}
+% Peak opacity of the icon glow from 0 to 1. Set it to 0 to hide the glow.
+\newcommand{\miadornamentglowopacity}{.56}
+% Distance from the center of the icon to the edge of the glow.
+\newcommand{\miadornamentglowradius}{10.8pt}
+\tikzfading[
+    name=miad ornament glow,
+    % The center starts at the glow's peak opacity.
+    inner color=transparent!0,
+    % The outside edge fades into the surrounding artwork.
+    outer color=transparent!100
+]
+
+% Definition box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miaddefinitiontitlefont}{\normalfont\large\bfseries}
+% Typeface, size, and weight of the numbered badge.
+\newcommand{\miaddefinitionnumberfont}{\normalfont\normalsize\bfseries}
+\tcbset{miaddefinitionlayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=13pt,right=11pt,top=7pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+% Vertical space above and below display math in this box.
+\newcommand{\miaddefinitiondisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+    % Upper and lower gaps for a display following a short line.
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}%
+}
+
+% Body text, surface and edges.
+\definecolor{defcolorbody}{HTML}{000000} % Box body text.
+\definecolor{defcolorbgleft}{HTML}{EDF4FE} % Left stop of the base interior shading.
+\definecolor{defcolorbgmid}{HTML}{F6FAFF} % Middle stop of the base interior shading.
+\definecolor{defcolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{defcolorbodytop}{HTML}{EDF4FE} % Top stop of the glass body gradient.
+\definecolor{defcolorbodymid}{HTML}{F7FBFF} % Middle stop of the glass body gradient.
+\definecolor{defcolorbodybottom}{HTML}{F1F7FE} % Bottom stop of the glass body gradient.
+\definecolor{defcolorbodytoprim}{HTML}{EDF4FE} % Thin rim across the top of the body.
+\definecolor{defcolorpaperbody}{HTML}{F6FAFF} % Body fill in the paper finish.
+\definecolor{defcolorrightborder}{HTML}{BFDAFD} % Right edge of the box body.
+\definecolor{defcolorbottomborder}{HTML}{BFDAFD} % Bottom edge of the box body.
+\definecolor{defcolorheadground}{HTML}{EDF4FE} % Base fill under the glass header.
+\definecolor{defcolorpaperheadground}{HTML}{F6FAFF} % Base fill under the paper-finish header.
+\definecolor{defcolorheadrightborder}{HTML}{BFDAFD} % Right edge drawn by the top-edge overlay.
+\definecolor{defcolortoplineleft}{HTML}{0757BF} % Left stop of the top rule gradient.
+\definecolor{defcolortoplinemid}{HTML}{228AFF} % Middle stop of the top rule gradient.
+\definecolor{defcolortoplineright}{HTML}{66A6F9} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{defcolorfoldtip}{HTML}{086AE8} % Tip of the folded number panel.
+\definecolor{defcolorfoldedge}{HTML}{086AE8} % Main edge of the folded number panel.
+\definecolor{defcolorfoldedgegloss}{HTML}{086AE8} % Gloss along the folded panel edge.
+\definecolor{defcolorheadglint}{HTML}{FFFFFF} % Fine highlight on the header.
+\definecolor{defcolortitletext}{HTML}{022757} % Title lettering.
+\definecolor{defcolornumbertext}{HTML}{FFFFFF} % Number lettering inside the badge.
+\definecolor{defcolorfoldshade}{HTML}{032756} % Dark stop in the folded panel.
+\definecolor{defcolorfoldmid}{HTML}{0759C5} % Middle stop in the folded panel.
+\definecolor{defcolorfoldblue}{HTML}{085ECF} % Blue stop in the Definition fold.
+\definecolor{defcolorfoldhighlight}{HTML}{BDD9FF} % Light face of the folded panel.
+\definecolor{defcolorfoldshine}{HTML}{FFFFFF} % Bright highlight on the folded panel.
+\definecolor{defcolorfoldtailshade}{HTML}{0759C5} % Dark stop of the fold-tail gradient.
+\definecolor{defcolorfoldtailmid}{HTML}{8DBDFB} % Middle stop of the fold-tail gradient.
+\definecolor{defcolorheadtop}{HTML}{E0EDFE} % Top stop of the header gradient.
+\definecolor{defcolorheadbottom}{HTML}{BFDAFD} % Bottom stop of the header gradient.
+\definecolor{defcolorheadtailleft}{HTML}{CBE1FD} % Left stop of the trailing header fold.
+\definecolor{defcolorheadtailright}{HTML}{0650B0} % Right stop of the trailing header fold.
+\definecolor{defcolorrail}{HTML}{0349A6} % Side rail along the box.
+\definecolor{defcolorrailshade}{HTML}{032756} % Dark shading on the side rail.
+\definecolor{defcoloredge}{HTML}{085FD0} % Start of the lower trim gradient.
+\definecolor{defcoloredgemid}{HTML}{BFDAFD} % Middle of the lower trim gradient.
+\definecolor{defcoloredgeend}{HTML}{BFDAFD} % End of the lower trim gradient.
+\definecolor{defcolorcontinuededge}{HTML}{579DF9} % Start of the trim on a split box.
+\definecolor{defcolorcontinuedend}{HTML}{8BBCFB} % End of the trim on a split box.
+\definecolor{defcolortitlelight}{HTML}{FFFFFF} % Title lettering on the dark Definition band.
+\definecolor{defcolorjoinedlabel}{HTML}{BDD9FF} % Label text in the joined Definition heading mode.
+\definecolor{defcolorornament}{HTML}{BFDAFD} % Fill of the fallback ornament.
+\definecolor{defcolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Formula box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miadformulatitlefont}{\normalfont\large\bfseries}
+% Typeface, size, and weight of the numbered badge.
+\newcommand{\miadformulanumberfont}{\normalfont\large\bfseries}
+% Right space reserved beside the title lettering.
+\newcommand{\miadformulatitleright}{.18\linewidth}
+\tcbset{miadformulalayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=13pt,right=11pt,top=7pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+% Vertical space above and below display math in this box.
+\newcommand{\miadformuladisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+    % Upper and lower gaps for a display following a short line.
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}%
+}
+
+% Body text, surface and edges.
+\definecolor{formulacolorbody}{HTML}{000000} % Box body text.
+\definecolor{formulacolorbgleft}{HTML}{FEEEF9} % Left stop of the base interior shading.
+\definecolor{formulacolorbgmid}{HTML}{FFF6FC} % Middle stop of the base interior shading.
+\definecolor{formulacolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{formulacolorbodytop}{HTML}{FEEEF9} % Top stop of the glass body gradient.
+\definecolor{formulacolorbodymid}{HTML}{FFF7FC} % Middle stop of the glass body gradient.
+\definecolor{formulacolorbodybottom}{HTML}{FFF1FB} % Bottom stop of the glass body gradient.
+\definecolor{formulacolorbodytoprim}{HTML}{FEEEF9} % Thin rim across the top of the body.
+\definecolor{formulacolorpaperbody}{HTML}{FFF6FC} % Body fill in the paper finish.
+\definecolor{formulacolorrightborder}{HTML}{FDBFEA} % Right edge of the box body.
+\definecolor{formulacolorbottomborder}{HTML}{FDBFEA} % Bottom edge of the box body.
+\definecolor{formulacolorheadground}{HTML}{FEEEF9} % Base fill under the glass header.
+\definecolor{formulacolorpaperheadground}{HTML}{FFF6FC} % Base fill under the paper-finish header.
+\definecolor{formulacolorheadrightborder}{HTML}{FDBFEA} % Right edge drawn by the top-edge overlay.
+\definecolor{formulacolortoplineleft}{HTML}{C8078E} % Left stop of the top rule gradient.
+\definecolor{formulacolortoplinemid}{HTML}{E83EA9} % Middle stop of the top rule gradient.
+\definecolor{formulacolortoplineright}{HTML}{FA6CCF} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{formulacolorheadglint}{HTML}{FFFFFF} % Fine highlight on the header.
+\definecolor{formulacolortitletext}{HTML}{370127} % Title lettering.
+\definecolor{formulacolornumbertext}{HTML}{FFFFFF} % Number lettering inside the badge.
+\definecolor{formulacolorheadtop}{HTML}{FEDCF4} % Top stop of the header gradient.
+\definecolor{formulacolorheadbottom}{HTML}{FDBFEA} % Bottom stop of the header gradient.
+\definecolor{formulacolorheaderline}{HTML}{FDBCE9} % Line drawn along the header shape.
+\definecolor{formulacolorpaperleft}{HTML}{FDBFEA} % Left stop of the Formula paper-header fill.
+\definecolor{formulacolorpaperright}{HTML}{FEDEF4} % Right stop of the Formula paper-header fill.
+\definecolor{formulacolorpapermiddle}{HTML}{FEEEF9} % Middle stop of the Formula paper-header fill.
+\definecolor{formulacolorsweeptop}{HTML}{FDBFEA} % Upper stop of the curved header trailing edge.
+\definecolor{formulacolorsweepbottom}{HTML}{FCA1E1} % Lower stop of the curved header trailing edge.
+\definecolor{formulacolortabletleft}{HTML}{360226} % Left stop behind the badge number.
+\definecolor{formulacolortabletright}{HTML}{9D0670} % Right stop behind the badge number.
+\definecolor{formulacolortabletmiddle}{HTML}{55033C} % Middle stop behind the badge number.
+\definecolor{formulacolorfoldbase}{HTML}{F309AD} % Base color of the Formula fold.
+\definecolor{formulacolorfoldtop}{HTML}{9D0670} % Top stop of the turned Summary corner.
+\definecolor{formulacolorfoldmiddle}{HTML}{FFBDEB} % Middle stop of the Formula fold.
+\definecolor{formulacolorrailtop}{HTML}{9D0670} % Top stop of the tapered side rail.
+\definecolor{formulacolorrailbottom}{HTML}{F309AD} % Bottom stop of the tapered side rail.
+\definecolor{formulacolorbottomleft}{HTML}{D9089A} % Left stop of the lower trim gradient.
+\definecolor{formulacolorbottomright}{HTML}{FDBFEA} % Right stop of the lower trim gradient.
+\definecolor{formulacolorbottommid}{HTML}{FCB1E6} % Middle stop of the lower trim gradient.
+\definecolor{formulacolorbreakleft}{HTML}{D9089A} % Left trim stop where the box continues.
+\definecolor{formulacolorbreakright}{HTML}{FDBFEA} % Right trim stop where the box continues.
+\definecolor{formulacolorbreakmid}{HTML}{FCB1E6} % Middle trim stop where the box continues.
+\definecolor{formulacolorornament}{HTML}{FDBFEA} % Fill of the fallback ornament.
+\definecolor{formulacolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Information box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miadinformationtitlefont}{\normalfont\large\bfseries}
+% Left inset for the title lettering.
+\newcommand{\miadinfotitleleft}{42pt}
+% Right space reserved beside the title lettering.
+\newcommand{\miadinfotitleright}{.12\linewidth}
+\tcbset{miadinformationlayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=28pt,right=11pt,top=7pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+
+% Body text, surface and edges.
+\definecolor{infocolorbody}{HTML}{000000} % Box body text.
+\definecolor{infocolorbgleft}{HTML}{F1FBF7} % Left stop of the base interior shading.
+\definecolor{infocolorbgmid}{HTML}{F8FDFB} % Middle stop of the base interior shading.
+\definecolor{infocolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{infocolorbodytop}{HTML}{F1FBF7} % Top stop of the glass body gradient.
+\definecolor{infocolorbodymid}{HTML}{FAFDFB} % Middle stop of the glass body gradient.
+\definecolor{infocolorbodybottom}{HTML}{F5FCF9} % Bottom stop of the glass body gradient.
+\definecolor{infocolorbodytoprim}{HTML}{E8F9F3} % Thin rim across the top of the body.
+\definecolor{infocolorpaperbody}{HTML}{F5FCF9} % Body fill in the paper finish.
+\definecolor{infocolorrightborder}{HTML}{A9E4D4} % Right edge of the box body.
+\definecolor{infocolorbottomborder}{HTML}{A9E4D4} % Bottom edge of the box body.
+\definecolor{infocolorheadground}{HTML}{D6F7EC} % Base fill under the glass header.
+\definecolor{infocolorpaperheadground}{HTML}{D6F7EC} % Base fill under the paper-finish header.
+\definecolor{infocolorheadrightborder}{HTML}{A3E2D1} % Right edge drawn by the top-edge overlay.
+\definecolor{infocolortoplineleft}{HTML}{10886D} % Left stop of the top rule gradient.
+\definecolor{infocolortoplinemid}{HTML}{55C5AB} % Middle stop of the top rule gradient.
+\definecolor{infocolortoplineright}{HTML}{8FFFE1} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{infocolortitletext}{HTML}{126650} % Title lettering.
+\definecolor{infocolorbottomlineleft}{HTML}{00B182} % Left end of the bottom rule.
+\definecolor{infocolorbottomlinemid}{HTML}{A1FBE3} % Middle stop of the bottom rule.
+\definecolor{infocolorbottomlineright}{HTML}{A8FBE5} % Right end of the bottom rule.
+\definecolor{infocolorrail}{HTML}{10785D} % Side rail along the box.
+\definecolor{infocolordriptop}{HTML}{10785D} % Upper color of the untitled ornament mount.
+\definecolor{infocolordripbottom}{HTML}{389F85} % Lower color of the untitled ornament mount.
+\definecolor{infocolorthread}{HTML}{FFFFFF} % Line suspending the Information ornament.
+\definecolor{infocolortassel}{HTML}{FFFFFF} % Stroke of the fallback tassel.
+\definecolor{infocolorpendantoutline}{HTML}{FFFFFF} % Stroke of the fallback pendant.
+\definecolor{infocolorpendantcenter}{HTML}{BAFFED} % Center of the pendant gradient.
+\definecolor{infocolorpendantedge}{HTML}{319E82} % Outside edge of the pendant gradient.
+\definecolor{infocolorheadtop}{HTML}{D6F7EC} % Top stop of the header gradient.
+\definecolor{infocolorheadbottom}{HTML}{AFEAD9} % Bottom stop of the header gradient.
+\definecolor{infocolormountleft}{HTML}{10785D} % Left stop of the Information ornament mount.
+\definecolor{infocolormountright}{HTML}{319E82} % Right stop of the Information ornament mount.
+\definecolor{infocolorlensleft}{HTML}{36A98D} % Left gradient stop on the header lens.
+\definecolor{infocolorlensright}{HTML}{D6F7EC} % Right gradient stop on the header lens.
+\definecolor{infocolorlensmiddle}{HTML}{8FFFE1} % Middle gradient stop on the header lens.
+\definecolor{infocolorbeveltop}{HTML}{91E5CE} % Upper gradient stop on the lens bevel.
+\definecolor{infocolorbevelbottom}{HTML}{4CBAA0} % Lower gradient stop on the lens bevel.
+\definecolor{infocolorbevelglint}{HTML}{FFFFFF} % Fine highlight on the lens bevel.
+\definecolor{infocolorheadunderline}{HTML}{A2E6D4} % Lower line of the title band.
+\definecolor{infocolorornament}{HTML}{A1FBE3} % Fill of the fallback ornament.
+\definecolor{infocolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Derivation box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miadderivationtitlefont}{\normalfont\large\bfseries}
+% Left inset for the title lettering.
+\newcommand{\miadderivationtitleleft}{\dimexpr.22\linewidth+8pt\relax}
+% Right space reserved beside the title lettering.
+\newcommand{\miadderivationtitleright}{44pt}
+% Left inset for the body text.
+\newcommand{\miadderivationbodyleft}{13pt}
+% Right inset for the body text.
+\newcommand{\miadderivationbodyright}{12pt}
+% Left body inset when the box has no title.
+\newcommand{\miadderivationbareleft}{43pt}
+\tcbset{miadderivationlayout/.style={
+    % Padding above and below the box body.
+    top=8pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+
+% Body text, surface and edges.
+\definecolor{derivcolorbody}{HTML}{000000} % Box body text.
+\definecolor{derivcolorbgleft}{HTML}{FDEDF8} % Left stop of the base interior shading.
+\definecolor{derivcolorbgmid}{HTML}{FEF9FC} % Middle stop of the base interior shading.
+\definecolor{derivcolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{derivcolorbodytop}{HTML}{FDEDF8} % Top stop of the glass body gradient.
+\definecolor{derivcolorbodymid}{HTML}{FEF9FC} % Middle stop of the glass body gradient.
+\definecolor{derivcolorbodybottom}{HTML}{FDF2FA} % Bottom stop of the glass body gradient.
+\definecolor{derivcolorbodytoprim}{HTML}{FAE1F3} % Thin rim across the top of the body.
+\definecolor{derivcolorpaperbody}{HTML}{FDEDF8} % Body fill in the paper finish.
+\definecolor{derivcolorrightborder}{HTML}{F1A6DB} % Right edge of the box body.
+\definecolor{derivcolorbottomborder}{HTML}{F1A6DB} % Bottom edge of the box body.
+\definecolor{derivcolorheadground}{HTML}{F2AADD} % Base fill under the glass header.
+\definecolor{derivcolorpaperheadground}{HTML}{F2AADD} % Base fill under the paper-finish header.
+\definecolor{derivcolorheadrightborder}{HTML}{F1A6DB} % Right edge drawn by the top-edge overlay.
+\definecolor{derivcolortoplineleft}{HTML}{6D0F51} % Left stop of the top rule gradient.
+\definecolor{derivcolortoplinemid}{HTML}{DE2BA9} % Middle stop of the top rule gradient.
+\definecolor{derivcolortoplineright}{HTML}{F1A6DB} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{derivcolortitletext}{HTML}{6D0F51} % Title lettering.
+\definecolor{derivcolorrail}{HTML}{6D0F51} % Side rail along the box.
+\definecolor{derivcolorbottomright}{HTML}{EF99D6} % Right stop of the lower trim gradient.
+\definecolor{derivcolorbottomleft}{HTML}{B42188} % Left stop of the lower trim gradient.
+\definecolor{derivcolorrailend}{HTML}{DE2BA9} % End of the side rail gradient.
+\definecolor{derivcolorendatop}{HTML}{F4B9E3} % Top fill of right-end variant A.
+\definecolor{derivcolorendabottom}{HTML}{F2AADD} % Bottom fill of right-end variant A.
+\definecolor{derivcolorendaface}{HTML}{F4BAE3} % Front face of right-end variant A.
+\definecolor{derivcolorendaedge}{HTML}{F1A6DB} % Edge of right-end variant A.
+\definecolor{derivcolorendaline}{HTML}{DE2BA9} % Trim line of right-end variant A.
+\definecolor{derivcolorendbtop}{HTML}{F5BBE4} % Top fill of right-end variant B.
+\definecolor{derivcolorendbbottom}{HTML}{F2AADD} % Bottom fill of right-end variant B.
+\definecolor{derivcolorendbface}{HTML}{F4B8E2} % Front face of right-end variant B.
+\definecolor{derivcolorendbedge}{HTML}{F1A6DB} % Edge of right-end variant B.
+\definecolor{derivcolorendbseam}{HTML}{DE2BA9} % Seam of right-end variant B.
+\definecolor{derivcolorendbline}{HTML}{E96FC5} % Trim line of right-end variant B.
+\definecolor{derivcolorendbglint}{HTML}{FFFFFF} % Highlight on right-end variant B.
+\definecolor{derivcolorcollarglint}{HTML}{FFFFFF} % Thin highlight on the Derivation collar.
+% Opacity of the white highlight on the curved Derivation lapel.
+\newcommand{\miadderivationshineopacity}{.94}
+% Thickness of the white highlight on the curved Derivation lapel.
+\newcommand{\miadderivationshinewidth}{.85pt}
+\definecolor{derivcolorcollarhighlight}{HTML}{DE2BA9} % Light stop on the Derivation collar.
+\definecolor{derivcolorcollarshadow}{HTML}{F1A6DB} % Shaded stop on the Derivation collar.
+\definecolor{derivcolorlapellight}{HTML}{E973C6} % Light stop on the curved Derivation lapel.
+\definecolor{derivcolorlapelmid}{HTML}{DE2BA9} % Middle stop on the curved Derivation lapel.
+\definecolor{derivcolorlapeldark}{HTML}{B42188} % Dark edge of the Derivation lapel.
+\definecolor{derivcolorbaremountleft}{HTML}{6D0F51} % Left stop of the untitled ornament mount.
+\definecolor{derivcolorbaremountright}{HTML}{B42188} % Right stop of the untitled ornament mount.
+\definecolor{derivcolorlapelshade}{HTML}{6D0F51} % Shadow stop on the Derivation lapel.
+\definecolor{derivcolorcollardark}{HTML}{6D0F51} % Dark fill on the Derivation collar.
+\definecolor{derivcolorornament}{HTML}{F5C2E6} % Fill of the fallback ornament.
+\definecolor{derivcolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+\definecolor{derivcolormountdark}{HTML}{6D0F51} % Dark color in the header ornament mount.
+\definecolor{derivcolormountlight}{HTML}{B42188} % Lighter color in the header ornament mount.
+
+% Question and Answer box: body, edges, title, and ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the type-and-number badge.
+\newcommand{\miadquestionanswerbadgefont}{\normalfont\bfseries\large}
+% Typeface, size, and line spacing of the heading inside the body.
+\newcommand{\miadquestionanswerintrofont}{\raggedright\large\bfseries\linespread{1.04}\selectfont}
+% Space after the heading printed inside the body.
+\newcommand{\miadquestionanswerintroafter}{3pt}
+\tcbset{miadquestionanswerlayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=14pt,right=12pt,top=6pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+% Vertical space above and below display math in this box.
+\newcommand{\miadquestionanswerdisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+    % Upper and lower gaps for a display following a short line.
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}%
+}
+
+% Body text, surface and edges.
+\definecolor{qacolorbody}{HTML}{000000} % Box body text.
+\definecolor{qacolorbgleft}{HTML}{F4EDFE} % Left stop of the base interior shading.
+\definecolor{qacolorbgmid}{HTML}{F9F5FF} % Middle stop of the base interior shading.
+\definecolor{qacolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{qacolorbodytop}{HTML}{F4EDFE} % Top stop of the glass body gradient.
+\definecolor{qacolorbodymid}{HTML}{FBF7FF} % Middle stop of the glass body gradient.
+\definecolor{qacolorbodybottom}{HTML}{F7F1FE} % Bottom stop of the glass body gradient.
+\definecolor{qacolorbodytoprim}{HTML}{F4EDFE} % Thin rim across the top of the body.
+\definecolor{qacolorpaperbody}{HTML}{F9F5FF} % Body fill in the paper finish.
+\definecolor{qacolorrightborder}{HTML}{DABFFD} % Right edge of the box body.
+\definecolor{qacolorbottomborder}{HTML}{DABFFD} % Bottom edge of the box body.
+\definecolor{qacolorheadground}{HTML}{F4EDFE} % Base fill under the glass header.
+\definecolor{qacolorpaperheadground}{HTML}{F9F5FF} % Base fill under the paper-finish header.
+\definecolor{qacolorheadrightborder}{HTML}{DABFFD} % Right edge drawn by the top-edge overlay.
+\definecolor{qacolortoplineleft}{HTML}{5507BC} % Left stop of the top rule gradient.
+\definecolor{qacolortoplinemid}{HTML}{8D58FF} % Middle stop of the top rule gradient.
+\definecolor{qacolortoplineright}{HTML}{A463F9} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{qacolortitletext}{HTML}{1C023F} % Title lettering.
+\definecolor{qacolorlabeltext}{HTML}{1C023F} % Lettering for the box type beside its number.
+\definecolor{qacolornumbertext}{HTML}{FFFFFF} % Number lettering inside the badge.
+\definecolor{qacolorintrotext}{HTML}{000000} % Optional heading printed inside the box body.
+\definecolor{qacolorheadtop}{HTML}{F0E6FE} % Top stop of the header gradient.
+\definecolor{qacolorheadbottom}{HTML}{E4D1FD} % Bottom stop of the header gradient.
+\definecolor{qacolorheaderledge}{HTML}{D8BCFD} % Small ledge beneath the title band.
+\definecolor{qacolorheaderedge}{HTML}{DABFFD} % Thin strip at the right of the title band.
+\definecolor{qacolorheaderline}{HTML}{D8BCFD} % Line drawn along the header shape.
+\definecolor{qacolortabletleft}{HTML}{1C023F} % Left stop behind the badge number.
+\definecolor{qacolortabletright}{HTML}{4A06A2} % Right stop behind the badge number.
+\definecolor{qacolorlabelleft}{HTML}{DABFFD} % Left gradient stop behind the type label.
+\definecolor{qacolorlabelright}{HTML}{D6B9FC} % Right gradient stop behind the type label.
+\definecolor{qacolorseamleft}{HTML}{9B53F9} % Left stop in the seam beside the label.
+\definecolor{qacolorseamright}{HTML}{4A06A2} % Right stop in the seam beside the label.
+\definecolor{qacolorseammid}{HTML}{DABFFD} % Middle stop in the seam beside the label.
+\definecolor{qacolorseamglint}{HTML}{FFFFFF} % Highlight along the label seam.
+\definecolor{qacolorclasptop}{HTML}{8D3BF8} % Top stop of the stepped clasp.
+\definecolor{qacolorclaspbottom}{HTML}{4A06A2} % Bottom stop of the stepped clasp.
+\definecolor{qacolorclaspmid}{HTML}{C398FB} % Middle stop of the stepped clasp.
+\definecolor{qacolorclaspglint}{HTML}{FFFFFF} % Highlight on the stepped clasp.
+\definecolor{qacolortabletunderline}{HTML}{9244F8} % Line beneath the number tablet.
+\definecolor{qacolorextensionleft}{HTML}{C398FB} % Left stop of the line extending from the badge.
+\definecolor{qacolorextensionright}{HTML}{E7D6FE} % Right stop of the line extending from the badge.
+\definecolor{qacolortablettrim}{HTML}{4A06A2} % Trim at the leading edge of the badge.
+\definecolor{qacolorrail}{HTML}{4903A6} % Side rail along the box.
+\definecolor{qacolorbottomleft}{HTML}{5D07CC} % Left stop of the lower trim gradient.
+\definecolor{qacolorbottommid}{HTML}{E1CBFD} % Middle stop of the lower trim gradient.
+\definecolor{qacolorbottomright}{HTML}{DABFFD} % Right stop of the lower trim gradient.
+\definecolor{qacolorbreakleft}{HTML}{5D07CC} % Left trim stop where the box continues.
+\definecolor{qacolorbreakright}{HTML}{DABFFD} % Right trim stop where the box continues.
+\definecolor{qacolorbreakmid}{HTML}{CDAAFC} % Middle trim stop where the box continues.
+\definecolor{qacolorornament}{HTML}{DABFFD} % Fill of the fallback ornament.
+\definecolor{qacolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Example box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the type-and-number badge.
+\newcommand{\miadexamplebadgefont}{\normalfont\bfseries\large}
+% Typeface, size, and line spacing of the heading inside the body.
+\newcommand{\miadexampleintrofont}{\raggedright\large\bfseries\linespread{1.04}\selectfont}
+% Space after the heading printed inside the body.
+\newcommand{\miadexampleintroafter}{3pt}
+\tcbset{miadexamplelayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=14pt,right=12pt,top=6pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+% Vertical space above and below display math in this box.
+\newcommand{\miadexampledisplayspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+    % Upper and lower gaps for a display following a short line.
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}%
+}
+
+% Body text, surface and edges.
+\definecolor{examplecolorbody}{HTML}{000000} % Box body text.
+\definecolor{examplecolorbgleft}{HTML}{FDEDFE} % Left stop of the base interior shading.
+\definecolor{examplecolorbgmid}{HTML}{FEF5FF} % Middle stop of the base interior shading.
+\definecolor{examplecolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{examplecolorbodytop}{HTML}{FDEDFE} % Top stop of the glass body gradient.
+\definecolor{examplecolorbodymid}{HTML}{FEF7FF} % Middle stop of the glass body gradient.
+\definecolor{examplecolorbodybottom}{HTML}{FDF1FE} % Bottom stop of the glass body gradient.
+\definecolor{examplecolorbodytoprim}{HTML}{FDEDFE} % Thin rim across the top of the body.
+\definecolor{examplecolorpaperbody}{HTML}{FEF5FF} % Body fill in the paper finish.
+\definecolor{examplecolorrightborder}{HTML}{F7BFFD} % Right edge of the box body.
+\definecolor{examplecolorbottomborder}{HTML}{F7BFFD} % Bottom edge of the box body.
+\definecolor{examplecolorheadground}{HTML}{FDEDFE} % Base fill under the glass header.
+\definecolor{examplecolorpaperheadground}{HTML}{FEF5FF} % Base fill under the paper-finish header.
+\definecolor{examplecolorheadrightborder}{HTML}{F7BFFD} % Right edge drawn by the top-edge overlay.
+\definecolor{examplecolortoplineleft}{HTML}{AB07BC} % Left stop of the top rule gradient.
+\definecolor{examplecolortoplinemid}{HTML}{C035CF} % Middle stop of the top rule gradient.
+\definecolor{examplecolortoplineright}{HTML}{EB63F9} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{examplecolortitletext}{HTML}{71047C} % Title lettering.
+\definecolor{examplecolorlabeltext}{HTML}{71047C} % Lettering for the box type beside its number.
+\definecolor{examplecolornumbertext}{HTML}{FFFFFF} % Number lettering inside the badge.
+\definecolor{examplecolorintrotext}{HTML}{71047C} % Optional heading printed inside the box body.
+\definecolor{examplecolorheadtop}{HTML}{FAE9FC} % Top stop of the header gradient.
+\definecolor{examplecolorheadbottom}{HTML}{F0D5F5} % Bottom stop of the header gradient.
+\definecolor{examplecolorheaderledge}{HTML}{F7BCFD} % Small ledge beneath the title band.
+\definecolor{examplecolorheaderedge}{HTML}{F7BFFD} % Thin strip at the right of the title band.
+\definecolor{examplecolorheaderline}{HTML}{F7BCFD} % Line drawn along the header shape.
+\definecolor{examplecolortabletleft}{HTML}{71047C} % Left stop behind the badge number.
+\definecolor{examplecolortabletright}{HTML}{7F0B8D} % Right stop behind the badge number.
+\definecolor{examplecolorlabelleft}{HTML}{F5DEF8} % Left gradient stop behind the type label.
+\definecolor{examplecolorlabelright}{HTML}{E9ABF0} % Right gradient stop behind the type label.
+\definecolor{examplecolorseamleft}{HTML}{BB5BCD} % Left stop in the seam beside the label.
+\definecolor{examplecolorseamright}{HTML}{8B1995} % Right stop in the seam beside the label.
+\definecolor{examplecolorseammid}{HTML}{F7BFFD} % Middle stop in the seam beside the label.
+\definecolor{examplecolorseamglint}{HTML}{FFFFFF} % Highlight along the label seam.
+\definecolor{examplecolorclasptop}{HTML}{E73BF8} % Top stop of the stepped clasp.
+\definecolor{examplecolorclaspbottom}{HTML}{9406A2} % Bottom stop of the stepped clasp.
+\definecolor{examplecolorclaspmid}{HTML}{F298FB} % Middle stop of the stepped clasp.
+\definecolor{examplecolorclaspglint}{HTML}{FFFFFF} % Highlight on the stepped clasp.
+\definecolor{examplecolortabletunderline}{HTML}{E744F8} % Line beneath the number tablet.
+\definecolor{examplecolorextensionleft}{HTML}{F298FB} % Left stop of the line extending from the badge.
+\definecolor{examplecolorextensionright}{HTML}{FAD6FE} % Right stop of the line extending from the badge.
+\definecolor{examplecolortablettrim}{HTML}{9406A2} % Trim at the leading edge of the badge.
+\definecolor{examplecolorrail}{HTML}{71047C} % Side rail along the box.
+\definecolor{examplecolorbottomleft}{HTML}{BA07CC} % Left stop of the lower trim gradient.
+\definecolor{examplecolorbottommid}{HTML}{F8CBFD} % Middle stop of the lower trim gradient.
+\definecolor{examplecolorbottomright}{HTML}{F7BFFD} % Right stop of the lower trim gradient.
+\definecolor{examplecolorbreakleft}{HTML}{BA07CC} % Left trim stop where the box continues.
+\definecolor{examplecolorbreakright}{HTML}{F7BFFD} % Right trim stop where the box continues.
+\definecolor{examplecolorbreakmid}{HTML}{F4AAFC} % Middle trim stop where the box continues.
+\definecolor{examplecolorornament}{HTML}{F7BFFD} % Fill of the fallback ornament.
+\definecolor{examplecolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Alert box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Type style of the optional introductory label.
+\newcommand{\miadalertleadstyle}[1]{\textbf{#1}}
+\tcbset{miadalertlayout/.style={
+    % Body padding at left, right, top, and bottom, in that order.
+    left=36pt,right=12pt,top=5.6pt,bottom=5.6pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=6pt plus 1pt,after skip=6pt plus 1pt
+}}
+
+% Body text, surface and edges.
+\definecolor{warningcolorbody}{HTML}{000000} % Box body text.
+\definecolor{warningcolorbgleft}{HTML}{FDE6F2} % Left stop of the base interior shading.
+\definecolor{warningcolorbgmid}{HTML}{FFFAFC} % Middle stop of the base interior shading.
+\definecolor{warningcolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{warningcolorbodytop}{HTML}{FDE6F2} % Top stop of the glass body gradient.
+\definecolor{warningcolorbodymid}{HTML}{FFF7FB} % Middle stop of the glass body gradient.
+\definecolor{warningcolorbodybottom}{HTML}{FDF0F7} % Bottom stop of the glass body gradient.
+\definecolor{warningcolorbodytoprim}{HTML}{FADDEA} % Thin rim across the top of the body.
+\definecolor{warningcolorpaperbody}{HTML}{FFF1F8} % Body fill in the paper finish.
+\definecolor{warningcolorrightborder}{HTML}{ED9CC9} % Right edge of the box body.
+\definecolor{warningcolorbottomborder}{HTML}{ED9CC9} % Bottom edge of the box body.
+\definecolor{warningcolorheadrightborder}{HTML}{ED9CC9} % Right edge drawn by the top-edge overlay.
+\definecolor{warningcolortoplineleft}{HTML}{C7004A} % Left stop of the top rule gradient.
+\definecolor{warningcolortoplinemid}{HTML}{F24B9E} % Middle stop of the top rule gradient.
+\definecolor{warningcolortoplineright}{HTML}{EE78B2} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{warningcolorrailshadow}{HTML}{E60056} % Shadow in the Alert side rail.
+\definecolor{warningcolorraillower}{HTML}{C20048} % Lower gradient stop of the Alert side rail.
+\definecolor{warningcolorfacetlight}{HTML}{FF478C} % Light stop of the faceted rail.
+\definecolor{warningcolorfacetmid}{HTML}{FF0D67} % Middle stop of the faceted rail.
+\definecolor{warningcolorfacetshadow}{HTML}{D60050} % Shadow stop of the faceted rail.
+\definecolor{warningcolorfacetedge}{HTML}{A60347} % Outer edge of the faceted rail.
+\definecolor{warningcolorfacetsheen}{HTML}{F24B9E} % Middle highlight stop on the faceted rail.
+\definecolor{warningcolorfacetrim}{HTML}{AB246C} % Trim stop on the faceted rail.
+\definecolor{warningcolorfacetseam}{HTML}{B20042} % Seam drawn across the faceted rail.
+\definecolor{warningcolorshieldmount}{HTML}{AB246C} % Base beneath the shield ornament.
+\definecolor{warningcolorbottomlineleft}{HTML}{B80044} % Left end of the bottom rule.
+\definecolor{warningcolorbottomlineright}{HTML}{C9448C} % Right end of the bottom rule.
+\definecolor{warningcoloroutershine}{HTML}{FFFFFF} % Highlight on the outer Alert rail.
+\definecolor{warningcolorinnershine}{HTML}{FFFFFF} % Highlight on the inner Alert rail.
+\definecolor{warningcolorleadtext}{HTML}{000000} % Optional bold label within the Alert body.
+\definecolor{warningcolorornament}{HTML}{FFB2CF} % Fill of the fallback ornament.
+\definecolor{warningcolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+
+% Summary box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miadsummarytitlefont}{\normalfont\large\bfseries}
+% Left inset for the title lettering.
+\newcommand{\miadsummarytitleleft}{49pt}
+% Right space reserved beside the title lettering.
+\newcommand{\miadsummarytitleright}{28pt}
+% Left inset for the body text.
+\newcommand{\miadsummarybodyleft}{13pt}
+% Right inset for the body text.
+\newcommand{\miadsummarybodyright}{12pt}
+% Left body inset when the box has no title.
+\newcommand{\miadsummarybareleft}{43pt}
+\tcbset{miadsummarylayout/.style={
+    % Padding above and below the box body.
+    top=8pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+
+% Body text, surface and edges.
+\definecolor{summarycolorbody}{HTML}{000000} % Box body text.
+\definecolor{summarycolorbgleft}{HTML}{FFFDEA} % Left stop of the base interior shading.
+\definecolor{summarycolorbgmid}{HTML}{FFFFF8} % Middle stop of the base interior shading.
+\definecolor{summarycolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{summarycolorbodytop}{HTML}{FFFDEA} % Top stop of the glass body gradient.
+\definecolor{summarycolorbodymid}{HTML}{FFFFF8} % Middle stop of the glass body gradient.
+\definecolor{summarycolorbodybottom}{HTML}{FFFEEF} % Bottom stop of the glass body gradient.
+\definecolor{summarycolorbodytoprim}{HTML}{FFFCD5} % Thin rim across the top of the body.
+\definecolor{summarycolorpaperbody}{HTML}{FFFEEF} % Body fill in the paper finish.
+\definecolor{summarycolorrightborder}{HTML}{F7EB7C} % Right edge of the box body.
+\definecolor{summarycolorbottomborder}{HTML}{F7EB7C} % Bottom edge of the box body.
+\definecolor{summarycolorheadground}{HTML}{FFFAC1} % Base fill under the glass header.
+\definecolor{summarycolorpaperheadground}{HTML}{FFFAC1} % Base fill under the paper-finish header.
+\definecolor{summarycolorheadrightborder}{HTML}{F8E773} % Right edge drawn by the top-edge overlay.
+\definecolor{summarycolortoplineleft}{HTML}{C5AA00} % Left stop of the top rule gradient.
+\definecolor{summarycolortoplinemid}{HTML}{FFF301} % Middle stop of the top rule gradient.
+\definecolor{summarycolortoplineright}{HTML}{FFF376} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{summarycolortitletext}{HTML}{796600} % Title lettering.
+\definecolor{summarycolorrail}{HTML}{AE9100} % Side rail along the box.
+\definecolor{summarycolorbottomleft}{HTML}{E4CF38} % Left stop of the lower trim gradient.
+\definecolor{summarycolorbottomright}{HTML}{F8EA77} % Right stop of the lower trim gradient.
+\definecolor{summarycolorfoldglint}{HTML}{FFFFFF} % Highlight along the folded Summary corner.
+\definecolor{summarycolorribbonglint}{HTML}{FFFFFF} % Fine highlight along the Summary ribbon.
+% Opacity of the white highlight on the fold beside the Summary bookmark.
+\newcommand{\miadsummaryshineopacity}{.98}
+% Thickness of the white highlight on the fold beside the Summary bookmark.
+\newcommand{\miadsummaryshinewidth}{1.02pt}
+\definecolor{summarycolorbookmarkhighlight}{HTML}{FFFFFF} % Light accent on the Summary bookmark.
+\definecolor{summarycolorheadtop}{HTML}{FFF8A2} % Top stop of the header gradient.
+\definecolor{summarycolorheadbottom}{HTML}{FFF17A} % Bottom stop of the header gradient.
+\definecolor{summarycolorfoldtop}{HTML}{FFF301} % Top stop of the turned Summary corner.
+\definecolor{summarycolorfoldbottom}{HTML}{FFF7A0} % Bottom stop of the turned Summary corner.
+\definecolor{summarycolorheadunderline}{HTML}{E1CD27} % Lower line of the title band.
+\definecolor{summarycolorbookmarkshine}{HTML}{FFF37A} % Shine across the Summary bookmark.
+\definecolor{summarycolorribbonlight}{HTML}{FFF187} % Light stop of the Summary ribbon.
+\definecolor{summarycolorribbonmid}{HTML}{F8DE48} % Middle stop of the Summary ribbon.
+\definecolor{summarycolorribbonedge}{HTML}{E6C72C} % Outer edge of the Summary ribbon.
+\definecolor{summarycolorbaremountleft}{HTML}{9B8100} % Left stop of the untitled ornament mount.
+\definecolor{summarycolorbaremountright}{HTML}{BA9D06} % Right stop of the untitled ornament mount.
+\definecolor{summarycolorribbonshadow}{HTML}{BA9D06} % Shadow stop of the Summary ribbon.
+\definecolor{summarycolorribbonbase}{HTML}{A68B00} % Dark stop at the base of the Summary ribbon.
+\definecolor{summarycolorornament}{HTML}{FFF37A} % Fill of the fallback ornament.
+\definecolor{summarycolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+\definecolor{summarycolormountdark}{HTML}{968000} % Dark color in the header ornament mount.
+\definecolor{summarycolormountlight}{HTML}{BA9D06} % Lighter color in the header ornament mount.
+
+% Theorem box: body, edges, and title/ornament details
+% Typography, spacing, and body layout.
+% Typeface, size, and weight of the printed box title.
+\newcommand{\miadtheoremtitlefont}{\normalfont\large\bfseries}
+% Left inset for the title lettering.
+\newcommand{\miadtheoremtitleleft}{46pt}
+% Right space reserved beside the title lettering.
+\newcommand{\miadtheoremtitleright}{48pt}
+% Left inset for the body text.
+\newcommand{\miadtheorembodyleft}{40pt}
+% Right inset for the body text.
+\newcommand{\miadtheorembodyright}{13pt}
+% Type style of the box body.
+\newcommand{\miadtheorembodyfont}{\itshape}
+\tcbset{miadtheoremlayout/.style={
+    % Padding above and below the box body.
+    top=8pt,bottom=8pt,
+    % Space before and after the box. The plus values let it stretch.
+    before skip=7pt plus 1pt,after skip=7pt plus 1pt
+}}
+
+% Body text, surface and edges.
+\definecolor{theoremcolorbody}{HTML}{000000} % Box body text.
+\definecolor{theoremcolorbgleft}{HTML}{F0FAFF} % Left stop of the base interior shading.
+\definecolor{theoremcolorbgmid}{HTML}{F9FDFF} % Middle stop of the base interior shading.
+\definecolor{theoremcolorbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{theoremcolorbodytop}{HTML}{F0FAFF} % Top stop of the glass body gradient.
+\definecolor{theoremcolorbodymid}{HTML}{FCFEFF} % Middle stop of the glass body gradient.
+\definecolor{theoremcolorbodybottom}{HTML}{F3FCFF} % Bottom stop of the glass body gradient.
+\definecolor{theoremcolorbodytoprim}{HTML}{EAF9FE} % Thin rim across the top of the body.
+\definecolor{theoremcolorpaperbody}{HTML}{F6FCFF} % Body fill in the paper finish.
+\definecolor{theoremcolorrightborder}{HTML}{AEEBFE} % Right edge of the box body.
+\definecolor{theoremcolorbottomborder}{HTML}{B4E6F4} % Bottom edge of the box body.
+\definecolor{theoremcolorheadground}{HTML}{E4F8FF} % Base fill under the glass header.
+\definecolor{theoremcolorpaperheadground}{HTML}{E4F8FF} % Base fill under the paper-finish header.
+\definecolor{theoremcolorheadrightborder}{HTML}{AEEBFE} % Right edge drawn by the top-edge overlay.
+\definecolor{theoremcolortoplineleft}{HTML}{207E9E} % Left stop of the top rule gradient.
+\definecolor{theoremcolortoplinemid}{HTML}{74D1EB} % Middle stop of the top rule gradient.
+\definecolor{theoremcolortoplineright}{HTML}{AEEBFE} % Right stop of the top rule gradient.
+% Header, rail, ornament and other details.
+\definecolor{theoremcolortitletext}{HTML}{14657F} % Title lettering.
+\definecolor{theoremcolorrail}{HTML}{2483A2} % Side rail along the box.
+\definecolor{theoremcolorbottomright}{HTML}{AEEBFE} % Right stop of the lower trim gradient.
+\definecolor{theoremcolorbottomleft}{HTML}{278AA8} % Left stop of the lower trim gradient.
+\definecolor{theoremcolormantleglint}{HTML}{FFFFFF} % Highlight line on the Theorem surround.
+% Opacity of the white highlight on the curved Theorem binding.
+\newcommand{\miadtheoremshineopacity}{.96}
+% Thickness of the white highlight on the curved Theorem binding.
+\newcommand{\miadtheoremshinewidth}{.92pt}
+\definecolor{theoremcolormantleend}{HTML}{56B5CC} % End stop of the Theorem surround.
+\definecolor{theoremcolormantleouter}{HTML}{36A4C0} % Outer stop of the Theorem surround.
+\definecolor{theoremcolormantlesheen}{HTML}{BCEEFF} % Sheen on the Theorem surround.
+\definecolor{theoremcolormantlemid}{HTML}{77CDE4} % Middle stop of the gilded Theorem edge.
+\definecolor{theoremcolorendashadow}{HTML}{CDF2FD} % Shadow of the Theorem A ending.
+\definecolor{theoremcolorendalight}{HTML}{EBFAFE} % Light fill of the Theorem A ending.
+\definecolor{theoremcolorendatop}{HTML}{E1F7FE} % Top fill of right-end variant A.
+\definecolor{theoremcolorendabottom}{HTML}{BFEEFD} % Bottom fill of right-end variant A.
+\definecolor{theoremcolorendahinge}{HTML}{89E0FB} % Hinge accent of the Theorem A ending.
+\definecolor{theoremcolorendaedge}{HTML}{BFEEFD} % Edge of right-end variant A.
+\definecolor{theoremcolorendaline}{HTML}{75DAFA} % Trim line of right-end variant A.
+\definecolor{theoremcolorendbshadow}{HTML}{CDF2FD} % Shadow of the Theorem B ending.
+\definecolor{theoremcolorendblight}{HTML}{EBFAFE} % Light fill of the Theorem B ending.
+\definecolor{theoremcolorendbtop}{HTML}{BFEEFD} % Top fill of right-end variant B.
+\definecolor{theoremcolorendbbottom}{HTML}{BFEEFD} % Bottom fill of right-end variant B.
+\definecolor{theoremcolorendbline}{HTML}{A0E6FC} % Trim line of right-end variant B.
+\definecolor{theoremcolorendbglint}{HTML}{FFFFFF} % Highlight on right-end variant B.
+\definecolor{theoremcolorbaremountleft}{HTML}{14718F} % Left stop of the untitled ornament mount.
+\definecolor{theoremcolorbaremountright}{HTML}{288DAA} % Right stop of the untitled ornament mount.
+\definecolor{theoremcolormantletop}{HTML}{14718F} % Top stop of the Theorem surround.
+\definecolor{theoremcolormantleshade}{HTML}{288DAA} % Shaded stop of the Theorem surround.
+\definecolor{theoremcolorornament}{HTML}{BFEEFD} % Fill of the fallback ornament.
+\definecolor{theoremcolorornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.
+\definecolor{theoremcolormountdark}{HTML}{14718F} % Dark color in the header ornament mount.
+\definecolor{theoremcolormountlight}{HTML}{288DAA} % Lighter color in the header ornament mount.
+
+% Numbering and interior settings.
+\tcbset{
+    independentboxfill/.style={
+        interior style={
+            % Left stop of the box body gradient.
+            left color = #1bgleft,
+            % Middle stop of the box body gradient.
+            middle color = #1bgmid,
+            % Right stop of the box body gradient.
+            right color = #1bgright,
+        },
+    },
+}
+% Restarts this box counter each chapter.
+\newcounter{miaddefinition}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiaddefinition}{\thechapter.\arabic{miaddefinition}}
+% Restarts this box counter each chapter.
+\newcounter{miadformula}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadformula}{\thechapter.\arabic{miadformula}}
+% Restarts this box counter each chapter.
+\newcounter{miadinfo}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadinfo}{\thechapter.\arabic{miadinfo}}
+% Restarts this box counter each chapter.
+\newcounter{miadderivation}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadderivation}{\thechapter.\arabic{miadderivation}}
+% Restarts this box counter each chapter.
+\newcounter{miadexample}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadexample}{\thechapter.\arabic{miadexample}}
+% Restarts this box counter each chapter.
+\newcounter{miadquestionanswer}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadquestionanswer}{\thechapter.\arabic{miadquestionanswer}}
+% Restarts this box counter each chapter.
+\newcounter{miadalert}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadalert}{\thechapter.\arabic{miadalert}}
+% Restarts this box counter each chapter.
+\newcounter{miadsummary}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadsummary}{\thechapter.\arabic{miadsummary}}
+% Restarts this box counter each chapter.
+\newcounter{miadtheorem}[chapter]
+% Prints the counter as chapter number followed by box number.
+\renewcommand{\themiadtheorem}{\thechapter.\arabic{miadtheorem}}
+
+\input{style/miad-boxes}
+
+% Box finish, Definition header text, ornaments, and artwork variants.
+% Definition heading modes: term, numbered, label, or joined.
+% Selects the box surface finish. Use clear or paper.
+\miadfinish{clear}
+% Shows the defined term in the Definition header.
+\miaddefinitionheading{term}
+% Shows box ornaments. Use miadornamentsfalse to hide them.
+\miadornamentstrue
+% Selected secondary styles and Information artwork.
+% Chooses the Alert rail and border artwork.
+\miadsecondarystyle{alert}{a3}
+% Chooses the Derivation header artwork.
+\miadsecondarystyle{derivation}{r4}
+% Chooses the Summary header artwork.
+\miadsecondarystyle{summary}{s3}
+% Chooses the Theorem header artwork.
+\miadsecondarystyle{theorem}{t3}
+
+% Selects the pendant or other Information ornament.
+\miadinfoornament{tassel}
+
+% Choose the right-end treatment for the two remaining boxes.
+% Selects the Derivation header's right-end variant.
+\miadderivationedge{b}
+% Selects the Theorem header's right-end variant.
+\miadtheoremedge{a}
+
+% ======================================================================
+% [L] HYPERLINKS AND PDF NAVIGATION
+% ======================================================================
+
+\usepackage{hyperref}
+
+\definecolor{internallinkcolor}{HTML}{1645AD} % Clickable references within the notes.
+\definecolor{toclinkcolor}{HTML}{000000} % Links printed in the table of contents.
+\definecolor{urllinkcolor}{HTML}{6519C5} % Web links.
+\definecolor{citationcolor}{HTML}{285AC9} % Bibliography citation links.
+\definecolor{filelinkcolor}{HTML}{00FFFF} % Links to local or external files.
+\definecolor{runlinkcolor}{HTML}{00FFFF} % Links with a launch action in readers that support them.
+
+\hypersetup{
+    % Displays linked text using color.
+    colorlinks         = true,
+    % Color for internal navigation links.
+    linkcolor          = internallinkcolor,
+    % Color for external URLs.
+    urlcolor           = urllinkcolor,
+    % Color for citation links.
+    citecolor          = citationcolor,
+    % Color for links to a file.
+    filecolor          = filelinkcolor,
+    % Color for links that request a launch action.
+    runcolor           = runlinkcolor,
+    % Author stored in PDF metadata.
+    pdfauthor          = {\noteauthor},
+    % Title stored in PDF metadata.
+    pdftitle           = {\notecourse\ --- \notesubject},
+    % Edition stored in the PDF subject field.
+    pdfsubject         = {\noteedition},
+    % Search terms stored in PDF metadata.
+    pdfkeywords        = {\notecourse, \notesubject, \noteauthor, \noteaffil},
+    % Expands the bookmark tree on opening, where supported.
+    bookmarksopen      = true,
+    % Includes heading numbers in bookmarks.
+    bookmarksnumbered  = true,
+    % Initial viewing mode. FitH fits the page width.
+    pdfstartview       = FitH
+}
+
+% Contents links use their own color while the contents page is typeset.
+\newcommand{\miadcontents}{%
+    % Applies the contents-only link color.
+    \hypersetup{linkcolor=toclinkcolor}%
+    % Typesets the contents while its link color is active.
+    \tableofcontents
+    % Restores the ordinary internal-link color.
+    \hypersetup{linkcolor=internallinkcolor}%
+}
+\input{style/miad-section-builds}
+\input{style/miad-link-previews}
+
+% ======================================================================
+% [M] STUDY COMMANDS AND MATH SHORTCUTS
+% ======================================================================
+
+\definecolor{notecolor}{HTML}{007BBF} % The Note label.
+% Label and bold style printed by the Note command.
+\newcommand{\note}{\noindent\textcolor{notecolor}{\textbf{Note:\enspace}}}
+\definecolor{importantcolor}{HTML}{008D76} % The Important label.
+% Label and bold style printed by the Important command.
+\newcommand{\miadimportant} {\noindent\textcolor{importantcolor}{\textbf{Important:\enspace}}}
+\definecolor{termcolor}{HTML}{B91780} % Text formatted by the term command.
+% Type style of a marked term. The default is bold.
+\newcommand{\miadtermstyle}[1]{\textbf{#1}}
+% Applies the term color and type style to the supplied text.
+\newcommand{\term}[1]{\textcolor{termcolor}{\miadtermstyle{#1}}}
+\definecolor{todocolor}{HTML}{285AC9} % Draft reminders made with the todo command.
+% Text format and prefix for visible draft reminders.
+\newcommand{\todo}[1]{\textcolor{todocolor}{\textbf{[TODO: #1]}}}
+\let\notes\note
+\let\miadnote\note
+\let\miadtodo\todo
+
+% Allows multi-line display math to break between pages.
+\allowdisplaybreaks
+% Bold vector with an arrow above it.
+\newcommand{\vv}  [1]{\vec{\mathbf{#1}}}
+% Bold notation for a matrix.
+\newcommand{\mat} [1]{\mathbf{#1}}
+% Upright differential d with a thin space in front.
+\newcommand{\dd}     {\,\mathrm{d}}
+% First partial derivative with two arguments.
+\newcommand{\pder}[2]{\frac{\partial #1}{\partial #2}}
+% First ordinary derivative with two arguments.
+\newcommand{\der} [2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+% Second ordinary derivative with two arguments.
+\newcommand{\dder}[2]{\frac{\mathrm{d}^2 #1}{\mathrm{d}#2^2}}
+% Upright unit notation preceded by a thin space.
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+% Absolute-value bars sized to fit their contents.
+\AtBeginDocument{\renewcommand{\mag}[1]{\left|#1\right|}}
+% Alternative command for the absolute-value style.
+\providecommand{\abs}[1]{\mag{#1}}
+% Double bars sized to fit a norm.
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+% Evaluation bar with lower and upper limits.
+\newcommand{\eval}[3]{\left.#1\right|_{#2}^{#3}}
+
+% \newcommand{\eps}{\varepsilon}
+% \newcommand{\lam}{\lambda}
+% \newcommand{\sig}{\sigma}
+
+% ======================================================================
+% [N] EXAM MARKERS
+% ======================================================================
+
+\definecolor{pyqcolor}{HTML}{505E80} % Past-question marker and its label.
+\definecolor{suggestioncolor}{HTML}{FF0000} % Professor's Suggestion marker.
+
+% Creates a past-question marker above the next item.
+\providecommand{\miadpyq}[1]{%
+  % Sets the marker size, color, and wording.
+  \par\nobreak\noindent{\scriptsize\color{pyqcolor}PYQ: #1\par}%
+  % Gap below the marker, kept on the same page as the following material.
+  \nobreak\smallskip
+}
+
+% Professor-suggestion indicator.
+% Creates a Professor's Suggestion marker above the next item.
+\providecommand{\miadsuggestion}{%
+  % Sets the marker size, color, and wording.
+  \par\nobreak\noindent{\scriptsize\color{suggestioncolor}Professor's Suggestion\par}%
+  % Gap below the marker, kept on the same page as the following material.
+  \nobreak\smallskip
+}
+
+% ======================================================================
+% [O] RESERVED COLORS
+% ======================================================================
+
+% Base colors supplied for future use. Choose lighter and darker shades
+% within the same hue when building a palette from a base color.
+
+\definecolor{reservediceblue}{HTML}{AEEBFE} % Ice blue.
+\definecolor{reservedhotpink}{HTML}{F0028B} % Hot pink.
+\definecolor{reservedbrightmint}{HTML}{00F3B5} % Bright mint.
+\definecolor{reservedelectriclemon}{HTML}{FFF301} % Electric lemon.
+\definecolor{reservedorchidpink}{HTML}{DE2BA9} % Orchid pink.
+\definecolor{reserveddeeporchid}{HTML}{71047C} % Deep orchid.
+\definecolor{reservedcoralred}{HTML}{F54B5D} % Coral red.
+\definecolor{reservedcornflower}{HTML}{8FB1FF} % Cornflower blue.
+\definecolor{reservedseafoam}{HTML}{8FFFE1} % Seafoam.
+\definecolor{reservedaqua}{HTML}{66FFED} % Aqua.
+\definecolor{reservedraspberry}{HTML}{E60073} % Raspberry.
+\definecolor{reservedwine}{HTML}{660033} % Wine.
+\definecolor{reservedforestgreen}{HTML}{00520A} % Forest green.
+
+% Saved bright cyan Information palette. Each suffix matches the
+% corresponding infocolor control in [K].
+
+\definecolor{reservedinfocyanbody}{HTML}{000000} % Box body text.
+\definecolor{reservedinfocyanbgleft}{HTML}{F1FFFF} % Left stop of the base interior shading.
+\definecolor{reservedinfocyanbgmid}{HTML}{F8FFFF} % Middle stop of the base interior shading.
+\definecolor{reservedinfocyanbgright}{HTML}{FFFFFF} % Right stop of the base interior shading.
+\definecolor{reservedinfocyanbodytop}{HTML}{F1FFFF} % Top stop of the glass body gradient.
+\definecolor{reservedinfocyanbodymid}{HTML}{FAFFFF} % Middle stop of the glass body gradient.
+\definecolor{reservedinfocyanbodybottom}{HTML}{F6FFFF} % Bottom stop of the glass body gradient.
+\definecolor{reservedinfocyanbodytoprim}{HTML}{EBFFFF} % Thin rim across the top of the body.
+\definecolor{reservedinfocyanpaperbody}{HTML}{F7FFFF} % Body fill in the paper finish.
+\definecolor{reservedinfocyanrightborder}{HTML}{8DEFEF} % Right edge of the box body.
+\definecolor{reservedinfocyanbottomborder}{HTML}{8DEFEF} % Bottom edge of the box body.
+\definecolor{reservedinfocyanheadground}{HTML}{C2FFFF} % Base fill under the glass header.
+\definecolor{reservedinfocyanpaperheadground}{HTML}{C2FFFF} % Base fill under the paper-finish header.
+\definecolor{reservedinfocyanheadrightborder}{HTML}{83F1F1} % Right edge drawn by the top-edge overlay.
+\definecolor{reservedinfocyantoplineleft}{HTML}{007F88} % Left stop of the top rule gradient.
+\definecolor{reservedinfocyantoplinemid}{HTML}{00C1C3} % Middle stop of the top rule gradient.
+\definecolor{reservedinfocyantoplineright}{HTML}{00E5E5} % Right stop of the top rule gradient.
+\definecolor{reservedinfocyantitletext}{HTML}{006078} % Title lettering.
+\definecolor{reservedinfocyanbottomlineleft}{HTML}{00A9B1} % Left end of the bottom rule.
+\definecolor{reservedinfocyanbottomlinemid}{HTML}{A1FAFB} % Middle stop of the bottom rule.
+\definecolor{reservedinfocyanbottomlineright}{HTML}{A8FAFB} % Right end of the bottom rule.
+\definecolor{reservedinfocyanrail}{HTML}{006470} % Side rail along the box.
+\definecolor{reservedinfocyandriptop}{HTML}{005051} % Upper color of the untitled ornament mount.
+\definecolor{reservedinfocyandripbottom}{HTML}{00888A} % Lower color of the untitled ornament mount.
+\definecolor{reservedinfocyanthread}{HTML}{FFFFFF} % Line suspending the Information ornament.
+\definecolor{reservedinfocyantassel}{HTML}{FFFFFF} % Stroke of the fallback tassel.
+\definecolor{reservedinfocyanpendantoutline}{HTML}{FFFFFF} % Stroke of the fallback pendant.
+\definecolor{reservedinfocyanpendantcenter}{HTML}{BAFFFF} % Center of the pendant gradient.
+\definecolor{reservedinfocyanpendantedge}{HTML}{00888A} % Outside edge of the pendant gradient.
+\definecolor{reservedinfocyanheadtop}{HTML}{9EFFFF} % Top stop of the header gradient.
+\definecolor{reservedinfocyanheadbottom}{HTML}{5BF0EE} % Bottom stop of the header gradient.
+\definecolor{reservedinfocyanmountleft}{HTML}{006470} % Left stop of the Information ornament mount.
+\definecolor{reservedinfocyanmountright}{HTML}{008D98} % Right stop of the Information ornament mount.
+\definecolor{reservedinfocyanlensleft}{HTML}{0095A0} % Left gradient stop on the header lens.
+\definecolor{reservedinfocyanlensright}{HTML}{B6FFFF} % Right gradient stop on the header lens.
+\definecolor{reservedinfocyanlensmiddle}{HTML}{00E5E5} % Middle gradient stop on the header lens.
+\definecolor{reservedinfocyanbeveltop}{HTML}{7BF9F8} % Upper gradient stop on the lens bevel.
+\definecolor{reservedinfocyanbevelbottom}{HTML}{0098A4} % Lower gradient stop on the lens bevel.
+\definecolor{reservedinfocyanbevelglint}{HTML}{FFFFFF} % Fine highlight on the lens bevel.
+\definecolor{reservedinfocyanheadunderline}{HTML}{00BEBE} % Lower line of the title band.
+\definecolor{reservedinfocyanornament}{HTML}{A1FAFB} % Fill of the fallback ornament.
+\definecolor{reservedinfocyanornamentoutline}{HTML}{FFFFFF} % Stroke around the fallback ornament.

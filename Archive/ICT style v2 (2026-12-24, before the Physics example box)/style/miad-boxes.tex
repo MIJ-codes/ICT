@@ -1,0 +1,889 @@
+% Miad Selected styles supplied for this template.
+% The shared preamble resolves the master directory for every build scope.
+\newcommand{\miadartpath}{\miadmainroot style/assets/miad-art/}
+
+\newcommand{\MiadPracticeStyle}{Q20}
+\newcommand{\MiadInfoStyle}{I4}
+\makeatletter
+\newcommand{\miadboxanchor}[2]{%
+  \refstepcounter{#1}%
+  \edef\@currentlabelname{#2}%
+}
+\makeatother
+
+% The interior uses only vector shading. No images or repeated reflections.
+\newif\ifMGglass
+\newif\ifMGpolish
+
+\newdimen\MGw
+\newdimen\MGh
+\newdimen\MGshift
+\newcommand{\miadfinish}[1]{%
+ \ifcsname MGmode#1\endcsname\csname MGmode#1\endcsname
+ \else\PackageError{Miad-Selected}{Unknown finish '#1'}{Use clear or paper.}\fi}
+\newcommand{\MGmodeclear}{\MGglasstrue}
+\newcommand{\MGmodepaper}{\MGglassfalse}
+% Old surface names remain valid with reduced contrast.
+\let\MGmodefade\MGmodepaper
+\let\MGmodepolished\MGmodeclear
+\let\MGmodefrosted\MGmodepaper
+\let\MGmodediffused\MGmodepaper
+\newcommand{\MGpane}[1]{%
+ \ifMGglass
+ \shade[top color=#1bodytop,middle color=#1bodymid,bottom color=#1bodybottom]
+   (interior.south west) rectangle (interior.north east);
+ \fill[#1bodytoprim] (interior.north west) rectangle ([yshift=-.82pt]interior.north east);
+ \else\fill[#1paperbody] (interior.south west) rectangle (interior.north east);\fi
+ \fill[#1rightborder] (interior.north east) rectangle ([xshift=-.46pt]interior.south east);
+ \fill[#1bottomborder] (interior.south west) rectangle ([yshift=.46pt]interior.south east);}
+% A coloured underlay joins every curved header to its own reading surface.
+\newcommand{\MiadHeaderGround}[1]{%
+ \ifMGglass\fill[#1headground] (0,0) rectangle (1,1);
+ \else\fill[#1paperheadground] (0,0) rectangle (1,1);\fi}
+% Reserve exactly the dimensions of the typeset heading. The artwork draws
+% the same box, centred alongside the number and fixed-size ornament.
+\newsavebox{\MiadTitleBox}
+
+% Match the Q20 Example band for one line, using the actual font struts.
+% Wrapped topics gain height from their title boxes.
+\newsavebox{\miadheaderstrut}
+\newdimen\miadheaderpad
+\tcbset{miadmatchedheader/.code={%
+  \sbox{\miadheaderstrut}{\miadpracticefont\strut}%
+  \miadheaderpad=\dimexpr\miadpracticepad+
+    (\ht\miadheaderstrut+\dp\miadheaderstrut)/2\relax
+  \sbox{\miadheaderstrut}{\MiadCurrentTitleFont\strut}%
+  \advance\miadheaderpad by -\dimexpr
+    (\ht\miadheaderstrut+\dp\miadheaderstrut)/2\relax
+  \pgfkeysalso{/tcb/toptitle=\miadheaderpad,/tcb/bottomtitle=\miadheaderpad}%
+}}
+\newcommand{\MiadSetTitle}[4]{%
+ \let\MiadCurrentTitleFont#4%
+ \sbox{\MiadTitleBox}{\parbox[t]{\dimexpr#1-.4pt\relax}{%
+ \MiadCurrentTitleFont\raggedright\color{#2}\strut#3\strut\par}}}
+\newcommand{\MiadDrawTitle}[1]{%
+ \node[anchor=west,inner sep=0pt,outer sep=0pt] at (#1,.5){\usebox{\MiadTitleBox}};}
+\newcommand{\MiadTopEdge}[1]{%
+ \fill[#1headrightborder] (frame.north east) rectangle ([xshift=-.46pt]frame.south east);
+ \shade[left color=#1toplineleft,middle color=#1toplinemid,right color=#1toplineright]
+ (frame.north west) rectangle ([yshift=-.78pt]frame.north east);}
+\tcbset{MGsurface/.style={pad at break*=11pt,underlay={\MGpane{#1}}}}
+\newcommand{\MGglaze}[1]{%
+ \draw[#1headglint,line width=.36pt,opacity=.27] ([yshift=-.95pt]0,1)--([yshift=-.95pt].185,1);}
+% Definition heading modes.
+\newcommand{\miaddefinitionheading}[1]{%
+  \ifcsname MDmode#1\endcsname\def\MDchoice{#1}\else
+    \PackageError{D7c}{Unknown heading '#1'}{Use numbered, label, term or joined.}\fi}
+\newcommand{\MDstar}{term}
+\newif\ifMDnumbered
+\newif\ifMDinside
+\newdimen\MDindent
+\newdimen\MDmeasure
+\newcommand{\MDmodenumbered}{\MDnumberedtrue\MDinsidefalse}
+\newcommand{\MDmodelabel}{\MDnumberedfalse\MDinsidefalse}
+\newcommand{\MDmodeterm}{\MDnumberedfalse\MDinsidetrue}
+\newcommand{\MDmodejoined}{\MDnumberedfalse\MDinsidetrue
+  \ifx\MDtopic\empty\else
+  \def\MDprinted{{\normalfont\small\bfseries\color{defcolorjoinedlabel}Definition}\enspace
+    {\color{defcolorjoinedlabel}\textbar}\enspace\MDtopic}\fi}
+\makeatletter
+\newcommand{\MDanchor}{%
+ \ifMDnumbered
+   \addtocounter{miaddefinition}{-1}\refstepcounter{miaddefinition}%
+ \else
+   \refstepcounter{miaddefinition}%
+ \fi
+ \let\@currentlabelname\MDname}
+
+\makeatother
+\newdimen\MiadHeaderInset
+\newcommand{\MiadComputeInset}{%
+ \MiadHeaderInset=10pt\relax
+ \ifmiadornaments\MiadHeaderInset=26pt\relax\fi}
+\newcommand{\MiadDefinitionMotif}{fold-pin}
+\newcommand{\miaddefinitionornament}[1]{%
+ \ifstrequal{#1}{hairpin}{\def\MiadDefinitionMotif{fold-pin}}{%
+ \ifstrequal{#1}{crescent}{\def\MiadDefinitionMotif{def-crescent}}{%
+ \PackageError{Miad-Selected}{Use hairpin or crescent}{}}}}
+\newdimen\MDefWidth
+\newdimen\MDefHeight
+\newdimen\MDefCap
+\newdimen\MDefJoin
+\newsavebox{\MDefNumber}
+% Keep the bevel at a fixed angle and size when the term wraps.
+% The front of the plane is measured from the typeset label, including digits.
+\newcommand{\MDefFold}{%
+  \begin{scope}[shift={(\MDefJoin,0)}]
+  \shade[left color=defcolorfoldblue,right color=defcolorfoldshade,middle color=defcolorfoldmid]
+    (-\MDefJoin,0)--(0,0)--(23pt,1)--(-\MDefJoin,1)--cycle;
+  \shade[left color=defcolorfoldblue,right color=defcolorfoldhighlight]
+    (0,0)--(23pt,1)--(34pt,1)--(17pt,.25)--cycle;
+  \shade[bottom color=defcolorfoldshade,top color=defcolorfoldtip]
+    (0,0)--(19.35pt,.66)--(34pt,1)--(17pt,.25)--cycle;
+  \shade[left color=defcolorfoldedge,right color=defcolorfoldhighlight,middle color=defcolorfoldshine]
+    (0,0)--(23pt,1)--(19.35pt,.66)--cycle;
+  \shade[left color=defcolorfoldedgegloss,right color=defcolorfoldhighlight,middle color=defcolorfoldshine]
+    (-50pt,0)--(0,.046)--(23pt,1)--(0,0)--cycle;
+  \shade[left color=defcolorfoldblue,right color=defcolorfoldtailshade,middle color=defcolorfoldtailmid]
+    (-\MDefJoin,1)--(-16pt,1)--(-60pt,.976)--cycle;
+  \end{scope}
+  \node[inner sep=0pt,outer sep=0pt,anchor=west] at (\MiadHeaderInset,.5){\usebox{\MDefNumber}};}
+\newcommand{\MDefC}{%
+  \MiadHeaderGround{defcolor}
+  \shade[top color=defcolorheadtop,bottom color=defcolorheadbottom]
+  (0,0)--(.875,0)..controls (.95,0) and (.944,.62)..(1,.62)--(1,1)--(0,1)--cycle;
+  \ifMiadArtwork
+   \MiadPlaceArt{definition-tail}{\MDefWidth}{\MDefHeight}
+  \else
+   \shade[left color=defcolorheadtailleft,right color=defcolorheadtailright]
+    (.73,0)--(.875,0)..controls (.95,0) and (.944,.62)..(1,.62)
+       ..controls (.95,.55) and (.96,-.11)..(.73,0);
+  \fi}
+\newcommand{\MDefTop}{%
+  \pgfextractx{\MDefWidth}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+  \pgfextracty{\MDefHeight}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+  \begin{scope}[shift={(title.south west)},x=\MDefWidth,y=\MDefHeight]
+    \MDefC
+    \ifMDinside\MDefFold
+    \else\ifdim\MDefHeight>2.9em
+      \begin{scope}[shift={(0,1)},y=\MDefCap]
+        \begin{scope}[shift={(0,-1)}]\MDefFold\end{scope}
+      \end{scope}
+      \shade[top color=defcolorfoldblue,bottom color=defcolorrail]
+        (0,0)--(1.1pt,0)--([xshift=2.5pt,yshift=-\MDefCap]0,1)--([yshift=-\MDefCap]0,1)--cycle;
+    \else\MDefFold\fi\fi
+    \ifmiadornaments
+    \MiadArtPin{\MiadDefinitionMotif}{13.2pt}{(12.8pt,.5)}{defcolorornament}
+    \fi
+    \MGshift=.73\MDefHeight\relax\MGglaze{defcolor}\MiadDrawTitle{\MDindent}
+  \end{scope}\MiadTopEdge{defcolor}}
+\newcommand{\MDefBody}{%
+  \shade[top color=defcolorrailshade,bottom color=defcolorrail]
+    (interior.north west)--([xshift=3.2pt]interior.north west)
+    ..controls ([xshift=.9pt,yshift=-7pt]interior.north west) and ([xshift=.75pt]frame.west)
+      ..([xshift=.56pt]frame.south west)--(frame.south west)--cycle;}
+\newcommand{\MDefEnd}{\shade[left color=defcoloredge,right color=defcoloredgeend,middle color=defcoloredgemid]
+   (frame.south west) rectangle ([yshift=.63pt]frame.south east);}
+\newcommand{\MDefCont}{\MiadTopEdge{defcolor}}
+\newcommand{\MDefNext}{\shade[left color=defcolorcontinuededge,right color=defcolorcontinuedend]
+   (frame.south west) rectangle ([yshift=.45pt]frame.south);}
+\newcommand{\MDopen}[2]{%
+  \def\MDtopic{#2}%
+  \ifx\MDtopic\empty\def\MDname{Definition}\else\let\MDname\MDtopic\fi
+  \let\MDprinted\MDname
+  \csname MDmode#1\endcsname\MiadComputeInset
+  \ifMDinside
+    \sbox{\MDefNumber}{}%
+    \settowidth{\MDmeasure}{\miaddefinitiontitlefont\MDprinted}%
+    \MDefJoin=\dimexpr\MDmeasure+\MiadHeaderInset+8pt\relax
+    \ifdim\MDefJoin<61pt \MDefJoin=61pt\fi
+    \ifdim\MDefJoin>.79\linewidth \MDefJoin=.68\linewidth\fi
+    \MDindent=\MiadHeaderInset\def\MDcolour{defcolortitlelight}%
+    \def\MDtext{\MDprinted}%
+  \else
+    \ifMDnumbered
+      \stepcounter{miaddefinition}%
+      \edef\MDefN{\themiaddefinition}%
+      \sbox{\MDefNumber}{\color{defcolornumbertext}\miaddefinitionnumberfont Definition~\MDefN}%
+    \else
+      \sbox{\MDefNumber}{\color{defcolornumbertext}\miaddefinitionnumberfont Definition}%
+    \fi
+    \MDefJoin=\dimexpr\wd\MDefNumber+\MiadHeaderInset+7pt\relax
+    \MDindent=\dimexpr\MDefJoin+37pt\relax
+    \def\MDcolour{defcolortitletext}\let\MDtext\MDtopic
+  \fi
+  \MDefCap=\dimexpr2.45em\relax
+  \ifMDinside
+     \edef\MDright{\the\dimexpr\linewidth-\MDefJoin+7pt\relax}%
+  \else\def\MDright{.11\linewidth}\fi
+  \MiadSetTitle{\linewidth-\MDindent-\MDright}{\MDcolour}{\MDtext}{\miaddefinitiontitlefont}%
+  \begin{tcolorbox}[enhanced,breakable,pad at break*=11pt,sharp corners,
+    frame hidden,title hidden,titlerule=0pt,boxrule=0pt,boxsep=0pt,
+    independentboxfill=defcolor,MGsurface=defcolor,coltext=defcolorbody,
+    width=\linewidth,miaddefinitionlayout,
+    lefttitle=\MDindent,righttitle=\MDright,
+    miadmatchedheader,
+    fonttitle=\linespread{1.04}\large\bfseries\raggedright,
+    coltitle=\MDcolour,title={\phantom{\usebox{\MiadTitleBox}}},
+    before upper={\MDanchor\miaddefinitiondisplayspacing},
+    overlay unbroken={\MDefBody\MDefTop\MDefEnd},
+    overlay first={\MDefBody\MDefTop\MDefNext},
+    overlay middle={\MDefBody\MDefCont\MDefNext},
+    overlay last={\MDefBody\MDefCont\MDefEnd}]}
+\newenvironment{definitionbox}[1][]{\MDopen{\MDchoice}{#1}}{\end{tcolorbox}}
+\newenvironment{definitionbox*}[1][]{\MDopen{\MDstar}{#1}}{\end{tcolorbox}}
+
+% ----------------------------------------------------------------------
+% Final. Secondary options are independent of the approved primary boxes.
+\def\MSchoicealert{A3}
+\def\MSchoicederivation{R4}
+\def\MSchoicesummary{S3}
+\def\MSchoicetheorem{T3}
+\expandafter\def\csname MSoptionalerta3\endcsname{}
+\expandafter\def\csname MSoptionderivationr3\endcsname{}
+\expandafter\def\csname MSoptionderivationr4\endcsname{}
+\expandafter\def\csname MSoptionsummarys3\endcsname{}
+\expandafter\def\csname MSoptiontheoremt3\endcsname{}
+\expandafter\def\csname MSoptiontheoremt4\endcsname{}
+\newcommand{\miadsecondarystyle}[2]{%
+ \lowercase{\def\MSoption{#2}}
+ \ifcsname MSoption#1\MSoption\endcsname
+  \ifstrequal{#1}{derivation}{\def\MSchoicederivation{R4}}{%
+  \ifstrequal{#1}{theorem}{\def\MSchoicetheorem{T3}}{%
+  \ifstrequal{#1}{summary}{\def\MSchoicesummary{S3}}{\def\MSchoicealert{A3}}}}%
+ \else\PackageError{Miad-Selected}{Unknown option '#2' for '#1'}{Use a3, r4, s3, t3.}\fi}
+\newdimen\MSleft
+\newdimen\MSright
+\newdimen\MSbodyleft
+\newdimen\MSbodyright
+\newdimen\MSplate
+\newdimen\MSplateleft
+\newdimen\MShw
+\newdimen\MShh
+\newsavebox{\MSmeasure}
+\newif\ifMSbare
+\newcommand{\MSPin}[3]{%
+ \ifmiadornaments
+  \IfFileExists{\miadartpath #1.pdf}{\MiadArtPin{#1}{#2}{#3}{\MScolor ornament}}%
+  {\begingroup\MiadArtworkfalse\MiadArtPin{#1}{#2}{#3}{\MScolor ornament}\endgroup}%
+ \fi}
+\newcommand{\MSColours}[1]{%
+ \def\MScolor{#1}%
+ \def\MSText{#1titletext}}
+% Alert is a compact, unheaded card. An optional legacy topic can be a bold
+% inline phrase, but never creates a title band or a printed "Alert" label.
+% A small refractive plate: broad coral-crimson face, restrained
+% rose shadows, and a fine angled polished edge. All tones derive from
+% warningcolor so the panel retains its character when recoloured.
+\newcommand{\MSAlertRail}{%
+ \begin{scope}
+ \clip (frame.north west) rectangle ([xshift=26pt]frame.south west);
+ % Satin shadow to anchor the glass at the frame.
+ \shade[top color=warningcolorrailshadow,bottom color=warningcolorraillower]
+  (frame.north west) rectangle ([xshift=26pt]frame.south west);
+ % Main raised glass face, with a soft highlight rather than a flat solid.
+ \shade[top color=warningcolorfacetlight,middle color=warningcolorfacetmid,bottom color=warningcolorfacetshadow]
+  ([xshift=1.1pt,yshift=-.9pt]frame.north west)--
+  ([xshift=21.6pt,yshift=-.9pt]frame.north west)--
+  ([xshift=23.9pt]frame.west)--
+  ([xshift=20.4pt,yshift=1pt]frame.south west)--
+  ([xshift=1.1pt,yshift=1pt]frame.south west)--cycle;
+ % Thin refractive facet along the reading-surface edge.
+ \shade[left color=warningcolorfacetedge,middle color=warningcolorfacetsheen,right color=warningcolorfacetrim]
+  ([xshift=21.6pt,yshift=-.9pt]frame.north west)--
+  ([xshift=26pt]frame.north west)--
+  ([xshift=26pt]frame.south west)--
+  ([xshift=20.4pt,yshift=1pt]frame.south west)--
+  ([xshift=23.9pt]frame.west)--cycle;
+ \draw[warningcoloroutershine,opacity=.69,line width=.43pt]
+  ([xshift=21.6pt,yshift=-.9pt]frame.north west)--
+  ([xshift=23.9pt]frame.west)--([xshift=20.4pt,yshift=1pt]frame.south west);
+ % A fine translucent bevel along the two illuminated edges.
+ \draw[warningcolorinnershine,opacity=.54,line width=.43pt]
+  ([xshift=1.1pt,yshift=1pt]frame.south west)--
+  ([xshift=1.1pt,yshift=-.9pt]frame.north west)--
+  ([xshift=21.6pt,yshift=-.9pt]frame.north west);
+ \draw[warningcolorfacetseam,opacity=.56,line width=.4pt]
+  ([xshift=1.1pt,yshift=1pt]frame.south west)--
+  ([xshift=20.4pt,yshift=1pt]frame.south west);
+ \end{scope}
+ \fill[warningcolorshieldmount] ([xshift=25.55pt]frame.north west)
+ rectangle ([xshift=26pt]frame.south west);}
+\newcommand{\MSAlertEnd}{%
+ \shade[left color=warningcolorbottomlineleft,right color=warningcolorbottomlineright]
+  (frame.south west) rectangle ([yshift=.58pt]frame.south east);}
+\newenvironment{alertbox}[1][]{%
+ \MSColours{warningcolor}\def\MiadPlainTopic{#1}%
+ \begin{tcolorbox}[enhanced,breakable,pad at break*=10pt,sharp corners,frame hidden,
+ notitle,boxrule=0pt,boxsep=0pt,width=\linewidth,independentboxfill=warningcolor,
+ MGsurface=warningcolor,coltext=warningcolorbody,miadalertlayout,
+ before upper={\miadboxanchor{miadalert}{\MiadPlainTopic}\ifstrempty{#1}{}{\textcolor{warningcolorleadtext}{\miadalertleadstyle{#1}}\enspace}},
+ overlay unbroken={\MSAlertRail\MSPin{alert-shield}{14pt}{([xshift=13pt]frame.west)}\MiadTopEdge{warningcolor}\MSAlertEnd},
+ overlay first={\MSAlertRail\MSPin{alert-shield}{14pt}{([xshift=13pt,yshift=-13pt]frame.north west)}\MiadTopEdge{warningcolor}\MSAlertEnd},
+ overlay middle={\MSAlertRail\MiadTopEdge{warningcolor}\MSAlertEnd},
+ overlay last={\MSAlertRail\MiadTopEdge{warningcolor}\MSAlertEnd}]%
+}{\end{tcolorbox}}
+\newcommand{\MSSetup}{%
+ \MSleft=13pt\MSright=13pt\MSbodyleft=13pt\MSbodyright=12pt
+ \def\MSalign{\raggedright}%
+ \MSbarefalse
+ \csname MSsetup\MSstyle\endcsname}
+\expandafter\def\csname MSsetupR4\endcsname{%
+ \MSleft=\miadderivationtitleleft\relax\MSright=\miadderivationtitleright\relax\MSbodyleft=\miadderivationbodyleft\relax\MSbodyright=\miadderivationbodyright\relax}
+\expandafter\def\csname MSsetupS3\endcsname{%
+ \MSleft=\miadsummarytitleleft\relax\MSright=\miadsummarytitleright\relax\MSbodyleft=\miadsummarybodyleft\relax\MSbodyright=\miadsummarybodyright\relax}
+\expandafter\def\csname MSsetupT3\endcsname{%
+ \MSleft=\miadtheoremtitleleft\relax\MSright=\miadtheoremtitleright\relax\MSbodyleft=\miadtheorembodyleft\relax\MSbodyright=\miadtheorembodyright\relax}
+% The original right-side derivation rail is reflected to the left.
+\newcommand{\MSDerivRail}{%
+ \shade[top color=derivcolorrail,bottom color=derivcolorrailend]
+ (frame.north west)--([xshift=3.1pt]frame.north west)
+ ..controls ([xshift=2.5pt]frame.west) and ([xshift=1.3pt]frame.west)
+ ..([xshift=.9pt]frame.south west)--(frame.south west)--cycle;}
+\newcommand{\MSLeftRail}{%
+ \fill[\MScolor rail] (frame.north west) rectangle ([xshift=1.04pt]frame.south west);}
+\newcommand{\MSBottom}{%
+ \def\MSTest{S3}\ifx\MSstyle\MSTest
+  \shade[left color=\MScolor bottomleft,right color=\MScolor bottomright]
+   (frame.south west) rectangle ([yshift=.62pt]frame.south east);
+ \else
+  \shade[left color=\MScolor bottomleft,right color=\MScolor bottomright]
+   (frame.south west) rectangle ([yshift=.62pt]frame.south east);
+ \fi}
+% Exact horizontal reflection of the former right-side mantle.
+\newcommand{\MSTheoremMantle}{%
+ \shade[top color=theoremcolormantletop,bottom color=theoremcolormantleend,middle color=theoremcolormantleshade]
+ (frame.north west)--([xshift=31pt]frame.north west)
+ ..controls ([xshift=38pt,yshift=-13pt]frame.north west) and
+            ([xshift=8pt,yshift=-5pt]frame.west)
+ ..([xshift=2.2pt]frame.south west)--(frame.south west)--cycle;
+ % T3J: ornamental binding with a restrained reflective edge.
+ \shade[left color=theoremcolormantleouter,right color=theoremcolormantlesheen,middle color=theoremcolormantlemid]
+ ([xshift=28pt]frame.north west)--([xshift=41pt]frame.north west)
+ ..controls ([xshift=47pt,yshift=-13pt]frame.north west) and
+            ([xshift=12pt,yshift=-5pt]frame.west)
+ ..([xshift=2.2pt]frame.south west)
+ ..controls ([xshift=7pt,yshift=-5pt]frame.west) and
+            ([xshift=35pt,yshift=-13pt]frame.north west)
+ ..([xshift=28pt]frame.north west)--cycle;
+ \draw[theoremcolormantleglint,opacity=\miadtheoremshineopacity,line width=\miadtheoremshinewidth,line cap=round]
+ ([xshift=38.4pt,yshift=-.5pt]frame.north west)
+ ..controls ([xshift=44.5pt,yshift=-13pt]frame.north west) and
+            ([xshift=11pt,yshift=-5pt]frame.west)
+ ..([xshift=2.35pt,yshift=.65pt]frame.south west);}
+% The selected rails and folded shapes now flow along the left edge.
+\newcommand{\MSSide}{%
+ \csname MSSide\MSstyle\endcsname}
+\expandafter\def\csname MSSideR4\endcsname{\MSDerivRail}
+\expandafter\def\csname MSSideS3\endcsname{\MSLeftRail}
+\expandafter\def\csname MSSideT3\endcsname{\MSTheoremMantle}
+% Independent right-end controls for the two remaining boxes.
+\newcommand{\MiadDerivationEdgeChoice}{B}
+\newcommand{\MiadTheoremEdgeChoice}{A}
+\newcommand{\miadderivationedge}[1]{\lowercase{\MiadDerivationEdge{#1}}}
+\newcommand{\MiadDerivationEdge}[1]{%
+ \ifstrequal{#1}{a}{\def\MiadDerivationEdgeChoice{A}}{%
+ \ifstrequal{#1}{b}{\def\MiadDerivationEdgeChoice{B}}{%
+ \PackageError{Miad-Selected}{Use derivation edge a or b}{}}}}
+\newcommand{\miadtheoremedge}[1]{\lowercase{\MiadTheoremEdge{#1}}}
+\newcommand{\MiadTheoremEdge}[1]{%
+ \ifstrequal{#1}{a}{\def\MiadTheoremEdgeChoice{A}}{%
+ \ifstrequal{#1}{b}{\def\MiadTheoremEdgeChoice{B}}{%
+ \PackageError{Miad-Selected}{Use theorem edge a or b}{}}}}
+% R4A: the lighter cloth edge descends into the reading surface at the
+% extreme right, in the opposite direction to the rising primary endings.
+\newcommand{\MSDerivEdgeA}{%
+ \shade[top color=derivcolorendatop,bottom color=derivcolorendabottom]
+ (0,0)--([xshift=-64pt]1,0)
+ ..controls ([xshift=-39pt]1,0) and ([xshift=-34pt,yshift=-5.6pt]1,0)
+ ..([yshift=-5.6pt]1,0)--(1,1)--(0,1)--cycle;
+ \shade[top color=derivcolorendaface,bottom color=derivcolorendaedge]
+ ([xshift=-64pt]1,0)
+ ..controls ([xshift=-39pt]1,0) and ([xshift=-34pt,yshift=-5.6pt]1,0)
+ ..([yshift=-5.6pt]1,0)--([yshift=-3.1pt]1,0)
+ ..controls ([xshift=-32pt,yshift=-3.1pt]1,0) and ([xshift=-39pt,yshift=.7pt]1,0)
+ ..([xshift=-64pt]1,0)--cycle;
+ \draw[derivcolorendaline,line width=.48pt] (.09,0)--([xshift=-64pt]1,0);
+}
+% R4B: a full-height bevel inside the title strip, without any cut-away
+% corner or dark right plaque.
+\newcommand{\MSDerivEdgeB}{%
+ \shade[top color=derivcolorendbtop,bottom color=derivcolorendbbottom]
+ (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \shade[left color=derivcolorendbface,right color=derivcolorendbedge]
+ ([xshift=-40pt]1,1)..controls ([xshift=-25pt]1,.88) and
+ ([xshift=-8pt]1,.30)..([xshift=-8pt]1,0)--(1,0)--(1,1)--cycle;
+ \draw[derivcolorendbseam,line width=.55pt]
+ ([xshift=-40pt]1,1)..controls ([xshift=-25pt]1,.88) and
+ ([xshift=-8pt]1,.30)..([xshift=-8pt]1,0);
+ \draw[derivcolorendbglint,opacity=.66,line width=.45pt]
+ ([xshift=-38.7pt,yshift=-.7pt]1,1)..controls ([xshift=-23.5pt]1,.88) and
+ ([xshift=-6.7pt]1,.30)..([xshift=-6.7pt,yshift=.8pt]1,0);
+ \draw[derivcolorendbline,line width=.48pt] (.09,0)--(1,0);}
+% T3A: the open inscription ends in a gently rising rule.
+\newcommand{\MSTheoremEdgeA}{%
+ \shade[left color=theoremcolorendashadow,right color=theoremcolorendalight]
+ (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \shade[top color=theoremcolorendatop,bottom color=theoremcolorendabottom]
+ ([xshift=-43pt]1,0)..controls ([xshift=-13pt]1,0) and
+ ([xshift=-9pt]1,.33)..([xshift=-9pt]1,.82)
+ --(1,.82)--(1,0)--cycle;
+ \shade[left color=theoremcolorendahinge,right color=theoremcolorendaedge]
+ (40pt,0) rectangle ([xshift=-43pt]1,.042);
+ \draw[theoremcolorendaline,line width=.8pt]
+ ([xshift=-43pt]1,.02)..controls ([xshift=-13pt]1,.02) and
+ ([xshift=-9pt]1,.33)..([xshift=-9pt]1,.82);}
+% T3B: a narrow, light binding cap with a rounded lower edge.
+\newcommand{\MSTheoremEdgeB}{%
+ \shade[left color=theoremcolorendbshadow,right color=theoremcolorendblight]
+ (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \shade[top color=theoremcolorendbtop,bottom color=theoremcolorendbbottom]
+ ([xshift=-28pt]1,1)--(1,1)--(1,0)--([xshift=-13pt]1,0)
+ ..controls ([xshift=-23pt]1,0) and ([xshift=-28pt]1,.22)
+ ..([xshift=-28pt]1,.52)--cycle;
+ \draw[theoremcolorendbline,line width=.54pt]
+ ([xshift=-28pt]1,1)--([xshift=-28pt]1,.52)
+ ..controls ([xshift=-28pt]1,.22) and ([xshift=-23pt]1,0)
+ ..([xshift=-13pt]1,0);
+ \draw[theoremcolorendbglint,opacity=.68,line width=.5pt]
+ ([xshift=-26.4pt,yshift=-1pt]1,1)--([xshift=-26.4pt]1,.52)
+ ..controls ([xshift=-26.4pt]1,.25) and ([xshift=-22pt]1,.07)
+ ..([xshift=-13pt]1,.07);
+ \shade[left color=derivcolorcollarhighlight,right color=derivcolorcollarshadow]
+ (40pt,0) rectangle ([xshift=-28pt]1,.042);}
+% R4: preserve the mirrored left collar. Select only the right-side ending.
+\expandafter\def\csname MSartR4\endcsname{%
+ \MiadHeaderGround{\MScolor}
+ \csname MSDerivEdge\MiadDerivationEdgeChoice\endcsname
+ \shade[left color=derivcolorcollardark,right color=\MScolor mountlight]
+ (.22,1)..controls (.16,.86) and (.125,.58)..(.10,.22)
+ ..controls ([yshift=-4.5pt].07,0) and ([yshift=-3pt].015,0)..([yshift=-5.5pt]0,0)
+ --(0,1)--cycle;
+ % R4J: a single tucked lapel, caught by a narrow polished rim.
+ \shade[top color=derivcolorlapellight,bottom color=derivcolorlapelshade,middle color=derivcolorlapelmid]
+ ([xshift=-11pt].22,1)--([xshift=7pt].22,1)
+ ..controls ([xshift=4pt].165,.81) and ([xshift=7pt].128,.52)..([xshift=5pt].10,.22)
+ ..controls ([xshift=3pt,yshift=-4pt].07,0) and ([yshift=-3pt].015,0)..([yshift=-5.5pt]0,0)
+ ..controls ([yshift=-3pt].015,0) and ([xshift=-2pt,yshift=-4.5pt].07,0)..([xshift=-3pt].10,.22)
+ ..controls ([xshift=-4pt].125,.58) and ([xshift=-10pt].16,.86)..([xshift=-11pt].22,1)--cycle;
+ % The inward face catches a darker shadow, like an overlapping silk fold.
+ \shade[left color=\MScolor mountdark,right color=derivcolorlapeldark]
+ ([xshift=-11pt].22,1)
+ ..controls ([xshift=-10pt].16,.86) and ([xshift=-4pt].125,.58)..([xshift=-3pt].10,.22)
+ ..controls ([xshift=-2pt,yshift=-4.5pt].07,0) and ([yshift=-3pt].015,0)..([yshift=-5.5pt]0,0)
+ ..controls ([yshift=-3pt].015,0) and ([xshift=-8pt,yshift=-5pt].07,0)..([xshift=-9pt].10,.22)
+ ..controls ([xshift=-11pt].125,.58) and ([xshift=-17pt].16,.86)..([xshift=-18pt].22,1)--cycle;
+ \draw[derivcolorcollarglint,opacity=\miadderivationshineopacity,line width=\miadderivationshinewidth,line cap=round] ([xshift=5pt,yshift=-.55pt].22,1)
+ ..controls ([xshift=3pt].165,.81) and ([xshift=5.5pt].128,.52)..([xshift=3.5pt].10,.22)
+ ..controls ([xshift=2pt,yshift=-3pt].07,0) and ([yshift=-3pt].02,0)..([yshift=-4.5pt]0,0);
+ \MSPin{def-crescent}{12.4pt}{(15pt,.5)}
+ \MiadDrawTitle{\MSleft}}
+% S3: retain S1's bookmark, but anchored at left and ahead of the topic.
+\expandafter\def\csname MSartS3\endcsname{%
+ \MiadHeaderGround{\MScolor}
+ \shade[top color=summarycolorheadtop,bottom color=summarycolorheadbottom]
+  (0,0)--([xshift=-23pt]1,0)--(1,.56)--(1,1)--(0,1)--cycle;
+ % A sharp paper corner, rather than a gradual sweep.
+ \shade[top color=summarycolorfoldtop,bottom color=summarycolorfoldbottom]
+ ([xshift=-23pt]1,0)--([xshift=-23pt]1,.56)--(1,.56)--cycle;
+ \draw[summarycolorheadunderline,line width=.5pt] (0,0)--([xshift=-23pt]1,0)--(1,.56);
+ \draw[summarycolorfoldglint,opacity=.73,line width=.4pt] ([xshift=-22.6pt]1,.56)--([xshift=-1pt]1,.56);
+ \shade[left color=\MScolor mountdark,right color=\MScolor mountlight]
+  (5pt,1)--(34pt,1)--([yshift=-5pt]34pt,0)
+  --([yshift=.6pt]19.5pt,0)--([yshift=-5pt]5pt,0)--cycle;
+ \shade[top color=summarycolorbookmarkhighlight,bottom color=summarycolorbookmarkshine,opacity=.46]
+  (5pt,1)--(8pt,1)--([yshift=-5pt]5pt,0)--cycle;
+ % S3J: linen-like folded ribbon edge; from the dark bookmark into the title.
+ \shade[top color=summarycolorribbonlight,bottom color=summarycolorribbonshadow,middle color=summarycolorribbonmid]
+ (34pt,1)--(45pt,1)--(39pt,.42)--(34pt,0)--cycle;
+ \shade[left color=summarycolorribbonbase,right color=summarycolorribbonedge]
+ (34pt,1)--(41pt,.60)--(39pt,.42)--(34pt,0)--cycle;
+ \draw[summarycolorribbonglint,opacity=\miadsummaryshineopacity,line width=\miadsummaryshinewidth,line cap=round] (44.3pt,.97)--(38.7pt,.42)--(34.2pt,.04);
+ \MSPin{summary-folio}{12.6pt}{(19.5pt,.5)}
+ \MiadDrawTitle{\MSleft}}
+% T3: the open inscription, mirrored mantle, and chosen light ending.
+\expandafter\def\csname MSartT3\endcsname{%
+ \MiadHeaderGround{\MScolor}
+ \csname MSTheoremEdge\MiadTheoremEdgeChoice\endcsname
+ \MiadDrawTitle{\MSleft}}
+\newcommand{\MSHeader}{%
+ \pgfextractx{\MShw}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \pgfextracty{\MShh}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \begin{scope}[shift={(title.south west)},x=\MShw,y=\MShh]
+   \csname MSart\MSstyle\endcsname
+ \end{scope}%
+ \def\MSTest{T3}\ifx\MSstyle\MSTest
+  \MSTheoremMantle\MSPin{theorem-seal}{14.2pt}{([xshift=14pt]title.west)}%
+ \else
+  \def\MSTest{S3}\ifx\MSstyle\MSTest\MSLeftRail
+  \else\MSDerivRail\fi
+ \fi
+ \MiadTopEdge{\MScolor}}
+% Without a supplied topic, Summary and Derivation consume no empty title row.
+\newcommand{\MSBareArt}{%
+ \begin{scope}\clip (frame.north west) rectangle (frame.south east);
+ \def\MSTest{S3}\ifx\MSstyle\MSTest
+   \shade[left color=\MScolor baremountleft,right color=\MScolor baremountright]
+    ([xshift=5pt]frame.north west)--([xshift=34pt]frame.north west)
+    --([xshift=34pt,yshift=-25pt]frame.north west)
+    --([xshift=19.5pt,yshift=-20pt]frame.north west)
+    --([xshift=5pt,yshift=-25pt]frame.north west)--cycle;
+   \MSPin{summary-folio}{12.6pt}{([xshift=19.5pt,yshift=-10.5pt]frame.north west)}
+ \else
+   \shade[left color=\MScolor baremountleft,right color=\MScolor baremountright]
+    ([xshift=36pt]frame.north west)
+    ..controls ([xshift=17pt,yshift=-6pt]frame.north west) and
+    ([xshift=18pt,yshift=-22pt]frame.north west)..([yshift=-26pt]frame.north west)
+    --(frame.north west)--cycle;
+   \MSPin{def-crescent}{12pt}{([xshift=12pt,yshift=-11pt]frame.north west)}
+ \fi\end{scope}\MiadTopEdge{\MScolor}}
+\tcbset{
+ MiadSecondaryBase/.style={enhanced,breakable,pad at break*=11pt,sharp corners,
+ frame hidden,title hidden,titlerule=0pt,boxrule=0pt,boxsep=0pt,width=\linewidth,
+ independentboxfill=#1,MGsurface=#1,coltext=#1body,
+ miad\MSKind layout,left=\MSbodyleft,right=\MSbodyright,
+ overlay middle={\MSSide\MiadTopEdge{#1}\MSBottom},
+ overlay last={\MSSide\MiadTopEdge{#1}\MSBottom}},
+ MiadSecondaryTitle/.style={MiadSecondaryBase=#1,
+ lefttitle=\MSleft,righttitle=\MSright,miadmatchedheader,
+ fonttitle=\normalfont\large\bfseries,title={\phantom{\usebox{\MiadTitleBox}}},
+ overlay unbroken={\MSSide\MSHeader\MSBottom},overlay first={\MSSide\MSHeader\MSBottom}},
+ MiadSecondaryBare/.style={MiadSecondaryBase=#1,notitle,
+ overlay unbroken={\MSSide\MSBareArt\MSBottom},overlay first={\MSSide\MSBareArt\MSBottom}}}
+\newcommand{\MiadSecondaryOpen}[3]{%
+ \def\MSKind{#1}\def\MiadPlainTopic{#3}\MSColours{#2}%
+ \edef\MSstyle{\csname MSchoice#1\endcsname}%
+ \MSSetup
+ \ifx\MiadPlainTopic\empty
+   \ifstrequal{#1}{theorem}{\def\MiadPlainTopic{Theorem}}{\MSbaretrue}%
+ \fi
+ \ifMSbare
+  \MSbodyleft=\csname miad#1bareleft\endcsname\relax
+  \def\MSOption{MiadSecondaryBare}%
+ \else
+  \def\MSOption{MiadSecondaryTitle}%
+  \expandafter\let\expandafter\MiadCurrentTitleFont\csname miad#1titlefont\endcsname
+  \sbox{\MiadTitleBox}{\parbox[t]{\dimexpr\linewidth-\MSleft-\MSright-.5pt\relax}{%
+    \MiadCurrentTitleFont\MSalign\color{\MSText}\strut
+    \MiadPlainTopic\strut\par}}%
+ \fi
+ \begin{tcolorbox}[\MSOption=#2,before upper={\miadboxanchor{miad#1}{\MiadPlainTopic}}]}
+\newenvironment{derivationbox}[1][]{\MiadSecondaryOpen{derivation}{derivcolor}{#1}}{\end{tcolorbox}}
+\newenvironment{summarybox}[1][]{\MiadSecondaryOpen{summary}{summarycolor}{#1}}{\end{tcolorbox}}
+\newenvironment{theorembox}[1][]{\MiadSecondaryOpen{theorem}{theoremcolor}{#1}\miadtheorembodyfont}{\end{tcolorbox}}
+
+% Formula and the shared practice layout.
+% Ink, shade and highlight are local to each category. Original role colours
+% (rail, edge, bgleft, bgmid, bgright, etc.) are read at each use.
+\newdimen\MTrialwidth
+\newdimen\MTrialheight
+\newcommand{\MTrialheader}{%
+  \pgfextractx{\MTrialwidth}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+  \pgfextracty{\MTrialheight}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+  \begin{scope}[shift={(title.south west)},x=\MTrialwidth,y=\MTrialheight]
+    \csname MTrialart\MTrialstyle\endcsname
+  \end{scope}\MiadTopEdge{\MTrialfamily}}
+\newcommand{\MTrialfinish}{%
+  \shade[left color=formulacolorbottomleft,middle color=formulacolorbottommid,right color=formulacolorbottomright] (frame.south west) rectangle ([yshift=.7pt]frame.south east);}
+\newcommand{\MTrialopen}{%
+  \shade[left color=\MTrialfamily breakleft,middle color=\MTrialfamily breakmid,right color=\MTrialfamily breakright] (frame.south west) rectangle ([xshift=-3pt,yshift=.42pt]frame.south);}
+\newcommand{\MTrialjoin}{\MiadTopEdge{\MTrialfamily}}
+
+\newcommand{\MTrialtaper}{%
+  \shade[top color=formulacolorrailtop,bottom color=formulacolorrailbottom]
+    (frame.north west)--([xshift=3.4pt]frame.north west)
+    .. controls ([xshift=1pt]frame.west) and ([xshift=1.8pt]frame.west)
+    .. ([xshift=.55pt]frame.south west)--(frame.south west)--cycle;}
+\newcommand{\MTrialart}[2]{\expandafter\def\csname MTrialart#1\endcsname{#2}}
+\tcbset{
+ MTrialbase/.style={
+  enhanced,breakable,pad at break*=11pt,sharp corners,boxrule=0pt,boxsep=0pt,titlerule=0pt,
+  frame hidden,title hidden,independentboxfill=#1,MGsurface=#1,coltext=#1body,
+  width=\linewidth,
+  lefttitle=13pt,righttitle=13pt,toptitle=5pt,bottomtitle=5pt,
+  fonttitle=\linespread{1.05}\normalsize\bfseries\raggedright,
+  coltitle=#1titletext,title={\strut\MTrialheading\strut},
+  before upper={\refstepcounter{\MTrialcounter}%
+    \csname miad\MTrialkind displayspacing\endcsname\MiadBodyIntro},
+  overlay unbroken={\MTrialrailpath\MTrialheader\MTrialfoot},
+  overlay first={\MTrialrailpath\MTrialheader\MTrialopen},
+  overlay middle={\MTrialrailpath\MTrialjoin\MTrialopen},
+  overlay last={\MTrialrailpath\MTrialjoin\MTrialfoot}},
+ MTrialshape/.code n args={3}{\def\MTrialheading{#1}\def\MTrialrailpath{#2}\def\MTrialfoot{#3}},
+ MTriallarge/.style={fonttitle=\linespread{1.04}\large\bfseries\raggedright}}
+\newdimen\TrialW
+\newdimen\MiadCatW
+\newdimen\MiadNumW
+\newdimen\MiadNumStart
+\newdimen\MiadNumEnd
+
+\newcommand{\MiadTag}{\miadformulanumberfont\strut\TrialNum\strut}
+\newcommand{\MiadIndex}{%
+  \node[inner sep=0pt,anchor=west,text=formulacolornumbertext] at (\MiadHeaderInset,.5){\MiadTag};}
+\newcommand{\TrialStart}[5]{%
+ \edef\MTrialstyle{#1}\def\MTrialcounter{miad#2}\def\TrialLabel{#4}\def\TrialTitle{#5}%
+ \edef\TrialNum{\thechapter.\number\numexpr\value{\MTrialcounter}+1\relax}%
+ \def\MTrialfamily{#3}\def\MTrialkind{#2}%
+ \def\MiadFormulaID{F15}%
+ \ifx\MTrialstyle\MiadFormulaID
+  \MiadComputeInset\settowidth{\TrialW}{\MiadTag}\advance\TrialW by \MiadHeaderInset\advance\TrialW by 8pt%
+  \MiadSetTitle{\linewidth-\TrialW-26pt-\miadformulatitleright}{formulacolortitletext}{\TrialTitle}{\miadformulatitlefont}%
+  \let\MiadBodyIntro\relax
+ \else
+  \settowidth{\TrialW}{\MiadPracticeTag}\advance\TrialW by 26pt%
+  \settowidth{\MiadCatW}{\csname miad\MTrialkind badgefont\endcsname\TrialLabel}%
+  \settowidth{\MiadNumW}{\csname miad\MTrialkind badgefont\endcsname\strut\TrialNum\strut}%
+  \MiadNumStart=\dimexpr\MiadCatW+22pt\relax
+  \MiadNumEnd=\dimexpr\MiadNumStart+\MiadNumW+26pt\relax
+  \let\MiadBodyIntro\MiadPracticeIntro
+ \fi
+ \begin{tcolorbox}[MTrialbase=#3,MTrial\MTrialstyle,miad#2layout]}
+\newenvironment{formulabox}[1][]{%
+ \TrialStart{F15}{formula}{formulacolor}{}{#1}}{\end{tcolorbox}}
+\newcommand{\MiadPractice}[4]{%
+ \TrialStart{\MiadPracticeStyle}{#1}{#2}{#3}{#4}}
+\newenvironment{questionanswerbox}[1][]{%
+ \MiadPractice{questionanswer}{qacolor}{Q\&A}{#1}}{\end{tcolorbox}}
+\newenvironment{examplebox}[1][]{%
+ \MiadPractice{example}{examplecolor}{Example}{#1}}{\end{tcolorbox}}
+% F15 is the folded Formula design.
+\tcbset{MTrialF15/.style={MTrialshape={\TrialTitle}{\MTrialtaper}{\MTrialfinish},
+ MTriallarge,lefttitle=\dimexpr\TrialW+26pt\relax,righttitle=\miadformulatitleright,
+ title={\phantom{\usebox{\MiadTitleBox}}},
+ miadmatchedheader}}
+\MTrialart{F15}{%
+ \MiadHeaderGround{formulacolor}
+ % The broad, shallow sweep uses the original folded number panel.
+ \begin{scope}
+ \clip (0,0)--(.73,0)..controls (.85,0) and (.88,.33)..(.94,.46)
+   ..controls (.965,.52) and (.982,.52)..(1,.52)--(1,1)--(0,1)--cycle;
+ \ifMGglass\MGheader{formulacolor}\else
+ \shade[left color=formulacolorpaperleft,right color=formulacolorpaperright,middle color=formulacolorpapermiddle] (0,0) rectangle (1,1);\fi
+ \end{scope}
+ \shade[top color=formulacolorsweeptop,bottom color=formulacolorsweepbottom]
+   (.73,0)..controls (.85,0) and (.88,.33)..(.94,.46)
+   ..controls (.965,.52) and (.982,.52)..(1,.52)--(1,.43)
+   ..controls (.963,.43) and (.93,.39)..(.89,.25)
+   ..controls (.835,.055) and (.82,0)..(.73,0)--cycle;
+ \shade[left color=formulacolortabletleft,right color=formulacolortabletright,middle color=formulacolortabletmiddle]
+ (0,0)--(\TrialW,0)..controls ([xshift=19pt]\TrialW,0) and ([xshift=9pt]\TrialW,1)..([xshift=35pt]\TrialW,1)
+ --(0,1)--cycle;
+ \shade[bottom color=formulacolorfoldbase,top color=formulacolorfoldtop,middle color=formulacolorfoldmiddle]
+   ([xshift=-13pt]\TrialW,0)..controls ([xshift=18pt]\TrialW,.01) and ([xshift=9pt]\TrialW,1)..([xshift=35pt]\TrialW,1)
+   ..controls ([xshift=10pt]\TrialW,.95) and ([xshift=22pt]\TrialW,.03)..([xshift=3pt]\TrialW,.01)--cycle;
+ \ifmiadornaments
+  \MiadArtPin{formula-pin}{15pt}{(12.8pt,.5)}{formulacolorornament}
+ \fi
+ \MGshift=.73\MTrialheight\relax\MGglaze{formulacolor}\MiadIndex\MiadDrawTitle{\dimexpr\TrialW+26pt\relax}}
+% The category and its index appear together in the coloured strip. The optional
+% question or example title is typeset once inside the upper body.
+\newcommand{\MiadPracticeTag}{\csname miad\MTrialkind badgefont\endcsname
+ \ifx\TrialLabel\empty\else{\TrialLabel}\enspace\fi
+ {\TrialNum}}
+\newcommand{\MiadPracticeIntro}{%
+ \ifx\TrialTitle\empty\else
+  {\parindent=0pt\csname miad\MTrialkind introfont\endcsname
+   \color{\MTrialfamily introtext}\interlinepenalty=10000\noindent\strut\TrialTitle\strut\par}%
+  \nobreak\vskip\csname miad\MTrialkind introafter\endcsname\relax\nobreak
+ \fi}
+\newcommand{\MiadSweepRail}{%
+ \fill[\MTrialfamily rail] (frame.north west) rectangle ([xshift=1.12pt]frame.south west);}
+\newcommand{\MiadQuietEnd}{%
+ \shade[left color=\MTrialfamily bottomleft,right color=\MTrialfamily bottomright,middle color=\MTrialfamily bottommid]
+  (frame.south west) rectangle ([yshift=.52pt]frame.south east);}
+\tcbset{MiadNumber/.style={
+ toptitle=3.5pt,bottomtitle=3.5pt,
+ fonttitle=\miadpracticefont},
+ MTrialQ18/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd}}
+}
+% Two coordinated Q&A and Example designs, with separate label and number.
+\newcommand{\MiadPracticeHeader}[1]{%
+ \ifstrequal{#1}{Q20}{\def\MiadPracticeStyle{Q20}}{%
+ \ifstrequal{#1}{Q21}{\def\MiadPracticeStyle{Q20}}{%
+ \ifstrequal{#1}{Q18}{\def\MiadPracticeStyle{Q20}}{%
+ \ifstrequal{#1}{Q19}{\def\MiadPracticeStyle{Q20}}{%
+ \PackageError{Miad-Selected}{Use Q20 or Q21}{} }}}}}
+\tcbset{MTrialQ20/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
+ toptitle=\miadpracticepad,bottomtitle=\miadpracticepad},MTrialQ21/.style={MTrialQ20}}
+\newcommand{\MiadPracticePane}{%
+ \MiadHeaderGround{\MTrialfamily}
+ \begin{scope}
+ \clip (0,0)--(.78,0)..controls (.82,0) and (.825,.35)..(.89,.35)
+ --(1,.35)--(1,1)--(0,1)--cycle;
+ \shade[top color=\MTrialfamily headtop,bottom color=\MTrialfamily headbottom] (0,0) rectangle (1,1);
+ \fill[\MTrialfamily headerledge] (0,0) rectangle (1,.48pt);
+ \fill[\MTrialfamily headeredge] (1,0) rectangle ([xshift=-.42pt]1,1);
+ \ifMiadArtwork\MiadPlaceArt{header-glass}{\MTrialwidth}{\MTrialheight}\fi
+ \end{scope}
+ \draw[\MTrialfamily headerline,line width=.55pt] (0,0)--(.78,0)
+  ..controls (.82,0) and (.825,.35)..(.89,.35)--(1,.35);}
+% Q20. Light word, inset dark number tablet, with a small clasp at the seam.
+\MTrialart{Q20}{%
+ \MiadPracticePane
+ \shade[left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright]
+ (0,0)--(\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)--(0,1)--cycle;
+ % QJ: the light label is scarfed into the dark tablet at left. Its
+ % opposite edge is a small polished, stepped clasp.
+ \shade[left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright]
+ (0,0)--([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--(0,1)--cycle;
+ \shade[left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid]
+ ([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
+ --([xshift=4pt]\MiadNumStart,1)--([xshift=8pt]\MiadNumStart,1)
+ --([xshift=1pt]\MiadNumStart,.47)--([xshift=-2.5pt]\MiadNumStart,0)--cycle;
+ \draw[\MTrialfamily seamglint,opacity=.62,line width=.43pt] ([xshift=-5.5pt]\MiadNumStart,.02)
+ --([xshift=-1.7pt]\MiadNumStart,.47)--([xshift=4.7pt]\MiadNumStart,.98);
+ \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
+ (\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
+ --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)
+ --([xshift=21pt]\MiadNumEnd,1)--([xshift=12pt]\MiadNumEnd,.48)
+ --([xshift=12pt]\MiadNumEnd,.20)--([xshift=6pt]\MiadNumEnd,0)--cycle;
+ \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=20pt]\MiadNumEnd,.97)
+ --([xshift=11pt]\MiadNumEnd,.47)--([xshift=11pt]\MiadNumEnd,.22)--([xshift=5pt]\MiadNumEnd,.025);
+ \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MiadNumEnd,0);
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (13pt,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialLabel\strut};
+ \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=8pt]\MiadNumStart,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialNum\strut};
+ \ifmiadornaments
+  \MiadArtPin{qa-clasp}{14.4pt}{([xshift=-3pt]\MiadNumEnd,.5)}{\MTrialfamily ornament}
+ \fi
+ \shade[left color=\MTrialfamily extensionleft,right color=\MTrialfamily extensionright]
+ ([xshift=15pt]\MiadNumEnd,.49) rectangle ([xshift=-12pt,yshift=.48pt]1,.49);
+ \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
+% Previous practice names are compatibility aliases for the approved Q20.
+\MTrialart{Q21}{\csname MTrialartQ20\endcsname}
+\tcbset{MTrialQ18/.style={MTrialQ20},MTrialQ19/.style={MTrialQ20}}
+\MTrialart{Q18}{\csname MTrialartQ20\endcsname}
+\MTrialart{Q19}{\csname MTrialartQ20\endcsname}
+% Information. Titles can stay unnumbered visually and still have a reference number.
+\newcommand{\MInfoLine}{%
+ \shade[left color=infocolorbottomlineleft,right color=infocolorbottomlineright,middle color=infocolorbottomlinemid]
+   (frame.south west) rectangle ([yshift=.55pt]frame.south east);}
+\newcommand{\MInfoCont}{\MiadTopEdge{infocolor}}
+% I3. A suspended earring on a thin thread, with a translucent left edge.
+% I4, pendant mounted in the darker region and a distinctly light title.
+\newcommand{\MInfoDrape}{%
+ \fill[infocolorrail] (frame.north west) rectangle ([xshift=1.1pt]frame.south west);}
+\newcommand{\MiadInfoMotif}{info-tassel}
+\newcommand{\miadinfoornament}[1]{%
+ \ifstrequal{#1}{orbit}{\def\MiadInfoMotif{info-orbit}}{%
+ \ifstrequal{#1}{links}{\def\MiadInfoMotif{info-links}}{%
+ \ifstrequal{#1}{tassel}{\def\MiadInfoMotif{info-tassel}}{%
+ \ifstrequal{#1}{knot}{\def\MiadInfoMotif{info-knot}}{%
+ \ifstrequal{#1}{pendant}{\def\MiadInfoMotif{pendant}}{%
+ \PackageError{Miad-Selected}{Use orbit, links, tassel, knot or pendant}{}}}}}}}
+\newcommand{\MInfoDrop}{%
+ \ifx\MInfoTopic\empty
+   \pgfextracty{\MGh}{\pgfpointdiff{\pgfpointanchor{frame}{south west}}{\pgfpointanchor{frame}{north east}}}%
+   \begin{scope}
+   \clip (frame.north west) rectangle (frame.south east);
+   \begin{scope}[shift={(frame.north west)},x=1pt,y=1pt]
+     \shade[top color=infocolordriptop,bottom color=infocolordripbottom]
+     (0,0)--(23,0)--(23,-18)..controls (23,-22) and (18,-26)..(12,-26)
+         --(0,-26)--cycle;
+   \end{scope}\end{scope}
+ \fi
+ \ifmiadornaments
+  \begin{scope}
+  \clip (frame.north west) rectangle (frame.south east);
+  \def\MiadKnot{info-knot}\ifx\MiadInfoMotif\MiadKnot
+   \ifx\MInfoTopic\empty
+    \coordinate (MInfoKnot) at ([xshift=10.9pt,yshift=-12pt]frame.north west);
+   \else\coordinate (MInfoKnot) at ([xshift=10.9pt]title.west);\fi
+   \IfFileExists{\miadartpath info-knot.pdf}{\MiadArtPin{info-knot}{14.1pt}{(MInfoKnot)}{infocolorornament}}%
+   {\begingroup\MiadArtworkfalse\MiadArtPin{info-knot}{14.1pt}{(MInfoKnot)}{infocolorornament}\endgroup}%
+  \else
+  \ifx\MInfoTopic\empty
+    \coordinate (MInfoHang) at ([yshift=-.7pt]frame.north west);
+  \else
+    \coordinate (MInfoHang) at ([yshift=9.95pt]title.west);
+    \draw[infocolorthread,opacity=.73,line width=.48pt] ([xshift=10.9pt,yshift=-.7pt]title.north west)
+     --([xshift=10.9pt]MInfoHang);
+  \fi
+  \MiadIconGlow{([xshift=10.9pt,yshift=-9.95pt]MInfoHang)}%
+  \ifMiadArtwork
+   \IfFileExists{\miadartpath \MiadInfoMotif.pdf}{}{\def\MiadInfoMotif{pendant}}%
+   \node[anchor=north,inner sep=0pt,outer sep=0pt] at ([xshift=10.9pt]MInfoHang)
+   {\includegraphics[height=19.9pt]{\miadartpath \MiadInfoMotif.pdf}};
+  \else
+   \begin{scope}[shift={(MInfoHang)},x=1pt,y=-1pt]
+    \def\MiadTassel{info-tassel}\ifx\MiadInfoMotif\MiadTassel
+     \draw[infocolortassel,opacity=.84,line width=.5pt] (11,.3)--(11,3.5);
+     \draw[infocolortassel,line width=.62pt] (11,3.5)..controls (14,3.5) and (14.8,6.8)..(11,9)
+      ..controls (7.2,6.8) and (8,3.5)..(11,3.5);
+     \fill[infocolortassel] (11,6.2) circle[radius=.7pt];
+     \draw[infocolortassel,opacity=.83,line width=.55pt] (11,9)..controls (10,12) and (7.5,14)..(7.5,18.2);
+     \draw[infocolortassel,line width=.55pt] (11,9)--(11,19);
+     \draw[infocolortassel,opacity=.83,line width=.55pt] (11,9)..controls (12,12) and (14.5,14)..(14.5,18.2);
+     \foreach \x/\y in {7.5/18.2,11/19,14.5/18.2}{\fill[infocolortassel] (\x,\y) circle[radius=.65pt];}
+    \else
+    \draw[infocolorpendantoutline,opacity=.83,line width=.5pt] (11,.8)--(11,9);
+    \draw[infocolorpendantoutline,opacity=.85,line width=.55pt]
+    (11,8)..controls (12,11) and (15,12.5)..(15,15.5)
+       ..controls (15,21) and (7,21)..(7,15.5)
+       ..controls (7,12.5) and (10,11)..(11,8);
+    \shade[inner color=infocolorpendantcenter,outer color=infocolorpendantedge] (11,15.8) circle[radius=2.0pt];
+    \fi
+   \end{scope}
+  \fi\fi\end{scope}
+ \fi}
+\newcommand{\MInfoGlassTitle}{%
+ \pgfextractx{\MGw}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \pgfextracty{\MGh}{\pgfpointdiff{\pgfpointanchor{title}{south west}}{\pgfpointanchor{title}{north east}}}%
+ \begin{scope}[shift={(title.south west)},x=\MGw,y=\MGh]
+ \MiadHeaderGround{infocolor}
+ \begin{scope}
+ \clip (0,0)--(.93,0)..controls (.976,0) and (1,.24)..(1,.67)
+ --(1,1)--(0,1)--cycle;
+ \shade[top color=infocolorheadtop,bottom color=infocolorheadbottom] (0,0) rectangle (1,1);
+ \ifMiadArtwork\MiadPlaceArt{header-glass}{\MGw}{\MGh}\fi
+ \end{scope}
+ \shade[left color=infocolormountleft,right color=infocolormountright]
+   (0,0)--(22pt,0)..controls (17pt,.30) and (27pt,.75)..(24pt,1)--(0,1)--cycle;
+ % IJ: a bowed lens/setting, polished face between the dark mount and light glass.
+ \shade[left color=infocolorlensleft,right color=infocolorlensright,middle color=infocolorlensmiddle]
+ (24pt,1)--(30pt,1)
+ ..controls (35pt,.76) and (31pt,.25)..(22pt,0)
+ ..controls (17pt,.30) and (27pt,.75)..(24pt,1)--cycle;
+ \shade[top color=infocolorbeveltop,bottom color=infocolorbevelbottom]
+ (24pt,1)..controls (28pt,.75) and (22pt,.29)..(22pt,0)
+ ..controls (27pt,.24) and (31pt,.73)..(28pt,1)--cycle;
+ \draw[infocolorbevelglint,opacity=.73,line width=.5pt] (29.6pt,.97)
+ ..controls (34pt,.75) and (30pt,.24)..(22.2pt,.035);
+ \draw[infocolorheadunderline,line width=.55pt] (22pt,0)--(.93,0)
+ ..controls (.976,0) and (1,.24)..(1,.67);
+ \MiadDrawTitle{\miadinfotitleleft}
+ \end{scope}}
+\newcommand{\MInfoFirst}{\MInfoDrape\ifx\MInfoTopic\empty\else\MInfoGlassTitle\fi\MInfoDrop\MiadTopEdge{infocolor}}
+\tcbset{
+ MInfoBare/.style={notitle},
+ MInfoTitled/.style={title hidden,titlerule=0pt,
+ lefttitle=\miadinfotitleleft,righttitle=\miadinfotitleright,miadmatchedheader,
+ fonttitle=\linespread{1.03}\large\bfseries\raggedright,
+ coltitle=infocolortitletext,title={\phantom{\usebox{\MiadTitleBox}}}}}
+\newenvironment{infobox}[1][]{%
+ \def\MInfoTopic{#1}%
+ \ifx\MInfoTopic\empty\def\MInfoOption{MInfoBare}\else
+ \def\MInfoOption{MInfoTitled}%
+ \MiadSetTitle{\linewidth-\miadinfotitleleft-\miadinfotitleright}{infocolortitletext}{\MInfoTopic}{\miadinformationtitlefont}\fi
+ \begin{tcolorbox}[enhanced,breakable,pad at break*=11pt,sharp corners,frame hidden,
+ independentboxfill=infocolor,MGsurface=infocolor,coltext=infocolorbody,
+ boxrule=0pt,boxsep=0pt,width=\linewidth,miadinformationlayout,
+ \MInfoOption,
+ before upper={\miadboxanchor{miadinfo}{\MInfoTopic}},
+ overlay unbroken={\MInfoFirst\MInfoLine},
+ overlay first={\MInfoFirst},
+ overlay middle={\MInfoDrape\MInfoCont},
+ overlay last={\MInfoDrape\MInfoCont\MInfoLine}]%
+}{\end{tcolorbox}}
+% SVG layers are transparent and independent of the palette underneath.
+\newif\ifMiadArtwork
+\newif\ifMiadArtReady
+\newif\ifmiadornaments
+\MiadArtReadytrue
+\newcommand{\MiadCheckArt}[1]{\IfFileExists{\miadartpath #1.pdf}{}{\MiadArtReadyfalse}}
+\MiadCheckArt{header-glass}\MiadCheckArt{definition-tail}\MiadCheckArt{fold-pin}
+\MiadCheckArt{def-crescent}\MiadCheckArt{formula-pin}\MiadCheckArt{qa-clasp}\MiadCheckArt{pendant}
+\ifMiadArtReady\MiadArtworktrue\else\MiadArtworkfalse\fi
+\newcommand{\MiadPlaceArt}[3]{%
+ \node[inner sep=0pt,outer sep=0pt,anchor=south west] at (0,0)
+  {\includegraphics[width=#2,height=#3,keepaspectratio=false]{\miadartpath #1.pdf}};}
+% Paint the light behind the icon and clip it at the box edges.
+\newcommand{\MiadIconGlow}[1]{%
+ \begin{scope}
+   \clip (frame.north west) rectangle (frame.south east);
+   \fill[miadornamentglowcolor,opacity=\miadornamentglowopacity,
+     path fading=miad ornament glow] #1 circle[radius=\miadornamentglowradius];
+ \end{scope}}
+\newcommand{\MiadArtPin}[4]{%
+ \MiadIconGlow{#3}%
+ \ifMiadArtwork
+   \node[inner sep=0pt,outer sep=0pt] at #3{\includegraphics[height=#2]{\miadartpath #1.pdf}};
+ \else
+   \node[inner sep=0pt,outer sep=0pt,rectangle,rotate=45,draw={#4outline},fill={#4},minimum size=3.2pt] at #3 {};
+ \fi}
+\newcommand{\MGheader}[1]{%
+ \shade[top color=#1headtop,bottom color=#1headbottom] (0,0) rectangle (1,1);
+ \ifMiadArtwork\MiadPlaceArt{header-glass}{\MTrialwidth}{\MTrialheight}\fi
+ \draw[#1headerline,line width=.48pt] (0,0)--(1,0)--(1,1);}
+\endinput

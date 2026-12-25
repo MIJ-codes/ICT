@@ -1,0 +1,126 @@
+
+% Semantic hover labels for internal PDF navigation in the Miad template.
+% Use text that describes the destination. The link itself keeps its usual color.
+\RequirePackage{refcount}
+\makeatletter
+
+\pdfstringdefDisableCommands{%
+    \def\term#1{#1}%
+    \def\numberline#1{#1\space}%
+}
+
+% Store the PDF-string bytes in hex so the auxiliary file can safely carry
+% Unicode math and escaped punctuation, including for forward references.
+\newcommand{\miadpreviewentry}[2]{%
+    \expandafter\gdef\csname miad@preview@#1\endcsname{#2}%
+}
+\DeclareRobustCommand{\miadpreview}[2]{%
+    \begingroup
+        \pdfstringdef\miad@encodedpreview{#2}%
+        \edef\miad@hexpreview{\pdfescapehex{\miad@encodedpreview}}%
+        \edef\miad@record{\noexpand\miadpreviewentry{#1}{\miad@hexpreview}}%
+        \miad@record
+        \protected@write\@auxout{}{%
+            \string\miadpreviewentry{#1}{\miad@hexpreview}}%
+    \endgroup
+}
+\DeclareRobustCommand{\miadpreviewbody}[2]{\miadpreview{#1}{#2}#2}
+
+\let\miad@hoverlabel\@empty
+\def\miad@anchortype#1.#2\@nil{#1}
+\def\miad@namedpreview#1#2{%
+    \pdfstringdef\miad@hoverlabel{#1\getrefnumber{#2}\space\getrefbykeydefault{#2}{name}{}}%
+}
+\def\miad@headingpreview#1{\miad@namedpreview{}{#1}}
+\let\miad@previewtype@chapter\miad@headingpreview
+\let\miad@previewtype@section\miad@headingpreview
+\let\miad@previewtype@subsection\miad@headingpreview
+\let\miad@previewtype@subsubsection\miad@headingpreview
+\let\miad@previewtype@paragraph\miad@headingpreview
+\let\miad@previewtype@subparagraph\miad@headingpreview
+\def\miad@previewtype@figure#1{\miad@namedpreview{Figure\space}{#1}}
+\def\miad@previewtype@table#1{\miad@namedpreview{Table\space}{#1}}
+
+\def\miad@getpreview#1{%
+    \let\miad@hoverlabel\@empty
+    \ifcsname miad@preview@#1\endcsname
+        \edef\miad@hoverlabel{\pdfunescapehex{\csname miad@preview@#1\endcsname}}%
+    \else
+        \edef\miad@anchor{\getrefbykeydefault{#1}{anchor}{}}%
+        \edef\miad@type{\expandafter\miad@anchortype\miad@anchor.\@nil}%
+        \ifcsname miad@previewtype@\miad@type\endcsname
+            \csname miad@previewtype@\miad@type\endcsname{#1}%
+        \fi
+    \fi
+}
+\def\miad@linkwithpreview#1#2{%
+    \begingroup
+        \miad@getpreview{#1}%
+        \hyperref[#1]{#2}%
+    \endgroup
+}
+\DeclareRobustCommand{\miadlink}[2]{%
+    \ifmiadsectionpreview
+        \ifcsname r@#1\endcsname \miad@linkwithpreview{#1}{#2}\else #2\fi
+    \else
+        \miad@linkwithpreview{#1}{#2}%
+    \fi
+}
+\DeclareRobustCommand{\miadref}[1]{%
+    \ifmiadsectionpreview
+        \ifcsname r@#1\endcsname
+            \miad@linkwithpreview{#1}{\ref*{#1}}%
+        \else
+            \ifcsname r@miadchapter:#1\endcsname
+                \getrefnumber{miadchapter:#1}%
+            \else
+                \textnormal{[chapter reference]}%
+            \fi
+        \fi
+    \else
+        \miad@linkwithpreview{#1}{\ref*{#1}}%
+    \fi
+}
+
+% A borderless PDF push button uses an explicit tooltip (/TU) and an
+% ordinary named GoTo action. Its annotation never extracts page text.
+\newcounter{miadhoverlink}
+\newif\ifmiad@widgetlink
+\let\miad@originalclose@pdflink\close@pdflink
+\def\miad@widgetstart#1#2{%
+    \stepcounter{miadhoverlink}%
+    \miad@widgetlinktrue
+    \pdfstartlink user {%
+        /Subtype /Widget /FT /Btn /Ff 65536 /F 4
+        /BS << /W 0 >> /Border [0 0 0] /H /I
+        /T (miad.navigation.\themiadhoverlink)
+        \ifx\miad@hoverlabel\@empty\else /TU (\miad@hoverlabel)\fi
+        /A << /S /GoTo /D (#2) >>
+    }\relax
+}
+\def\miad@widgetclose{%
+    \miad@originalclose@pdflink
+    \ifmiad@widgetlink
+        \expandafter\HyField@@AddToFields\expandafter{\the\pdflastlink}%
+        \miad@widgetlinkfalse
+    \fi
+}
+
+% New_Book_iPad.tex defines \miadplainlinks: ordinary links (no hover) that iPad apps keep.
+\ifdefined\miadbuildingattribution\else\ifdefined\miadplainlinks\else
+\AtBeginDocument{%
+    \Form[]%
+    \let\Hy@StartlinkName\miad@widgetstart
+    \let\close@pdflink\miad@widgetclose
+    \let\miad@originalcontentsline\contentsline
+    \def\contentsline#1#2#3#4{%
+        \begingroup
+            \pdfstringdef\miad@hoverlabel{#2}%
+            \miad@originalcontentsline{#1}{#2}{#3}{#4}%
+        \endgroup
+    }%
+}
+\AtEndDocument{\endForm}
+\fi\fi
+\makeatother
+

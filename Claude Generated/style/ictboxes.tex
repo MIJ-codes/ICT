@@ -83,6 +83,11 @@
 % across it (no blank space). (Before 2026-12-23 it never acted: a heading could stay alone at the foot of a page.)
 \newcommand{\ictneed}[1]{\par\ifictafterhead\ifdim#1>\ictR
   \penalty\@M\vskip#1\relax\penalty9999 \vskip-#1\relax\penalty\@M\fi\fi}
+% \ictneedrow{height}: the same, anywhere: for a box whose first block is a row that cannot break ([code | page]
+% side by side). Without it the box starts low on the page and only its header and question stay there, while
+% the row jumps to the next page (Program 4.48, 2026-12-25).
+\newcommand{\ictneedrow}[1]{\par\ifdim#1>\ictR
+  \penalty\@M\vskip#1\relax\penalty9999 \vskip-#1\relax\penalty\@M\fi}
 \makeatother
 \newcommand{\icth}[1]{\dimexpr\ht#1+\dp#1\relax}
 % #1 width, #2 material: typeset to measure it
@@ -221,48 +226,7 @@
 \newenvironment{bookmistakes}{\Needspace{6\baselineskip}\begin{alertbox}[Textbook mistake:]\begin{itemize}}{\end{itemize}\end{alertbox}}
 \newcommand{\mistake}[2]{\item \textbf{The textbook says:} #1\par \textbf{Correct:} #2}
 
-% =====================================================================================
-% Example and Q&A (the template's Q20 header): the title sits in the header after the clasp,
-% not as a line in the body; a long title wraps and the header grows with it.
-% =====================================================================================
-\MTrialart{Q20}{%
- \MiadPracticePane
- \shade[left color=\MTrialfamily tabletleft,right color=\MTrialfamily tabletright]
- (0,0)--(\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
- --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)--(0,1)--cycle;
- % QJ: the light label is scarfed into the dark tablet at left. Its
- % opposite edge is a small polished, stepped clasp.
- \shade[left color=\MTrialfamily labelleft,right color=\MTrialfamily labelright]
- (0,0)--([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
- --([xshift=4pt]\MiadNumStart,1)--(0,1)--cycle;
- \shade[left color=\MTrialfamily seamleft,right color=\MTrialfamily seamright,middle color=\MTrialfamily seammid]
- ([xshift=-6pt]\MiadNumStart,0)--([xshift=-2pt]\MiadNumStart,.47)
- --([xshift=4pt]\MiadNumStart,1)--([xshift=8pt]\MiadNumStart,1)
- --([xshift=1pt]\MiadNumStart,.47)--([xshift=-2.5pt]\MiadNumStart,0)--cycle;
- \draw[\MTrialfamily seamglint,opacity=.62,line width=.43pt] ([xshift=-5.5pt]\MiadNumStart,.02)
- --([xshift=-1.7pt]\MiadNumStart,.47)--([xshift=4.7pt]\MiadNumStart,.98);
- \shade[top color=\MTrialfamily clasptop,bottom color=\MTrialfamily claspbottom,middle color=\MTrialfamily claspmid]
- (\MiadNumEnd,0)--([xshift=6pt]\MiadNumEnd,.20)
- --([xshift=6pt]\MiadNumEnd,.48)--([xshift=15pt]\MiadNumEnd,1)
- --([xshift=21pt]\MiadNumEnd,1)--([xshift=12pt]\MiadNumEnd,.48)
- --([xshift=12pt]\MiadNumEnd,.20)--([xshift=6pt]\MiadNumEnd,0)--cycle;
- \draw[\MTrialfamily claspglint,opacity=.67,line width=.46pt] ([xshift=20pt]\MiadNumEnd,.97)
- --([xshift=11pt]\MiadNumEnd,.47)--([xshift=11pt]\MiadNumEnd,.22)--([xshift=5pt]\MiadNumEnd,.025);
- \draw[\MTrialfamily tabletunderline,line width=.48pt] (0,0)--(\MiadNumEnd,0);
- \node[anchor=west,inner sep=0pt,text=\MTrialfamily labeltext] at (13pt,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialLabel\strut};
- \node[anchor=west,inner sep=0pt,text=\MTrialfamily numbertext] at ([xshift=8pt]\MiadNumStart,.5){\csname miad\MTrialkind badgefont\endcsname\strut\TrialNum\strut};
- \ifmiadornaments
-  \MiadArtPin{qa-clasp}{14.4pt}{([xshift=-3pt]\MiadNumEnd,.5)}{\MTrialfamily ornament}
- \fi
- \MiadDrawTitle{\dimexpr\MiadNumEnd+30pt\relax}
- \fill[\MTrialfamily tablettrim] (0,0) rectangle (1.12pt,1);}
-\MTrialart{Q21}{\csname MTrialartQ20\endcsname}
-\newcommand{\ictpracticefont}{\csname miad\MTrialkind introfont\endcsname}
-\tcbset{MTrialQ20/.style={MiadNumber,MTrialshape={}{\MiadSweepRail}{\MiadQuietEnd},
-  code={\MiadSetTitle{\linewidth-\MiadNumEnd-30pt-12pt}{\MTrialfamily introtext}{\TrialTitle}%
-   {\ictpracticefont}\let\MiadBodyIntro\relax},
-  lefttitle=\dimexpr\MiadNumEnd+30pt\relax, righttitle=12pt,
-  title={\phantom{\usebox{\MiadTitleBox}}}, miadmatchedheader},
- MTrialQ21/.style={MTrialQ20}}
+% Example and Q&A: the template's own header (title on its own line under the band), as in the Physics book
+% (Miad, 2026-12-25). The ICT header with the title in the band is in Archive/ICT style v2 (2026-12-24, ...)/.
 
 \input{style/ictgrid.tex}

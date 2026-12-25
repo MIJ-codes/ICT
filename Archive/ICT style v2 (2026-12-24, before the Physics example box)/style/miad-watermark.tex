@@ -1,0 +1,229 @@
+
+% Reproducibly scatter outlined and selectable marks across each physical page.
+% The preamble owns the fonts, size ranges, mark count, and opacity.
+\ExplSyntaxOn
+\int_new:N \g_miad_watermark_page_int
+\seq_new:N \l_miad_watermark_boxes_seq
+\str_new:N \l_miad_watermark_hash_str
+\bool_new:N \l_miad_watermark_clear_bool
+\box_new:N \l_miad_watermark_image_box
+\fp_new:N \l_miad_watermark_size_fp
+\fp_new:N \l_miad_watermark_angle_fp
+\fp_new:N \l_miad_watermark_halfwidth_fp
+\fp_new:N \l_miad_watermark_halfheight_fp
+\fp_new:N \l_miad_watermark_x_fp
+\fp_new:N \l_miad_watermark_y_fp
+
+% Two hex digits from the hash give a fraction from zero to one.
+\cs_new:Npn \miad_watermark_fraction:nn #1#2
+  {
+    \exp_args:Ne \int_from_hex:n
+      { \str_range:Nnn \l_miad_watermark_hash_str {#1} {#2} } / 255
+  }
+
+% Each accepted entry stores the center and half-extents of a rotated mark.
+\cs_new_protected:Npn \miad_watermark_check:nnnn #1#2#3#4
+  {
+    \fp_compare:nNnT { abs(\l_miad_watermark_x_fp-#1) }
+      < { \l_miad_watermark_halfwidth_fp+#3 }
+      {
+        \fp_compare:nNnT { abs(\l_miad_watermark_y_fp-#2) }
+          < { \l_miad_watermark_halfheight_fp+#4 }
+          {
+            \bool_set_false:N \l_miad_watermark_clear_bool
+            \seq_map_break:
+          }
+      }
+  }
+
+\cs_new_protected:Npn \miad_watermark_measure:
+  {
+    \fp_set:Nn \l_tmpa_fp
+      {
+        (\dim_to_fp:n { \box_ht:N \l_miad_watermark_image_box }
+        +\dim_to_fp:n { \box_dp:N \l_miad_watermark_image_box })
+        /\dim_to_fp:n { \box_wd:N \l_miad_watermark_image_box }
+      }
+    \fp_set:Nn \l_tmpb_fp { abs(sind(\l_miad_watermark_angle_fp)) }
+    \fp_set:Nn \l_miad_watermark_halfwidth_fp
+      {
+        .008 + .5*\l_miad_watermark_size_fp
+          *(cosd(\l_miad_watermark_angle_fp)+\l_tmpa_fp*\l_tmpb_fp)
+      }
+    \fp_set:Nn \l_miad_watermark_halfheight_fp
+      {
+        .008 + .5*\l_miad_watermark_size_fp
+          *(\l_tmpb_fp+\l_tmpa_fp*cosd(\l_miad_watermark_angle_fp))
+          *\dim_to_fp:n{\paperwidth}/\dim_to_fp:n{\paperheight}
+      }
+  }
+
+\cs_new_protected:Npn \miad_watermark_trial:n #1
+  {
+    \str_set:Ne \l_miad_watermark_hash_str
+      { \pdfmdfivesum { miad/\int_use:N \g_miad_watermark_page_int/#1 } }
+    % Rotate through the outlined variants in a different order on each page.
+    \int_set:Nn \l_tmpa_int
+      {1+\int_mod:nn {7*\g_miad_watermark_page_int+\seq_count:N\l_miad_watermark_boxes_seq}
+        {\miadwatermarkbankcount}}
+    \hbox_set:Nn \l_miad_watermark_image_box
+      {
+        \adjustbox{max~width=\miadwatermarkmaxwidth}
+          {
+            \resizebox{!}
+              {\fp_to_dim:n
+                {\dim_to_fp:n{\miadwatermarkminheight}
+                  +\dim_to_fp:n{\miadwatermarkmaxheight-\miadwatermarkminheight}
+                    *(\miad_watermark_fraction:nn{1}{2})}}
+              {\box_use:c {g_miad_watermark_art_\int_use:N\l_tmpa_int _box}}
+          }
+      }
+    \fp_set:Nn \l_miad_watermark_size_fp
+      {\dim_to_fp:n{\box_wd:N\l_miad_watermark_image_box}/\dim_to_fp:n{\paperwidth}}
+    \fp_set:Nn \l_miad_watermark_angle_fp
+      { \miadwatermarkmaxangle*(2*(\miad_watermark_fraction:nn {3}{4})-1) }
+    \miad_watermark_measure:
+    \fp_set:Nn \l_miad_watermark_x_fp
+      { .045+\l_miad_watermark_halfwidth_fp
+        +(.91-2*\l_miad_watermark_halfwidth_fp)*(\miad_watermark_fraction:nn {5}{6}) }
+    \fp_set:Nn \l_miad_watermark_y_fp
+      { .045+\l_miad_watermark_halfheight_fp
+        +(.88-2*\l_miad_watermark_halfheight_fp)*(\miad_watermark_fraction:nn {7}{8}) }
+
+    \bool_set_true:N \l_miad_watermark_clear_bool
+    \seq_map_inline:Nn \l_miad_watermark_boxes_seq { \miad_watermark_check:nnnn ##1 }
+    \bool_if:NT \l_miad_watermark_clear_bool
+      {
+        \seq_put_right:Nx \l_miad_watermark_boxes_seq
+          {
+            {\fp_use:N \l_miad_watermark_x_fp}
+            {\fp_use:N \l_miad_watermark_y_fp}
+            {\fp_use:N \l_miad_watermark_halfwidth_fp}
+            {\fp_use:N \l_miad_watermark_halfheight_fp}
+          }
+        \node [inner~sep=0pt,outer~sep=0pt,
+               rotate=\fp_use:N \l_miad_watermark_angle_fp,opacity=\mainwatermarkopacity]
+          at (\fp_use:N \l_miad_watermark_x_fp,-\fp_use:N \l_miad_watermark_y_fp)
+          {
+            \box_use:N \l_miad_watermark_image_box
+          };
+      }
+  }
+
+\cs_new_protected:Npn \miadloadwatermarkart
+  {
+    \int_step_inline:nn {\miadwatermarkbankcount}
+      {
+        \box_new:c {g_miad_watermark_art_##1_box}
+        \hbox_gset:cn {g_miad_watermark_art_##1_box}
+          {\includegraphics[page=##1]{\miadattributionpath mixed-watermarks.pdf}}
+      }
+  }
+
+\cs_new_protected:Npn \miad_outlined_watermark:
+  {
+    \fp_compare:nNnT {\mainwatermarkopacity} > {0}
+      {
+        \put(0,0)
+          {
+            \begin{tikzpicture}[overlay,x=\paperwidth,y=\paperheight]
+              \seq_clear:N \l_miad_watermark_boxes_seq
+              % Try more positions than we need so overlapping ones can be skipped.
+              \int_step_inline:nn {8*\miadwatermarkcount}
+                {
+                  \int_compare:nNnT {\seq_count:N \l_miad_watermark_boxes_seq}
+                    < {\miadwatermarkcount} { \miad_watermark_trial:n {##1} }
+                }
+            \end{tikzpicture}
+          }
+      }
+  }
+
+% A quarter of the selectable phrases are visible at the same scale as
+% the outlines. The other phrases stay low-contrast behind the notes.
+\box_new:N \l_miad_copy_text_box
+\int_new:N \l_miad_copy_count_int
+\int_new:N \l_miad_visible_last_int
+\cs_new_protected:Npn \miad_copy_place:n #1
+  {
+    \str_set:Ne \l_miad_watermark_hash_str
+      { \pdfmdfivesum { miad-copy/\int_use:N \g_miad_watermark_page_int/#1 } }
+    \fp_set:Nn \l_tmpa_fp {\miadfaintmarkminsize+(\miadfaintmarkmaxsize-\miadfaintmarkminsize)*(\miad_watermark_fraction:nn{1}{2})}
+    \fp_set:Nn \l_miad_watermark_y_fp
+      { .075+.85*(\miad_watermark_fraction:nn {5}{6}) }
+    \int_compare:nNnT {#1} > {\miadwatermarkbankcount}
+      {
+        \int_compare:nNnT {#1} < {\l_miad_visible_last_int+1}
+          {
+            \fp_set:Nn \l_tmpa_fp {\miadvisiblemarkminsize+(\miadvisiblemarkmaxsize-\miadvisiblemarkminsize)*(\miad_watermark_fraction:nn{1}{2})}
+            % Jitter one mark within each of the 25 vertical bands, so these
+            % brighter phrases do not stack on top of each other.
+            \int_set:Nn \l_tmpa_int
+              {\int_mod:nn
+                {11*(#1-\miadwatermarkbankcount-1)+7*\g_miad_watermark_page_int}
+                {\miadwatermarkbankcount}}
+            \fp_set:Nn \l_miad_watermark_y_fp
+              {.05+.88*(\l_tmpa_int+.2+.6*(\miad_watermark_fraction:nn{5}{6}))
+                /\miadwatermarkbankcount}
+          }
+      }
+    \hbox_set:Nn \l_miad_copy_text_box
+      {
+        \miadselectablemarkfont
+        \fontsize{\fp_use:N\l_tmpa_fp}{\miadselectablemarkbaseline}\selectfont
+        \miad_watermark_phrase:n {#1}
+      }
+    % Allow for the actual signature width so the chosen position stays on-page.
+    \rlap
+      {
+        \kern \fp_to_dim:n
+          { .064*\dim_to_fp:n{\paperwidth}
+            +(.872*\dim_to_fp:n{\paperwidth}-\dim_to_fp:n{\box_wd:N \l_miad_copy_text_box})
+              *(\miad_watermark_fraction:nn {3}{4}) }
+        \raisebox{-\fp_to_dim:n
+          { \l_miad_watermark_y_fp*\dim_to_fp:n{\paperheight} }}
+          [0pt][0pt]{ \box_use:N \l_miad_copy_text_box }
+      }
+  }
+
+\cs_new_protected:Npn \miad_selectable_watermark:
+  {
+    \fp_compare:nNnT { max(\copywatermarkopacity,\copyvisiblewatermarkopacity) } > {0}
+      {
+        \int_set:Nn \l_miad_copy_count_int
+          {\int_max:nn{0}{\int_min:nn{100}{\miadcopytotalcount}}}
+        \int_set:Nn \l_miad_visible_last_int
+          {\int_min:nn{\l_miad_copy_count_int}
+            {\miadwatermarkbankcount+\int_max:nn{0}{\int_min:nn{25}{\miadcopyvisiblecount}}}}
+        \put(0,0)
+          {
+            \color{copywatermarkcolor}
+            \miad_watermark_initials:
+            \fp_compare:nNnT {\copywatermarkopacity} > {0}
+              {
+                \transparent{\copywatermarkopacity}
+                \int_step_inline:nn {\int_min:nn{\miadwatermarkbankcount}{\l_miad_copy_count_int}}
+                  { \miad_copy_place:n {##1} }
+                \int_step_inline:nnnn
+                  {\int_max:nn{\miadwatermarkbankcount}{\l_miad_visible_last_int}+1}
+                  {1}{\l_miad_copy_count_int}
+                  { \miad_copy_place:n {##1} }
+              }
+            \fp_compare:nNnT {\copyvisiblewatermarkopacity} > {0}
+              {
+                \transparent{\copyvisiblewatermarkopacity}
+                \int_step_inline:nnnn {\miadwatermarkbankcount+1}{1}{\l_miad_visible_last_int}
+                  { \miad_copy_place:n {##1} }
+              }
+          }
+      }
+  }
+
+\cs_new_protected:Npn \miadscatterwatermark
+  {
+    \int_gincr:N \g_miad_watermark_page_int
+    \miad_selectable_watermark:
+    \miad_outlined_watermark:
+  }
+\ExplSyntaxOff
+

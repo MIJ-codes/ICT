@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="64" viewBox="0 0 72 64">
+<title>Definition — crescent clasp</title>
+<defs><linearGradient id="r" x2=".25" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".92"/></linearGradient></defs>
+<path fill="url(#r)" d="M60 4C30 2 9 20 10 39C11 57 34 64 53 53C36 59 23 49 23 37C22 23 39 10 60 4Z"/>
+<path stroke="#fff" stroke-opacity=".89" stroke-width="1.8" fill="none" d="M60 4C35 8 17 24 17 39C17 49 30 58 46 55"/>
+<path stroke="#fff" stroke-opacity=".83" stroke-width="2.4" stroke-linecap="round" fill="none" d="M11 56 57 12"/>
+<circle cx="43" cy="26" r="6.4" fill="#fff" fill-opacity=".82" stroke="#fff" stroke-width="1.2"/>
+<circle cx="41.2" cy="23.5" r="2" fill="#fff"/>
+</svg>
