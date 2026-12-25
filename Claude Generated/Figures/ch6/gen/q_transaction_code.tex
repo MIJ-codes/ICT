@@ -1,0 +1,7 @@
+\sqlL{1}{\sqlkw{BEGIN};}%
+\sqlL{2}{\sqlkw{UPDATE}\ {Student}\ \sqlkw{SET}\ {Class}\ =\ 7}%
+\sqlL{3}{\sqlkw{WHERE}\ {ID}\ =\ 6005;}%
+\sqlL{4}{\sqlkw{SAVEPOINT}\ {before\_delete};}%
+\sqlL{5}{\sqlkw{DELETE}\ \sqlkw{FROM}\ {Student}\ \sqlkw{WHERE}\ {ID}\ =\ 6005;}%
+\sqlL{6}{\sqlkw{ROLLBACK}\ \sqlkw{TO}\ {before\_delete};}%
+\sqlL{7}{\sqlkw{COMMIT};}%

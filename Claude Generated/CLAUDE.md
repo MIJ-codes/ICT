@@ -147,6 +147,12 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - Relations: `\dbrelation{Student}{Result}`: the **real tables** side by side, each parent row and its child rows
   in one colour; the child rows are sorted in parent order so one line and one bracket join each parent to its
   rows and no lines cross (made from the foreign key). Miad rejected table cards and crossing lines.
+  Each table of a relation sits in the same table box as `\dbtable` (slate strip "Table | name (one/many)", Miad
+  2026-12-25: they had looked loose beside the boxed tables); one size smaller when the lines get under 1.6 cm.
+- Two tables of one database shown together go side by side: `\dbtablepair[db]{A}{B}` (normal size, else one size
+  smaller, else one under the other).
+- Board CQs in a practice section: `\cqhead[note]{CQ10: patients}{hospital.db}`, a green `\paragraph` numbered 1, 2, 3
+  in its section (Miad, 2026-12-25: no list items, no bold lead-ins).
 - `\begin{sqlsyntax}[code width]{statement}{\item notes} code \end{sqlsyntax}` (or `sqlsyntaxonly`):
   the same syntax box as Ch4/Ch5; `@name@` = placeholder, `[ ]` = optional. Only general forms go in it.
 - **Command box** (the amber Program box, the word "Command": the textbook's word for any SQL statement, DDL or DML):
@@ -154,7 +160,8 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   fits half; else, when a short code and a wide table fit, the code as wide as it needs and the table the rest
   (`\sqlrowflex`: width flexes as heights do in a C box); else SQL, then Result, full width. A pair only where the
   page has room. A change: SQL, then [Before | After] side by side (normal size, else one size smaller,
-  `\dbcompacttrue`); one under the other only if even that is too wide
+  `\dbcompacttrue`; when the After is too wide for half but both fit the line, each gets the width it needs,
+  Command 6.14); one under the other only if even that is too wide
   (new row green with +, changed cell bold on yellow, deleted row red with a cross).
   `\sqlsteps{b_NAME}{title}{question}`: one statement built step by step in ONE Command box (`-- @step: note`,
   then the whole statement, `[[...]]` = the new part, highlighted); every step has its own real Result.
@@ -244,3 +251,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 - 2026-12-25: stacked browser outputs turned beige: the slices of `\partwebflow` painted nothing behind Chrome's PDF, which is transparent, so the Program box showed through (a pair, in a white tcolorbox, was right). Each slice now paints white first. Check a new way of placing a shot against the old one.
 - 2026-12-25: an SVG gradient with userSpaceOnUse inside a transformed group is measured in the group's coordinates: the page-wide gold came out brown on the chip. Give a moved shape its own gradient.
 - 2026-12-25: a code strip was left alone at a page foot (alphabet.c): listings allows a break before its first line. Glued with a 10000 penalty and a breakpoint only as deep as the strip and two lines (`\ictstripneed`, `\cpcode`). A conditional break made of stretch glue instead (`\vskip 0pt plus 4\baselineskip\penalty-300...`) moved boxes all over the chapter (+2 pages): never put stretch into a box that is planned by measuring. `_tools/strand_check.py` now also finds a lone strip, and reads down to 98% of the page (the last body line ends at 96.7%).
+- 2026-12-25 (Miad's Ch6 read): a term's full form at its first use (DBMS); a syntax box with no example gets one
+  (GRANT/REVOKE: a table of what the user may do, MySQL only; transactions: a real SQLite run with a savepoint);
+  a lead line before a new table gets a real heading, or it reads as part of the box above. Summary functions and
+  GROUP BY are textbook content (p620-621), though no board CQ collected so far asks for them.

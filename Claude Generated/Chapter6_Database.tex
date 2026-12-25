@@ -12,7 +12,7 @@
 \Needspace{6\baselineskip}
 \section{Why a Database?}\label{c6-why}
 
-A college (``Jnanogriho College'') keeps everything on paper: a notebook for every student, a register for the teachers. Five problems:
+A college (``Green Valley College'') keeps everything on paper: a notebook for every student, a register for the teachers. Five problems:
 \begin{enumerate}
     \item \textbf{Hard to find} information (one student's result: search many notebooks).
     \item \textbf{Mistakes}: the same fact is written in many places, and the copies stop agreeing.
@@ -20,7 +20,7 @@ A college (``Jnanogriho College'') keeps everything on paper: a notebook for eve
     \item \textbf{Hard to add} new kinds of data.
     \item \textbf{Reports are almost impossible} (``all science students of class 11 with more than 90 in Bangla'').
 \end{enumerate}
-A \textbf{DBMS} is a big \textbf{digital file cabinet} that solves all five. It does four things:
+A \textbf{DBMS} (\textbf{Database Management System}) is a big \textbf{digital file cabinet} that solves all five. It does four things:
 \begin{itemize}
     \item \textbf{Store} data, \textbf{retrieve} it (``the list of class 11 students''), \textbf{update} it (a phone number changed once is right everywhere), \textbf{delete} it.
     \item It also keeps the data \textbf{secure}.
@@ -192,8 +192,7 @@ The most asked part (c) of a database question: ``write the data types of the fi
 \Needspace{6\baselineskip}
 \subsection{A board question: the data types of given tables}\label{c6-typesq}
 Rangpur Cadet College, test 2026 (Address left out, DOB and GPA added): \emph{write the data types of the fields of the two tables.}
-\dbtable[given]{Student_Information}
-\dbtable[given]{Result}
+\dbtablepair[given]{Student_Information}{Result}
 
 \begin{wmctable}[tab:c6-typesans]
 {The answer: each field, its type and the reason.}
@@ -789,6 +788,7 @@ FROM @table1@ [, @table2@ ...]
 \sqlex{q_orderdesc}{Sorting by two columns}{Show the students, the highest class first; in the same class, by roll.}
 
 \Needspace{6\baselineskip}
+\subsubsection{More examples: the table of \texttt{college.db}}\label{c6-collegedb}
 The next examples use \texttt{college.db}: the textbook's \texttt{Students\_Information} (rows 3--5) with three more students, so that every group has more than one row:
 \dbtable[college]{Students_Information}
 
@@ -919,8 +919,19 @@ GRANT @privilege@, ... ON @table@ TO @user@;
 REVOKE @privilege@, ... ON @table@ FROM @user@;
 \end{sqlsyntaxonly}
 \begin{itemize}
-    \item Example: \texttt{GRANT SELECT ON Student TO rana;} lets the user \texttt{rana} read Student; \texttt{REVOKE SELECT ON Student FROM rana;} takes it back (\textbf{cancels the privilege}).
+    \item The \textbf{privilege}: what the user may do: \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, or \texttt{ALL}.
+    \item \texttt{GRANT} gives the privilege; \texttt{REVOKE} takes it back (\textbf{cancels the privilege}).
 \end{itemize}
+
+\begin{wmctable}[tab:c6-grant]
+{GRANT and REVOKE, one command after another (MySQL): what the user \texttt{rana} may do with \texttt{Student}.}
+{|L{9.4cm}|L{6.4cm}|}
+{\tblcolhdcell{Command} & \tblcolhdcell{After it, rana may}}
+\WMCplain \texttt{GRANT SELECT ON Student TO rana;} & read the rows (\texttt{SELECT}); an \texttt{INSERT} is refused \\ \hline
+\WMCshade \texttt{GRANT INSERT, UPDATE ON Student TO rana;} & read, add and change rows \\ \hline
+\WMCplain \texttt{REVOKE UPDATE ON Student FROM rana;} & read and add rows, but no longer change them \\ \hline
+\WMCshade \texttt{REVOKE SELECT, INSERT ON Student FROM rana;} & nothing: every privilege is taken back \\ \tablastrule
+\end{wmctable}
 \begin{sqlsyntaxonly}{TCL: transactions (SQLite too)}
 BEGIN;
   @commands@ ...
@@ -933,6 +944,7 @@ COMMIT;
     \item \texttt{COMMIT} saves every change since \texttt{BEGIN}; \texttt{ROLLBACK} undoes them all; \texttt{ROLLBACK TO} undoes back to the savepoint.
     \item A bank transfer is one transaction: take from one account, add to the other; both or neither (atomicity).
 \end{itemize}
+\sqlex{q_transaction}{A transaction with a savepoint}{Move student 6005 to class 7, then delete the student by mistake, and undo only the delete. The \texttt{UPDATE} before the savepoint stays; \texttt{COMMIT} saves it.}
 
 % =====================================================================
 \Needspace{6\baselineskip}
@@ -1035,35 +1047,35 @@ Each letter is replaced by the letter a fixed number of places later. The key is
 
 The tables of the textbook's creative questions, as real databases. Try each command first, then compare.
 
-\cqitem{CQ10: patients}{hospital.db}
+\cqhead{CQ10: patients}{hospital.db}
 \dbtable[hospital]{patient}
 \sqlex{p_cq10_update}{Correct one value}{Anika is female: change her gender.}
 \sqlex{p_cq10_blood}{One condition}{Show the patients whose blood group is O+.}
 
-\cqitem[One student, many results (1\,:\,M):]{CQ8 and CQ13: results}{exam.db}
+\cqhead[One student, many results (1\,:\,M):]{CQ8 and CQ13: results}{exam.db}
 \dbrelation[exam]{student_info}{result}
 \sqlex{p_cq8_sort}{Sort the marks}{Show the marks from the highest to the lowest (\texttt{ASC} for the other way).}
 \sqlex{p_cq8_join}{One student's result from two tables}{Show the name and every result of roll 1.}
 
-\cqitem{CQ9: a coaching centre}{coaching.db}
+\cqhead{CQ9: a coaching centre}{coaching.db}
 \dbtable[coaching]{student}
 \sqlex{p_cq9_not}{NOT}{Show the students who are not (class nine and morning section).}
 \sqlex{p_cq9_in}{IN}{Show the students of class 8, 9 or 10.}
 \sqlex{p_cq9_delete}{Delete a record}{Delete Bazlur.}
 \sqlex{p_cq9_drop}{Delete the table}{Write the command that deletes the whole table.}
 
-\cqitem[The same product code is the PK of both tables (1\,:\,1):]{CQ12: a shop}{shop.db}
+\cqhead[The same product code is the PK of both tables (1\,:\,1):]{CQ12: a shop}{shop.db}
 \dbrelation[shop]{Product}{Inventory}
 \sqlex{p_cq12_join}{Join with a condition}{Show the code and name of the products whose quantity is less than 10.}
 
-\cqitem[CQ14 uses the \texttt{Staff} table:]{CQ14 and CQ15: an office}{office.db}
+\cqhead[CQ14 uses the \texttt{Staff} table:]{CQ14 and CQ15: an office}{office.db}
 \dbtable[office]{Staff}
 \sqlex{p_cq14_sylhet}{Condition and order}{Show the name, district and salary of the staff from Sylhet, sorted by name.}
 CQ15 uses the \texttt{Employee} table:
 \dbtable[office]{Employee}
 \sqlex{p_cq15_salary}{BETWEEN and ORDER BY}{Show the designation of those whose salary is from 30,000 to 55,000, sorted by name.}
 
-\cqitem{CQ11 and CQ2: making tables}{}
+\cqhead{CQ11 and CQ2: making tables}{}
 \sqlex{p_cq11_create}{CREATE TABLE}{Make the table patient\_covid19 (name, age, address, mobile, blood group, test result).}
 \sqlex{p_cq11_insert}{INSERT two rows}{Add two patients.}
 \sqlex{p_cq2_create}{Types for salary, date and photo}{Make the table with ID, Salary, J-date and Photo.}

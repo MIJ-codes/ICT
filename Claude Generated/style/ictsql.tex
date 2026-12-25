@@ -22,7 +22,7 @@
 \lstdefinestyle{sqlide}{
     style=vscodeC, language=SQL,
     deletekeywords={integer,text,real,blob,numeric,sum,avg,count,max,min,upper,lower,length,round},
-    morekeywords={replace,truncate,database,use,savepoint,rename,to,column,limit},
+    morekeywords={replace,truncate,database,use,savepoint,begin,commit,rollback,grant,revoke,rename,to,column,limit},
     emph={INTEGER,TEXT,REAL,BLOB,NUMERIC}, emphstyle=\color{vscPurple}\bfseries,
     emph={[2]SUM,AVG,COUNT,MAX,MIN,UPPER,LOWER,LENGTH,ROUND}, emphstyle={[2]\color{vscRed}},
     morestring=[b]', commentstyle=\color{vscComment}\itshape, upquote=true}
@@ -165,6 +165,32 @@
   {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#1_#2.tex}}%
  \medskip}
 
+% \dbtablepair[db]{A}{B}: two tables of a database side by side (Miad, 2026-12-25), each in its table box, when
+% both fit the line with a column gap between them (at the normal size, else one size smaller); else one under the other.
+\newdimen\dbWP \newdimen\dbWC
+\newcommand{\dbtablepair}[3][school]{\par\begingroup
+ \def\dbpairw{\setbox\tw@\dbgridbox{Figures/ch6/gen/tab_#1_#2.tex}\dbWP=\dimexpr\wd\tw@+14pt\relax
+  \setbox\tw@\dbgridbox{Figures/ch6/gen/tab_#1_#3.tex}\dbWC=\dimexpr\wd\tw@+14pt\relax}%
+ \dbcompactfalse\dbpairw
+ \ifdim\dimexpr\dbWP+\dbWC+\ictcolgap\relax>\linewidth\dbcompacttrue\dbpairw\fi
+ \ifdim\dimexpr\dbWP+\dbWC+\ictcolgap\relax>\linewidth\endgroup\dbtable[#1]{#2}\dbtable[#1]{#3}\else
+ \medskip\noindent\hfill
+ \begin{minipage}[t]{\dbWP}\linewidth=\dbWP\flowpart{\dbWP}{syn}{Table}{\detokenize{#2} \textrm{\color{dbrntext}(#1.db)}}{white}{c}%
+  {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#1_#2.tex}}\end{minipage}\hfill
+ \begin{minipage}[t]{\dbWC}\linewidth=\dbWC\flowpart{\dbWC}{syn}{Table}{\detokenize{#3} \textrm{\color{dbrntext}(#1.db)}}{white}{c}%
+  {\let\dbput\dbputflow\input{Figures/ch6/gen/tab_#1_#3.tex}}\end{minipage}\hfill\null\par
+ \medskip\endgroup\fi}
+
+% \dbframe{box}{width}{name}{kind}{grid}: a relation figure's table in the same table box as \dbtable (Miad,
+% 2026-12-25): the slate strip "Table | name (one)", the grid centred under it. The grid's top is 21pt below the
+% box's top (15pt strip, 6pt padding).
+\def\dbframe#1#2#3#4#5{%
+ \sbox{\codelab}{\footnotesize\bfseries Table}\setbox\z@\hbox{\footnotesize\ttfamily #3\ \textrm{(#4)}}%
+ #2=\dimexpr\wd#1+14pt\relax
+ \ifdim\dimexpr\wd\codelab+\wd\z@+36pt\relax>#2#2=\dimexpr\wd\codelab+\wd\z@+36pt\relax\fi
+ \setbox#1\vbox{\hsize=#2\linewidth=#2\flowpart{#2}{syn}{Table}{#3 \textrm{\color{dbrntext}(#4)}}{white}{c}%
+  {\let\dbput\dbputflow#5}}}
+
 % \dbrelation{Parent}{Child}: rel_Parent_Child.tex (sql6.py) calls \dbrelfig. The two tables side by side, the
 % table's name above each; each parent row has one line to a bracket over its child rows, all in one colour.
 \newbox\dbP \newbox\dbC \newdimen\dbgap \newdimen\dbwp
@@ -173,19 +199,23 @@
 \newcommand{\dbrelation}[3][school]{\par\medskip{\centering\input{Figures/ch6/gen/rel_#1_#2_#3.tex}\par}\medskip}
 \def\dbrelkind{many}% the child side of a relation figure: many (1:M), or one (1:1, sql6.py sets it)
 \newcommand{\dbrelfig}[5]{\begingroup\dbsize
- \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}%
- \setbox\dbC\vbox{\offinterlineskip\let\dbput\dbputplain#4}%
- \dbsize\dbwp=\wd\dbP
- \dbgap=\dimexpr\linewidth-\wd\dbP-\wd\dbC\relax
+ \def\dbrelbuild{%
+  \setbox\dbP\vbox{\offinterlineskip\let\dbput\dbputplain#3}\dbframe\dbP\dbWP{#1}{one}{#3}%
+  \setbox\dbC\vbox{\offinterlineskip\let\dbput\dbputplain#4}\dbframe\dbC\dbWC{#2}{\dbrelkind}{#4}%
+  \dbgap=\dimexpr\linewidth-\dbWP-\dbWC-1.2pt\relax}%
+ \dbrelbuild
+ % the lines need room between the tables: else one size smaller (as Before | After)
+ \ifdim\dbgap<1.6cm \dbcompacttrue\dbrelbuild\fi
+ \dbsize\dbwp=\dbWP
  \ifdim\dbgap>3.2cm \dbgap=3.2cm\fi
  \dbxa=\dimexpr\dbwp+2pt\relax \dbxm=\dimexpr\dbwp+.5\dbgap\relax \dbxb=\dimexpr\dbwp+\dbgap-2pt\relax
  \dbxc=\dimexpr\dbwp+\dbgap\relax \dbxj=\dimexpr\dbxc-7pt\relax \dbxk=\dimexpr\dbxc-2pt\relax
  % the middle of row ##1 (the header is row 0): below the top rule and ##1 rows
- \def\dbrowy##1##2{##2=-\dimexpr\dbrule+##1\dbpitch+(\dbrowh+\dbrowd)/2\relax}%
+ \def\dbrowy##1##2{##2=-\dimexpr21pt+\dbrule+##1\dbpitch+(\dbrowh+\dbrowd)/2\relax}%
  % \dbgroup{parent row}{first child row}{last child row}{colour}: one line from the parent row to a bracket
  % that holds all its child rows (they stand together: sql6.py sorts them in parent order)
  \def\dbgroup##1##2##3##4{\dbrowy{##1}\dbya
-  \dbyt=-\dimexpr\dbrule+##2\dbpitch-1pt\relax \dbyb=-\dimexpr\dbrule+##3\dbpitch+\dbrowh+\dbrowd-1pt\relax
+  \dbyt=-\dimexpr21pt+\dbrule+##2\dbpitch-1pt\relax \dbyb=-\dimexpr21pt+\dbrule+##3\dbpitch+\dbrowh+\dbrowd-1pt\relax
   \dbym=\dimexpr(\dbyt+\dbyb)/2\relax
   \draw[dbline##4, line width=1.1pt, line cap=round, line join=round]
    (\the\dbxk,\the\dbyt)--(\the\dbxj,\the\dbyt)--(\the\dbxj,\the\dbyb)--(\the\dbxk,\the\dbyb);
@@ -195,8 +225,6 @@
  \begin{tikzpicture}
   \node[anchor=north west,inner sep=0pt] at (0,0) {\copy\dbP};
   \node[anchor=north west,inner sep=0pt] at (\the\dbxc,0) {\copy\dbC};
-  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (0,5pt) {\normalsize\bfseries #1\ \textmd{\small(one)}};
-  \node[anchor=south west,inner sep=0pt,text=dbheadtext] at (\the\dbxc,5pt) {\normalsize\bfseries #2\ \textmd{\small(\dbrelkind)}};
   #5
  \end{tikzpicture}\endgroup}
 
@@ -250,7 +278,7 @@
  \begin{minipage}[t]{\sqlwB}\vspace{0pt}\ifdim\ictHb<\ictHc #3{\sqlwB}{height=\ictHc}\else\usebox{\ictPb}\fi\par\end{minipage}\par\kern0pt}
 % the width a code part needs: its widest line, the frame and padding, and a little room
 \newcommand{\sqlcodewidth}[1]{\setbox\z@\vbox{\let\sqlL\sqlLplain\input{Figures/ch6/gen/#1_code.tex}}%
- \sqlwA=\dimexpr\wd\z@+16pt\relax}
+ \sqlwA=\dimexpr\wd\z@+10pt\relax}
 
 % ---- planning: where the page will end ----------------------------------------------------------------
 % A box is typeset before it is split into pages, so the page cannot be measured inside it. Before the box
@@ -303,7 +331,7 @@
  \fi\fi
  \ifx\sqllay\sqlstackword
   \sqlcodewidth{#3}\setbox\z@\dbgridbox{Figures/ch6/gen/#3_res.tex}%
-  \ifdim\dimexpr\wd\z@+12pt+\sqlwA+\ictcolgap\relax<\ictW
+  \ifdim\dimexpr\wd\z@+10pt+\sqlwA+\ictcolgap\relax<\ictW
    \ictmeasure{\ictC}{\ictW}{\sqlrowflex{\sqlwA}\sqlpC\sqlpD}%
    \ifdim\icth{\ictC}<\sqly \def\sqllay{flex}\sqlspend{\icth{\ictC}}%
     \expandafter\edef\csname sqlw\number#1\endcsname{\the\sqlwA}\fi
@@ -347,6 +375,7 @@
  \end{commandbox}}
 \newcommand{\sqlbox}[5]{%
  \ifstrequal{#1}{error}{\sqlerrbox{#2}{#3}}{\sqlboxsc{#1}{#2}{#3}{#4}{#5}}}
+\newif\ifsqlbaflex \newdimen\sqlwBA
 \newcommand{\sqlboxsc}[5]{%
  \sqlstart
  \ifstrequal{#1}{select}{%
@@ -363,23 +392,34 @@
   % one under the other only when even that does not fit
   \global\dbcompactfalse\sqlfitshalf{Figures/ch6/gen/#2_after.tex}%
   \ifsqlhalf\else\global\dbcompacttrue\sqlfitshalf{Figures/ch6/gen/#2_after.tex}\fi
+  % not two equal halves, but the two together fit the line: each as wide as it needs, the room left shared
+  % (Miad, 2026-12-25, Command 6.14: the After table was 10pt too wide for half)
+  \sqlbaflexfalse
+  \ifsqlhalf\else
+   \setbox\z@\dbgridbox{Figures/ch6/gen/#2_before.tex}\sqlwBA=\wd\z@
+   \setbox\z@\dbgridbox{Figures/ch6/gen/#2_after.tex}%
+   \ifdim\dimexpr\sqlwBA+\wd\z@+20pt+\ictcolgap\relax<\ictW
+    \sqlwBA=\dimexpr\sqlwBA+10pt+(\ictW-\ictcolgap-\sqlwBA-\wd\z@-20pt)/2\relax
+    \sqlbaflextrue\sqlhalftrue\fi
+  \fi
   % (the pair is kept even when the page has no room left for it: it then starts the next page; comparing
   % the two tables matters more here than the space)
   \ifsqlhalf\else\global\dbcompactfalse\fi
   \begin{commandbox}[\sqlT]%
   \sqlQ\par\nopagebreak\medskip
   \sqlcodeflow{#2}\penalty\z@\vspace{\ictpartgap}%
-  \ifsqlhalf\nointerlineskip\ictrow\sqlpA\sqlpB\par
+  \ifsqlhalf\nointerlineskip\ifsqlbaflex\sqlrowflex{\sqlwBA}\sqlpA\sqlpB\else\ictrow\sqlpA\sqlpB\fi\par
   \else\sqlgridflow{Before}{#5}{Figures/ch6/gen/#2_before.tex}\penalty\z@\vspace{\ictpartgap}%
    \sqlgridflow{After}{#3}{Figures/ch6/gen/#2_after.tex}\fi
   \end{commandbox}\global\dbcompactfalse}}
 \makeatother
 
-% Board questions of a practice section (Miad chose this look, 2026-12-23, Sample_CQ option A): each CQ is one
-% item of a numbered list (the template's list number), its boxes full width under it. The label stays on the page
-% of its table. \cqitem[note under the label]{CQ10: patients}{hospital.db}; an empty database name is left out.
+% Board questions of a practice section: each CQ is a real heading (Miad, 2026-12-25: a \paragraph, not a list
+% item with a bold label; was Sample_CQ option A, 2026-12-23), numbered 1, 2, 3 ... in its section (a \paragraph
+% straight under a section would print 6.15.0.0.1), its boxes full width under it; the note goes on the line under the heading.
+% \cqhead[note after the heading]{CQ10: patients}{hospital.db}; an empty database name is left out.
 \newcounter{cqn}[section]
-\newcommand{\cqitem}[3][]{\par\Needspace{6\baselineskip}\stepcounter{cqn}%
- \begin{enumerate}[label=\arabic{cqn}.,topsep=8pt]\item \textbf{#2}%
- \if\relax\detokenize{#3}\relax\else\quad{\color{dbrntext}(\texttt{#3})}\fi
- \if\relax\detokenize{#1}\relax\else\\#1\fi\end{enumerate}\nopagebreak}
+\renewcommand{\theparagraph}{\arabic{paragraph}}
+\newcommand{\cqhead}[3][]{\par\Needspace{6\baselineskip}\stepcounter{cqn}\setcounter{paragraph}{\numexpr\value{cqn}-1\relax}%
+ \paragraph[#2]{#2\if\relax\detokenize{#3}\relax\else\quad{\normalsize\mdseries\color{dbrntext}(\texttt{#3})}\fi}%
+ \if\relax\detokenize{#1}\relax\leavevmode\fi#1\par\nopagebreak}
