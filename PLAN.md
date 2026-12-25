@@ -13,7 +13,7 @@ HSC (Class 11–12) Information and Communication Technology, for Miad's student
 
 ## Chapter 6 plan (Miad approved 2026-12-22)
 
-Sources (in `../Sources/`, never pushed): `ICT C6.pdf` = the new English-version textbook chapter (SQLite +
+Sources (in `../Sources/` then, never pushed; filed by chapter on 2026-12-25, new paths in CLAUDE.md "Where the sources are"): `ICT C6.pdf` = the new English-version textbook chapter (SQLite +
 DB Browser, 25 lessons, pp. 587-647; MCQ pages 631-641 are not in the scan), the spine and most important;
 `HSC_ICT_Book_By_Mahbubur_Rahman.pdf` database chapter = PDF pages 335-389 (Bangla, older MS Access syllabus:
 practical pp. 368-384). The textbook's own board questions still ask Access-era things (Memo, OLE, Currency,

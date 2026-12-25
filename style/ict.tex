@@ -256,3 +256,13 @@
   {}{\PackageWarning{ict}{longtable output not patched (2)}}
 \makeatother
 
+
+% A chapter lives in Chapters/<ChNN name>/Notes/ (2026-12-25, the Physics layout) and still compiles alone there:
+% subfiles finds the main folder only while it reads the preamble, so from the document's start every \input,
+% \IfFileExists, \lstinputlisting and picture is also looked for in the main folder (Figures/..., html/...,
+% written relative to it). For the whole book \miadmainroot is empty and nothing changes.
+\makeatletter
+\AddToHook{begindocument/end}{%
+ \edef\input@path{{\miadmainroot}}%
+ \ifdefined\Ginput@path\edef\Ginput@path{\unexpanded\expandafter{\Ginput@path}{\miadmainroot}}\fi}
+\makeatother

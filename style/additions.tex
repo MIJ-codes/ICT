@@ -16,15 +16,17 @@
 \DeclareRobustCommand{\secref}[1]{Section~\miadref{#1}}
 \DeclareRobustCommand{\exref}[1]{Example~\miadref{#1}}
 
-% Figures. The optional argument is the label.
+% Figures. The optional argument is the label. A path is written from the main folder (Figures/...), also in a
+% chapter that lives in Chapters/<ChNN>/Notes/: no \subfix (it would add the chapter folder; style/ict.tex lets a
+% chapter built alone find the main folder).
 \newcommand{\tnslabel}[1]{\if\relax\detokenize{#1}\relax\else\label{#1}\fi}
 % Figure beside text: [label]{figure width}{path}{caption}{text}
 \newcommand{\FigRight}[5][]{\par\medskip\noindent
   \begin{minipage}[c]{\dimexpr.97\linewidth-#2\linewidth}#5\end{minipage}\hfill
-  \begin{minipage}[c]{#2\linewidth}\centering\includegraphics[width=\linewidth]{\subfix{#3}}%
+  \begin{minipage}[c]{#2\linewidth}\centering\includegraphics[width=\linewidth]{#3}%
   \captionsetup{width=.95\linewidth}\captionof{figure}{#4}\tnslabel{#1}\end{minipage}\par\medskip}
 % Centred figure: [label]{width}{path}{caption}
-\newcommand{\FigMid}[4][]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{\subfix{#3}}\caption{#4}\tnslabel{#1}\end{figure}}
+\newcommand{\FigMid}[4][]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{#3}\caption{#4}\tnslabel{#1}\end{figure}}
 % Less empty space around figures that stay in place.
 \AtBeginDocument{\setlength{\intextsep}{5pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{4pt}\setlength{\belowcaptionskip}{0pt}}
 

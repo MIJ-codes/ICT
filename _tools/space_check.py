@@ -21,7 +21,7 @@ def feet(pdf, mincm=3.0):
 
 def html():
     import pymupdf
-    tex = open(os.path.join(ROOT, 'Chapter4_Web_Design_HTML.tex'), encoding='utf-8').read()
+    tex = open(os.path.join(ROOT, 'Chapters', 'Ch04 Introduction to Web Design and HTML', 'Notes', 'Chapter4_Web_Design_HTML.tex'), encoding='utf-8').read()
     for m in re.finditer(r'\\htmlex(?:\[(\w+)\])?\{([^}]+)\}', tex):
         mode, stem = m.group(1) or 'pair', m.group(2)
         f = os.path.join(ROOT, 'Figures', 'ch4', 'html', stem + '.pdf')

@@ -1,9 +1,31 @@
 # ICT student notes: instructions for Claude
 
 These are Miad's notes **for his HSC (Class 11–12) ICT students**, built on "Miad Notes Template v2"
-(the untouched master copy is `../Miad Notes Template v2/`; its own CLAUDE.md was written for Miad's
+(the untouched master copy is archived: `../Archive/Miad Notes Template v2 (2026-12-21, master copy the notes started from)/`; nothing builds from it; its own CLAUDE.md was written for Miad's
 university exam notes and does **not** apply here where it differs from this file).
-Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read only, never edit).
+Read this file first, then `PLAN.md`. The old notes are in `Archive/` (read only, never edit).
+
+## Layout (2026-12-26, Miad: the Physics layout; this folder becomes `Inter 1st Year/ICT/Notes/`)
+
+- This folder is the git repo and the whole note project (it was `ICT/ICT/Claude Generated/`, moved up one level).
+  At the top: `Book.tex`/`Book.pdf` (the finished book), CLAUDE.md, PLAN.md, README.md, build files, `style/` (shared).
+- Each chapter: `Chapters/<ChNN name>/Notes/` = OUR note (ChapterN_....tex and .pdf; tracked in git);
+  `Books/`, `Class Notes/`, `Questions/`, `SOURCES.md` beside it = other people's sources (gitignored, never pushed).
+- A chapter is a subfile (`\documentclass[../../../Book.tex]{subfiles}`) and still builds alone in its folder:
+  `bash _tools/build.sh ChapterN_Name` (latexmk -cd; the PDF stays beside the .tex). Every path in the notes,
+  styles and tools is written from the top folder (`Figures/...`, `html/...`); style/ict.tex adds the top folder
+  to the search path for a chapter built alone, and `\FigMid` has no `\subfix`.
+- Planned next (waiting for Miad): each chapter's Figures/, html/ and its own tools into its `Notes/`; samples to
+  `Misc/`; the repo's Archive/ out to `Inter 1st Year/ICT/Archive/`.
+
+## Where the sources are (filed 2026-12-25; the logs and PLAN still say `../Sources/...`)
+
+Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are those of the uncut books; a cut piece starts at page 1.
+- Textbook (EV, author unknown; the logs call it ICT C4/C5/C6): `Chapters/<ChNN name>/Books/HSC - ICT - <ChNN name> - Textbook - Unknown - EV.pdf`
+- Mahbubur Rahman (BV, 2025): `Chapters/<ChNN name>/Books/HSC - ICT - <ChNN name> - Textbook - Mahbubur Rahman - BV - 2025.pdf` (book page p = old whole-book index + 1)
+- ICT C6 Slide (Md Ikbal Hossain, Adamjee Cantonment College): `Chapters/Ch06 Database Management System/Notes/HSC - ICT - Ch06 Database Management System - Lecture Slides - Md Ikbal Hossain - BV.pdf`
+- 2026 test papers (Panjeree): questions in `Not Chapter-wise/HSC - ICT - Test Papers (All Chapters) - Test Paper - Panjeree - BV - 2026.pdf`; solutions cut by chapter in `Chapters/<ChNN name>/Questions/`.
+- Chapter folders: Ch04 Introduction to Web Design and HTML, Ch05 Programming Language, Ch06 Database Management System.
 
 ## Who reads these notes
 
@@ -185,7 +207,7 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 2. Move files, never delete them. Old material goes to `../Archive/`.
 3. Commit and push (`origin` = MIJ-codes/ICT) after every major change.
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
-   After a build, `python _tools/check_pages.py X.pdf` finds a table caption pushed alone onto a new page.
+   After a build, `python _tools/check_pages.py X.pdf` (a chapter PDF is in its `Chapters/<ChNN>/Notes/`) finds a table caption pushed alone onto a new page.
 5. Never more than `\Needspace{6\baselineskip}`.
 6. Chapter 6 (Database): boxes approved 2026-12-22; chapter written 2026-12-23 (49 pages), waiting for Miad's
    review. `Ch6_Coverage.md` maps every textbook heading, Remember fact and board question to the notes.

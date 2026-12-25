@@ -1,6 +1,80 @@
-.chrome-profile/
-Sources/
-chrome-profile/
+# ICT notes (one LaTeX project; the repo root). Merged 2026-12-25 from the repo's and Claude Generated's .gitignore.
+
+# Sources are never pushed (books, class notes, question banks are other people's work): every chapter folder
+# holds them beside our own note in Chapters/<ChNN>/Notes/, which IS tracked.
+Chapters/*/Books/
+Chapters/*/Class Notes/
+Chapters/*/Questions/
+Chapters/*/SOURCES.md
+Chapters/*/Notes/HSC - *
 
 # Local reference copies (Physics style snapshot, cover inspiration pictures: not ours to publish)
-Claude Generated/_reference/
+_reference/
+
+# Browser profiles of old screenshot runs (every tool now makes its own temporary profile)
+.chrome-profile/
+chrome-profile/
+
+# Disposable LaTeX build files. Study PDFs and vector figure PDFs are trackable.
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.vrb
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lol
+*.loa
+*.loe
+*.listing
+_minted*/
+
+# Editor and OS artifacts
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+.git-credentials
+.netrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+/.ssh/
+
+# Chapter 5 program pipeline: gcc builds, Python caches, tcolorbox listing scratch file
+_tools/c/build/
+__pycache__/
+*.listing

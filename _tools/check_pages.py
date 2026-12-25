@@ -1,4 +1,4 @@
-# Finds layout problems in a built PDF. Run: python _tools/check_pages.py Chapter4_Web_Design_HTML.pdf
+# Finds layout problems in a built PDF. Run: python _tools/check_pages.py "Chapters/Ch04 .../Notes/Chapter4_Web_Design_HTML.pdf"
 # 1. A "lonely caption": a page that starts with a repeated table header followed at once by "Table N.M:".
 #    longtable does this when a table ends exactly at the bottom of a page. Fix: put
 #    \enlargethispage{2\baselineskip} just before that table, so its caption fits on the page before.
