@@ -7,14 +7,15 @@
 \input{style/preamble}
 \input{style/additions}
 \input{style/ict}
-\input{style/cover}
+\input{style/cover_physics}   % the Physics cover macros (fonts, footer)
+\input{style/cover_ict}       % the ICT covers; the book uses fibre light
 
 % Keep subfile setup after hyperref.
 \DeclareHookRule{begindocument}{subfiles}{after}{hyperref}
 
 \begin{document}
 \hypersetup{pageanchor=false}
-\tnscover
+\ictcoverfibre
 \pagenumbering{arabic}
 \hypersetup{pageanchor=true}
 \pagestyle{fancy}

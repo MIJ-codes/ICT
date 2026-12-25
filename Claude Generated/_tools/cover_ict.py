@@ -143,6 +143,25 @@ def cover_fibre():
         seg2 = [mid, c1, (tip[0] - R * .25 * math.cos(th), tip[1] - R * .45 * math.sin(th) + R * .06), tip]
         gold = i % 7 == 3
         fib.append((seg1, seg2, tip, gold, u))
+    r2 = random.Random(99)                            # the additions (2026-12-25, Miad: "a bit more"): own random numbers
+    # a faint burst of light behind the spray
+    for k in range(26):
+        th = math.radians(-168 + 156 * k / 25 + r2.uniform(-2, 2)); L = r2.uniform(300, 520)
+        x2, y2 = pv[0] + L * math.cos(th), pv[1] + L * math.sin(th)
+        a(f'<defs><linearGradient id="ray{k}" x1="{pv[0]}" y1="{pv[1]}" x2="{x2:.1f}" y2="{y2:.1f}" gradientUnits="userSpaceOnUse">'
+          f'<stop offset="0" stop-color="#E9DCFF" stop-opacity="{r2.uniform(.16, .28):.2f}"/><stop offset="1" stop-color="#B48BFF" stop-opacity="0"/></linearGradient></defs>')
+        a(f'<path d="M{pv[0]} {pv[1]} L{x2:.1f} {y2:.1f}" stroke="url(#ray{k})" stroke-width="{r2.uniform(1.5, 5):.1f}"/>')
+    # a slim gold bundle from the right edge, meeting the main one where it opens: two streams joining
+    for k in range(17):
+        off = (k - 8) * 3.4
+        q = [(W + 30, 905 + off), (690, 905 + off * .95), (650 + off * .5, 830 + off * .55), (pv[0] + 18 + off * .15, pv[1] + 10 + off * .25)]
+        pts = [bez(q, t / 40) for t in range(41)]
+        a(f'<defs><linearGradient id="gb{k}" x1="{W}" y1="905" x2="{pv[0]}" y2="{pv[1]}" gradientUnits="userSpaceOnUse">'
+          f'<stop offset="0" stop-color="#7A5A22" stop-opacity=".55"/><stop offset="1" stop-color="{GOLDL}" stop-opacity=".9"/></linearGradient></defs>')
+        a(f'<path d="{P(pts)}" fill="none" stroke="url(#gb{k})" stroke-width="{r2.uniform(.9, 1.4):.2f}" stroke-linecap="round"/>')
+    gs = [bez([(W + 30, 905), (690, 905), (650, 830), (pv[0] + 18, pv[1] + 10)], t / 30) for t in range(31)]
+    for w, op in [(56, .04), (34, .06), (18, .08)]:
+        a(f'<path d="{P(gs)}" fill="none" stroke="#F2C66A" stroke-width="{w}" opacity="{op}" stroke-linecap="round"/>')
     # the bundle's sheath: a soft light under the tight part
     sheath = [bez([(-30, 905), (250, 905), (pv[0] - 40, pv[1] + 40), pv], k / 40) for k in range(41)]
     for w, op in [(70, .05), (44, .08), (26, .10)]:
@@ -155,13 +174,17 @@ def cover_fibre():
           f'<stop offset="0" stop-color="{c0}" stop-opacity=".55"/><stop offset=".55" stop-color="{c1}" stop-opacity=".55"/>'
           f'<stop offset="1" stop-color="{c1}" stop-opacity=".95"/></linearGradient></defs>')
         a(f'<path d="{P(pts)}" fill="none" stroke="url(#{g})" stroke-width="{1.5 if gold else rnd.uniform(.9, 1.4):.2f}" stroke-linecap="round"/>')
-        if k % 5 == 1:                                # a pulse of light on its way out
-            x, y = pts[rnd.randint(45, 70)]
+        if k % 5 == 1:                                # a pulse of light on its way out, a short trail behind it
+            j = rnd.randint(45, 70); x, y = pts[j]
+            for m in range(1, 9):
+                a(f'<path d="{P(pts[j - m:j - m + 2])}" stroke="#FFFFFF" stroke-width="{2.4 - m * .22:.2f}" opacity="{.75 - m * .085:.2f}" stroke-linecap="round"/>')
             glow(x, y, 7, 7, 'pulse', .9)
     for s1, s2, tip, gold, u in fib:                  # the tips, over the fibres
         r = rnd.uniform(7, 13) * (1.25 if gold else 1)
         glow(tip[0], tip[1], r, r, 'tipg' if gold else 'tipv')
         a(f'<circle cx="{tip[0]:.1f}" cy="{tip[1]:.1f}" r="1.6" fill="#FFFFFF"/>')
+    for s1, s2, tip, gold, u in fib[2::9]:            # glints on a few tips
+        sparkle(tip[0], tip[1], 10, GOLDL if gold else '#FFFFFF', .9)
     for _ in range(34):                               # crisp stars in the dark, away from the texts
         x, y = rnd.uniform(20, W - 20), rnd.uniform(30, 1000)
         if y < 140 and 230 < x < 570: continue        # the verse
@@ -336,6 +359,35 @@ def cover_globe():
         sparkle(x, y, rnd.uniform(2, 4), '#F6E3D0', rnd.uniform(.4, .8), outline=True)
     save('ict_globe_bg')
 
-COVERS = {'fibre': cover_fibre, 'die': cover_die, 'globe': cover_globe}
+# ------------------------------------------------------------------------------------------------------------
+# The verse (Miad, 2026-12-25: not Ta Ha 20:46, the Physics verse). Al-Alaq 96:4-5, "Who taught by the pen, taught
+# man that which he knew not" (Saheeh International): knowledge passed on through a medium. The Arabic is the
+# Uthmani text from api.quran.com (verse_key 96:4 and 96:5), each ayah closed by a ring with its number.
+# Set in Chrome (Arabic letters must be joined by a browser), printed to PDF and cropped to the ink.
+VERSE = ['\u0671\u0644\u0651\u064e\u0630\u0650\u0649 \u0639\u064e\u0644\u0651\u064e\u0645\u064e \u0628\u0650\u0671\u0644\u0652\u0642\u064e\u0644\u064e\u0645\u0650',
+         '\u0639\u064e\u0644\u0651\u064e\u0645\u064e \u0671\u0644\u0652\u0625\u0650\u0646\u0633\u064e\u0640\u0670\u0646\u064e \u0645\u064e\u0627 \u0644\u064e\u0645\u0652 \u064a\u064e\u0639\u0652\u0644\u064e\u0645\u0652']
+def verse(colour='#E8CF8E', name='cover_verse_alaq_gold'):
+    mark = lambda n: f'<span class="m">{n}</span>'
+    html = ('<meta charset="utf-8"><style>@page{size:1400px 300px;margin:0}body{margin:0}'
+            f'div{{direction:rtl;font-family:Arial;font-size:56px;color:{colour};white-space:nowrap;padding:60px;line-height:1.6}}'
+            f'.m{{display:inline-block;font-size:24px;width:40px;height:40px;line-height:40px;text-align:center;'
+            f'border:1.6px solid {colour};border-radius:50%;margin:0 14px;vertical-align:middle;position:relative;top:-4px}}</style>'
+            f'<div>{VERSE[0]} {mark(chr(0x664))} {VERSE[1]} {mark(chr(0x665))}</div>')
+    open(TMP + 'v.html', 'w', encoding='utf-8').write(html)
+    f = os.path.join(OUT, name + '.pdf')
+    subprocess.run([CHROME, '--headless', '--disable-gpu', '--no-pdf-header-footer', '--user-data-dir=' + TMP + 'chrome',
+                    '--print-to-pdf=' + f + '.tmp.pdf', 'file:///' + TMP + 'v.html'], capture_output=True, timeout=120)
+    import pymupdf
+    d = pymupdf.open(f + '.tmp.pdf'); pg = d[0]
+    r = pymupdf.Rect()
+    for b in pg.get_bboxlog(): r |= pymupdf.Rect(b[1])
+    r = r + (-1, -1, 1, 1)
+    out = pymupdf.open(); np_ = out.new_page(width=r.width, height=r.height)
+    np_.show_pdf_page(np_.rect, d, 0, clip=r)
+    out.save(f); out.close(); d.close(); os.remove(f + '.tmp.pdf')
+    pymupdf.open(f)[0].get_pixmap(dpi=200).save(os.path.join(TMP, name + '.png'))
+    print(name, f'{r.width:.0f} x {r.height:.0f} pt')
+
+COVERS = {'verse': verse, 'fibre': cover_fibre, 'die': cover_die, 'globe': cover_globe}
 if __name__ == '__main__':
     for k in sys.argv[1:] or list(COVERS): COVERS[k]()

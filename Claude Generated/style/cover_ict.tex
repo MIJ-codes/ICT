@@ -15,14 +15,17 @@
 % Version 1 (night sash, robe, dawn moon: the Physics compositions recoloured) is in
 % ../Archive/ICT covers v1 (2026-12-25, Physics compositions)/.
 
-% 1. Fibre light: the verse at the top, the title on the left above the spray of fibres.
+% The ICT verse (Miad, 2026-12-25: not the Physics verse Ta Ha 20:46): Al-Alaq 96:4-5, picture from _tools/cover_ict.py verse.
+\newcommand{\ictverse}[2]{\href{https://quran.com/al-alaq/4/tafsirs/en-tafisr-ibn-kathir}{\includegraphics[width=#1]{cover/#2}}}
+
+% 1. Fibre light (the book's cover, Miad 2026-12-25): the verse at the top, the title on the left above the spray of fibres.
 \newcommand{\ictcoverfibre}{%
 \begin{titlepage}\thispagestyle{empty}\tnshidefooter
 \begin{tikzpicture}[remember picture,overlay]
   \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/ict_fibre_bg}};
-  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ngverse{50mm}{cover_verse_taha_gold}};
-  \ngC{105mm}{23.5mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{ngivory}“Have no fear! I am with you, hearing and seeing.”}
-  \ngC{105mm}{29.5mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{TA HA 20:46}}
+  \node[anchor=center,inner sep=0pt] at ($(current page.north west)+(105mm,-15mm)$) {\ictverse{78mm}{cover_verse_alaq_gold}};
+  \ngC{105mm}{25.5mm}{\glcorm\itshape\fontsize{11}{13}\selectfont\color{ngivory}“Who taught by the pen, taught man that which he knew not.”}
+  \ngC{105mm}{31.5mm}{\glcorm\fontsize{8.5}{10}\selectfont\color{ngmuted}\glspread[.16em]{AL-ALAQ 96:4\textendash 5}}
   \icttitle{18mm}{46mm}{nggold}{ngivory}{nglav}{72}{x}{L}
   \shade[left color=nggold,right color=nggold!0] ($(current page.north west)+(18mm,-89.3mm)$) rectangle ($(current page.north west)+(140mm,-89.7mm)$);
   \ngfooter

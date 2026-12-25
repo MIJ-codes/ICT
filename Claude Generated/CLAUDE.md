@@ -187,13 +187,19 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
 
 - ICT gets its own cover (Miad, 2026-12-25), not the Physics one, and not a Physics composition in other colours
   (version 1, sash/robe/moon, was rejected for that: `../Archive/ICT covers v1 (2026-12-25, Physics compositions)/`).
-  His taste stays (deep colour and gold, richness from light, one clear shape, crisp shapes on a light cover, the verse,
-  the title and footer of the Physics covers); the picture comes from ICT itself. Version 2 options in `Cover_Options.pdf`:
-  1 fibre light (optical fibres opening into glowing tips), 2 golden die (a gold chip, traces fading out),
-  3 network globe (gold globe, nodes and links, a satellite; light top). Art: `python _tools/cover_ict.py [fibre die globe]`;
-  texts: `style/cover_ict.tex` (`\ictcoverfibre`, `\ictcoverdie`, `\ictcoverglobe`) on the Physics cover macros
-  (`style/cover_physics.tex`). The footer text is ivory: the foot of every cover is dark.
-  The reference pictures and the Physics style snapshot are in `_reference/` (local only, gitignored: not ours to publish).
+  His taste stays (deep colour and gold, richness from light, one clear shape, crisp shapes on a light cover,
+  the title and footer of the Physics covers); the picture comes from ICT itself.
+- **The book's cover is 1, fibre light** (`\ictcoverfibre`, Miad 2026-12-25; he asked for "a bit more, not too much":
+  light rays behind the spray, a gold bundle from the right joining the violet one, trails behind the pulses,
+  glints on a few tips). Options 2 golden die and 3 network globe stay in `style/cover_ict.tex`, not built.
+- **The verse is ICT's own**, not the Physics verse (Ta Ha 20:46): Al-Alaq 96:4-5, "Who taught by the pen, taught man
+  that which he knew not." (Saheeh International), linked to the Ibn Kathir tafsir on quran.com (`\ictverse`). The
+  Arabic is the Uthmani text from api.quran.com, never typed from memory; picture: `python _tools/cover_ict.py verse`
+  (Chrome joins the letters; each ayah ends in a ring with its number).
+- Art: `python _tools/cover_ict.py [verse fibre die globe]`; Book.tex loads `style/cover_physics.tex` (the Physics
+  cover macros: fonts, footer) and `style/cover_ict.tex`. `Cover_Options.pdf` shows the chosen cover. The footer text
+  is ivory: the foot of every cover is dark.
+- The reference pictures and the Physics style snapshot are in `_reference/` (local only, gitignored: not ours to publish).
 
 ## Lessons (one line each, with the date)
 
