@@ -42,9 +42,9 @@ Read this file first, then `PLAN.md`. The old notes are in `../Archive/` (read o
   template header; the ICT header with the title in the band is archived in `../Archive/ICT style v2 (2026-12-24, ...)/`).
   A question inside it: `\ExQ{..}`, then `Solution` (Step 1, 2 ...) or `SolutionText`, `\Answer{..}` (macros at the
   end of `style/additions.tex`, copied from the Physics book). Program, code, output, syntax, SQL and table boxes stay ICT.
-- **Each chapter opens with a key** (`\begin{ictkey}[fig:cN-key] \keyrow{sample}{meaning} \end{ictkey}`, style/ict.tex):
-  real samples of its boxes and marks, one line each, as the Physics chapters open with a key figure. No info box
-  about the note itself. An info box elsewhere gets a title (`infobox[Key facts: ...]`).
+- **No key or "how to read" box at a chapter's start** (Miad, 2026-12-25: they looked out of place; the keys
+  added that day were removed from Ch4-6, their macros too). No info box about the note itself either.
+  An info box elsewhere gets a title (`infobox[Key facts: ...]`).
 - **No empty space** (Miad, 2026-12-25): `python _tools/space_check.py X.pdf` lists blank page feet (rendered pixels);
   `--html` lists stacked browser outputs whose content fills under half the width.
 - **Alert box across a page break:** every part has its shield, centred at the tip of its ribbon's arrow

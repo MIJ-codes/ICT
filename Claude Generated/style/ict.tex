@@ -256,20 +256,3 @@
   {}{\PackageWarning{ict}{longtable output not patched (2)}}
 \makeatother
 
-% ---- How to read the chapter: a key at its start (Miad, 2026-12-25; as the Physics chapters open with a key) ----
-% \begin{ictkey}[label] \keyrow{sample}{what it means} ... \end{ictkey}: real samples of the boxes and marks, each
-% with one line. The caption names it. It replaces the note boxes about the chapter itself.
-\newenvironment{ictkey}[1][]{\begin{figure}[H]\centering\small
-  \def\ictkeylabel{#1}\renewcommand{\arraystretch}{1.25}%
-  \begin{tabular}{@{}>{\centering\arraybackslash}m{5.4cm}@{\hspace{1.2em}}>{\raggedright\arraybackslash}m{\dimexpr\linewidth-6.6cm\relax}@{}}}%
- {\end{tabular}\caption{Boxes and marks used in this chapter.}\if\relax\detokenize\expandafter{\ictkeylabel}\relax\else\label{\ictkeylabel}\fi
-  \end{figure}}
-\newcommand{\keyrow}[2]{#1 & #2 \\[3pt]}
-\newcommand{\keymistake}{\tikz[baseline=(t.base)]{\node[fill=warningcolorbgleft,draw=warningcolorleadtext!45,line width=.4pt,
-  text=warningcolorleadtext,font=\footnotesize\bfseries,inner xsep=5pt,inner ysep=3pt,xshift=4pt](t){\strut Textbook mistake:};
-  \fill[warningcolorraillower] ([xshift=-4pt]t.south west) rectangle (t.north west);}}
-\newcommand{\keystrip}[2]{\raisebox{-4pt}{\codestrip{#1}{#2}{}}}          % a part header: width, name
-\newcommand{\keyweb}[2]{\raisebox{-4pt}{\webstrip{#1}{\detokenize{#2}}}}  % a browser header: width, file name
-\newcommand{\keyrows}[3]{\tikz[baseline=(a.base),font=\sffamily\footnotesize,inner xsep=4pt,inner ysep=2.5pt]{%
-  \node[fill=dbbgXnew](a){\dbmark{new}new row}; \node[fill=dbbgXupd,right=3pt of a](b){\dbchg{#2}};
-  \node[fill=dbbgXdel,right=3pt of b]{\dbmark{del}#3};}}
