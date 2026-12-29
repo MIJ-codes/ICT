@@ -1,13 +1,14 @@
 # ICT student notes: instructions for Claude
 
 These are Miad's notes **for his HSC (Class 11–12) ICT students**, built on "Miad Notes Template v2"
-(the untouched master copy is archived: `../Archive/Miad Notes Template v2 (2026-12-21, master copy the notes started from)/`; nothing builds from it; its own CLAUDE.md was written for Miad's
+(the untouched master copy is archived: `Archive/Miad Notes Template v2 (2026-12-21, master copy the notes started from)/`; nothing builds from it; its own CLAUDE.md was written for Miad's
 university exam notes and does **not** apply here where it differs from this file).
 Read this file first, then `PLAN.md`. The old notes are in `Archive/` (read only, never edit).
 
-## Layout (2026-12-26, Miad: the Physics layout; this folder becomes `Inter 1st Year/ICT/Notes/`)
+## Layout (the Physics layout; this folder is `Inter 1st Year/ICT/Notes/` since 2026-12-29)
 
-- This folder is the git repo and the whole note project (it was `ICT/ICT/Claude Generated/`, moved up one level).
+- This folder is the git repo and the whole note project (it was `ICT/ICT/`).
+  Claude is started from `d:\Tution`, so run every command below from this folder.
   At the top: `Book.tex`/`Book.pdf` (the finished book), CLAUDE.md, PLAN.md, README.md, build files, `style/` (shared).
 - Each chapter: `Chapters/<ChNN name>/Notes/` = OUR note (ChapterN_....tex and .pdf; tracked in git);
   `Books/`, `Class Notes/`, `Questions/`, `SOURCES.md` beside it = other people's sources (gitignored, never pushed).
@@ -15,16 +16,16 @@ Read this file first, then `PLAN.md`. The old notes are in `Archive/` (read only
   `bash _tools/build.sh ChapterN_Name` (latexmk -cd; the PDF stays beside the .tex). Every path in the notes,
   styles and tools is written from the top folder (`Figures/...`, `html/...`); style/ict.tex adds the top folder
   to the search path for a chapter built alone, and `\FigMid` has no `\subfix`.
-- Planned next (waiting for Miad): each chapter's Figures/, html/ and its own tools into its `Notes/`; samples to
-  `Misc/`; the repo's Archive/ out to `Inter 1st Year/ICT/Archive/`.
+- `Archive/` (old notes, tracked in git) stays inside this folder. `../Archive/` holds the unsaved drafts from the history backup.
+- Planned next (waiting for Miad): each chapter's Figures/, html/ and its own tools into its `Notes/`; samples to `Misc/`.
 
 ## Where the sources are (filed 2026-12-25; the logs and PLAN still say `../Sources/...`)
 
-Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are those of the uncut books; a cut piece starts at page 1.
+Paths from this folder. The whole-book page numbers in the logs are those of the uncut books; a cut piece starts at page 1.
 - Textbook (EV, author unknown; the logs call it ICT C4/C5/C6): `Chapters/<ChNN name>/Books/HSC - ICT - <ChNN name> - Textbook - Unknown - EV.pdf`
 - Mahbubur Rahman (BV, 2025): `Chapters/<ChNN name>/Books/HSC - ICT - <ChNN name> - Textbook - Mahbubur Rahman - BV - 2025.pdf` (book page p = old whole-book index + 1)
-- ICT C6 Slide (Md Ikbal Hossain, Adamjee Cantonment College): `Chapters/Ch06 Database Management System/Notes/HSC - ICT - Ch06 Database Management System - Lecture Slides - Md Ikbal Hossain - BV.pdf`
-- 2026 test papers (Panjeree): questions in `Not Chapter-wise/HSC - ICT - Test Papers (All Chapters) - Test Paper - Panjeree - BV - 2026.pdf`; solutions cut by chapter in `Chapters/<ChNN name>/Questions/`.
+- ICT C6 Slide (Md Ikbal Hossain, Adamjee Cantonment College): `Chapters/Ch06 Database Management System/Class Notes/HSC - ICT - Ch06 Database Management System - Lecture Slides - Md Ikbal Hossain - BV.pdf`
+- 2026 test papers (Panjeree): questions in `../Not Chapter-wise/HSC - ICT - Test Papers (All Chapters) - Test Paper - Panjeree - BV - 2026.pdf`; solutions cut by chapter in `Chapters/<ChNN name>/Questions/`.
 - Chapter folders: Ch04 Introduction to Web Design and HTML, Ch05 Programming Language, Ch06 Database Management System.
 
 ## Who reads these notes
@@ -61,7 +62,7 @@ Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are th
   code, Output (terminal for C, browser window for HTML). Two parts side by side have the same width; parts in
   one row get the same height. The Example box is not used for code.
 - **Example box = the Physics one** (Miad, 2026-12-25): brick red, title on its own line under the band (the
-  template header; the ICT header with the title in the band is archived in `../Archive/ICT style v2 (2026-12-24, ...)/`).
+  template header; the ICT header with the title in the band is archived in `Archive/ICT style v2 (2026-12-24, ...)/`).
   A question inside it: `\ExQ{..}`, then `Solution` (Step 1, 2 ...) or `SolutionText`, `\Answer{..}` (macros at the
   end of `style/additions.tex`, copied from the Physics book). Program, code, output, syntax, SQL and table boxes stay ICT.
 - **No key or "how to read" box at a chapter's start** (Miad, 2026-12-25: they looked out of place; the keys
@@ -134,10 +135,10 @@ Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are th
   it to PDF (`Page.printToPDF`, screen media), cropped to the page's content, into `Figures/ch4/html/`, twice:
   `NAME.pdf` (700-px window, shown full width) and `NAME_half.pdf` (330-px window, shown half width), so page
   text is about body-text size in both. A page wider than the window gets a wider window. `NAME_splits.tex`
-  lists the empty bands where a tall page may be cut. Old PNG shots: `../Archive/ch4_html_png/`.
+  lists the empty bands where a tall page may be cut. Old PNG shots: `Archive/ch4_html_png/`.
 - Pictures used by the examples are **drawn SVG illustrations** in `html/assets/` (campus, logo, map, poster,
   bg tile, banner; no photos), so they stay sharp inside the vector output. `campas.svg` in 22_image is the
-  deliberate wrong name (broken image). Old jpg/png assets: `../Archive/html_assets_old/`.
+  deliberate wrong name (broken image). Old jpg/png assets: `Archive/html_assets_old/`.
 - Every example is one Program box: `\htmlex[pair|stack]{stem}{title}{text}` (text = question/thinking, may be empty).
   pair: code lines up to 39 characters, [HTML code | browser] side by side, the same width and height; when that
   does not fit the room left on the page it stacks instead (if the space saved is bigger than the height added);
@@ -204,7 +205,7 @@ Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are th
 ## Behaviour
 
 1. Do the work; short replies; real page counts; never say "verified" without checking.
-2. Move files, never delete them. Old material goes to `../Archive/`.
+2. Move files, never delete them. Old material goes to `Archive/`.
 3. Commit and push (`origin` = MIJ-codes/ICT) after every major change.
 4. Build: `powershell -ExecutionPolicy Bypass -File build_books.ps1` or `bash _tools/build.sh ChapterN_Name`.
    After a build, `python _tools/check_pages.py X.pdf` (a chapter PDF is in its `Chapters/<ChNN>/Notes/`) finds a table caption pushed alone onto a new page.
@@ -215,7 +216,7 @@ Paths from `Inter 1st Year/ICT/`. The whole-book page numbers in the logs are th
 ## Cover
 
 - ICT gets its own cover (Miad, 2026-12-25), not the Physics one, and not a Physics composition in other colours
-  (version 1, sash/robe/moon, was rejected for that: `../Archive/ICT covers v1 (2026-12-25, Physics compositions)/`).
+  (version 1, sash/robe/moon, was rejected for that: `Archive/ICT covers v1 (2026-12-25, Physics compositions)/`).
   His taste stays (deep colour and gold, richness from light, one clear shape, crisp shapes on a light cover,
   the title and footer of the Physics covers); the picture comes from ICT itself.
 - **The book's cover is 1, fibre light** (`\ictcoverfibre`, Miad 2026-12-25; he asked for "a bit more, not too much":

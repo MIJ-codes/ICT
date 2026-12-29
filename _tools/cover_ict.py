@@ -6,9 +6,9 @@
 #   fibre  - optical fibres sweep in and open into a spray of glowing tips (light carrying data; dark)
 #   die    - one large gold microchip, its circuit traces radiating out and fading into the dark (dark, symmetric)
 #   globe  - a fine gold globe of a network: nodes, links arcing between them, a satellite ring (light top)
-# Run from Claude Generated/:  python _tools/cover_ict.py [fibre die globe]
+# Run from the top folder (ICT/Notes/):  python _tools/cover_ict.py [fibre die globe]
 #   -> Figures/cover/ict_{fibre,die,globe}_bg.{svg,pdf,png}; the texts are placed in style/cover_ict.tex.
-# Version 1 (script and art): ../Archive/ICT covers v1 (2026-12-25, Physics compositions)/.
+# Version 1 (script and art): Archive/ICT covers v1 (2026-12-25, Physics compositions)/.
 import math, os, sys, subprocess, tempfile, random
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'Figures', 'cover'))
